@@ -53,6 +53,29 @@ The script:
    Timbre / RobustDNN checkpoints are vendored under `repos/`),
 3. starts the demo at <http://localhost:7860>.
 
+### No Docker / no sudo
+
+On a shared server or cluster where you cannot install or run Docker, use the
+native installer instead — it needs no root and builds the same three isolated
+Python environments under `envs/`:
+
+```bash
+./install_local.sh            # add --cpu to force CPU-only torch wheels
+```
+
+It requires only `python3.10` or `python3.11` (with `venv`) and network
+access; CUDA torch wheels are installed automatically when a GPU is detected.
+`ffmpeg` is fetched from PyPI if it is not already on `PATH`. `audiowmark` is
+built from source only when its C++ dependencies happen to be present —
+otherwise that single method shows as unavailable and the other nine work
+normally.
+
+To view a demo running on a remote server, forward the port:
+
+```bash
+ssh -L 7860:localhost:7860 <user>@<server>
+```
+
 ## Datasets
 
 Five public speech/music datasets, randomly sampled with a fixed seed (42):

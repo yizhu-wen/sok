@@ -33,12 +33,31 @@ while [[ $# -gt 0 ]]; do
 done
 
 # ── sudo helper ──────────────────────────────────────────────────────────────
+# Docker needs root (or membership of the 'docker' group).  If neither is
+# available, install_local.sh builds the same environments without Docker.
+no_sudo_fallback() {
+    warn ""
+    warn "This machine has no usable Docker and no root access."
+    warn "Use the no-Docker installer instead — it needs no sudo and builds the"
+    warn "same three isolated Python environments directly:"
+    warn ""
+    warn "    ./install_local.sh"
+    warn ""
+    exit 1
+}
+
 SUDO=""
 if [[ "$(id -u)" -ne 0 ]]; then
-    if command -v sudo >/dev/null 2>&1; then
-        SUDO="sudo"
+    if command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then
+        SUDO="sudo"                      # passwordless sudo available
+    elif command -v sudo >/dev/null 2>&1; then
+        SUDO="sudo"                      # may prompt for a password
+        warn "sudo may prompt for your password."
     else
-        warn "Not running as root and sudo is unavailable — Docker installation/startup may fail."
+        warn "Not running as root and sudo is unavailable."
+        if ! docker info >/dev/null 2>&1; then
+            no_sudo_fallback
+        fi
     fi
 fi
 
@@ -78,8 +97,10 @@ if ! $DOCKER info >/dev/null 2>&1; then
             :
         elif [[ -n "$SUDO" ]] && $SUDO docker info >/dev/null 2>&1; then
             DOCKER="$SUDO docker"
+        elif [[ -z "$SUDO" ]]; then
+            no_sudo_fallback
         else
-            die "Could not reach the Docker daemon. Start it manually (e.g. 'sudo systemctl start docker' or launch Docker Desktop) and re-run."
+            die "Could not reach the Docker daemon. Start it manually (e.g. 'sudo systemctl start docker' or launch Docker Desktop), or run ./install_local.sh which needs no Docker."
         fi
     fi
 fi
