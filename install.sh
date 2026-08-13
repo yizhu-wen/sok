@@ -6,6 +6,10 @@
 #   ./install.sh --port 8080     serve the demo on a different host port
 #   ./install.sh --rebuild       force a clean image rebuild (--no-cache)
 #   ./install.sh --build-only    build the image but do not start the demo
+#   ./install.sh --sudo          allow sudo to prompt for a password
+#
+# No root and no Docker access?  Use ./install_local.sh instead — it needs no
+# sudo and builds the same environments directly.
 #
 # After the script finishes, open http://localhost:7860 in your browser.
 
@@ -16,6 +20,7 @@ CONTAINER_NAME="sok-audio-watermark-demo"
 PORT=7860
 REBUILD=0
 BUILD_ONLY=0
+ALLOW_SUDO_PROMPT=0
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 log()  { printf '\033[1;34m[install]\033[0m %s\n' "$*"; }
@@ -27,6 +32,7 @@ while [[ $# -gt 0 ]]; do
         --port)       PORT="${2:?--port needs a value}"; shift 2 ;;
         --rebuild)    REBUILD=1; shift ;;
         --build-only) BUILD_ONLY=1; shift ;;
+        --sudo)       ALLOW_SUDO_PROMPT=1; shift ;;
         -h|--help)    grep '^#' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *)            die "Unknown option: $1 (see --help)" ;;
     esac
@@ -37,28 +43,36 @@ done
 # available, install_local.sh builds the same environments without Docker.
 no_sudo_fallback() {
     warn ""
-    warn "This machine has no usable Docker and no root access."
-    warn "Use the no-Docker installer instead — it needs no sudo and builds the"
-    warn "same three isolated Python environments directly:"
+    warn "Docker is not usable from this account (no root, and 'docker' does not"
+    warn "work without it).  Nothing has been installed or changed."
+    warn ""
+    warn "Use the no-Docker installer instead — no sudo required.  It builds the"
+    warn "same three isolated Python environments directly in this directory:"
     warn ""
     warn "    ./install_local.sh"
+    warn ""
+    warn "If you DO have password sudo and want the Docker path, re-run as:"
+    warn "    ./install.sh --sudo"
     warn ""
     exit 1
 }
 
+# Decide up front whether root is actually usable.  The mere presence of the
+# sudo binary means nothing — on shared servers it exists but the account is
+# not a sudoer, and blindly using it just produces repeated password prompts.
 SUDO=""
-if [[ "$(id -u)" -ne 0 ]]; then
-    if command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then
-        SUDO="sudo"                      # passwordless sudo available
-    elif command -v sudo >/dev/null 2>&1; then
-        SUDO="sudo"                      # may prompt for a password
-        warn "sudo may prompt for your password."
-    else
-        warn "Not running as root and sudo is unavailable."
-        if ! docker info >/dev/null 2>&1; then
-            no_sudo_fallback
-        fi
-    fi
+if [[ "$(id -u)" -eq 0 ]]; then
+    :                                        # already root
+elif docker info >/dev/null 2>&1; then
+    :                                        # docker works without root
+elif [[ "$ALLOW_SUDO_PROMPT" -eq 1 ]]; then
+    command -v sudo >/dev/null 2>&1 || die "--sudo given but sudo is not installed."
+    SUDO="sudo"
+    warn "sudo will prompt for your password."
+elif command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then
+    SUDO="sudo"                              # passwordless sudo available
+else
+    no_sudo_fallback                         # no root, no docker access
 fi
 
 # ── 1. Install Docker if missing ─────────────────────────────────────────────
@@ -89,16 +103,18 @@ if ! $DOCKER info >/dev/null 2>&1; then
     if [[ -n "$SUDO" ]] && $SUDO docker info >/dev/null 2>&1; then
         DOCKER="$SUDO docker"
         warn "Using 'sudo docker' (add your user to the 'docker' group to avoid this: sudo usermod -aG docker \$USER)"
+    elif [[ -z "$SUDO" ]]; then
+        # No usable root: cannot start the daemon, so do not try (and do not
+        # trigger a password prompt the user cannot satisfy).
+        no_sudo_fallback
     else
         log "Docker daemon not reachable — trying to start it ..."
         $SUDO systemctl start docker 2>/dev/null || $SUDO service docker start 2>/dev/null || true
         sleep 3
         if $DOCKER info >/dev/null 2>&1; then
             :
-        elif [[ -n "$SUDO" ]] && $SUDO docker info >/dev/null 2>&1; then
+        elif $SUDO docker info >/dev/null 2>&1; then
             DOCKER="$SUDO docker"
-        elif [[ -z "$SUDO" ]]; then
-            no_sudo_fallback
         else
             die "Could not reach the Docker daemon. Start it manually (e.g. 'sudo systemctl start docker' or launch Docker Desktop), or run ./install_local.sh which needs no Docker."
         fi
