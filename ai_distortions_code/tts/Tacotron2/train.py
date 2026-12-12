@@ -6,7 +6,23 @@ from pathlib import Path
 TTS_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TTS_DIR))
 
-from common.experiment import DEFAULT_FILELIST, prepare_ljspeech_dataset  # noqa: E402
+from common.experiment import DEFAULT_FILELIST, apply_pretrained_config, init_audio_processor, load_train_eval_samples, prepare_ljspeech_dataset  # noqa: E402
+
+# Fields that must match the checkpoint passed to --restore-path (text front-end, decoder
+# reduction factor / DDC branch, attention and stopnet layout).
+PRETRAINED_FIELDS = [
+    "use_phonemes", "phonemizer", "phoneme_language", "text_cleaner", "characters", "add_blank",
+    "enable_eos_bos_chars", "r", "gradual_training", "double_decoder_consistency", "ddc_r",
+    "attention_type", "attention_heads", "attention_norm", "attention_win", "windowing",
+    "use_forward_attn", "forward_attn_mask", "transition_agent", "location_attn",
+    "bidirectional_decoder", "memory_size", "prenet_type", "prenet_dropout",
+    "prenet_dropout_at_inference", "stopnet", "separate_stopnet",
+    # loss recipe the checkpoint was trained with (the recipe defaults below use a 75x smaller
+    # stop-token positive weight, which makes a restored model run past the end of the utterance)
+    "stopnet_pos_weight", "loss_masking", "decoder_loss_alpha", "postnet_loss_alpha",
+    "postnet_diff_spec_alpha", "decoder_diff_spec_alpha", "decoder_ssim_alpha", "postnet_ssim_alpha",
+    "ga_alpha", "grad_clip",
+]
 
 
 def import_coqui_training():
@@ -53,6 +69,9 @@ def parse_args():
     parser.add_argument("--lr", type=float, default=1e-5)
     parser.add_argument("--sample-rate", type=int, default=22050)
     parser.add_argument("--mixed-precision", action="store_true")
+    parser.add_argument("--pretrained-config", help="config.json released with the --restore-path checkpoint; its text/decoder layout overrides the recipe so every layer is restored")
+    parser.add_argument("--save-step", type=int, default=10000)
+    parser.add_argument("--lr-scheduler", choices=["recipe", "none"], default="recipe", help="'recipe' keeps the Coqui recipe scheduler (NoamLR, stepped once per epoch by the trainer, i.e. the LR drops to ~lr/2000 after the first epoch); 'none' fine-tunes at a constant --lr")
     return parser.parse_args()
 
 
@@ -114,16 +133,22 @@ def main():
         output_path=str(coqui_dir),
         lr=args.lr,
         datasets=[dataset_config],
+        save_step=args.save_step,
     )
+    if args.lr_scheduler == "none":
+        config.lr_scheduler = None
+    if args.pretrained_config:
+        pretrained = apply_pretrained_config(config, args.pretrained_config, PRETRAINED_FIELDS)
+        if not pretrained.double_decoder_consistency:
+            config.double_decoder_consistency = False
+        if not pretrained.gradual_training:
+            config.gradual_training = None
+        if not config.use_phonemes:
+            config.phoneme_cache_path = None
 
-    audio_processor = coqui["AudioProcessor"].init_from_config(config)
+    audio_processor = init_audio_processor(coqui["AudioProcessor"], config)
     tokenizer, config = coqui["TTSTokenizer"].init_from_config(config)
-    train_samples, eval_samples = coqui["load_tts_samples"](
-        dataset_config,
-        eval_split=True,
-        eval_split_max_size=config.eval_split_max_size,
-        eval_split_size=config.eval_split_size,
-    )
+    train_samples, eval_samples = load_train_eval_samples(coqui["load_tts_samples"], dataset_config, config)
     model = coqui["Tacotron2"](config, audio_processor, tokenizer, speaker_manager=None)
 
     trainer_args = coqui["TrainerArgs"]()
@@ -139,6 +164,7 @@ def main():
         eval_samples=eval_samples,
     )
     trainer.fit()
+    trainer.save_checkpoint()  # keep the fully fine-tuned final weights, not only best-eval epochs
 
 
 if __name__ == "__main__":

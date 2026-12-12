@@ -1,0 +1,44 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"In the watermark embedding process, both the left channel and the right channel of the host signal are firstly segmented and transformed into the frequency domain using the discrete cosine transform (DCT). Secondly, the linear correlation between channels (LCBC) in the DCT domain is calculated using the Pearson correlation coefficient (PCC).\" (Page 1); \"Apply the inverse DCT (IDCT) on each watermarked paired segment, we can construct the watermarked left channel signal and the right channel signal in the time domain\" (Page 10).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"Q = [Q1, Q2, Q3], where Q1 and Q2 are the 1st and 2nd binary synchronization codes, respectively, which are identical to each other, and Q3 is the the binary transaction information sequence. To make our proposed method secure, Q will be encrypted using a PN sequence P as follows W = Q ⊕P\" (Page 7); \"W can be embedded into the host stereo signal using a repeated manner as w = [W1, W2, . . . , WK], where W1, W2, . . . , WK are the same as W\" (Page 7); \"The binary transaction information sequence ˆQj,3 will only be extracted if ˆQj,1 is identical to ˆQj,2.\" (Page 10). No ECC or bit-permutation scrambling is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"in our proposed method, we choose the first M DCT coefficients in both the left channel segment and the right channel segment to calculate the LCBC. M can be calculated using M = ⌊γ L⌋\" (Page 6); \"γ is set to 0.136 in our proposed method so that the DCT coefficients below 3 kHz will be selected for watermark embedding to tackle the filtering and compression attacks.\" (Page 18). No psychoacoustic masking model is used in embedding.",
+  "dim3_freq_range_reported": "Below 3 kHz (first M = floor(0.136 * L) DCT coefficients)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "Purely analytical DCT-domain coefficient modification without neural networks or training distortion layers: for bit 0, \"Modify the LCBC of the ith paired segment by adjusting ¯XL,i and ¯XR,i using the following principle ¯X′L,i = ¯XL,i + α · (Di −¯XL,i); ¯X′R,i = ¯XR,i + α · (Di −¯XR,i)\" (Page 8); for bit 1, \"modify the LCBC of the ith paired segment by ¯X′L,i(m) = ¯XL,i(n) and ¯X′L,i(n) = ¯XL,i(m), if mod(η, 2) = 1; ¯X′R,i(m) = ¯XR,i(n) and ¯X′R,i(n) = ¯XR,i(m), otherwise\" (Page 9).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"We adopt the widely used objective difference grade (ODG) to evaluate the perceptual quality [31].\" (Page 16); \"We adopt the bit-error-rate (BER) to evaluate the robustness of each method.\" (Page 17); \"The common signal processing attacks we considered in the comparison include – The closed-loop (CL) attack, where no attacks present. – The low-pass filtering (LPF) attack with the cut-off frequency of 4 kHz. – The MP3 compression attacks with bit rates of 128 kbps and 64 kbps. – The AAC compression attack with a bit rate of 128 kbps. – The AWGN addition attacks with the SNR of 20 dB and 10 dB. – The quantization attacks from 16 bits to 12 bits and from 16 bits to 8 bits. – The amplitude scaling (AS) attacks with the scaling factors of 90% and 80%.\" (Page 18); \"The common desynchronization attacks used to carry out the experimental results include – The jittering attacks with the rates of 1%, 5%, and 10%. – The time scaling (TS) attacks with the scaling factors of 80%, 90%, 110%, and 120%. – The pitch scaling (PS) attacks with the scaling factors of 80%, 90%, 110%, and 120%.\" (Page 19). No human listening test, FPR calibration, AI/neural attacks, physical/RIR attacks, composite attacks, or source code URL are reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Music",
+  "uid": "W00421"
+}

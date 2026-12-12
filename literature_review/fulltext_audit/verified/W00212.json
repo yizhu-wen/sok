@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 3) \"It consists of (1) segmenting the audio signal into frames, (2) transforming each frame using an orthogonal transform, (3) embedding one watermark bit per transformed frame, and (4) applying the inverse transformation on each of the resulting watermarked frame.\" (Page 3) \"Although any orthogonal transform can be used in the proposed technique, the DCT is chosen for its high energy compaction capability.\" (Page 19) \"Table 1 ... Proposed172 | 172 | 256-DCT ... Proposed86 | 86 | 512-DCT\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "(Page 6) \"Hence, the image is firstly mapped into a vector W whose elements are the watermark bits wm. The original digital audio signal is segmented into non-overlapping frames xm each of length L... We embed one bit per frame in the transform domain.\" (Page 14) \"we use for different frames different values of the parameter α, i.e., αm for the mth frame... The values αm of this vector can be selected value by value by the user, or simply by using chaotic maps, which have the ability to generate chaotic vectors of any desired length from a given initial condition known usually as the seed or simply as the key.\" (Page 15-16) \"the vector of length equals to the number of the watermark bits containing all the insertion positions can be coupled with the vector containing all the values of the parameter αm to form a secret key for the proposed watermarking technique.\"",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 14-15) \"Fig. 4 shows, for different embedding positions, the empirical maximum BER corresponding to high and low pass filtering attacks with a cut-off frequency of 100 Hz and 11,025 Hz, respectively, where the sampling frequency of the audio signals used is 44,100 Hz, and the frame length is 256.\" (Page 15) \"The results shown in Fig. 4 allow us to claim that the region where k ∈ [12, 82] gives a good trade-off between the two filtering attacks... Further experiments that we have carried out for this purpose allowed us to propose the region k ∈ [0.05 L, 0.32 L] for the best selection of the insertion position k valid for any arbitrary frame length L\" (Page 20) \"The embedding positions in these two versions are selected to be the sample numbers 47 and 94, respectively, which belong to the best region defined in Section 4.\"",
+  "dim3_freq_range_reported": "k ∈ [0.05 L, 0.32 L] (k ∈ [12, 82] for L=256 at 44.1 kHz; specifically k=47 for L=256 and k=94 for L=512)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 3) \"We adopt the single coefficient quantization approach for the watermark bit embedding process. In order to find a QIM realization that is optimal for the proposed watermarking technique, we (1) propose a new parametric QIM... (2) derive the theoretical expressions for the signal to watermark ratio (SWR) and the probability of error, and (3) propose an optimization technique based on the Lagrange multipliers method to find the optimal values for the parameters of the proposed parametric QIM, which is used to quantize a single coefficient per frame.\" (Page 12) \"We use the particle swarm optimization (PSO) to find the numerical values a0, b0, c0, and d0 of the parameters a, b, c and d, respectively, that minimize the maximum error in (49)\"",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "(Page 18) \"We present here only the experimental results obtained for three audio signals; namely music like signal, human speech like signal and mixture of music and human speech signal denoted by S1, S2 and S3, respectively. The evaluation in terms of bit error rate is carried out by considering the following known attacks: Re-sampling... Common lossy audio compressions: ... MP3 at several bit rates 192, 128, 96, 80 and 64 kbps... OPUS... LC-AAC... HE-AAC... Vorbis... Low pass filtering... High pass filtering... Additive white Gaussian noise... Re-quantization... Amplitude scaling\" (Page 18-19) \"The theoretical SWR that can be calculated using (30) is fixed to a desired level of 30 dB... This desired theoretical SWR and the corresponding experimental SWRs obtained by different techniques are given in Table 1 for different audio signals.\"",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00212",
+  "_stage2_corrections": []
+}

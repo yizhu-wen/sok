@@ -1,0 +1,44 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "(Page 3) \"The plain-audio signal is framed and reshaped into 4 x 4 byte blocks... The 128-bit selected image hash value is embedded using LSB watermarking into each 8 mixed plain-audio blocks.\" (Page 4) \"Figure 2c shows the least significant bits of sixteen bytes of the mixed plain-audio block after XORed with the selected image that will be replaced by the first 2 red marked bytes of the selected image hash value.\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "(Page 1) \"confidentiality through encryption with Advanced Encryption Standard (AES) or RC6... through the selected image hash value addition using LSB embedding as an extra key.\" (Page 4) \"The hash value of the selected image is 128 bit and it is embedded to each 8 mixed audio blocks.\" (Page 10) \"If the secret key size is 256 bits for AES cipher...\"",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 4-5) \"Figure 2c shows the least significant bits of sixteen bytes of the mixed plain-audio block after XORed with the selected image that will be replaced by the first 2 red marked bytes of the selected image hash value... As seen from Fig. 2d, the change amount for each audio block may be rated as insignificant and cannot affect the audio quality.\" (No frequency-band restriction or psychoacoustic model is used.)",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 3) \"3. The selected image is XORed with 4 x 4 byte blocks of the plain-audio signal. 4. The 128-bit selected image hash value is embedded using LSB watermarking into each 8 mixed plain-audio blocks. 5. The outcome plain-audio blocks are ciphered using AES or RC6.\"",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": false,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "Other"
+  ],
+  "dim5_evidence_eval": "(Page 6) \"Simulation tests were employed in MATLAB R2013a with windows7 environment. All tests were implemented using the Handel signal available in Matlab... The proposed audio cryptosystem security is inspected against several attacks like statistical, brute-force, and differential attacks [17, 18].\" (Page 10) \"To examine the impact of single bit change of the selected image on the entire cipher-audio signal, we utilize four known estimations. The number of pixels change rate (NPCR), the unified average changing intensity (UACI), correlation coefficient rgf and the SD.\" (Page 11) \"In order to evaluate the perceptual quality of the decipher-audio, two metrics are utilized for quality evaluation of decipher-audio signal; the SD and the correlation coefficient of the decipher-audio signal with the plain-audio signal.\"",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00688"
+}

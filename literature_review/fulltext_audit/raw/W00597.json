@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"we first apply the Short-Time Fourier Transform operation (STFT(·)) on it to produce a spectrogram s and the corresponding phase information p\" (Page 6); \"we reconstruct the watermarked audio aw by applying Inverse Short-Time Fourier Transform (ISTFT(·)) to the decoded spectrogram sw and original phase information p\" (Page 6).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"we propose to repeat fw along the time axis to achieve time-independence, i.e., Repeat(fw, t)... f+ = Concatenate(fc, s, Repeat(fw, T))\" (Page 6); \"decode the watermark information w′ from the time domain (horizontal direction) averaged watermark features f′w, i.e., w′ = DE(Average(f′w))\" (Page 6); raw n-bit watermark w (default 10 bits) is fed directly to ENw without ECC, scrambling, or cryptographic keys (Pages 6, 8).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Frame-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"we adopt the widely-used linear spectrogram of speech audios as the carrier to embed watermark information\" (Page 5); \"f+ = Concatenate(fc, s, Repeat(fw, T)), where fw ∈ RCw×1×H, fc ∈ RCv×T×H\" (Page 6); \"All audio samples are resampled to the sampling rate of 22.05 kHz\" (Page 8); probing via band masking reveals \"conjecture the watermark is primarily embedded in the medium-to-low frequency range\" (Page 11).",
+  "dim3_freq_range_reported": "Full STFT spectrum (513 bins at 22.05 kHz sampling rate); probing shows concentration in medium-to-low frequencies (positions 2-3 of 10)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 3,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"For all of ENc, EM, and EX, we adopt simple fully 2D convolutional networks... employ a skip gated block\" (Page 7); \"we further insert a distortion layer between the watermark embedding stage and watermark extracting stage... only appended in the training stage\" (Page 6); \"The pipeline of the distortion layer DP can be written as follows: DP(aw) = GL(Mel(aw / max(|aw|)))\" (Page 7), comprising Normalization Distortion, Mel Transformation Distortion, and Griffin-Lim Wave Reconstruction Distortion (ISTFT distortion is already in Eq. 6; Appx B3 adds overwriting distortion for an overwriting-resilient variant).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://timbrewatermarking.github.io/samples",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "Metrics: \"three objective metrics: Signal-to-Noise Ratio (SNR), Perceptual Evaluation of Speech Quality (PESQ), and Speaker Encoder Cosine Similarity (SECS), and an additional subjective metric: Mean Opinion Score (MOS)... invite 10 participants\" (Page 8); \"bit recovery accuracy (ACC)\" (Page 8); ROC curves (False Positive Rate vs True Positive Rate, AUC = 1.00) in Fig. 14 (Pages 16-17). Attacks: DSP preprocessing (Resampling, Amplitude Scaling, MP3 Compression, Recount, Median Filtering, Low/High Pass Filtering, Gaussian Noise, Table III, Page 9); desynchronization cropping (front/middle/behind, Fig. 7, Page 9); AI/neural attacks (FastSpeech2, Tacotron2, HiFi-GAN, Griffin-Lim, VITS, PaddleSpeech, Voice-Cloning-App, so-vits-svc, MelVAE/AudioLDM VAE reconstruction, domain-adversarial TTS training, Pages 8-12); composite attacks (\"resampling 16 kHz as pre-processing and MP3 compression 16 kbps as post-processing\", Page 11; preprocessing + VITS, Table IV, Page 10). Physical/RIR: \"obtain suspicious synthesized speech in the digital world... explore [air-channel] direction in future work\" (Page 16). Code: \"The implementation of the models is available through the source code in our website\" (Page 8); URL \"https://timbrewatermarking.github.io/samples\" (Page 1).",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00597"
+}

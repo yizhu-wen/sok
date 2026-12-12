@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"(Page 2) We first apply a DWT decomposition to the original audio, obtaining approximation coefficients (low-frequency features) and detail coefficients (high-frequency features). The watermark is embedded into the approximation coefficients, while the detail coefficients are preserved for reconstruction. An inverse DWT is then performed to generate the watermarked audio.\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"(Page 3) During the experiments, a 200-bit binary watermark sequence is embedded into each audio segment of 102,400 samples (about 2.3 seconds), resulting in an embedding capacity of approximately 86 bps.\" No ECC, scrambling, cryptographic key, or synchronization mechanism is described in Section 3 or Section 4.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"(Page 2) We first apply a DWT decomposition to the original audio, obtaining approximation coefficients (low-frequency features) and detail coefficients (high-frequency features). The watermark is embedded into the approximation coefficients, while the detail coefficients are preserved for reconstruction.\"",
+  "dim3_freq_range_reported": "Not specified in Hz (DWT low-frequency approximation coefficients)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 9,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"(Page 2) As shown in Fig.2, the embedding encoder consists of Transformer and convolutional modules.\" \"(Page 2-3) To enhance robustness, we design an attack layer that simulates common audio signal processing operations. The implemented attacks are as follows: (1) Additive white noise ... (2) High-pass filtering ... (3) Low-pass filtering ... (4) Resampling ... (5) Cropping ... (6) Requantization ... (7) Echo ... (8) Amplitude reduction ... (9) Amplitude amplification\" \"(Page 3) we adopt a collaborative adversarial training framework to jointly optimize the watermark embedding encoder and extractor, with an attack simulation layer inserted between them to improve robustness.\" \"(Page 3) γi = 0.1 (i = 1, 2, . . . , 9)\"",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"(Page 3) We conduct experiments on the FMA[19] music dataset and the VCTK[20] speech dataset\" \"(Page 4) Table 1. Algorithm Performance on Music Audios ... Table 2. Algorithm Performance on Speech Audios\" reporting Capacity, SNR, and BER(%) under \"No Attack, AWGN, LPF, HPF, RS, Cropping, RQ, Echo, Amp1.2, Amp0.8\". Note that \"(Page 3) (5) Cropping: randomly selecting a starting point and setting 0.1% of the samples to zero\" preserves temporal alignment without shifting or deleting samples. No subjective listening test, FPR calibration, RIR, physical playback, AI/neural attacks, composite attacks, or code URL are reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00177",
+  "_stage2_corrections": []
+}

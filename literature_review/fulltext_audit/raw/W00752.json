@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"In this method, the host signal is divided into a number of two-dimensional matrix frames. The SVD is then employed to every frame, and also the Euclidean norm of the Singular Values (SVs) are calculated for every frame.\" (Page 1); \"In the proposed audio watermarking algorithm, we apply SVD instead of cepstrum transform.\" (Page 5)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"At first, the audio signal Y is partitioned into 2-D matrix frames Aj, j = 1, 2, . . . , P x P, each frame having size n x n. Here, where P x P are the 'number of bits in the binary logo image'.\" (Page 5); \"The 'watermarked audio' is partitioned into 2-D matrix frames \\tilde{A}j each of size n x n, where j \\in [1, P x P]\" (Page 5); \"The future work is on the robustness of the proposed method against de-synchroniztion attacks, which will be interesting to investigate further.\" (Page 8). No ECC, scrambling, cryptographic key, or sync code is used in the proposed Section III method (random permutation is only described in Section II for the prior cepstrum-domain baseline).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"At first, the audio signal Y is partitioned into 2-D matrix frames Aj, j = 1, 2, . . . , P x P, each frame having size n x n.\" (Page 5); \"We have tested the proposed method on 16-bit audio files with 44.1 kHz sampling rate using MATLAB 7.1. In our implementation, we have utilized 32 x 32 binary watermark data provided in Figure 2. ... we have experimentally selected each block size of u x u = 15 x 15 = 225. The quantization parameter is also experimentally selected as \\Delta = 0.3.\" (Page 5). SVD is applied directly to raw time-domain 2D sample matrices without sub-band filtering or psychoacoustic masking.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Next, in each frame we apply SVD, and then calculate the 'Euclidean norm of the SVs' for each frame as follows. ... We now calculate the value z'_j = \\Delta x D' + \\Delta/2 and the updated vector of SVs of the frames as \\tilde{v}_j = v_j x z'_j / z_j ... Next, by applying inverse SVD to get updated SVs the altered matrix of frame \\tilde{A}_j is created.\" (Page 5)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_composite_attacks": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"The 'subjective listening tests' of our proposed watermarking method have been done by 10 participants. ... with the help of a five-point SDG score\" (Page 6); \"The ODG among 'original and watermarked audio signals' is computed using a popular software, known as the 'Evaluation of Audio Quality (EAQUAL)'.\" (Page 6); \"The performance of our method is analyzed using 'bit error rate (BER), normalized cross-correlation (NC), false negative error (FNE) and payload'.\" (Page 6); \"we have used MATLAB, Adobe Audition and GoldWave to implement various audio processing attacks.\" (Page 6); \"for low-pass filtering attack if BER is 0.002197\" (Page 7); \"The robustness of our method is evaluated against popular software tool, known as Stirmark benchmark, for audio [27]. We have analyzed the performance of our method against Stirmark with default parameters.\" (Page 7); \"The False Negative Error (FNE) [28] is defined as the 'probability that a watermarked audio is classified as un-watermarked'.\" (Page 7); \"The future work is on the robustness of the proposed method against de-synchroniztion attacks, which will be interesting to investigate further.\" (Page 8). No FPR/FAR/ROC/AUC/EER evaluation and no open-source code URL are present.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00752"
+}

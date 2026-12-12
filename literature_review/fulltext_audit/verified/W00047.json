@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"We apply DCT to A1 and A2 and obtain the DCT coefficients\" (Page 3); \"we replace the DCT coefficients c1(t) and c2(t) by c1'(t) and c2'(t), respectively, and then apply the inverse DCT.\" (Page 5)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"In this paper, W1i and W2i are synchronization codes derived from the frame number and W1i = W2i. W3 is the whole watermark (copyright information) or a part of the watermark.\" (Page 4); \"If several samples are deleted from the watermarked signal... we move the frame with a sliding window and extract the synchronization codes until we find a frame that satisfies Eq. (35).\" (Page 6); \"If the whole watermark W is embedded into each frame, the detector can extract the watermark W from any synchronized watermarked frame... Circularly, we embed W1 in the frame A4.\" (Page 6)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Since high frequency coefficients are vulnerable to attacks and easily affected by noise, we do not consider the high frequency coefficients and only use the low and middle frequency components to calculate the FDLM feature. Firstly we select K DCT coefficients in Cj from the lowest frequency... we set K = 3L/4 in Eq. (6).\" (Page 3)",
+  "dim3_freq_range_reported": "K = 3L/4 lowest-frequency DCT coefficients (low and middle frequency components; exact Hz range not stated, 44.1 kHz sample rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"embed watermark wm by adding or subtracting Delta/2 to the modified FDLM feature Q1i,m... the DCT coefficients of A1i,m are modified by c1'(t) = sign(c1(t)) * |c1(t)|^(QF1i,m/F1i,m) * alpha^(1 - QF1i,m/F1i,m)\" (Page 5)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": true,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"employ the signal-to-noise ratio (SNR) and objective difference grade (ODG) to measure the objective quality of watermarked signals; in addition, we adopt the subjective difference grade (SDG)... The SDG values are acquired by 12 people.\" (Page 6); \"recapture the watermarked signals with five different recording devices, including the SONY PCM-D100 and ICD-UX560F recorders, an Apple iPhone 6 S, a Samsung Galaxy S6 and HUAWEI P10 Plus.\" (Page 6); \"The robustness is measured by BER\" (Page 7); \"Signal processing operations include low-pass filtering with cutoff frequencies of 8 kHz, Gaussian noise addition (30 dB), AAC compression (128 kbps), WMA compression (4 and 8 kbps), MP3 compression (with compression bit rates of 64 and 128 kbps) and Echo (40% and 100 ms delay). De-synchronization attacks contain jittering attack... time-scaling and pitch-scaling attacks\" (Page 8); \"for recapturing attack, and post-processed with common signal processing operations and de-synchronization attacks.\" (Page 8)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "Music",
+  "uid": "W00047",
+  "_stage2_corrections": []
+}

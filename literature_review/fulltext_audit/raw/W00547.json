@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The speech utterance is converted to frequency domain by computing the FFT.\" (Page 3); \"Step 3: Apply the FFT method on each distinct frame and the results are separated in two parts: Real and imaginary.\" (Page 4)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "FFT/DFT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Apply Arnold transform method for encrypted the watermark image.\" (Page 4); \"Step 5.2: Z(i, indices(i)) = variable_2(i);\" (Page 5); \"we must save the new indices with values of watermarked speech for the extraction process... Store the watermark indices along with values in the memory to use these indices.\" (Page 5)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"(x, indices) = min(real_part, [], 2);\" (Page 5); \"The sample of speech is divided into frames with 25 ms frame duration, and the sampling rate is 8 kHz.\" (Page 6); \"the FFT method uses simple transformation of complex values which contains high and low energies.\" (Page 7)",
+  "dim3_freq_range_reported": "Not specified (8 kHz sampling rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Step 5: Replace the minimum value of original matrix from minimum values of watermark... Step 5.2: Z(i, indices(i)) = variable_2(i);\" (Page 5)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"We have performed experiments on 300 speech signals from TIMIT database... Table 1 shows the PSNR and NC values\" (Page 6); \"Table 2. Performance of attacks based on parameters PSNR, NC and SSIM for the proposed watermarked speech signal... salt and pepper noise (0.02)... speckle noise (0.04)... Gaussian noise... Poission noise... Re-quantization... Re sampling... Low pass filtering\" (Page 7); \"Table 3. Comparing the outcomes of proposed and existing approaches for watermarked signals based on PSNR and BER\" (Page 9)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00547"
+}

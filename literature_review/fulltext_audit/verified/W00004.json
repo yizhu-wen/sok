@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 2) \"In the embedding process of our method, the host audio signal is partitioned into audio segments and then the discrete cosine transform (DCT) coefficients of the audio segments are calculated.\" (Page 4) \"After that, the watermarked audio segments are constructed by using inverse discrete cosine transform (IDCT).\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 2) \"the host audio signal is partitioned into audio segments... The ordered DCT coefficients are divided into DCT segments. In order to embed a layer-1 watermark bit, two adjacent DCT segments are considered as a fragment pair.\" (Page 3) \"we rearrange Xs(k) to generate a sequence X's(k)\" (Page 11) \"de-synchronization attacks such as cropping and time scaling cause misalignments in time domain. However, the effect of this misalignment is small in DCT domain.\" (No ECC, payload scrambling, cryptographic key, payload repetition, or sync mechanism is used.)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 2) \"After discarding those DCT coefficients corresponding to low and high frequency components, the remaining DCT coefficients (corresponding to medium range frequency components) are ordered in a specific manner.\" (Page 7) \"those DCT coefficients corresponding to frequency range 3 kHz to 7 kHz are used for watermark embedding (i.e., fs = 3 kHz and fe = 7 kHz).\"",
+  "dim3_freq_range_reported": "3 kHz - 7 kHz",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 3) \"Given a fragment pair Xf_{1,j}(k) and Xf_{2,j}(k), a watermark bit is embedded into that fragment pair by modifying m_{1,j} and m_{2,j}... Yf_{1,j} = Xf_{1,j} x m'_{1,j} / m_{1,j}, Yf_{2,j} = Xf_{2,j} x m'_{2,j} / m_{2,j}.\" (Purely analytical handcrafted coefficient modification; no neural network or training distortion layer.)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "(Page 7) \"To assess the perceptual quality we employ the perceptual evaluation of audio quality (PEAQ) algorithm [32], [33]... The PEAQ algorithm returns a parameter called objective difference grade (ODG)\" (Page 8) \"DR = (Number of watermarks correctly extracted / Number of watermarks embedded) x 100%. The following common attacks are used in the evaluation of robustness: 1) Closed-loop... 2) Re-quantization... 3) Noise... 4) Amplitude... 5) MP3... 6) AAC... 7) High-pass filtering... 8) Low-pass filtering... 9) Echo addition... 10) Re-sampling... 11) Cropping... 12) Time-scaling... 13) Pitch-scaling...\"",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00004",
+  "_stage2_corrections": []
+}

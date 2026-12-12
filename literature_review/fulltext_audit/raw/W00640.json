@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"the watermark process is done using the hybrid strategy of the Empirical Mode Decomposition (EMD) and the block-based Singular Value Decomposition (block-based SVD) with chaotic encrypted watermark.\" (Page 1); \"In the proposed algorithm, the speech signal is decomposed using the EMD into its IMFs. Then, the 1st IMF is decomposed again using the block-based SVD to extract the SVs matrix.\" (Page 4)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "EMD/IMF",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"a transfer operator Skey, called the secret key, is used for the division of the Baker map. The secret key is a vector, which has N elements\" (Page 3); \"To encrypt an N x N image, the ciphering map is iteratively applied to the image. It is shown that the permutations induced by the Baker map behave as typical random permutations\" (Page 2); \"embed the watermark image in each block individually using block-based SVD. It gives chance to more than one watermark to perfect extraction at the receiver side\" (Page 2); \"We use a small watermark of size 1.15 kB and dimensions 16 x 16 in each segment of the speech signal, the length of each segment is 256 samples\" (Page 6-7)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The first IMF represents the high frequency and high energy components. After that the frequency and energy are decreased in each following IMF until reaching the residual\" (Page 3); \"This is done by embedding the watermark into the first IMF of the speech signal using the block-based SVD method. The first IMF contains the highest energy compared to the other IMFs\" (Page 4)",
+  "dim3_freq_range_reported": "Not specified (1st IMF)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"4. The encrypted watermark images (Wi matrices) are added to the Si matrices of each block. 5. The new modified Di matrices are decomposed using the SVD to obtain the new SVs (Swi matrices). 6. The SVs of each Di matrix (Swi matrices) are used to obtain the watermarked blocks Awi.\" (Page 5); \"Di = Si + kWi\" (Page 5)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"Additive White Gaussian Noise (AWGN) with SNR = 10 dB has been considered in the simulation experiments.\" (Page 7); \"Imperceptibility can be measured by the Signal-to-Noise Ratio (SNR), segmental Signal-to-Noise Ratio (SNRseg), Log Likelihood Ratio (LLR) and Spectral Distortion (SD). Robustness can be measured by the correlation coefficient (Cr).\" (Page 7); \"Table 1 Numerical evolution metrics of the speech watermarking... Crmax, SNR (dB), SNRseg (dB), LLR, SD (dB), Processing time (s)\" (Page 9)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00640"
+}

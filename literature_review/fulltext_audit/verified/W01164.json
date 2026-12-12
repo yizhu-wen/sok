@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"To generate the spikegram, we use the Perceptual Matching Pursuit (PMP) [25]... decomposed over a dictionary of gammatones.\" (Page 2); \"each watermark kernel is chosen adaptively from a union of two dictionaries, one dictionary of gammacosines and one dictionary of gammasines.\" (Page 3)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Other"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"The first 13 bits of the embedded bit stream per each second is devoted to the synchronization Barker sequence +1+1+1+1+1-1-1+1+1-1+1-1+1 [39]... at each frame, the watermark bit stream b is multiplied by a Pseudo Noise (PN) sequence [41] p... we define a 1000 ms rectangular sliding window\" (Page 6-7); \"The key K includes log2(M2) bits as the initial state of the LFSR. It also comprises two decimal digits associated to the spikegram generation\" (Page 7); \"in the case of lower bit rates, we use larger repetitive coding factor.\" (Page 8)",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"PMP finds only audible kernels for which the sensation level is above an iteratively updated masking threshold and neglects the rest.\" (Page 2); \"we do not add watermarks in channels 5 to 8, because of the energy greater sensitivity of the ear in this channel range... The final implementation uses channels 2, 4, 9, 11, 13, 15, 17 and 19 for watermark insertion.\" (Page 6); \"A bank of 25 gammacosine kernels distributed from 20 Hz to 20 kHz is implemented\" (Page 6); \"does not embed watermark into the 5 most high frequency channels\" (Page 9)",
+  "dim3_freq_range_reported": "20 Hz to 20 kHz (25-channel bank; embeds in channels 2, 4, 9, 11, 13, 15, 17, 19)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"the signs and the phases of gammatones in the spikegram are chosen adaptively to maximize the strength of the decoder.\" (Page 1); \"each watermark kernel is chosen adaptively from a union of two dictionaries, one dictionary of gammacosines and one dictionary of gammasines... the gammacosine or gammasine with greater strength factor is chosen as the final watermark gammatone f_p... f_p with its amplitude set to b|alpha_p|.\" (Page 3, 5)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": true,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"fifteen random subjects ... participated in 5-scale ABC/HR tests ... average subjective difference grade (SDG)\" (Page 8); \"objective difference grade (ODG) results are computed using the open source PEAQ [42] test\" (Page 8); \"BER was computed for a variety of attacks including: noise addition, MP3 compression, re-sampling, low-pass filtering and re-quantization\" and Fig. 11 \"(f) Pitch scaling (g) Amplitude scaling (h) Low-pass filtering (i) Time scaling (j) Random cropping\" (Page 8-9); \"robustness of the proposed method is evaluated against ... unified speech and audio coding (USAC)\" (Page 10); \"A cascade of RIR of a 4m x 4m x 4m room with a 20 dB additive white Gaussian noise is considered as the simulated room impulse response... use an open source MATLAB code [30], [31] to simulate the room impulse responses.\" (Page 11); \"A sample of 10 seconds of each original signal type and its associated watermarked signal can be downloaded at the link: http://alum.sharif.ir/~yousof_erfani/\" (Page 8)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W01164",
+  "_stage2_corrections": [
+    "dim2_payload_scrambling: false -> true (Page 7 explicitly states that at each frame, the watermark bit stream b is multiplied by a key-generated Pseudo Noise (PN) sequence p for cryptographic security and un-multiplied at the decoder using key K)."
+  ]
+}

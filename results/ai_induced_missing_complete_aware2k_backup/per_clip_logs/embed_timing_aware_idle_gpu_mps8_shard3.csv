@@ -1,0 +1,9 @@
+file,audio_seconds,embed_seconds,device,concurrent_workers
+LJ016-0117.wav,8.3040,7.60576,cuda,8
+LJ039-0148.wav,5.1840,4.74157,cuda,8
+LJ016-0192.wav,4.6720,3.89842,cuda,8
+LJ003-0282.wav,6.4960,5.07249,cuda,8
+LJ047-0056.wav,2.0000,2.27178,cuda,8
+LJ020-0092.wav,4.0800,3.74063,cuda,8
+LJ013-0213.wav,2.8160,2.71442,cuda,8
+LJ014-0146.wav,6.7840,4.82608,cuda,8

@@ -1,0 +1,49 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "\"transforming into a high-dimensional latent representation z ∈ Rt×512, where t is the count of frames after 240× down-sampling. The watermark information is embedded in z through the imprint module. Then, the speech decoder generates watermarked speech from z.\" (Page 2); \"the input of the watermark extractor is the Mel-spectrogram of the synthesized speech from the speech decoder.\" (Page 2)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token",
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"we utilize m-digit base-b numerical information as a watermark.\" (Page 2); \"All frames are broadcast to obtain w ∈ Rt×256 that is the high-dimensional feature for merging with the speech latent representation z. So that, even if some frames are truncated, the remaining frames can still be successfully extracted. Since the watermark is embedded at the frame level, the broadcast imprint module can embed the information into the entire speech of any duration\" (Page 2). No ECC, scrambling, cryptographic key, or sync code is reported.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Frame-level",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "\"The watermark information is embedded in z through the imprint module.\" (Page 2); \"the input of the watermark extractor is the Mel-spectrogram of the synthesized speech from the speech decoder.\" (Page 2). Embedding operates on the neural codec latent representation with no frequency-axis sub-band selection or psychoacoustic masking.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 6,
+  "dim4_embedder_type": "Generative latent / token bias",
+  "dim4_evidence": "\"During inference, the imprint module embeds the watermark information into the discrete representation predicted from the language model. Then, the watermarked speech is synthesized by the speech decoder.\" (Page 2); \"Attack simulation: We incorporate attack simulation in training to be resilient against common watermark attack. In this module, the synthesized speech undergoes one of the following seven processes [15, 16]: Normal extraction, no attack (Normal); Resample with 90% of original sampling rate and recovery (RS-90); White noise with an SNR of 35db was added (Noise-W35); Randomly dropout 0.1% of the sample points (SD-01); Reduce the amplitude to 90% of its original value (AR-90); Attenuate the resulting speech by a factor of 0.3, delay the volume by 15%, then overlay the original speech (EA-0315); Low-pass filter with a cutoff frequency of 5k Hz... (LP-5000).\" (Page 3) (6 distinct attack/distortion types plus 1 Normal no-attack branch).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://github.com/zjzser/TraceableSpeech",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "PESQ",
+    "STOI",
+    "ViSQOL",
+    "Subjective (MOS/MUSHRA/ABX/SDG)",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"achieved by calculating PESQ [19], STOI [22], ViSQOL V3 [20] metrics.\" (Page 3, Table 1); \"compute WER to evaluate content accuracy. In addition, We invited seven participants to mark speech quality with MOS results.\" (Page 4, Table 2); \"Table 3: Watermark extraction accuracy (%) under various attacks\" evaluates Resplicing (No, Once, Twice) combined with Normal, RSP-90, Noise-W35, SD-01, AR-90, EA-0315, and LP5000 (Page 4); \"a resplicing attack means that the watermarked speech is randomly cut out 1/4 to 1/3 of the watermarked speech is cut out from the middle of the original waveform, with the rest concatenated.\" (Page 3); \"Finally, The code is avaliable at https://github.com/zjzser/TraceableSpeech\" (Page 4).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "In-generation AI",
+  "target_modality": "Speech",
+  "uid": "W00636"
+}

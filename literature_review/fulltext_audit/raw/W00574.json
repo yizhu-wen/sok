@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The proposed method employs two modules operating in the fast Fourier transform (FFT) domain.\" (Page 1); \"We selected Nf = 1024 to enable the use of FFT to explore the spectral features of the host speech signal.\" (Page 2); \"We developed a two-phase speech watermarking method in the FFT domain, referred to as perceptual vector norm modulation (PVNM).\" (Page 3)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "FFT/DFT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The proposed watermarking scheme was designed for the embedding of ten binary bits into each frame... [0 0] indicates non-embeddable frames, and [1 1] indicates embeddable frames containing information bits. Note that [0 1] signifies synchronization frames, which are used to synchronize frames during watermark extraction... The first embeddable frame that is encountered is used as an address tag, which points to the starting position of the recovered bytes within the group of 16 frames.\" (Page 3); \"we insert a frame-aligning unit at the end of the first phase to synchronize the speech frames... examines the sum of the absolute quantization errors, termed \\Delta(k)\" (Page 7); \"the image logo was scrambled using the Arnold transform [22] and converted into a one-dimensional (1-D) bit sequence. The 1-D bit sequence recurred continuously if multiple watermarks could be inserted.\" (Page 8)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"we embed the watermark into low-frequency FFT coefficients... where ib and ie denote the beginning and ending indexes, respectively... In the current study, these were respectively assigned values of 9 and 57 (roughly corresponding to 150 and 900 Hz for speech sampled at 16 kHz).\" (Page 3); \"we exploited the effect of auditory masking to determine appropriate values for these two parameters... The auditory masking threshold can be modeled as follows: a(z) = \\lambda a_tmn(z) + (1 - \\lambda) a_nmn(z)... z corresponds to a psychoacoustic measure of frequency on the Bark scale.\" (Page 5-6)",
+  "dim3_freq_range_reported": "150-900 Hz (FFT indices 9-57 at 16 kHz)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"In the second phase, downward progressive quantization index modulation (DPQIM) and boundary constrained iterative adjustment (BCIA) are jointly applied to modify the speech signal in accordance with the intended watermark bits.\" (Page 3); \"Speech watermarking in each frame is performed by modulating \\rho_dB(k; m) in accordance with the watermark bit b_wm(k; m) \\in {0, 1}.\" (Page 3); \"we present an iterative approach to modifying the FFT coefficients without yielding an obvious discontinuity in the waveform at frame boundaries.\" (Page 6)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"The quality of the watermarked audio signal obtained using the abovementioned methods was evaluated in terms of signal-to-noise ratio (SNR) and the mean opinion score of listening quality objective (MOS-LQO) rendered using the perceptual evaluation of speech quality (PESQ) metric [23].\" (Page 8); \"The robustness of the watermarking methods against various attacks was assessed in terms of BER between the original watermark B_wm = {b_wm(n)} and recovered watermark\" (Page 8); \"speech compression using the G.722 and G.726 codecs... low-pass filtering and resampling... amplitude scaling... Noise corruption with SNR = 30 and 20 dB... re-quantization, echo addition, and DA/AD conversion... short-range temporal shifting, wherein a shift of 3 samples produced a BER of only 0.17%... CELP-based speech coding... G.723.1 and G.729 standard codecs\" (Page 9)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00574"
+}

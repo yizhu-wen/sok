@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"This paper presents an audio watermarking technique based on singular value decomposition (SVD) and fractional Fourier transform (FRT).\" (Page 1); \"1. The audio signal is used either in time domain or transformed to a certain transform domain. 2. The A matrix is obtained by transforming the 1-D signal to a 2-D matrix. 3. The SVD is performed on the A matrix.\" (Page 14)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "SVD/QR/Schur/Matrix",
+    "Other"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The original audio signal is segmented into non-overlapping segments. Each segment is reshaped to a 2-D matrix, and the watermark image is embedded to the singular values (S matrix) of each segment.\" (Page 17); \"Segment the possibly corrupted watermarked signal into small segments having the same size used in the embedding process\" (Page 19). No ECC, scrambling algorithm, cryptographic key, or synchronization code is specified in Section 3 (Pages 14-19).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The A matrix is obtained by transforming the 1-D signal to a 2-D matrix. 3. The SVD is performed on the A matrix.\" (Page 14); \"The original audio signal is segmented into non-overlapping segments. Each segment is reshaped to a 2-D matrix, and the watermark image is embedded to the singular values (S matrix) of each segment.\" (Page 17). No sub-band restriction, frequency range in Hz, or psychoacoustic model is used.",
+  "dim3_freq_range_reported": "Not reported",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The W matrix (image watermark) is added to the SVs of the original matrix. D = S + KW\" (Page 15); \"The Aw matrix (the watermarked image) is obtained using the Sw matrix (the modified matrix). Aw = USwVT\" (Page 15). Purely analytical transform/matrix modification with no neural training or distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"In all experiments, the above-mentioned audio quality metrics have been used for the evaluation of the quality of the watermarked audio signal, and the correlation coefficient Cr has been used to measure the closeness of the obtained watermark to the original one.\" (Page 26); \"the variation of the SNR, SNRseg, LLR and SD, respectively, of the watermarked signal with the watermark strength for the first audio signal in the presence of white noise attack.\" (Page 27); \"the robustness of both the SVD and the block-based SVD watermarking techniques is studied in the presence of white Gaussian noise attack.\" (Page 27)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00024"
+}

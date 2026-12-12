@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The encoder gets the carrier, C \\in R^{1\\times N\\times T} which is the magnitude of the STFT of the source audio signal... The application of the ReLU activation function, R, and the inverse STFT function, denoted as S', to the signal C' results in the watermarked carrier, \\tilde{c}.\" (Page 2)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"By repeating the message along the time-axis during carrier encoding, we reduce the error through averaging the prediction across the repeated segments. To make our model robust to time-cropping, we adopt a brute-force method to determine the phase which maximizes the frequency of the mode of the set of predicted message characters separated by an interval equal to the message length. This allows us to remove the adverse effects of time-cropping. To find the end-position of each message segment, we allocate an extra bit and message character for the end-token.\" (Page 3); \"During training, SC-16 and SC-44 uniformly sample binary messages of lengths 32 bits and 40 bits, respectively, which are repeated to match the number of spectrogram frames.\" (Page 3)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "\"We apply a mask to Dc(H) such that the message is confined to the lower half frequencies of the spectrogram.\" (Page 2); \"Inspired by psychoacoustics, we aim to ensure the imperceptibility of the added watermark to human listeners... enforce two conditions: firstly, we set the phase of the embedded watermark to \\pi relative to the original carrier for each frequency bin; secondly, we constrain the magnitude of each frequency bin to be less than or equal to that of the original signal.\" (Page 2); \"we mask Dc(H) to ensure that it is non-zero only for frequency bins below half of the maximum frequency.\" (Page 2); \"remove the constraint limiting the message to frequency bands below 4kHz (half-band).\" (Page 3-4)",
+  "dim3_freq_range_reported": "0-4 kHz (lower half frequencies of the spectrogram / below half of maximum frequency)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 6,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"The model architecture consists of the message transformation network, L, encoder network, E, the carrier decoder network Dc, the scaler operation, Sc, the ReLU operation, R, and the message decoder Dm.\" (Page 2); \"we incorporate various differentiable distortions during training, including additive Gaussian noise, time-jittering, and random equalization of frequency bands... we introduce a pseudo-differentiable compression layer.\" (Page 2); \"One of the distortions is selected uniformly from a set that encompasses additive Gaussian noise, time-jittering, random equalization of frequency bands, and audio compression algorithms. If the chosen distortion involves compression algorithms, we uniformly sample the bit-rate from 64kbps, 128kbps, and 256kbps. We also uniformly sample the type of compression algorithm from MP3, OGG, and AAC.\" (Page 3)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"The distortions that are applied are additive Gaussian noise of 40dB (GN), random crop of the signal by 50%(50C), applying random band-limited equalization of 15dB at 35Hz, 200Hz, 1000Hz and 4000Hz (EQ), mixing the watermarked carrier with a speech signal (MX)... 16-bit floating-point quantization(Q), time-jittering (TJ), random resampling of the audio by uniformly sampling from a sampling frequency of 6.4kHz to 16kHz (RS), MP3, OGG and AAC compression with bit-rates of 64, 128 and 256kbps.\" (Page 4); \"while the SDR is 38.27dB, 33.29dB, 18.49dB, 47.24dB, respectively.\" (Page 3); \"We conducted a subjective evaluation involving expert audio engineers to assess the detectability of artifacts in the encoded signal... resulting in a subset of 12 competent evaluators.\" (Page 4); \"Table 1: Objective Test Results... Mean Acc.\" (Page 3); \"Demo audio samples can be found online at 1 [https://interspeech2024.github.io/silentcipher/].\" (Page 1); \"Future endeavors entail enhancing our model's resilience to stronger mixing and over-the-air transmission distortions.\" (Page 4)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00001",
+  "_stage2_corrections": []
+}

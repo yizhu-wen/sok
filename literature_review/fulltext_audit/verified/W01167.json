@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The method operates in the transform domain using the fast Chebyshev transform, singular value decomposition, and a high-energy frame selection strategy.\" (Page 4); \"Each selected voiced frame x(k) undergoes transformation using the Fast Chebyshev Transform... The first 16 coefficients are extracted and arranged into a 4 x 4 matrix... Singular Value Decomposition (SVD) is then applied\" (Page 5).",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "Other",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Each character m_i is converted into an 8-bit binary ASCII representation... flattened in row-major order to form a one-dimensional bitstream vector... This process is repeated until all bits in the message are embedded.\" (Page 5); \"The matrices U_1^(k) and V_1^(k) are stored for extraction.\" (Page 5); Table 13: \"Synchronization: Requires external synchronization\" (Page 11); Table 5 BER fractions (e.g., 0.013889 = 1/72 for 9-char \"NITPY ECE\") confirm 72 bits are embedded sequentially once without ECC, scrambling, cryptographic keys, or repetition.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The first 16 coefficients are extracted and arranged into a 4 x 4 matrix... The first 16 coefficients in c(k) are replaced with the flattened form of A_wm^(k)\" (Page 5); \"the watermark may partially occupy the lower frequency bands that are affected by this filtering\" (Page 7); Table 13: \"Perceptual masking: Requires external masking model or adaptive frame selection\" (Page 11; relies on time-domain STE/ZCC frame selection rather than an analytical frequency-domain psychoacoustic masking model).",
+  "dim3_freq_range_reported": "First 16 FCT coefficients (no Hz range reported)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The watermark is embedded by modifying the singular value matrix: S_mod^(k) = S^(k) + alpha * W^(k) where alpha is the embedding strength factor.\" (Page 5). Purely analytical FCT+SVD embedding with no neural network or training distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"The performance is evaluated in terms of Signal-to-Noise Ratio and Bit Error Rate.\" (Page 6); Tables 3-5 & 10-12 evaluate AWGN (20/30 dB), resampling (8/16/22.05 kHz), lowpass/highpass filtering, clipping, amplitude scaling, requantization, MP3 compression (32/64/128 kbps), compressor, denoiser, echo, cropping (20/30/40%), and Stirmark attacks (Cutsamples, Exchange, Zerocross, Zeroremove, Smooth, Smooth2, Addbrumm, etc.) (Pages 7-11). No human listening test, FPR/ROC calibration, AI/neural attacks, physical playback, simulated RIR, composite attacks, or code URL are reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W01167",
+  "_stage2_corrections": []
+}

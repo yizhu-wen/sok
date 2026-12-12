@@ -1,0 +1,49 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "(Page 2) \"In this work, we consider EnCodec [23] as a representative of general audio codecs to demonstrate our concept.\" (Page 3) \"The EnCodec encoder comprises 4 residual blocks, each with a downsample rate of 8, 5, 4 and 2, respectively. The quantizer quantizes the encoded features into 8 layers of codes. Each codebook has a size of 1024.\" (Page 3) \"In this paper, we choose VALL-E [2], a popular zero-shot TTS model based on EnCodec [23], to demonstrate the effectiveness of our method.\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 2) \"Since we only care whether the audio is watermarked, the multi-bit payload part in the watermark is randomly initialized during the preprocessing stage and not detected when training the codec encoder.\" (Page 2) \"When a watermarked utterance is sampled, the reconstruction target \\hat{x} is set to all zeros.\" (Page 3) \"We define an audio frame as a silent frame if the frame-wise energy is below a threshold \\tau_e. The silence ratio is defined by the proportion of silent segments within an audio clip.\"",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "(Page 2) \"In this work, we consider EnCodec [23] as a representative of general audio codecs to demonstrate our concept.\" (Page 3) \"The EnCodec encoder comprises 4 residual blocks, each with a downsample rate of 8, 5, 4 and 2, respectively. The quantizer quantizes the encoded features into 8 layers of codes.\" (Operates directly in neural codec / discrete token space without frequency-axis sub-band selection or psychoacoustic masking.)",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 13,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "(Page 2) \"We train the codec encoder to detect and reject watermarked speech prompts by modifying the reconstruction target... Following [16], we consider 13 types of audio edits (speed adjustment, resampling, echo, pink noise, low/high/band-pass filters, smoothing, boosting/ducking, and MP3/AAC/EnCodec compression). To strengthen the codec encoder's ability to detect edited audios, we include these audio edits in codec training.\" (Page 3) \"To build the watermarked training and testing set, We add a watermark on each utterance in the original dataset with pretrained AudioSeal embedder.\"",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "PESQ",
+    "STOI",
+    "ViSQOL",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "Detection Accuracy / F1 / Precision / Recall",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)",
+    "Other"
+  ],
+  "dim5_evidence_eval": "(Page 3, Table 1) \"Accuracy (ACC%) of watermark-aware codecs to detect watermarked audio. Each column represent one kind of watermark-removal attacks. ND: No Distortion; RS: Resampling; BA: Boost Audio; BP: BandPass Filter; HP: HighPass Filter; AAC: AAC Compression; MP3: MP3 Compression; GN: Gaussian Noise; PN: Pink Noise; SM: Smoothing; EC: EnCodec; DA: Duck Audio; EA: Echo; LP: LowPass Filter; FS: Speed Adjustment.\" (Page 3, Table 2) \"PESQ, STOI, VISQOL, TM (%)\" (Page 3) \"average silence ratio and speech quality metrics like word error rate (WER), speaker similarity (SIM) and mean opinion score (MOS)\" (no human listening test or human subjects are described). (Page 4) \"Moreover, the False Negative Rates (FNR) under each kind of watermark removal attack are all 0% in O1 and O2, indicating that our method seldom rejects unwatermarked speech prompts.\" (No public code URL for the proposed system is provided; footnotes 1-3 point only to baseline AcademiCodec, VALL-E, and AudioSeal.)",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "In-generation AI",
+  "target_modality": "Speech",
+  "uid": "W00687"
+}

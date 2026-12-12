@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"we propose a general adversarial watermarking mechanism that can fine-tune any robust audio watermarks... In the encoder, we embed a binary watermark w ∈ {0, 1}^b into the original audio signal x ∈ R^T to generate the watermarked audio x_w ∈ R^T\" (Page 2); \"AudioSeal [15], WavMark [13], and Timbre watermark [14]\" (Page 3, instantiating ASSMark on waveform-based AudioSeal and STFT-based WavMark/Timbre); \"frequency penalties based on equal loudness contours [24], mapping sound pressure levels to gains across frequency bands... We incorporate these penalties as L_percept\" (Page 3).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram",
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"In the encoder, we embed a binary watermark w ∈ {0, 1}^b into the original audio signal x ∈ R^T to generate the watermarked audio x_w ∈ R^T... The goal of the decoder is to ensure that the extracted watermark w matches the original embedded watermark w accurately\" (Page 2); \"AudioSeal and WavMark use official pre-trained models with watermark lengths of 16 bits and 32 bits, respectively, while Timbre is re-trained with 16 bits.\" (Page 3). No ECC, scrambling, cryptographic key, sync code, or temporal repetition is described for ASSMark.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "\"[18] introduced frequency penalties based on equal loudness contours [24], mapping sound pressure levels to gains across frequency bands. Higher gains in less perceptible bands allow for amplified perturbations, while lower gains minimize disturbances in sensitive bands. We incorporate these penalties as L_percept to ensure minimal impact on audio quality during fine-tuning.\" (Page 3). No sub-band restriction or explicit Hz range is reported; full-band spectral weighting via equal-loudness psychoacoustic contours is combined with neural encoder fine-tuning.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": -1,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"the proposed ASSMark framework comprises four main components: Watermark Encoder, Noise Layer, Watermark Decoder, and Speech Synthesis Encoder... To enhance the robustness of the watermark against various simulated or real distortions, we introduce a noise layer N between the encoder E and the decoder D to augment the watermarked audio x_w and result in distorted audio x̂_w.\" (Page 2); \"the hyperparameter settings for adversarial fine-tuning will strictly follow the original implementation of the watermarking algorithm\" (Page 3); \"due to the noise layer used during training... To ensure complete testing, we used stronger attack parameters during evaluation than those used in training.\" (Page 4). Exact count of distortions inside N during training is not explicitly specified.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "STOI",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"We use three metrics to demonstrate the performance of ASSMark: Authentication Evasion Reduction Rate (AERR) [18], Short-Time Objective Intelligibility (STOI) [27], Mean Opinion Score (MOS) [28] and Bit Error Rate (BER).\" (Page 3 — MOS is cited as [28] with two-decimal scores in Tables I & V and no human listening test protocol/subjects reported); \"we selected five advanced zero-shot platforms... AdaptVC, SV2TTS, YourTTS, and TorToiSe, and a commercial product, Uberduck.\" (Page 3); \"We evaluate the robustness of ASSMark against various common audio editing attacks, including filtering (bandpass, highpass, lowpass), audio effects (echo, boost audio, duck audio), noise (pink noise, random noise), smoothing and resampling.\" (Page 4); no FPR/ROC/AUC/EER of watermark detection, no desync attacks, no RIR/physical playback, no composite attacks against ASSMark, and no source code URL are reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00805"
+}

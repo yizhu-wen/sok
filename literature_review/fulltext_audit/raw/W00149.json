@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "(Page 1) utilizes the time domain fragment energy relationship (TDFER) feature... (Page 2) Firstly x is divided into N segments in the time domain... x'_{i,j}(n) = x_{i,j}(n) \\times h_{i,j}(n)... adjusting the energy relationship between the two fragments within the temporal domain.",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "(Page 4-5) including two identical synchronization code sequences in w_o... utilize a pseudo random number generator initialized with a predetermined seed value k to generate a pseudorandom sequence s, where k serves as the secret key... w_e = w_o \\oplus p... combining N/K copies of w_e... (Page 6) If \\bar{w}_{o,s1} and \\bar{w}_{o,s2} are identical, the following K - 2K_s bits will be extracted... slide the extraction window.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 2) x'_{i,j}(n) = x_{i,j}(n) \\times h_{i,j}(n)... E'_{i,1} + E'_{i,2} = E_{i,1} + E_{i,2}... (Page 3) Gaussian distribution based novel window functions to generate h_{i,j}... (Page 8) Each audio signal has a sample rate of 44.1 kHz.",
+  "dim3_freq_range_reported": "None (full-band time-domain modulation, fs = 44.1 kHz)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 2) adopting a lightweight, training-free design with clear theoretical grounding... (Page 5) R'_i >= alpha, if w(i)=0; R'_i <= 1/alpha, if w(i)=1... generate the watermarked fragment pair x'_{i,j} by multiplying x_{i,j} with h_{i,j}.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "(Page 8) OPERA V3.8, PEAQ Basic is adopted to acquire the ODG values... conducted a subjective listening test following the MUSHRA protocol... 10 participants... (Page 9-10, Tables 5-6) BER (%)... AWGN, LPF, MP3, AAC, RQ, Amp., RC, Jitt., PITS, TSM, TIPS... (Page 10-11, Tables 7-8) Stirmark attacks... (Page 11) tested the missed detection and false alarm rates of synchronization errors... 0 % missed detection rate and a 0 % false alarm rate... (Page 7) hybrid attacks... do not discuss these attacks in Section 4... (Page 11) The authors do not have permission to share data.",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00149"
+}

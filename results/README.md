@@ -1,14 +1,19 @@
-# Generated Results
+# Results
 
-Generated result files are intentionally excluded from the public package.
-The checked-in `results/benchmark/` directory is an output root for benchmark
-JSON files.
+The full robustness matrix of the paper is `../accuracy.xlsx` (53 evaluated
+cases × 136 attack settings, plus the quality sheets). This folder holds the
+raw outputs behind the parts of that workbook that were added for the final
+version, and is the default output root for re-runs.
 
-Populate it by running the benchmark scripts and reporting utilities:
+| Folder | Content | Produced by |
+| --- | --- | --- |
+| `ai_induced_missing_complete/` | RobustDNN and AWARE under all 12 AI-induced attacks: per-clip decode / ViSQOL / SECS CSVs, summary JSON, rows merged into `accuracy.xlsx`, embedding latency, run report | `scripts/ai_induced/` |
+| `ai_induced_missing_complete_aware2k_backup/` | Superseded AWARE run with a 2,000-clip fine-tuning subset, kept for the comparison in the run report | `scripts/ai_induced/` |
+| `timing_10models/` | Single-process embed / decode latency of all 10 baselines on 39 LJSpeech clips (Appendix E, Table 13) | `scripts/timing_10models/` |
+| `benchmark/` | Per-dataset JSON written by `run_benchmarks.sh` (created on first run) | `scripts/13_large_*.py` |
 
-- `results/benchmark/` for per-dataset benchmark JSON
-- timing scripts create `results/timing/`
-- unwatermarked ViSQOL scripts create `results/visqol_unwm/`
+Results of the composite-attack and ablation experiments live next to their
+code in `../composite_ablation/results/`; the literature audit outputs are in
+`../literature_review/fulltext_audit/`.
 
-Reduced-sample validation runs should be stored separately from the main benchmark
-outputs so they are not confused with full evaluation runs.
+Paths recorded inside the CSVs and logs are relative to the repository root.

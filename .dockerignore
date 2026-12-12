@@ -16,3 +16,10 @@ data/
 Dockerfile
 .dockerignore
 install.sh
+literature_review/
+composite_ablation/
+scripts/ai_induced/
+scripts/timing_10models/
+watermarked_audio/
+ai_distorted/
+third_party/

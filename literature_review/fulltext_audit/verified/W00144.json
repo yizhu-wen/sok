@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The method embeds watermark bits in the 6th level approximation subband of DWT at which there is less sensitivity of the human auditory system.\" (Page 1); \"In the proposed algorithm, Daubechies-4 filter is used as a wavelet function of DWT.\" (Page 6)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Dividing the 6th level approximation coefficients of DWTinto subframes with the length of d, which is used for repetitive embedding of unique watermark bits in them... Each watermark bit embeds in the subframe repetitively; in other words, each subframe denotes a unique watermark bit.\" (Page 7); \"After giving whole information, the extracted watermark bit can be extracted based on voting technique. According to this rule, if the number of zero samples extracted is larger than or equal to half of the subframe’s length (d), the extracted watermark bit will be ‘0’; otherwise, it will be ‘1’.\" (Page 8); \"In this paper, before embedding, 39-bit Barker codes as synchronization bits are added to watermarks, periodically. Figure 6 shows the data structure of watermark bits. Therefore, the synchronization bits are embedded at the beginning of each audio frame.\" (Page 11)",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"According to Fig. 2, a human can hear the sound with frequency in the range of 20 Hz - 20 kHz. The human’s ear sensitivity is high in the range of 3–4 kHz and decline in lower and higher frequencies [10].\" (Page 5); \"Due to the low sensitivity of human’s ear to low frequency as well as its high robustness against some attacks such as Mp3 compression and low-pass filter, we use the 6th level approximation coefficients equal to the frequency range of 0–344 Hz for watermark embedding... The 6th level approximation coefficients equals to 0-Fs/128.\" (Page 6)",
+  "dim3_freq_range_reported": "0-344 Hz (0-Fs/128)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Firstly, DWT is used to decompose the audio signal as a host signal into multiple subbands; then the 6th level approximation coefficients are modified based on Fibonacci numbers and watermark bits. Finally, the inverse DWT for regeneration of audio signal is used.\" (Page 7); \"Finding the largest Fibonacci numbers {fibn, i}, nth Fibonacci numbers for ith DWT coefficients, which is lower than or equal to the magnitude of ith approximation coefficient in the current frame, {fi}.\" (Page 7); \"Obtaining the watermarked coefficients {f'i} by Eq. (12)\" (Page 7)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Because of the complexity and non-sufficiently of SDG test, we used the Objective Difference Grade (ODG) as an objective test of SDG [21]... In this paper, we intend to evaluate imperceptibility with SNR and ODG tests. For ODG test, we use PEAQ codes, which are implemented by the TSP Lab of McGill University [18].\" (Page 12); \"We used the BER criterion, which is obtained by Eq. (19).\" (Page 12); \"In this paper, we used the attacks implemented by MATLAB 2014b. The Mp3 coder was implemented by LAME [8] at 64 kbps and 128 kbps bit rate.\" (Page 13); \"Table 4 Attack types and specifications: A/B: Zeros-mean Gaussian noise (SNR = 30, 20); C: down-sampling to 22,050 Hz and back to 44,100 Hz; D: Quantizing to 8 bits/sample and back to 16bits/sample; E/F/G: Scaling amplitude by 1.1, 0.90, 0.85; H: Low-pass filter 4 KHz; I: Echo signal 50 ms delay and 5% decay; J/K: MPEG layer 3 coder at 128Kbps, 64Kbps; L: shifting by one sample; M: Removing the first 200 samples\" (Page 14)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00144",
+  "_stage2_corrections": []
+}

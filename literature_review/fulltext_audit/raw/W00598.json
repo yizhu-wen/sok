@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"Our network takes single-channel audio with a sampling rate of 16 kHz as the host... We further transform it into spectrogram using the short-time Fourier transform (STFT): xspec = ΓST F T (xwave)\" (Page 4); \"Subsequently, we perform inverse short-time Fourier transform (ISTFT) on x^n_spec to reconstruct the watermarked audio waveform\" (Page 5); \"When performing STFT, we use the Hamming window function with a window size of 1,000 and a hop length of 400.\" (Page 7)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"We iteratively add the same watermark into 1-second segments of the host audio to ensure full-time region protection.\" (Page 1); \"This paper introduces the Brute Force Detection (BFD) method as a novel solution to the watermark locating problem. The essence involves constructing the encoded message by combining pattern bits and payloads. During decoding, the model slides along the audio and continuously attempts decoding.\" (Page 3); \"The watermark information is represented by a random binary vector of length K, denoted as mvec ∈ {0, 1}^K.\" (Page 5); \"The first 10 bits were utilized as the pattern, and the remaining 22 bits served as the payload... When encoding, the same watermark was repeatedly added to the host, with a 10% EUL interval reserved between each segment... During decoding, we utilize the BFD method with a step size of 5% EUL for detection. We calculated the similarity between the decoding result and the pattern. The result with the highest similarity was selected as the final output\" (Page 9). No ECC, scrambling, or cryptographic key is used in WavMark.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"Our network takes single-channel audio with a sampling rate of 16 kHz as the host... generate a feature map xspec ∈ R^{B×C×W×H}, where the channel C is equal to 2, representing the frequency and phase values. The W and H represent the temporal and frequency dimensions, respectively.\" (Page 4); \"For the 16,000-length waveform input, this configuration generates feature maps of size 2 × 501 × 41.\" (Page 7); \"Figure 6: The spectrograms of the host audio (top), watermaked audio (middle), and difference (bottom)\" spanning 0 to 8000 Hz without sub-band restriction (Page 11). Imperceptibility is enforced via waveform L2 loss and a 1D-CNN discriminator rather than analytical psychoacoustic masking (Page 6).",
+  "dim3_freq_range_reported": "0-8 kHz (16 kHz sampling rate; 501 STFT frequency bins)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 10,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"we pioneer the application of invertible neural networks [14, 15] into audio watermarking. In this framework, the encoding and decoding are regarded as reciprocal processes and share the same parameters.\" (Page 2); \"Our invertible network is constructed by stacking n layers of invertible blocks.\" (Page 5); \"Our invertible network comprises eight invertible blocks.\" (Page 7); \"The structure of our framework is depicted in Figure 2, primarily comprising the following components: the invertible encoder / decoder, shift module, and attack simulator. These modules are trained end-to-end\" (Page 4); \"Our framework considers the following ten common attack types: 1. Random Noise (RN)... 2. Sample Suppression (SS)... 3. Low-pass Filter (LP)... 4. Median Filter (MF)... 5. Re-Sampling (RS)... 6. Amplitude Scaling (AS)... 7. Lossy Compression (LC)... 8. Quantization (QTZ)... 9. Echo Addition (EA)... 10. Time Stretch (TS)... During training, we apply only one attack type at a time.\" (Pages 5-6)",
+  "dim4_uses_inn": true,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"We use Bit Error Rate (BER) to measure the decoding accuracy... we employed Signal-to-Noise Ratio (SNR) and Perceptual Evaluation of Speech Quality (PESQ) [42] as evaluation metrics for audio quality.\" (Page 7); Evaluated against ten attacks including RN, SS, LP (5 kHz), MF, RS, AS, LC (MP3 64 kbps), QTZ, EA (100ms delay echo), and TS (0.9x/1.1x time stretch) (Pages 5-6, Table 2 on Page 8); Utterance-based evaluation combines cropping ('In the clip configuration, we randomly cropped between 0 and 1 second from the beginning of the watermarked audio') with all 10 attacks in Table 3 ('Clip: Y' across RN, SS, LP, MF, RS, AS, LC, QTZ, EA, TS) (Page 9); Watermark locating test with random 1s placement in 3s audio and shift tests (Pages 10, 12); Evaluated on synthetic outputs from VALL-E, Spear-TTS, and MusicGen (Pages 9-10); No human listening test, no FPR/ROC/AUC evaluation, no neural attack, no physical playback or simulated RIR; Only demo link given: \"See https://aka.ms/wavmark for demos of our work.\" (Page 1).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00598"
+}

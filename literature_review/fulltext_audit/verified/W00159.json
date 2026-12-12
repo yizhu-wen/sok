@@ -1,0 +1,50 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"we first apply a 3-level LWT to decompose the host audio signal into one approximation subband and three detail subbands. The Daubechies-8 basis [47] is used as a wavelet function in the LWT process.\" (Page 2); For the DCT-AQIM formulation: \"starts with the conversion of 690 approximation coefficients in the middle of the DCT domain and then embeds 230 binary bits into the foremost 230 DCT coefficients.\" (Page 5)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"Reed-Solomon (RS) codes were employed on the Galois fields GF(2^8) [53]\" (Page 7); \"The symbols are scrambled across words using key. 1.\" (Page 7); \"encoded using a (31, 16) BCH encoder [54]\" (Page 7); \"apply the MD5 hash algorithm [55]\" (Page 7); \"Use key. 2 to scramble the robust watermark\" (Page 7); \"Partition the coefficients in each subband into non-overlapped frames. For a frame length of 6656 audio samples\" (Page 8); \"embed the synchronization code and frame-related information alternately into the 3rd-level approximation subband\" (Page 8); \"Synchronization code detection is performed using a matched filter.\" (Page 10)",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Given an audio sampling rate of fs, the resulting subbands correspond roughly to frequency ranges in (0, fs/16), (fs/16, fs/8), (fs/8, fs/4), and (fs/4, fs/2).\" (Page 2); \"reserved the approximation subband in the lowest frequency region for embedding proprietary copyright information... The 2nd- and 3rd-level detail subbands are used to hide fragile watermarks\" (Page 3); \"F(Brep) = -0.275 x Brep - 15.025 - \\eta... refers to the auditory masking threshold (measured decibels) for the Bark scale Brep\" (Page 3); \"frep = 1378.1 (3rd-level approximation subband), 4134.4 (3rd-level detail subband), and 8268.8 Hz (2nd-level detail subband).\" (Page 9)",
+  "dim3_freq_range_reported": "(0, fs/4) = 0-11025 Hz at fs=44.1 kHz (3rd-level approx 0-2756.3 Hz; 3rd-level detail 2756.3-5512.5 Hz; 2nd-level detail 5512.5-11025 Hz; 1st-level detail 11025-22050 Hz unused; frep = 1378.1, 4134.4, 8268.8 Hz)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The proposed system is implemented around two perceptual-based modulation schemes: rational dither modulation (RDM) and adaptive quantization index modulation (AQIM).\" (Page 3); \"we devised three possible formulations by which to use RDM and AQIM... (i) RDM-MV, (ii) VN-AQIM, and (iii) DCT-AQIM\" (Page 5); fragile watermark uses \"2^N-ary AQIM\" (Page 4, 7). Purely analytical DSP with no neural training or distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"evaluated using SNR defined in Eq. (22) in conjunction with the perceptual evaluation of audio quality (PEAQ) metric [56]... PEAQ is used to simulate the subjective evaluations made by human subjects. It renders an objective difference grade (ODG)\" (Page 9); \"Using the matched filter, the embedded synchronization codes of all audio files in the test were detected perfectly.\" (Page 10); \"evaluated the robustness of the watermarks against a variety of attacks by examining the bit error rate (BER)\" (Page 10); Table 3 & 4 (Pages 10-11) test resampling, requantization, amplitude scaling, lowpass filtering, noise corruption, zero thresholding, jittering (\"randomly deleting or adding one sample for every 100 samples within each frame\"), echo addition, DA/AD conversion (\"converting the digital audio file to an analog signal and then resampling the analog signal at 44.1 kHz. The DA/AD conversion is performed through an onboard Realtek ALC892 audio codec, of which the line-out is linked with the line-in using a cable line during playback and recording.\"), and MPEG-3 compression; \"did not include pitch-scaling and time-scale modifications\" (Page 10); \"deleting/substituting/inserting a segment... used two opposite verbs (i.e., 'pass' and 'fail')\" (Page 12, Table 5; Fig. 6-7 also illustrates all 3 tampering edits on one clip); \"Table 6. The BERs in the presence of LSB erasure attacks\" (Page 12). No empirical FPR/ROC/AUC/EER evaluation (Eq. 27 is only a theoretical binomial tail calculation) and no source code URL provided.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00159",
+  "_stage2_corrections": [
+    "dim5_evidence_eval: Replaced two inaccurate/paraphrased Table 3 quotes (which came from an embedded image table in the PDF) with exact verbatim quotes verified from Page 10 of W00159.pdf: Jittering is 'randomly deleting or adding one sample for every 100 samples within each frame' (not 1000), and DA/AD conversion is a wired 'cable line' line-out to line-in loopback via Realtek ALC892 codec (confirming physical_real=false and simulated_rir=false). Also confirmed dim5_fpr_calibrated_eval=false (ROC hits in raw text are 'Taiwan, ROC' and substrings; Eq. 27 is a theoretical binomial tail calculation, not an empirical FPR/ROC evaluation)."
+  ]
+}

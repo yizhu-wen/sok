@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"The downsampler Down gets as input the raw waveform and outputs a latent representation Down(x) = r.\" (Page 7); \"audio watermarking requires processing raw waveform sequences at sample rate (16 kHz)\" (Page 7); \"Lastly, the upsampler takes as input \\hat{r} and outputs an estimation of clean signal Up(\\hat{r}) = \\hat{x}.\" (Page 7). Note: STFT is used only in the multi-resolution STFT training loss (Page 8), not as an embedding transform.",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The watermark length is fixed at n = 100 bits at training time.\" (Page 9); \"we use the following greedy algorithm to generate a collision-free watermark space C with a guaranteed minimum distance \\epsilon\" (Page 5); \"For deployment scenarios requiring very large watermark pools (e.g., 10K+) with faster generation, structured algebraic code constructions such as BCH codes or Reed–Muller codes could provide closed-form codebook sizes with guaranteed minimum distances, which we leave to future work.\" (Page 6); \"We adopt a secret-parameter, platform-side deployment model in which the watermark space and encoder/decoder networks are controlled by the trusted platform, while the algorithm itself can be public.\" (Page 3); \"Our current system embeds and verifies one watermark per audio clip, which is designed for clip-level authenticity verification. Localized forgery detection ... is a distinct problem that requires segment-level or frame-level watermark verification.\" (Page 12).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"The downsampler Down gets as input the raw waveform and outputs a latent representation Down(x) = r.\" (Page 7); \"audio watermarking requires processing raw waveform sequences at sample rate (16 kHz)\" (Page 7); \"we use the L1 loss over the waveform together with a multi-resolution STFT loss over the spectrogram magnitudes\" (Page 8). No sub-band restriction or psychoacoustic masking is used.",
+  "dim3_freq_range_reported": "Full-band (16 kHz sample rate; no sub-band restriction)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": -1,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"This watermark encoder consists of three main parts: a downsampler and an upsampler with U-Net [34] skip connections for multilayer convolution and an LSTM sequence model.\" (Page 7); \"To ensure that our solution maintains high robustness under common audio processing and asynchronous attacks, we apply various operations (denoted by fp, such as adding noise, low-pass filtering, and time scaling) to the watermarked audio, yielding the processed audio x'_z = fp(xz). The decoder then extracts the watermark from this processed audio, denoted as \\tilde{z} = D(x'_z).\" (Page 8). Exact total count of operations inside fp during training is unspecified (\"such as\").",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://github.com/IgnisLi/audio-watermark",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Detection Accuracy / F1 / Precision / Recall"
+  ],
+  "dim5_evidence_eval": "\"signal-to-noise ratio (SNR) [41] has been employed... The Perceptual Evaluation of Speech Quality (PESQ) [42]\" (Page 9). Robustness: \"measure Bit Error Rate (BER) and bit-wise accuracy (BA = 1 - BER)\" (Page 9); \"Random noise... Low-pass filter... Sample suppression... Resampling... Compression: We evaluate both lossy (MP3) and lossless (FLAC) compression.\" (Page 10); \"Desynchronization: We test desynchronization via time-scaling (playback-speed changes without pitch shift) using factors {1.2, 1.1, 0.9, 0.8}.\" (Page 10-11). Deepfake / AI synthesis evaluation: \"we evaluate our system against two distinctive speech synthesis methodologies, namely RTVC [3] and textless [4]... CANARY achieves 100% accuracy against RTVC and textless deepfakes\" (Page 11-12); \"we use 90% bit accuracy as a practical decision threshold... Our current robustness evaluation covers standard signal processing attacks but does not include adaptive adversarial removal.\" (Page 11-12). Code: \"The project, including the entire code base, and the pre-trained models of our scheme are public and available.1\" -> \"https://github.com/IgnisLi/audio-watermark\" (Page 9).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00197",
+  "_stage2_corrections": []
+}

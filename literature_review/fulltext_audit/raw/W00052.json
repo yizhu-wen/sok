@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"Embedding is carried out in the time-frequency (TF) domain... We modify magnitudes under perceptual constraints and preserve the original phase for reconstruction (iSTFT). Let x \\in R^T be a waveform and let |STFT(x)| \\in R^{F x U}_{\\ge 0} denote its short-time Fourier transform (STFT) magnitude\" (Page 3); \"x_tilde <- iSTFT(M', \\angle STFT(x))\" (Page 4); \"The first layer of the detector computes a Mel spectrogram from the STFT magnitude.\" (Page 5)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"We denote w as a watermark of N bits encoded antipodally as w_tilde \\in {-1, +1}^N... In our embedding procedure, the detector D is randomly initialized and its weights are kept frozen throughout optimization.\" (Page 4); \"we introduce a Bitwise Readout Head (BRH) that reads out N bits using paired filters. These filters aggregate evidence over time, and produce one position-agnostic score per bit.\" (Page 6); \"we report results for AWARE at 20 bps capacity by partitioning the signal into 1 s segments and embedding 20 bits per segment. Detection is performed by sliding-window with a fixed hop of 40 ms and retaining windows whose BRH confidence exceeds a specified threshold \\tau_conf, after which the final message is obtained by bitwise majority voting across detections.\" (Page 7)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"We restrict perturbations to an audible midband F = {f : f_l <= f <= f_h} with f_l = 1000 Hz and f_h = 4000 Hz to avoid removal by low/high-pass filters.\" (Page 3-4); \"we use a per-bin, level-proportional budget... |\\Delta_{f,u}| <= \\eta M_{f,u}... In future work the tolerance \\tau_dB can be replaced by frequency-dependent thresholds or full psychoacoustic models (threshold-in-quiet and simultaneous masking)\" (Page 4-5)",
+  "dim3_freq_range_reported": "1000-4000 Hz",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Per-sample adversarial optim.",
+  "dim4_evidence": "\"an alternative approach that avoids reliance on attack-simulation stacks and handcrafted differentiable distortions. Embedding is obtained through adversarial optimization in the time-frequency domain under a level-proportional perceptual budget.\" (Page 1); \"we adopt adversarial formulation for audio watermarking and avoid explicit simulation of attacks during optimization.\" (Page 3); \"Adversarial embedding is optimized for K = 500 iterations using the NAdam optimizer\" (Page 7)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://github.com/deepmarkpy/aware",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": true,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "PESQ",
+    "STOI"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"Code is available at: https://github.com/deepmarkpy/aware\" (Page 1); \"Perceptual quality and speech intelligibility are evaluated using PESQ [22] and STOI [23], while watermark robustness is measured by bit error rate (BER). We evaluate message-level watermark detection using the false negative rate (FNR)... Detection thresholds are calibrated to achieve a comparable FPR < 0.01 on clean, held-out audio.\" (Page 7); \"Robustness is probed under: low/high-pass filtering (LPF at 4 kHz, HPF at 1000 Hz), PCM quantization to 8 bits, MP3 compression at 64 kbps, Gaussian and pink noise... resampling (RS) to 32 kHz, and time-scale modification (TS; ±35%)... band-stop (notch) filtering (BSF)... pitch shift (PS; 10 cents), vocoder resynthesis (NV) using BigVGAN [6], and neural audio compression (NAC) with EnCodec [26]... Segment removal (SR)... Permutation attack (PA)... replay attack (RA) [27] simulates re-recording through acoustic environments using impulse responses from the Aachen Impulse Response database [28], combined with mild Gaussian noise (50 dB) and band-pass filtering (50 Hz - 8 kHz)... VoIP transmission attack (VT) emulates WebRTC-based pipelines [29] with Opus encoding [30] (16 kbps, 20 ms frames) and network impairments (delay=50 ms, jitter=20 ms, loss=2%).\" (Page 7)",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00052"
+}

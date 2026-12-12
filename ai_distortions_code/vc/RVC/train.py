@@ -57,6 +57,9 @@ def pretrained_path(repo, version, if_f0, sample_rate, kind):
 
 def write_config(repo, exp_dir, version, sample_rate):
     source = repo / "configs" / version / f"{sample_rate}.json"
+    if not source.exists() and sample_rate == "40k":
+        # RVC WebUI ships no configs/v2/40k.json: its own training tab uses v1/40k.json for v2 @ 40k.
+        source = repo / "configs" / "v1" / f"{sample_rate}.json"
     target = exp_dir / "config.json"
     if not source.exists():
         raise FileNotFoundError(f"Missing RVC config template: {source}")

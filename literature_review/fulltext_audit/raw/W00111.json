@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"This paper presents a DWT-LU (Discrete Wavelet Transform-lower upper) decomposition-based audio watermarking algorithm which is blind in nature.\" (Page 2); \"DWT-LU decomposition is the combination of two transform domains. The fifth level low-frequency components of discrete wavelet transform have been further decomposed using LU decomposition in the proposed algorithm.\" (Page 4)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"In order to ensure the security of the embedded watermark, Arnold cat map encryption technique is used in this paper\" (Page 7); \"The single channel host audio signal, H {hk | 1 ≤ k ≤ m} of length, m, is then segmented into various frames of same length say, s, which is evaluated using the genetic algorithm... The number of frames is equal to the number of bits to be watermarked.\" (Page 7); \"Number of frames, Num_Frame = floor( length of Audio signal / s);\" and \"For i=1: Num_Frame ... if watbit (i)==1\" (Page 7). No ECC, cryptographic key, or synchronization mechanism is described.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The fifth level low-frequency components of discrete wavelet transform have been further decomposed using LU decomposition in the proposed algorithm.\" (Page 4); \"Discrete wavelet transform is then performed on the individual frames up to five levels. The fifth level low-frequency components are selected {ak | ak ∈ 0 to fn /32 & 0 ≤ k ≤ s/32} and further decomposed using LU factorization.\" (Page 7)",
+  "dim3_freq_range_reported": "5th-level DWT low-frequency approximation band (0 to fn/32, at 44.1 kHz sampling rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"the proposed method uses evolutionary genetic algorithm to find the optimum number of audio samples in which each watermark bit can be reliably embedded.\" (Page 2); \"watermarking bits are embedded in each frame of framed signal by using DM (dither modulation) quantization\" (Page 4); \"The maximum value along the diagonal of U matrix as given in (9) is used to embed the watermarking bit... quantfactor = rem(valembedloc, del), updateval = valembedloc − quantfactor + threshold.\" (Page 7)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"SNR, NCC (Normalized Correlation Coefficient), and BER (Bit Error Rate) are evaluated using (15), (16), and (17), respectively.\" (Page 8); \"Robustness of the proposed algorithm is evaluated by applying following signal processing attacks on the watermarked signals: 1. Mp3 Compression... at different compression rates i.e., 64, 96, 128, 192, and 256 kbps... 2. Additive white Gaussian Noise (AWGN) ... SNR of 30 dB... 3. Resampling ... at 22.05 kHz and then resampled back again to 44.1 kHz. 4. Low pass filtering (LPF) ... cut-off frequency of 20 kHz. 5. Re-quantization ... to 8 bits/sample and then back to 16 bits/sample. 6. Cropping 4400 samples have been removed from various locations in a 10-s signal with 44 segments of 100 samples each... 7. Jittering It is performed by removing one sample after every 2000 samples.\" (Pages 9-10). No subjective listening test, FPR calibration, physical playback, RIR simulation, AI attacks, composite attacks, or code URL are reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00111"
+}

@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 4): \"Based on the energy concentration characteristics of the DCT and the bidirectional quantization characteristics of dither modulation [25,26], a feature is explored to carry the watermark in the DCT domain, and then the binary watermark can be embedded into the audio by modifying the feature with dither modulation.\" (Page 5): \"where * represents the convolution operation on X_{l0}(k) and X_{lm}(k).\" Only a single transform (DCT/IDCT) is used.",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 4): \"The binary watermark W that will be embedded into the audio can be expressed as the formula (1). W = {w_in(l,m), 1 <= l <= L1, 1 <= m <= L2}\"; \"Divide x(n) into L1 audio fragments, and use the synchronization mechanism proposed in a previous paper [27] to select the voiced frame with the highest energy x_l(n_0) (1 <= n_0 <= N1) with N1 sample-points from each audio fragment to carry the watermark.\" (Page 11): \"The duration T of the audio was about 64 seconds, and the size of the first watermark was 43 × 64 bits, so the pay-load capacity in the first group was 43 bps. Similarly, the payload capacity in the second group was 86 bps.\" No ECC, scrambling, or cryptographic key is used in the proposed algorithm.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Invariant feature / Peak / Energy",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 5): \"Assumed that X_{l0}(k) and X_{lm}(k) respectively represent the low frequency-band and intermediate frequency-band containing N2 spectral lines from X_l(k). r0 and r1 are the positions of the first spectral line of X_{l0}(k) and X_{l1}(k) in X_l(k). The watermark is embedded into audio fragments by modifying X_{lm}(k)\". (Page 10): \"N1 = 4096 ... Min(r0) = 1, Max(r0) = 100, Min(r1)=100,Max(r1) = 1000, Min(N2) = 1, Max(N2) = 20\". (Page 11): \"without the BOA, and its key parameters (r0, r1, N2, delta) were set as (20,600,5,0.4).\" (Page 13): \"Firstly, the watermark is only embedded in the intermediate frequency coefficients, and the location of the watermark can be adjusted by optimizing the key parameters.\" (Page 13-14): \"The frequency range with watermarks can be calculated according to the formula (4).\" No psychoacoustic masking model is used.",
+  "dim3_freq_range_reported": "Spectral line indices r1 in [100, 1000], N2 in [1, 20] (N1=4096, fs=44,100 Hz via f_k = k*f_s/(2*N1); fixed r1=600, N2=5 without BOA)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 5): \"CF'_{lm} = delta * CFQ_{lm} + delta*w(l,m)/4 (9)\"; \"X'_{lm}(k) = rho_m * X_{lm}(k) (5)\". (Page 9-10): BOA optimizes the 4 analytical parameters (r0, r1, N2, delta) per audio signal using SNR/capacity constraints and BER fitness across 10 attacks (\"Step 4: Perform attack. Apply malicious attacks to the carried audio respectively\"), with no neural network training or differentiable distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation",
+    "Other"
+  ],
+  "dim5_evidence_eval": "(Page 10): \"Transparency is measured using the SNR and the object difference grade (ODG)... Robustness can be evaluated with the BER, normalized correlation (NC)... and structural similarity (SSIM)\"; \"Twenty 64-second audio signals which come from the TIMIT standard database including popular and symphony music were tested\". (Page 14): \"Attack types can be shown as follows. A. Noise addition: Add Gaussian noise with 30 dB... B. Echo addition: Add an echo with a delay of 50 ms... C. MP3 compression: Apply MPEG-1 layer 3 compression at a bit rate of 128 kbps. D. Low-pass filtering: Apply a low-pass filter with a cutoff frequency of 12 kHz. E. Re-quantization: Re-quantize the carried audio with 8 bits per sample, and back into 16 bits per sample. F. Re-sampling: Re-sample the carried audio with 22.05 kHz and back into 44.1 kHz. G. Amplitude scaling: Scale the amplitude at a factor of 0.8. H. Time scale modification (TSM): Apply TSM with 1%... I. Jittering: Randomly delete one audio sample from every 1000 samples... J. Random cropping: Randomly cut out 100 samples... The above attacks were applied to the carried audio one by one.\" No human listening test, FPR/ROC calibration, AI/neural attack, physical playback, simulated RIR, composite attack, or public code URL is reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00342",
+  "_stage2_corrections": []
+}

@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The proposed DCT-ISS watermarking scheme embeds a grayscale image watermark into non-overlapping frames of a host audio signal. Embedding is performed in the DCT domain using an orthogonal-projection-based on spread-spectrum.\" (Page 4); \"Step 3: DCT transformation: each frame is transformed using DCT... The Type-II DCT used in this work is defined by Eq. (3).\" (Page 5)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"Key1: Secret seed for pseudo-random generator\" (Table 1, Page 4); \"w <- vec(W) ... w <- w / max|w| ... u <- PseudoRandom(Key1, |B|)\" (Algorithm 1, Page 5); \"In simulations, u is generated with a fixed seed (e.g., rng(1234) in MATLAB)... From a security perspective, the carrier vector acts as the primary embedding key.\" (Page 7); \"To address this issue, the proposed DCT-ISS is enhanced by inserting a synchronization preamble before payload frames. In this work, a 13-bit Barker sequence (L_sync = 13) was adopted\" (Page 10); \"For this reason, we focuses only on the baseline DCT-ISS scheme to implement the proposed architecture on FPGA in the next section.\" (Page 11)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Step 4: Band selection: the mid-frequency band B = {30, 31, 32, 33, 34, 35} is extracted... For N = 256 and f_s = 44.1 kHz, the embedding band corresponds approximately to [2.58–3.01] kHz.\" (Page 5); \"The remainder of the spectrum is passed through unchanged, so that modification is confined to the intended band.\" (Page 11); \"future work will focus on multi-channel processing, adaptive embedding strength control, integration of perceptual masking models\" (Page 21)",
+  "dim3_freq_range_reported": "2.58-3.01 kHz (DCT bins 30-35 at 44.1 kHz, N=256)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The orthogonal vector X_{i,perp} is then obtained by removing the carrier-aligned host component: X_{i,perp} = X_{i,B} - (X_{i,B} . u)u ... The watermarked DCT coefficients in the band B are then obtained using Eq. (13). Y_{i,B} = X_{i,perp} + alpha w_i u\" (Page 5); \"Both cores operate on a common parameter set: frame size N = 256, mid-frequency band B = {30, ..., 35}, and embedding strength alpha = 0.078.\" (Page 11)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "NC / NCC / Correlation",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"A dataset of seven diverse host audio signals ('mix007', 'mix055', 'mix083', 'mix084', 'mix085', 'mix088', and 'mix094') from the DSD100 dataset [15] was used.\" (Page 7); \"Objective transparency is assessed using the Signal-to-Noise Ratio (SNR) and the Perceptual Evaluation of Audio Quality (PEAQ)–based Objective Difference Grade (ODG)... A double-blind listening test was performed with 12 participants (normal hearing, aged 22–35)... Listeners rated the perceived similarity between the two signals (original and watermarked) using a 5-point MOS scale\" (Page 7); \"Robustness is evaluated using the normalized cross-correlation (NCC) between the original watermark W and its extracted version W_hat\" (Page 8); \"the PSNR under low-pass filtering (LPF) attacks decreases as the band moves to higher frequency.\" (Page 9); \"Table 7 Signal processing attacks used for robustness evaluation: AWGN (20 dB), Resampling (44.1 kHz, 22.05 kHz), Requantization (8-bit, 16-bit), Low-pass filter (f_c = 8 kHz), MP3 compression (128 kbps), Echo addition (5%, 50 ms), Jittering (1/10 removed), Cropping (5 x 1000, 15 dB), Invert (Sign inversion)\" (Page 9); \"Time offset +-5: -0.1536 [DCT-ISS] / 0.9999 [Enhanced scheme]\" (Table 10, Page 11); \"Audio acquisition is performed using on board ADMP421 MEMS microphone... Following embedding, the watermarked PCM frames are transmitted through a asynchronous serial link.\" (Pages 17-18, digital Tx-Rx FPGA link, no over-the-air speaker-to-mic playback of watermarked audio); no FPR/ROC/AUC/EER evaluation and no public code URL reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00465"
+}

@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The original audio signal x is divided into non-overlapping frames, denoted by x. The fast Fourier transform is applied to x to calculate its Fourier spectrum X. The magnitude spectrum and phase spectrum of X are denoted as FX and ΦX, respectively\" (Page 1)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "FFT/DFT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"We embed M-bit (M > 1) watermarks into each frame.\" (Page 2); \"Starting from the first audio sample of y, we take a frame-length segment yj as a calculation unit... We then move to the next audio sample and repeat this process until to the end of y. A synchronization vector S is obtained... If a calculation unit perfectly matches an audio frame, its synchronization coefficient will be a local maximum in S, which enables the frame to be synchronized.\" (Page 2-3); no ECC, scrambling, or cryptographic key is used in the proposed method.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The ΦX of each frame is also divided into K subsets, i.e., ΦX → {Φ0_X, · · · , Φk_X, · · · , ΦK−1_X}, where all phase bins of Φk_X are in the range of Rk, 0 ≤ k ≤ K − 1.\" (Page 2); \"To increase robustness, only phase bins that have relatively high magnitude are selected from Φk_X for embedding. A ratio, ρ (0 < ρ < 1), is used to calculate the percentage of selected phase bins\" (Page 2); no frequency sub-band restriction or psychoacoustic masking is used.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"each phase bin in ˆΦk_X, denoted as ˆφk_X, is shifted to its most adjacent phase value in {c1, · · · , cn, · · · , cN} using ˆφk_X = cn∗, where n∗ = arg min_{1≤n≤N} |ˆφk_X − cn|.\" (Page 2); purely analytical method with no neural training or distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "LSD/MCD/FAD/Mel-dist"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Inaudibility was measured by log-spectrum distortion (LSD) [dB] [21] and perceptual evaluation of audio quality (PEAQ) [Objective Difference Grade, ODG] [22]... Robustness was measured by bit detection rate (BDR) [%].\" (Page 3); \"The inaudibility results in Table 3 were given in LSD and SNR.\" (Page 4); \"(2) common attacks: requantization with 8 bits (RQZ-8), resampling at 22 kHz (RSP-22), amplitude scaling by 0.5 (APS-05), WGN of 20 dB (WGN-20), echo addition with decay of 0.05 and delay of 50 ms (Echo), lowpass filtering with a cutoff frequency of 10 kHz (LPF-10), and highpass filtering with a cutoff frequency of 18 kHz (HPF-18), and (3) lossy compression: MP3 64 kbps (MP3-64), 96 kbps (MP3-96), 128 kbps (MP3-128), and MP4 96 kbps (MP4-96).\" (Page 3); also RSP-16 in Tables 2 and 3 (Page 4). No subjective listening test, FPR/ROC/AUC/EER evaluation, desync, neural, physical, simulated RIR, composite attacks, or code URL reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00134",
+  "_stage2_corrections": []
+}

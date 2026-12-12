@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"After dividing the audio signal x(i) into frames, we apply FFT to the watermarking portion in each frame... X^(m)_W(k) = sum_{n=0}^{L_W-1} x^(m)_W(n) e^{-i 2 pi k n / L_W}\" (Page 4); \"we introduce an innovative numeric watermarking method, named phase modulation (PM)... manipulating the FFT phase while keeping the FFT magnitude unchanged.\" (Page 5).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "FFT/DFT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"we employ both the Arnold transform [26] and chaotic encryption [27] to scramble the image... parameter K_1 denotes a permutation number that functions as the first encryption key... system parameter, which can be employed as the second encryption key, designated as K_2. The initial value h(0) := K_3 in (0, 1) serves as the third encryption key.\" (Page 3); \"the host audio signal is first divided into frames at the transmitting end, and the watermark is sequentially hidden piece by piece into each frame.\" (Page 4); \"The AVNM [28] is subsequently employed to embed an 8-bit synchronization code and an 8-bit frame index into low-frequency FFT coefficients.\" (Page 4); \"Align the frame boundary by examining the synchronization code, as detailed in [28]... use decryption keys to decipher the watermark\" (Page 8).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Four possible candidates (with the first coefficient at the leftmost position of the 6th, 7th, 8th, and 9th critical bands) were chosen for performing PM in our experiments. In other words, we pick the 48 FFT coefficients in the four ranges (i.e., [49, 96], [60, 107], [72, 119], and [85, 132]) as the watermarking subjects... we chose the FFT coefficients in the index range [18, 37] to carry out AVNM binary embedding.\" (Page 9); \"L_W = 4096... 44,100 [Hz]\" (Page 9); \"Figure 7 displays the root-mean-squared (RMS) magnitudes for the FFT coefficients in the first 20 Bark scale critical bands.\" (Page 9).",
+  "dim3_freq_range_reported": "FFT indices [18, 37] (AVNM) and [49, 96], [60, 107], [72, 119], or [85, 132] (PM) out of LW=4096 at 44.1 kHz (Bark critical bands 6-9)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The AVNM [28] is subsequently employed to embed an 8-bit synchronization code and an 8-bit frame index into low-frequency FFT coefficients... we deploy another FFT-based watermarking scheme for numeric embedding... named phase modulation (PM)\" (Page 4-5); \"we propose using residual neural networks to perform image denoising and super-resolution reconstruction after retrieving the watermarks.\" (Page 1, Section 5 Page 14-16).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"We measured the variation in imperceptibility using the signal-to-noise ratio (SNR)... along with the perceptual evaluation of audio quality (PEAQ) metric [31]... offers an objective difference grade (ODG) between -4 and 0\" (Page 10, Table 1); \"we performed histogram analysis on the watermarked audio signals... computed the entropy levels of the original and watermarked audio samples, along with the correlation coefficients of consecutive samples\" (Page 11, Table 2); \"we relied on the zero-normalized cross-correlation (ZNCC) between the original and extracted watermarks\" (Page 12, Table 4); \"Table 3. Attack types and specifications: A Resampling... B Requantization... C Zero thresholding... D Amplitude scaling... E/F Noise corruption (SNR=30/20 dB)... G/H Lowpass filtering (4/8 kHz)... I DA/AD conversion... through an onboard Realtek ALC892 audio codec, of which the line-out is linked with the line-in using a cable line... J Echo addition... K Jittering: Delete or add one sample randomly for every 100 samples... L/M MPEG-3 compression @ 128/64 kbps.\" (Page 13); \"The watermarking programs implemented in MATLAB code are available upon reasonable request.\" (Page 19).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W01011"
+}

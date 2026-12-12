@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 4): \"So, the audio signal is converted into 2-D signal of size M × M... The 2-D audio is partitioned into non overlapping blocks Bk of size q × q... The block Bk is decomposed by SVD method and the watermark bit is embedded into the block Bk by modifying the LSV αk,1.\" (Page 12): \"Here, we may also note that the proposed method used a very simple approach, SVD followed by quantization, to embed the watermark bit.\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "(Page 3): \"In the present work, to enhance the security level the watermark image is scrambled using Fibonacci–Lucas transformation (FLT).\" (Page 6): \"Each audio signal contains 230,400 samples (duration 5.224 s). These audio signals are transformed into 2-D signals with size 480 × 480 and each audio signal is further divided into blocks of size 15 × 15. Number of blocks is 480/15 × 480/15 = 32 × 32. Since, we assume that a bit will be embedded into each block then a binary image of size 32 × 32 is used as the watermark in our proposed method.\" (Page 8): \"This quantization interval is used as secret key in our method. Another secret key is FLT matrix which is used to scramble the watermark image.\" (Page 12): \"To further improve the performance, synchronization and error correcting codes may be considered within the proposed architecture.\"",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 4): \"Suppose, X = {x(i), i = 1, 2, ... , L} be a host audio signal of L samples. The audio signal X is converted into 2-D audio signal of size M × M, where M = √L. The 2-D audio is partitioned into non overlapping blocks Bk of size q × q... The block Bk is decomposed by SVD method and the watermark bit is embedded into the block Bk by modifying the LSV αk,1.\" No frequency sub-band selection or psychoacoustic masking is used.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 4): \"The block Bk is decomposed by SVD method and the watermark bit is embedded into the block Bk by modifying the LSV αk,1. Here, a user defined quantization interval Δ is used in the embedding process.\" (Page 5): \"If watermark bit Ws,k = 0 //make hk even\" and \"When watermark bit Ws,k = 1 //make hk odd\" followed by \"Apply inverse SVD to obtain watermarked block Bkw\".",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "(Page 6): \"In our experiment, the imperceptibility test is performed using SNR which is used to measure the quality of watermarked audio signal.\" and \"In this experiment, we use two parameters: (i) normalized coefficient (NC) and (ii) bit error rate (BER).\" (Page 7): Single DSP attacks tested: \"(i) Low-pass filtering\", \"(ii) Additive noise\", \"(iii) Cropping: segments of 500 samples of the watermarked audio signals are replaced by the segments of the watermarked signal attacked with additive white Gaussian noise at five positions\", \"(iv) Echo addition\", \"(v) Denoising\", \"(vi) Reverse amplitude\", \"(vii) Smoothing\", \"(viii) Re-quantization\", \"(ix) MP3 compression... (128 kbps, 64 kbps and 48 kbps)\", and \"(x) Re-sampling... down-sampled at 22.05 kHz, 11.025 kHz, 8.0 kHz and then up-sampled back to 44.1 kHz.\" (Page 8-11): Reports analytical binomial Pfp = 9.12 × 10^-318 and Pfn (Table 5) without empirical testing on unwatermarked audio. No subjective test, desync, AI, physical, RIR, or composite attacks, and no source code URL provided.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00128"
+}

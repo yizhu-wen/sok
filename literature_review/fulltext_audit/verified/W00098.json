@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The synchronization code is embedded in the time domain of the first part, whereas the watermark information is embedded in the DWPT domain of the second part.\" (Page 8); \"the number of sub-bands NS is equal to 32, obtained by 5 levels DWPT decomposition (Fig. 5).\" (Page 11)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"In this paper, the Tent map [56] is selected to produce a chaotic sequence that is then used to encrypt the original watermark.\" (Page 9); \"These two parameters are used as secret keys K1 and K2... threshold that can be used as a secret key K3.\" (Page 10); \"The following synchronization codes SYNi, with i > 0 can be computed using the hash function as follows: SYNCi = h(SYNCi-1, kh), where kh is the secret key of the hash function.\" (Page 11); \"A Barker code of 32 bits is embedded in the time domain of the first part to locate the start position of the embedded watermark.\" (Page 10); \"The described embedding process, including synchronization code and watermark, is repeated for each audio segment.\" (Page 14); \"The watermark used in the experiments is a binary sequence with enough bits to fill the whole host audio signal.\" (Page 18); \"error correcting methods, such as Red-Solomon codes, could be integrated into our algorithm\" (Page 25, noted only as future improvement, not implemented).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The frequency masking model defined in ISO-MPEG Audio Psychoacoustic Model 1, for Layer I [19] is used in the proposed method.\" (Page 6); \"the psychoacoustic model is intergraded to determine the appropriate sub-bands for watermarking and to control the number of embedded bits in each one.\" (Page 1); \"5-level DWPT-based signal decomposition. The intervals in brackets of the resulting 32 sub-bands refer to the lower and higher cut-off frequencies in kHz\" (Page 12, Fig. 5, spanning 0–22.05 kHz at 44.1 kHz sampling rate); \"If all the coefficients in the given sub-band satisfy this condition, this sub-band is inadequate for embedding.\" (Page 14)",
+  "dim3_freq_range_reported": "0-22.05 kHz (32 equal-width sub-bands via 5-level DWPT at 44.1 kHz; suitable sub-bands selected dynamically)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"the DC-DM technique is used to embed the watermark bits into the appropriate DWPT coefficients.\" (Page 1); \"The DC-DM is proposed to improve the achievable rate distortion and robustness tradeoff of DM methods. The embedding function can be given by: X_hat = Q(X - dw; Delta/alpha) + (1 - alpha)[X - Q(X - dw; Delta/alpha)]\" (Page 8); \"In order to embed a '1', the internal samples are changed such that their average is greater than that of the external samples.\" (Page 10)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"The audio quality of the proposed watermarking scheme has been assessed using SNR and perceptual evaluation of audio quality (PEAQ) [6, 20].\" (Page 18-20); \"In this study, the bit error rate (BER) between the original and the recovered watermark, is examined to evaluate the robustness of the proposed method.\" (Page 21); \"A variety of common signal processing attacks have been considered including... Noise addition... Re-sampling... Re-quantization... Low-pass filtering... MP3 compression... Echo addition... Amplitude scaling... Cropping... Jittering\" (Pages 21-22); \"StirMark for Audio version 0.2 with default parameters... 19 different StirMark attacks\" (Pages 24-25); \"The speaker output is connected to a microphone port using a 1-meter long 3.5 mm jack cable... distortion caused by this attack comes mainly from the digital-to-analog (DA) and analog-to-digital (AD) conversions.\" (Page 24, cable loopback rather than loudspeaker-to-microphone over-the-air playback); \"as future research, we envisage carrying out subjective audio tests to confirm the imperceptibility results obtained in the experiments using the advanced PEAQ standard.\" (Page 29)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00098",
+  "_stage2_corrections": []
+}

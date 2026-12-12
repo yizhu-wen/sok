@@ -1,0 +1,7 @@
+vocoder: GAN (ai_distortions_code/tts/Tacotron2/experiments/robustdnn_hifigan_star/hifigan/hifigan_tacotron2_robustdnn_hifigan_star-December-06-2026_09+35AM-36d7091/checkpoint_19700.pth)
+
+Generating synthesized audios...
+TTS model loaded
+  0%|          | 0/500 [00:00<?, ? files/s]100%|██████████| 500/500 [00:00<00:00, 287872.61 files/s]
+
+

@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"we embed and extract the encrypted watermark by calculating the ratio of the singular values of the front and back segments of each frame of the first-level Discrete Wavelet Transform (DWT) approximation coefficients.\" (Page 1); \"5. Performing DWT with haar filter on \\bar{X} and select their approximation coefficients ca_{i,1} and ca_{i,2} correspondingly. 6. Performing SVD on each ca_{i,1} and ca_{i,2}\" (Page 6)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"We use the Shamir encryption scheme to encrypt the watermark... we choose a fixed S_i as the encrypted watermark to embed in the host audio. The remaining S_i are saved as the keys used to restore the watermark.\" (Page 4); \"The length of each audio is 20 s, the sampling rate is 44.1 kHz, and the bit depth is 16 bit. A 2560-bit chaotic binary sequence is generated as a watermark, embedded into the host audio\" (Page 9); \"the embedding capacity is 128 bps, which is a 2560-bit long watermark.\" (Page 10); extraction frames the audio uniformly into n frames without sync headers or alignment search (Page 8); no ECC is used and errors cause \"a cumulative effect during decryption\" (Page 17).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"first-level Discrete Wavelet Transform (DWT) approximation coefficients.\" (Page 1); \"Performing DWT with haar filter on \\bar{X} and select their approximation coefficients ca_{i,1} and ca_{i,2} correspondingly.\" (Page 6); \"we use the SVD in the low-frequency coefficients of the DWT\" (Page 8)",
+  "dim3_freq_range_reported": "1st-level Haar DWT approximation (low-frequency) coefficients (44.1 kHz audio; exact Hz range not explicitly stated)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"To embed the watermark, we need to modify the f_i by f'_i = \\lambda'_{i,1}/\\lambda'_{i,2} >= 1 + 1/\\alpha, if w_i = 1; <= 1 - 1/\\alpha, if w_i = 0\" (Page 7); \"We have derived the optimal embedding method using the SNR formula.\" (Page 8)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"As can be seen from the waveform diagrams before and after embedding the watermark in Figs. 4 and 5... quantitative measure of imperceptibility is calculating SNR.\" (Page 9); \"we chose the most commonly used BER for robustness evaluation.\" (Page 10); attacks tested: \"X db AWGN... Re-quantization... Echo... X% Amplitude... Xk MP3 Compression... 96K ACC Compression... X Cropping... X Jittering: Watermarked audio signals with one randomly deleted sample per X samples\" (Page 11); \"Data availability: Data will be made available on request.\" (Page 18)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Music",
+  "uid": "W00170"
+}

@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 1) \"the host audio signal is processed by discrete cosine transform (DCT) to determine the frequency bands for embedding, followed by stationary wavelet transform (SWT) and singular value decomposition (SVD) to extract robust features in these bands.\" (Page 3-4) \"Perform DCT on x_{i,1} and x_{i,2} to obtain DCT coefficients d_{i,1} and d_{i,2}... the Stationary Wavelet Transform (SWT) is further applied to d*_{i,1} and d*_{i,2}... Next, c^{(1)}_{(i,1)} and c^{(1)}_{(i,2)} are performed singular value decomposition\"",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT",
+    "DWT/LWT/DWPT/SWT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "(Page 2-3) \"the 2D chaotic logistic-sine coupling map (2D-CLSM) [29] is employed for watermark encryption... Then, the w(i) is permuted according to the sorting index of a(i) and diffused using b(i)... w(i) is scrambled to w_s(i) according to the obtained IDX(i)... k \\in [0, 1] is the secret threshold. The encrypted watermark bits \\bar{w}(i) is generated as \\bar{w}(i) = b_2(i) \\oplus w_s(i)... ensuring that only authorized users can extract the plaintext watermark\" (Page 4) \"generated using the chaotic map in (1) with control parameters a_1, b_1, \\beta, r and threshold k\" (Page 9) \"the proposed method embed one watermark bit in each segment of the host signal, with the segment length determined by the embedding rate (e.g., a 60-second audio file is divided into 30 x 60 = 1800 segments to achieve 30 bps).\" No ECC or sync code is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 3) \"To balance robustness and imperceptibility, watermark embedding is typically performed in the mid-frequency band [24]. In this study, the embedding band is set to f_{start} = 3 kHz and f_{end} = 6 kHz, respectively\" (Page 11) \"In contrast, the proposed method selects 3kHz to 6kHz for embedding watermarks\" No psychoacoustic masking model is used; imperceptibility constraint uses SNR > 20 dB (Page 7-8).",
+  "dim3_freq_range_reported": "3-6 kHz",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 4) \"the encrypted watermark bits \\bar{w}(i) are embedded by adjusting \\Upsilon_{i,1} and \\Upsilon_{i,2}... \\Upsilon_{i,1}/\\Upsilon_{i,2} >= T, \\bar{w}(i)=1; \\Upsilon_{i,1}/\\Upsilon_{i,2} < 1/T, \\bar{w}(i)=0\" (Page 8-9) \"the embedding strength is optimized using Sparrow Search Algorithm (SSA)\" Purely analytical DSP with SSA scaling-factor optimization; no neural network training or training distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "(Page 9) \"we used 24 different audio clips of different genres, including jazz, classical, folk, pop, rock, and blues.\" (Page 10) \"In this paper, we utilize SNR and objective difference grade (ODG) to evaluate imperceptibility.\" (Page 10) \"To comprehensively evaluate robustness, three attacks are considered in this subsection: common signal processing techniques, desynchronization attacks, and stirmark benchmark.\" (Page 10-11) \"Table IV presents the BER... under common signal processing attacks, where MF denotes median filtering... lossless extraction under a broader range of attacks (e.g., AM attacks and MP3-64)... Time scaling modification (TSM) and pitch scaling modification (PSM) are the two most commonly used desynchronization attacks... PSM with an intensity of \\pm 10% and TSM... PSM with an intensity of \\pm 20%... Table VI presents the average BER... Stirmark benchmark test... addbrumm attack is set to 10100\" No human listening tests, FPR/ROC calibration, AI/neural attacks, physical playback, RIR simulation, composite attacks, or source code URL are reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00329"
+}

@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"In the embedding process, we modeled coefficients of speech frames after 3-level DWT (Discrete wavelet transform) though KDE...\" (Page 1); \"We do 3-level of DWT to each selected frame... we choose H3 as embedded domain.\" (Page 10-11)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"k is secret key in embedding, and in our experiment, k is primitive polynomial when generating watermark.\" (Page 11); \"choose the first five frames as embedding frames.\" (Page 10); \"In our experiment, we embed watermark in five frames and if one watermarked frame is detected out, detector will respond.\" (Page 14); \"In the process of detection, silent segments of tested speech are removed at first, and speech is framed using the same parameters with embedding. Detection process is in frames...\" (Page 13)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"We do 3-level of DWT to each selected frame, as Fig. 7 shows, we get one approximate component CA3 and three detail components H1,H2,H3... To balance the relationship between imperceptibility and robustness, and improve detection rates, we choose H3 as embedded domain.\" (Page 10-11)",
+  "dim3_freq_range_reported": "Not reported (3-level DWT detail subband H3; Fs=16 kHz)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"We embed watermark in selected frames by Eq. (15). yi = xi x (1 + alpha wi)\" (Page 11); \"we designed a detector of ML (Maximum Likelihood), and calculated decision threshold by Neyman-Pearson criterion.\" (Page 1); \"Training: No\" (Table 4, Page 18)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"We choose PSNR (Peak Signal to Noise Ratio) [7] and PESQ-MOS (Perceptual Evaluation of Speech Quality- Mean Opinion Score) [25] to evaluate the imperceptibility of our proposal.\" (Page 11); \"Then we calculated PSNRs of each speech segment, and found they were all above 80dB. Values of MOS calculated by PESQ were all above 4.45.\" (Page 14); \"add a Gaussian white noise of 30dB, then we extract watermark and calculate BERs by Eq. (12).\" (Page 10); \"We evaluate the detector by ROC (receiver operating characteristic) curve... Pfal and Pdet represent the probability of false alarm and detection respectively.\" (Page 13); \"We add some noise which may affect detection rates for the machine to 2000 watermarked speech segments... Table 3 Average detection rates under noise attacks [White Gaussian noise, Car whistle, People talk, Raining, Wind, Walk]\" (Page 17); \"The datasets generated during and/or analysed during the current study are available from the corresponding author on reasonable request.\" (Page 19)",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00800"
+}

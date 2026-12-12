@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 3) \"DCT-SVD is applied to the paired segments, and the two largest singular values are obtained.\" (Page 5) \"Then the DCT coefficients of x_1 and x_2 are calculated, respectively, which are denoted as k x 1 matrices A_1 and A_2. SVD is applied to decompose each matrix\"",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 6, Algorithm 3) \"Divide the host audio signal into frames. Select n frames x_i with higher energy from all frames. for x_i=1:n do ... Embed the watermark into lambda_1 and lambda_2 using the Eqn. (10) to Eqn. (13).\" (Page 13) \"In the field of audio watermarking, how to resist the desynchronization attacks is a big challenge. We will also further explore watermarking methods for resisting desynchronization attacks.\" No ECC, scrambling, cryptographic key, payload repetition, or synchronization code/mechanism is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 6) \"Since high-frequency DCT coefficients are vulnerable to attacks [60], we choose the DCT coefficients in a range of [f_l, f_h] to embed watermarks, which concentrate the major energy of the host audio signal.\" (Page 7) \"Other experimental parameters are f_l = 800 Hz and f_h = 8000 Hz, which are chosen by jointly considering imperceptibility, robustness, and payload.\"",
+  "dim3_freq_range_reported": "800 Hz - 8000 Hz",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 5) \"Finally, the watermark data is embedded into the deviation value between the two largest singular values.\" (Page 5-6) Uses analytical outer loop (OL) and inner-outer loop (IOL) heuristic parameter search for control parameter Delta per frame without any neural network training or differentiable distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "(Page 7) Evaluates SNR, ODG (PEAQ), SDG, BER, and Corr against common DSP attacks (AS, RS, LPF, MP3, AWGN, RQ, CP, MF), desynchronization attacks (PSM 0.9/1.1, TSM 0.9/1.1), and Stirmark for audio attacks. (Page 8) \"In the subjective listening tests, 9 audio files are randomly selected from each audio database, for a total of 27 files, containing three payloads. 10 participants are involved in evaluating the perceived quality of the watermarked audio files and scoring their SDG scores. Then we calculate the average SNR and ODG values of the 90 audio signals in the objective imperceptibility tests.\" (Page 13) \"Data will be made available on request.\" No FPR/AUC/EER, AI/neural attacks, physical playback, simulated RIR, composite attacks, or public code URL.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00138"
+}

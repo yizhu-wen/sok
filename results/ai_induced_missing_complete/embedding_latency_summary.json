@@ -1,0 +1,163 @@
+{
+  "robustdnn_gpu_idle_single_process": {
+    "source": [
+      "per_clip_logs/embed_timing_robustdnn_idle_gpu.csv"
+    ],
+    "parallel_workers": 1,
+    "num_clips_timed": 99,
+    "seconds_per_clip_mean": 0.0777,
+    "seconds_per_clip_median": 0.0794,
+    "seconds_per_clip_p95": 0.1132,
+    "first_call_seconds_mean": 0.841,
+    "audio_seconds_mean": 6.452,
+    "seconds_per_audio_second": 0.012,
+    "effective_seconds_per_clip_all_workers": 0.0777
+  },
+  "robustdnn_gpu_full_dataset_run": {
+    "source": [
+      "per_clip_logs/embed_timing_robustdnn.csv"
+    ],
+    "parallel_workers": 1,
+    "num_clips_timed": 13099,
+    "seconds_per_clip_mean": 0.1147,
+    "seconds_per_clip_median": 0.1058,
+    "seconds_per_clip_p95": 0.2155,
+    "first_call_seconds_mean": 67.882,
+    "audio_seconds_mean": 6.574,
+    "seconds_per_audio_second": 0.0174,
+    "effective_seconds_per_clip_all_workers": 0.1147
+  },
+  "aware_gpu_idle_single_process": {
+    "source": [
+      "per_clip_logs/embed_timing_aware_idle_gpu.csv"
+    ],
+    "parallel_workers": 1,
+    "num_clips_timed": 39,
+    "seconds_per_clip_mean": 3.2418,
+    "seconds_per_clip_median": 3.2347,
+    "seconds_per_clip_p95": 4.4935,
+    "first_call_seconds_mean": 2.877,
+    "audio_seconds_mean": 6.255,
+    "seconds_per_audio_second": 0.5183,
+    "effective_seconds_per_clip_all_workers": 3.2418
+  },
+  "aware_gpu_idle_8_mps_workers": {
+    "source": [
+      "per_clip_logs/embed_timing_aware_idle_gpu_mps8_shard0.csv",
+      "per_clip_logs/embed_timing_aware_idle_gpu_mps8_shard1.csv",
+      "per_clip_logs/embed_timing_aware_idle_gpu_mps8_shard2.csv",
+      "per_clip_logs/embed_timing_aware_idle_gpu_mps8_shard3.csv",
+      "per_clip_logs/embed_timing_aware_idle_gpu_mps8_shard4.csv",
+      "per_clip_logs/embed_timing_aware_idle_gpu_mps8_shard5.csv",
+      "per_clip_logs/embed_timing_aware_idle_gpu_mps8_shard6.csv",
+      "per_clip_logs/embed_timing_aware_idle_gpu_mps8_shard7.csv"
+    ],
+    "parallel_workers": 8,
+    "num_clips_timed": 56,
+    "seconds_per_clip_mean": 4.533,
+    "seconds_per_clip_median": 4.5529,
+    "seconds_per_clip_p95": 6.5977,
+    "first_call_seconds_mean": 7.135,
+    "audio_seconds_mean": 5.847,
+    "seconds_per_audio_second": 0.7753,
+    "effective_seconds_per_clip_all_workers": 0.5666
+  },
+  "aware_gpu_shared_single_process_test500": {
+    "source": [
+      "per_clip_logs/embed_timing_aware_test500.csv"
+    ],
+    "parallel_workers": 1,
+    "num_clips_timed": 435,
+    "seconds_per_clip_mean": 10.1614,
+    "seconds_per_clip_median": 5.0818,
+    "seconds_per_clip_p95": 41.1468,
+    "first_call_seconds_mean": 4.946,
+    "audio_seconds_mean": 6.601,
+    "seconds_per_audio_second": 1.5395,
+    "effective_seconds_per_clip_all_workers": 10.1614
+  },
+  "aware_gpu_shared_8_mps_workers_train2000": {
+    "source": [
+      "per_clip_logs/embed_timing_aware_train2000_mps8_shard0.csv",
+      "per_clip_logs/embed_timing_aware_train2000_mps8_shard1.csv",
+      "per_clip_logs/embed_timing_aware_train2000_mps8_shard2.csv",
+      "per_clip_logs/embed_timing_aware_train2000_mps8_shard3.csv",
+      "per_clip_logs/embed_timing_aware_train2000_mps8_shard4.csv",
+      "per_clip_logs/embed_timing_aware_train2000_mps8_shard5.csv",
+      "per_clip_logs/embed_timing_aware_train2000_mps8_shard6.csv",
+      "per_clip_logs/embed_timing_aware_train2000_mps8_shard7.csv"
+    ],
+    "parallel_workers": 8,
+    "num_clips_timed": 1929,
+    "seconds_per_clip_mean": 16.7921,
+    "seconds_per_clip_median": 16.2691,
+    "seconds_per_clip_p95": 27.4774,
+    "first_call_seconds_mean": 18.439,
+    "audio_seconds_mean": 6.633,
+    "seconds_per_audio_second": 2.5318,
+    "effective_seconds_per_clip_all_workers": 2.099
+  },
+  "aware_gpu_12_mps_workers_train12600_first_part": {
+    "source": [
+      "per_clip_logs/embed_timing_aware_train12600_mps12_shard0.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps12_shard1.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps12_shard10.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps12_shard11.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps12_shard2.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps12_shard3.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps12_shard4.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps12_shard5.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps12_shard6.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps12_shard7.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps12_shard8.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps12_shard9.csv"
+    ],
+    "parallel_workers": 12,
+    "num_clips_timed": 446,
+    "seconds_per_clip_mean": 9.5638,
+    "seconds_per_clip_median": 9.12,
+    "seconds_per_clip_p95": 15.5476,
+    "first_call_seconds_mean": 10.072,
+    "audio_seconds_mean": 6.581,
+    "seconds_per_audio_second": 1.4533,
+    "effective_seconds_per_clip_all_workers": 0.797
+  },
+  "aware_gpu_8_mps_workers_train12600_main_part": {
+    "source": [
+      "per_clip_logs/embed_timing_aware_train12600_mps8_shard0.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps8_shard1.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps8_shard2.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps8_shard3.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps8_shard4.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps8_shard5.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps8_shard6.csv",
+      "per_clip_logs/embed_timing_aware_train12600_mps8_shard7.csv"
+    ],
+    "parallel_workers": 8,
+    "num_clips_timed": 10134,
+    "seconds_per_clip_mean": 5.3025,
+    "seconds_per_clip_median": 5.3891,
+    "seconds_per_clip_p95": 7.2732,
+    "first_call_seconds_mean": 6.432,
+    "audio_seconds_mean": 6.554,
+    "seconds_per_audio_second": 0.809,
+    "effective_seconds_per_clip_all_workers": 0.6628
+  },
+  "projected_wall_clock": {
+    "robustdnn_gpu_idle_single_process": {
+      "hours_for_2000_clips": 0.04,
+      "hours_for_12600_train_clips": 0.27,
+      "hours_for_13100_all_clips": 0.28
+    },
+    "aware_gpu_idle_single_process": {
+      "hours_for_2000_clips": 1.8,
+      "hours_for_12600_train_clips": 11.35,
+      "hours_for_13100_all_clips": 11.8
+    },
+    "aware_gpu_idle_8_mps_workers": {
+      "hours_for_2000_clips": 0.31,
+      "hours_for_12600_train_clips": 1.98,
+      "hours_for_13100_all_clips": 2.06
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"the host audio signal is first divided into many segments, several of which are selected and partitioned into two parts: PA and PB. After that, the synchronization code is inserted into PA according to the average value modification, and the watermark obtained by the chaotic encryption is embedded into PB on the basis of SS [31].\" (Page 2); \"In SS-based digital watermarking technologies [31], the host signal A is considered as the communication channel C, while the watermark W is seen as the transmitted signal and is embedded as below. \\vec{C} = C + \\lambda \\cdot W\" (Page 3)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"c(t) \\in [0, 1) (t = 1, 2, ..., n, n is the size of the encrypted image) is the initial parameter K1 and r \\in (0, 0.5) is the control parameter K2. Additionally, c(t) can be mapped into \\vec{c}(t) by the threshold K3\" (Page 2-3); \"A binary watermark image is first converted into a one-dimensional sequence b(t). Then, b(t) is scrambled by \\vec{c}(t) to create the watermark sequence W(t) on the basis of the following exclusive operator: W(t) = \\vec{c}(t) \\oplus b(t)\" (Page 3); \"the scrambled watermark signal W is equally split into x segments, W1, ..., Wi, ..., Wx ... PAi is used to embed the synchronization code Ssyn and orientate the location of the inserted watermark; PBi is utilized to embed the corresponding Wi of the watermark signal W.\" (Page 3); \"the length of each segment of the audio signal is set to 110 000 bits (156 ms) and 4 segments are selected for watermarking.\" (Page 7)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"the host signal A is considered as the communication channel C ... \\vec{C} = C + \\lambda \\cdot W\" (Page 3); \"All the test signals are sampled at 44.1 kHz with 16 bits resolution.\" (Page 4); \"although SNR is mostly used, SNR does not take into consideration the feature of the human auditory system. The objective difference grade (ODG) [20] is a criterion used to simulate perceptual properties of the human ear ... we adopt ODG as an auxiliary measure for imperceptibility.\" (Page 7)",
+  "dim3_freq_range_reported": "Not reported (full-band waveform at 44.1 kHz sampling rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"\\vec{C} = C + \\lambda \\cdot W where \\lambda \\in [0, 1] is the scaling parameter\" (Page 3); \"we first present a binary search algorithm [35] to estimate \\lambda_min and \\lambda_max under THR ... we now present a heuristic search (HS) algorithm for solving (2) with the new constraint \\lambda \\in [\\lambda_min, \\lambda_max]\" (Page 6)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"we adopt ODG as an auxiliary measure for imperceptibility ... we introduce the bit error rate (BER) [37] besides Corr.\" (Page 7); \"the average SNR and ODG values of 24 watermarked signals ... are shown in Table V.\" (Page 9); \"we consider 8 types of common signal processing attacks, 23 types of Stirmark attacks, and 12 types of desynchronization attacks, respectively.\" (Page 9); \"we reuse the resampling and cropping with different ratios to further evaluate the robustness of SS-SNR-HS against the desynchronization attacks.\" (Page 12)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00048",
+  "_stage2_corrections": [
+    "dim2_temporal_granularity: changed from 'None' to 'Block-level' because the host audio is split into fixed-length segments S_j (156 ms each), from which x=4 segments P_i are selected and partitioned into PA_i (sync code) and PB_i (watermark segment W_i)."
+  ]
+}

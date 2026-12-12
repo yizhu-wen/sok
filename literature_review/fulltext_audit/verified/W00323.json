@@ -1,0 +1,51 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"This work proposes a novel hybrid watermarking technique to ensure robustness, imperceptibility and stability against distortions by integrating 2D-FFT, FLT, and SVD.\" (Page 3); \"The 2D-FFT is performed on the windowed frames matrix... only the real part of the 2D-FFT output is considered... In this work, the FLT is applied to the real-valued matrix obtained from the 2D-FFT... the low-pass coefficients c_j at the jth- decomposition level are extracted and organized into a matrix (W) followed by SVD operation for watermark embedding using Eq. 8.\" (Pages 5-6)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "FFT/DFT",
+    "SVD/QR/Schur/Matrix",
+    "Other"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"The secret image is divided into small square images which it is scrambled using Arnold Transformation (AT) and then embedded in a random sequence using Logistic map to strengthen the security.\" (Page 1); \"The random distribution of x for the initial condition of x0= 0.068... The logistic map introduces strong non-linearity and key sensitivity, making the transformed coefficients highly unpredictable.\" (Pages 4-5); \"When chaotic map is combined with Arnold Transforms, it gains enhanced unpredictability and sensitivity to initial conditions, providing strong cryptographic and effective permutation (scrambling).\" (Page 6); \"x[m, n] represent a 2D matrix formed by stacking windowed time-domain frames of the audio signal, where m = 0, 1, ..., M-1 indexes the frame number (rows) according to the size of secret message\" (Page 5); \"Future research will focus on developing a blind watermarking framework that overcomes synchronization challenges without requiring auxiliary information during watermark extraction.\" (Page 18)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"In this method, the low-pass coefficients c_j at the jth- decomposition level are extracted and organized into a matrix (W) followed by SVD operation for watermark embedding using Eq. 8.\" (Page 6); \"The proposed scheme also minimizes redundant computations by restricting watermark embedding to selected spectral components, rather than processing the entire signal space.\" (Page 17); \"For music cover audio, embedding is performed across all frames, whereas for speech signals, embedding is applied only to the voiced frames\" (Page 5)",
+  "dim3_freq_range_reported": "Not reported (FLT low-pass sub-band c_j)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The data are embedded into [S] matrix such that, [W] = [S] + \\alpha[W1] (17) where, 'W1' is the embedded matrix '\\alpha' is the scaling factor.\" (Page 6); \"A sequential rule based quality constrained optimization algorithm for music database is proposed in Algorithm 2 using ODG score as a quality constraint... The scaling factor \\alpha is initially set to zero... incremented by a fixed step size... Perform embedding and extraction under all attacks... \\alpha_best <= arg min(BER_avg)\" (Page 7)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ",
+    "ODG/PEAQ",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"The performance of proposed method is tested across various music, audio and speech datasets [MUSDB18-HQ, USAC, NOIZEUS]... the imperceptibility test results were calculated by different parameters such as SNR, PESQ, ODG and NCC [NCC_WA] across various payload conditions.\" (Pages 8-10); \"These tests were conducted on stirmark benchmark, desynchronization attacks, compression/codec and common signal processing attacks such as Resampling (RS), Low Pass Filtering (LPF), Amplitude Scaling (AS), Additive White Gaussian Noise (AWGN), Requantization (RQ), Random Cropping (RC), Median Filtering (MF) and High Pass Filtering (HPF) attacks as shown in Table 5\" and MP3 128 kbps (Pages 9-11); \"Table 12 Average BER (%) results of stirmark attacks... Pitch Scale... TimeStretch\" (Page 15); \"Table 15 Average BER (%) results... G.711, Pitch-scale, Time-stretch\" (Page 16); \"Data Availability Data will be made available on request.\" (Page 20)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00323",
+  "_stage2_corrections": []
+}

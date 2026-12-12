@@ -1,0 +1,49 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"For each audio frame, the Fractional Charlier Transform (FrCT) computes a flexible, tunable time-frequency representation through fractional-order Charlier polynomial decomposition [34].\" (Page 4). Only FrCT is applied; no second analytical transform is cascaded.",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Other"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"The embedded watermark is secured using Advanced Encryption Standard (AES) encryption with 128-bit keys (Fig. 1). The keys are derived from user credentials using the PBKDF2 algorithm with 10,000 iterations and a 128-bit salt... The encrypted watermark is then partitioned into 16-bit blocks, with each block protected through Reed-Solomon error correction (RS configuration) capable of correcting up to two-bit errors per block. An additional authentication layer is provided through HMAC-SHA256 computed over each block... the encrypted watermark bits undergo pseudo-random interleaving according to sequences generated through maximal-length linear feedback shift register (LFSR) implementations.\" (Page 3). \"Synchronization markers consisting of 16-bit Barker sequences are inserted at regular 64-bit intervals throughout the watermark structure, enabling frame-level re-synchronization following temporal attacks such as cropping or time-stretching.\" (Page 4). \"requiring only the watermarked audio and extraction credentials (master password, salt) without access to original signals.\" (Page 5). Payload bits are embedded sequentially across frames without full-payload temporal repetition.",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Following FrCT computation, the resulting coefficient matrix is organized in frequency order, and only mid-frequency coefficients (indices 220 to 620 out of 1024) are retained for watermark embedding.\" (Page 4). \"Critical band masking analysis estimates the auditory system's masking threshold for each frequency region based on absolute threshold of hearing and local energy distribution. The masking threshold is computed through critical band aggregation [36]: Tmask[i] = T0(fi) + sum_{m in CB(i)} G(|Xm|).wm\" (Page 4). \"while spectrograms show modifications confined to mid-frequency bands (9.5–26.7 kHz) below critical-band masking thresholds.\" (Page 8).",
+  "dim3_freq_range_reported": "indices 220 to 620 out of 1024 (mid-frequency bands, 9.5–26.7 kHz at 44.1 kHz)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Selected coefficients undergo embedding through adaptive dithered quantization index modulation (ADQIM), which combines quantization-based embedding with dither signals to enhance robustness and reduce quantization artifacts... X'[i, j] = nearest(Q_Delta(X[i, j] + d[n]) + Delta[i, j].(b - 0,5))\" (Page 5). Purely analytical Traditional method with no neural training or training distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ",
+    "STOI",
+    "ViSQOL"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation",
+    "Other"
+  ],
+  "dim5_evidence_eval": "Imperceptibility metrics in Section 4.3 & Table 2: \"SNR (dB)\", \"PESQ\", \"STOI\", \"ViSQOL\" (Page 6). Subjective test explicitly not performed: \"future work will include formal subjective listening tests involving human participants to further validate perceptual quality under clinical listening conditions.\" (Page 6-7) and \"No human participants were involved in this study.\" (Page 9). Robustness metrics in Section 4.4 & Table 4: \"bit error rate (BER)\", \"normalized correlation (NC)\", and \"Extraction Success Rate (%)\" (Page 7, Page 9). No FPR/FAR/ROC/AUC/EER evaluation. Attacks in Section 4.4 & Table 4: \"lossy compression (MP3 at 128, 192, and 320 kbps; AAC at 128 and 256 kbps; OPUS at 32 and 64 kbps), additive white Gaussian noise at several SNR levels (10, 20, and 30 dB), low-pass and high-pass filtering with different cutoff frequencies, amplitude modifications (scaling by 0.5 and 2.0, dynamic range compression, and normalization), time-scale manipulations through time-stretching (±5 % and ±10 %) and resampling, as well as scalar quantization to 8-bit and 12-bit resolution. More challenging conditions were also considered by applying modern neural audio codecs such as EnCodec and Lyra at various low bitrates.\" (Page 7), plus \"Sample Dropout\" and \"Median filter\" (Table 4, Page 9). No physical playback, simulated RIR, composite attacks, or source code URL (only Common Voice dataset URL on Page 9).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00448"
+}

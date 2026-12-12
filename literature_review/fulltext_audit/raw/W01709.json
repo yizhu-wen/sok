@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"directly embeds the watermark into the voice waveform\" (Page 1); \"directly encode the temporal-domain waveform and watermark, thereby generating the watermarked signal\" (Page 2); \"directly leverage the time-domain features from the voice waveform\" (Page 2)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Given a watermark w \\in {0, 1}^l, where l is the length of the watermark. DB is utilized to transform the watermark into the latent variable \\sigma_w: \\sigma_w = DB(w) \\in R^{B \\times C \\times L}\" (Page 2); \"concatenated with the waveform s... \\hat{s} = E(s \\oplus DB(w))\" (Page 2); \"\\hat{w} = EB(D(\\hat{s}))\" (Page 3); no ECC, scrambling, cryptographic key, sync code, or temporal repetition is described.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"Maximizing the comprehensive learning of time-domain features to enhance fidelity while maintaining robustness\" (Page 1); \"directly encode the temporal-domain waveform and watermark\" (Page 2); training uses \"mel-spectrogram loss\" and \"logarithmic STFT magnitude loss\" across the full waveform without handcrafted sub-band bounds or psychoacoustic masking (Page 3).",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 9,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"the integrated content-driven encoder (ICDE) E... consists of a downsampling block consisting of four one-dimensional convolutional (Conv1d) layers, followed by an upsampling block with four transpose Conv1d layers and four additional Conv1d layers\" (Page 2); \"incorporating nine voice post-processing operations: Gaussian noise (GN), low-pass filtering (LP), band-pass filtering (BP), high-pass filtering (HP), time stretching and interpolation (TSI), suppression (SPS), resampling (ReS), echo, and dither. In practice, the AS is utilized exclusively during the training phase\" (Page 3).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "PESQ",
+    "STOI",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Short-Time Objective Intelligibility (STOI) [39] and Perceptual Evaluation of Speech Quality (PESQ) [40], are used to evaluate the auditory performance... Structural Similarity Index Measure (SSIM) [41] is employed to assess the watermarked voice from the perspective of the visualized spectrogram\" (Page 3); Table I, IV, V report bit extraction accuracy (ACC) under \"GN, Pink noise (PN), LP, BP, HP, SPS, ReS, Echo, TS [TSI 0.5x / 2x], and Dither\" (Page 3-4); no human listening test, no FPR/AUC evaluation, no neural/AI attacks, no physical/RIR attacks, no composite attacks, and no public code URL reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W01709"
+}

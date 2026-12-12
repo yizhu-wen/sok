@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"An adaptive and blind audio watermarking algorithm is proposed based on chaotic encryption in discrete cosine transform (DCT) and discrete wavelet transform (DWT) hybrid domain.\" (Page 1); \"The r-level DWT is performed on Al to get the r th level wavlet coefficients De(r, n) (1 <= n <= N/2^r). Divide De(r, n) into a former packet and a latter packet, namely De1(r, j) De2(r, j)... Two groups of DCT coefficients C1(r, j) and C2(r, j) are obtained from De1(r, j) and De2(r, j) by DCT\" (Page 4)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"Using the logistic system shown in formula (3) to generate chaotic binary sequence c(q)... Chaotic encryption is applied to W2 to increase the security of this algorithm. The encrypted watermark is obtained from w2(q) and c(q) by an XOR operation\" (Page 3); \"Using Ch(x1, α, δ) as a secret key to extract the watermark, only users who hold this key can extract the watermark correctly.\" (Page 4); \"Add a group of “1111 1111” at the beginning of the bipolar string as the start sign and add a group of “-1-1-1-1-1-1-1-1” at the end of the bipolar string as the end sign. Step 3: Divide A into M audio segments Al with N sample points. M >= L + 16... Embed a 1 bit watermark into each audio segment\" (Page 8); \"When a group of “11111111” start sign appears in the extracted binary information, the watermark begins to be extracted. When a group of “0000 0000” end sign is present, the extraction is finished.\" (Page 9)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The frequency band of audio signals that can be caught by human ears is mainly within the range of 300~3400 Hz... The watermark information may be concealed into the audio signal because of the insensitivity of the human auditory system to the small changes of the high-frequency component.\" (Page 4); \"(5) the level of DWT is 4; (6) the detailed wavlet coefficient is De(4)\" (Page 9); \"because this algorithm conceals the watermarks by modifying the 4th-level coefficients.\" (Page 12)",
+  "dim3_freq_range_reported": "4th-level DWT detail sub-band De(4) (motivated by >3400 Hz HAS insensitivity)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"In order to embed the watermark, C1(r, j) and C2(r, j) can be modified according to the following embedding rules: C'1(r, j) = C1(r, j) x (1 + λw(q)) Ml/Mc1; C'2(r, j) = C2(r, j) x (1 - λw(q)) Ml/Mc2\" (Page 4); \"The embedded depth λl can be set up by the following formula: λl = a + (b - a) (Max - Ml)/(Max - Min)\" (Page 7)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"(1) the tested original audio consists of 20 songs, sampled at 44,100 Hz and 16 bit quantization\" (Page 9); \"The average result for SNR of the audio signals, BER and normalized correlation (NC) of the extracted watermarks and the capacity are shown in Table 1.\" (Page 9); \"There are several types of attacks applied to the watermarked audio signal: (1) Gaussian noise: add 20 dB... (4) Amplitude scaling: reduce... to 0.8... (6) Low-pass filtering: apply low-pass filter with 4 kHz. (7) MP3 compression: apply MP3 compression with 64 kbps... (9) echo interference: add an echo with 50 ms delay and 5% decay. (10) Resampling: change the sampling rates by 44100-22050-44100 Hz. (11) Requantization: change the quantization bits by 16-8-16 bits per sample.\" (Pages 10-11); \"Sometimes, users also perform some malicious operations to destroy the watermarks concealed in the audio media, such as time scaling or cutting off a piece of audio data... In the future, our research will focus on combating these malicious attacks.\" (Page 13)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Music",
+  "uid": "W00216",
+  "_stage2_corrections": []
+}

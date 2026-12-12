@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"embedding module begins by converting x to the frequency domain (xf) via STFT. ... xout is then converted back to the time domain with ISTFT, yielding the watermarked audio xwm. For decoding, xwm is transformed to xwmf via STFT.\" (Page 1); \"We use a window length of 1,000 and a shift of 400 for STFT.\" (Page 3)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"WAKE embeds watermarks using specific keys and recovers them with corresponding keys, enhancing security by making incorrect key decoding impossible.\" (Page 1); \"The key length N, matches the number of invertible blocks in the INN. Each bit ki of the key corresponds to invertible block i.\" (Page 2); \"During training, the audio sampling rate is set to 16,000 Hz for a duration of 1 second. Each embedded watermark and key length are 32 and 8, respectively.\" (Page 3); \"A 32-bit watermark is randomly generated for all models to ensure fairness.\" (Page 3)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"converting x to the frequency domain (xf) via STFT... xout is then converted back to the time domain with ISTFT\" (Page 1); \"During training, the audio sampling rate is set to 16,000 Hz for a duration of 1 second... We use a window length of 1,000 and a shift of 400 for STFT.\" (Page 3); \"We set W for the first and last 3% of the time to 10, while the others are set to 1.\" (Page 3)",
+  "dim3_freq_range_reported": "Not specified (full-band at 16 kHz sampling rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 9,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"WAKE comprises embedding and decoding modules, an invertible neural network (INN), and a Predict Module.\" (Page 1); \"WAKE's INN consists of 8 invertible blocks, matching the key length, and each block includes 5 layers of 2D CNNs with dense connections [17, 25]... The Predict Module contains 8 residual blocks.\" (Page 3); \"we apply common editing operations such as up-down sampling (UD), random noise (RN), pink noise (PN), low-pass filters (LF), high-pass filters (HF), bandpass filters (BF), boost audio (BA), duck audio (DA), and shush attacks (SA). During training, we randomly select one of these operations and input the processed audio into the decoding process\" (Page 2)",
+  "dim4_uses_inn": true,
+  "dim5_code_url": "https://thuhcsi.github.io/WAKE",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Code, more results, and demo page: https://thuhcsi.github.io/WAKE.\" (Page 1); \"WAKE uses 3,529.7 hours of different types of training data including LibriSpeech [27], Common Voice [28], Audio Set [29], and Free Music Archive [30]. We selected 500 samples from each dataset for validation and testing.\" (Page 3); \"We assess the watermarked audio's imperceptibility using Perceptual Evaluation of Speech Quality (PESQ) [31] and Signal-to-Noise Ratio (SNR), and evaluate decoding accuracy with Bit Error Rate (BER).\" (Page 3); \"Table 2: Comparison of BER for decoded watermarks subjected to various audio editing operations... NA, UD, RN, PN, LF, HF, BF, BA, DA, SA\" (Page 4); \"SNR and PESQ do not directly reflect human perceptual evaluation. For example, a slight bursting sound is observed at the watermarked audio edges by #1 and #2.\" (Page 4)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00620",
+  "_stage2_corrections": []
+}

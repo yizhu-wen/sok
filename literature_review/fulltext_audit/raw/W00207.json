@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"Step 5 Taking the discrete cosine transform from the selected blocks by means of the proposed fuzzy system. Step 6 Dividing the DCT coefficients to non-overlap frames. Step 7 Reshaping the frames to 2-D matrixes. Step 8 Computing SVD decomposition of the 2-D matrixes ([S. V. U] = SVD(2 − D Mat(j)). j = 1.2. …)\" (Page 14)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Step 1 Read the audio signal S and divide it to blocks with 104.5 msec... Step 2 Read the watermark image W and convert it to watermark binary sequence. Step 3 Compute energy, ZCR and music edges from the blocks.\" (Page 9); \"Music edges should keep invariant or include little changes in order that signal quality to be remained. Because of that in the time scale attacks and some of signal process attacks these regions remain unchanged\" (Page 11); Extraction: \"Step 2 Computing energy, ZCR and music edges from the blocks. Step 3 Selecting proper blocks using the fuzzy inference system with the inputs (energy, ZCR and edge).\" (Page 16). No ECC, scrambling, or cryptographic key is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Invariant feature / Peak / Energy",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Step 5 Taking the discrete cosine transform from the selected blocks by means of the proposed fuzzy system. Step 6 Dividing the DCT coefficients to non-overlap frames. Step 7 Reshaping the frames to 2-D matrixes.\" (Page 14); \"all of which are 16-bit mono audio signals with wave format that are sampled at 44,100 Hz.\" (Page 17). No frequency sub-band restriction or psychoacoustic masking is used.",
+  "dim3_freq_range_reported": "Not specified (full DCT spectrum; Fs = 44,100 Hz)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Step 9 Inserting the watermark bits in S matrix elements based on Fibonacci series.\" (Page 14); \"If the watermark bit has zero, S matrix numbers will substitute for the nearest even numbers in the Fibonacci series and if the watermark bit is one, S matrix will be exchanged with the nearest odd numbers.\" (Page 15)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"SNR standard measures by relationship 9... Another important parameter for indicating the auditory quality of the scheme is the ODG parameter, which is measured by the open source software called EAQUAL\" (Page 16); \"two important standards namely Normalized Correlation (NC)and Bit Error Rate (BER) are introduced in order to measure the robustness.\" (Page 17); \"Tables 4 and 5 show robustness of the proposed method in terms of BER and NC measures against attacks on different audio files in Stirmark software.\" (Page 18); Table 4 & Table 5 list: \"Nothing, Addbrumm_1100, Addbrumm_2100, Addsinus, Compressor, Extrastereo_50, FFT_invert, FFT_real_reverse, Invert, Lsbzero, Rc_highpass\" (Page 20).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Music",
+  "uid": "W00207"
+}

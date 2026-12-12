@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 4) \"The DCT operation is performed on subframe to generate 16 DCT coefficients. The DCT coefficients of each subframe are arranged in a 4 × 4 matrix designated as [ A]. The next step is to perform SVD operation on [ A].\" (Page 5) \"[ A] =[ U] [ S] [ V]^T ... [ Sn] =[ S] +α×[ W]\"",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 5) \"The watermark image of size m × n is converted in binary sequence of K(= m × n) bits as shown below B = b1b2b3b4 . . . bK ... These steps are repeated for all the voiced frames of original signal as per Algorithm 1.\" (Page 6) \"It is to be noted that the length of frame L and the threshold for marking voiced and unvoiced is made available to the receiver end as key.\" (Page 10) \"In each voiced frame, the number of watermark bits embedded were 60. Hence, the payload is 60 bits per 10 ms per voiced frames.\" (Page 10) \"Future research work may include the enhancement of proposed technique to withstand with random cropping attack, pitch shifting attack, and time-scale modification attack. The proposed technique can be made robust against these attacks by embedding synchronization codes with watermark bits.\"",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 1) \"The low-frequency components of the audio signal have been selectively embedded with watermark image data making the watermarked audio highly imperceptible and robust.\" (Page 3) \"The frames having high STE and low ZCC are marked as voiced frames, and the DCT coefficients are obtained for such frames.\" (Page 7) \"The reason for such an observation can be attributed to the fact that the embedding is done in low-frequency frames only. For the attack of HPF with a cutoff frequency 50 Hz, the BER is highest because the watermark is primarily embedded in low-frequency spectrum.\"",
+  "dim3_freq_range_reported": "Not specified (low-frequency voiced frames at 8 kHz sampling rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 5) \"The non-diagonal elements of [ S] matrix are replaced by the binary watermark bits using a scaling factor α as mentioned in Eq. 6. [ Sn] =[ S] +α×[ W] ... The SVD operation is performed on [ Sn] followed by inverse DCT transform using Eq. 7 to generate watermarked voiced frames.\"",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "(Page 6) \"The proposed audio watermarking technique is tested on NOIZEUS speech database [36–38] and MIR-1K music database... The imperceptibility and robustness of the proposed audio watermarking technique is evaluated using SNR, subjective listening test, and BER.\" (Page 7) \"Blind subjective listening test is performed on the watermarked signal to estimate the audio quality. The test is performed with five individuals of age group 17–21 years in a closed room with good quality earphones. Each individual is provided with randomly selected ten original and watermarked audio signals and were asked to grade the quality on a scale of five.\" (Page 7) \"The watermarked audio is processed through re-sampling, re-quantization, AWGN, MP3 compression, amplitude scaling, low-pass filtering, and high-pass filtering operations to corrupt the watermark image.\" (Page 10) \"Table 4 BER and AIL results ... Re-sampling (6 kHz, 4 kHz), Re-quantization (24, 8), AWGN (15 dB, 20 dB), MP3 compression (128, 96, 64, 32 kbps)\" and (Page 10) \"The data supporting the conclusions of this article are included within the article.\"",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00100"
+}

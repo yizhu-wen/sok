@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "\"we replace the random latent code with the mapped speaker embedding obtained by the ID encoder, and use the WaveGlow [31] as our speech generator.\" (Page 4); \"For the one-stage VC, the converted speech waveform is transformed into Mel-spectrogram via a short-time Fourier transform (STFT), and then the speech generator is used to re-generate the speech waveform\" (Page 4); \"a speech inverter retransforms the degraded speech \\tilde{x} to a recovered latent code \\tilde{z} conditioned on a recovered Mel-spectrogram \\tilde{m} obtained from \\tilde{x}\" (Page 3).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token",
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"To uniquely identify the source speaker, we adopt the classical automatic speaker verification (ASV) model [43] as a speaker ID extractor and use the extracted speaker embedding to represent the speaker identity... output a 256-D vector (i.e., speaker embedding).\" (Page 4); \"the converted speeches are generated chunk-by-chunk. For this scenario, the speaker identity can be repeatedly hidden in each chunk and traced by combining the recovered speaker identities of all chunks in a speech... (i.e., 0.74s for N = 1).\" (Page 7). No ECC, scrambling, cryptographic key, or synchronization code/mechanism is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "\"we design an ID encoder that maps the speaker embeddings into Gaussian-distributed latent codes, which are then fed into a Glow based speech generator to synthesize speeches.\" (Page 4); \"For the Glow based speech generator, it is taken as a vocoder in two-stage VC to synthesize speeches from latent codes with converted Mel-spectrograms as its conditions.\" (Page 4). No frequency sub-band selection or psychoacoustic masking is performed.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": -1,
+  "dim4_embedder_type": "Generative latent / token bias",
+  "dim4_evidence": "\"perform the hiding of speaker embedding by using a generative flow (Glow) model [18], which generates realistic objects from latent codes in an invertible way. To apply the Glow to our hiding process, the latent code can be replaced by the mapped speaker embedding\" (Page 4); \"the models in the hiding stage and the models in the tracing stages are trained separately (i.e., asynchronous training). This can focus the learning more specifically on the tracing, which helps address the mismatch between converted speech and degraded speech\" (Page 5); \"we first save them in a WAV format... Then, we compress the WAV-format speeches with a certain audio coding standard at a certain bitrate. We consider four coding standards including AAC, MP3, Opus and SILK. We also adopt common audio processing, such as noise attack, re-sampling, re-quantization, amplitude modification and filtering, to further test the robustness of VoxTracer. The detailed settings of lossy compressions and audio processing are in Section 4.4 and Supplementary, respectively.\" (Page 4).",
+  "dim4_uses_inn": true,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)",
+    "Detection Accuracy / F1 / Precision / Recall",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"We employ the mean opinion score (MOS) to evaluate the speech quality, for which the subjects are not informed of the details of test speeches and are asked to rate the intelligibility (MOS-I) and speaker similarity (MOS-S) by using a 5-point scale.\" (Page 5); \"We use three types of metrics to evaluate speaker traceability. The first metric is tracing accuracy (TA)... the second metric, equal error rate (EER), which is defined as the point where FAR equals FRR on the receiver operating characteristic (ROC) curve (note that TA = 1 - FAR). The third metric is mean cosine similarity (MCS)\" (Page 5); \"We perform this experiment on four audio coding standards with a broad range of bitrates: AAC: 128 kbps, 96 kbps, 64 kbps, 32 kbps and VBR. MP3: 128 kbps, 96 kbps, 64 kbps, 32 kbps and VBR. Opus: 64 kbps, 48 kbps, 32 kbps and 24 kbps. SILK: 40 kbps, 32 kbps, 25 kbps and 16 kbps.\" (Page 7); \"Our speech demo is available at https://anonymous.4open.science/w/DEMOofVoxTracer/.\" (Page 1).",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "In-generation AI",
+  "target_modality": "Speech",
+  "uid": "W02908"
+}

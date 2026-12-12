@@ -1,0 +1,53 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"following the architecture backbone of AudioSeal... the decoder network Jgen to produce the predicted watermarked perturbation δw = Jgen(h(x, w)) ∈ R^{T×1}, which is later applied on the original audio to produce the watermarked audio xw = x + δw.\" (Page 4); \"given audio x, the generator G = {Egen, Jgen} is composed of an encoder Egen that encodes the audio into compact latent hx, and a decoder Jgen that decodes the latent into the watermarked perturbation... with layers of residual transposed convolution for temporal upsampling.\" (Page 3-4)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"We further extend XATTNMARK to perform watermark localization following the Brute Force Detection (BFD) method used in WavMark (Chen et al., 2023). This is achieved by employing a sliding window detection mechanism. Given that our model operates on 1-second audio segments and incorporates transformations robust to time shifts, we can distribute the per-segment detection probability to a finer, per-frame level by utilizing multiple overlapping detection windows.\" (Page 8); \"During decoding, the message is retrieved from the pool by selecting the one with the closest Hamming distance.\" (Page 7)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "\"To further improve watermark imperceptibility, we introduce a new per-tile TF masking loss. Specifically, we first compute masking energy with an asymmetric 2D kernel, identify the masked regions, and then use the masking energy as a weighting factor for computing a TF-weighted ℓ2 loss in the mel-spectrogram domain.\" (Page 2); \"we first compute the empirical critical bandwidth for each mel-bin using the formula from Zwicker & Fastl (2013)... To encourage the model to embed the watermark in those maskee regions, we design per-tile penalty terms which weight the ℓ2 difference between the watermarked and original audio in mel-spectrogram space\" (Page 6); Figure 11 shows \"Ours - Residual Spectrogram\" spanning 0-8000 Hz (Page 25).",
+  "dim3_freq_range_reported": "Full-band (0-8 kHz at 16 kHz sampling rate)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 16,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"following the architecture backbone of AudioSeal... we first propose a cross-attention generator-detector watermarking system with a shared embedding table and temporal modulation\" (Page 4); \"we use a sampling rate of 16 kHz and one-second mono samples for training (T = 16000) under 16 diverse audio editing transformations.\" (Page 6); \"we update the sampling probability of each transformation every 1000 steps on the validation set\" (Page 7).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ",
+    "ViSQOL",
+    "STOI",
+    "Subjective (MOS/MUSHRA/ABX/SDG)",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)",
+    "Detection Accuracy / F1 / Precision / Recall",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"For detection, we also report the True Positive Rate (TPR) and False Positive Rate (FPR) where the threshold is selected by Youden’s Index (Youden, 1950) on a balanced validation set.\" (Page 7, Table 1); Table 1 evaluates Bandpass, Boost, Duck, Echo, Highpass, Lowpass, MP3, Pink Noise, White Noise, Smooth, Speed, Resample, AAC, EnCodec (nq=16), and Crop (Page 7); Table 2 evaluates generative edits with \"AudioLDM2 (Liu et al., 2024b) and Stable Audio (Evans et al., 2024)\" (Page 8); Table 3 & Fig 3 evaluate \"black-box HopSkipJumpAttack (HSJA)\" plus \"white-box, semi-black-box... and Gaussian noise attacks\" (Page 8); Fig 4 evaluates \"sample-level F1 score and Intersection Over Union (IoU) metrics\" (Page 8-9); \"We evaluate the following objective quality metrics of the watermarked audio: Scale Invariant Signal to Noise Ratio (SI-SNR), as well as PESQ (Rix et al., 2001), ViSQOL (Hines et al., 2012) and STOI (Taal et al., 2010). Furthermore, we also report the loudness of watermark residual L(δw) according to ITU-R BS.1770-4... We also conducted a subjective listening test using the MUSHRA protocol (International Telecommunication Union, 2014) with 12 participants\" (Page 9); \"in the comprehensive 'Mixed of All' scenario (consisting of all transformations), XATTNMARK achieves an attribution accuracy of 0.88... and a bit-wise accuracy of 0.99\" (Page 29, Table 13).",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00045",
+  "_stage2_corrections": []
+}

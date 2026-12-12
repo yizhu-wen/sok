@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "(Page 3): \"In the audio hiding section, we add versatile watermark w'_cop ∈ {0, 1}^n to the original audio A_ori ∈ R^L in a sample-level manner to obtain the A_con ∈ R^L.\" (Page 5): \"Inspired by the advanced proactive tamper localization tool Audioseal [44], we introduce an audio watermark generator and detector to achieve audio versatile watermarking and decoding shown in Fig. 2. Specifically, we utilize the watermark generator to predict an additive watermark waveform from the audio input A_ori\". (Note: DWT in Fig. 4 is only for visual TAFM, not audio.)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 2): \"In the audio section, we embed sample-level versatile watermarks into the pristine audio to identify the tampered samples and extract the copyright information.\" (Page 5): \"we set the audio versatile copyright watermark w'_cop as part of the copyright w_cop in the video frames. For instance, w_cop is a 32-bit watermark, and w'_cop is the first 16 bits of w_cop... use a detector to output the probability \\hat{m}_aud of the presence of a watermark at each sample of the container audio A_con... In the decoding end, the detector will robustly decrypt w^a_cop, which will be used to combine with w^v_cop to get the final copyright \\hat{w}_cop.\" No ECC, scrambling, or cryptographic key is described for the audio watermark.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Implicit neural / Localization",
+  "dim2_temporal_granularity": "Sample-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "(Page 5): \"utilize the watermark generator to predict an additive watermark waveform from the audio input A_ori, and use a detector to output the probability \\hat{m}_aud of the presence of a watermark at each sample of the container audio A_con.\" No sub-band restriction or psychoacoustic masking is used during embedding. (Page 8 mentions 16000Hz->14400Hz resampling and 1000Hz low-pass filtering only as test-time attacks in Sec. 4.4.)",
+  "dim3_freq_range_reported": "Not reported",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "(Page 5): \"Inspired by the advanced proactive tamper localization tool Audioseal [44], we introduce an audio watermark generator and detector... The detector is trained with mask augmentation strategy to ensure its accuracy and robustness. Meanwhile, we add a message embedding layer [44] in the middle of the watermark generator to embed w'_cop into A_ori.\" (Page 6): \"In the audio section, we use a pre-trained audio watermarking tool [44] to realize audio hiding and decoding.\" (Note: the 16 invertible blocks in Sec. 3.3.1/4.1 and \"Common Visual Degradation\" in Fig. 3 apply only to the visual modules, while audio relies on the pre-trained neural waveform generator/detector [44] without an audio distortion layer specified or trained by the authors.)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "(Page 6): \"To synthesize audio, we manually extract the video captions and use them as prompts with the VALLE-E-X audio synthesis tool [49].\" (Page 7-8, Sec. 4.4 & Table 3): \"we randomly insert 1s - 2s tampered audio into our constructed 30 original audio. SNR and PESQ are used to evaluate the quantitative and perceptual quality of watermarked audio [28.29 dB / 4.50]. Bit accuracy is used to evaluate the bit error rate of the pre-defined w'_cop and extracted w^a_cop [100% Clean, 100% Resample, 99.72% Lowpass]. AUC is used to calculate the localization accuracy between the predicted audio tampered period m_aud and the ground truth of the tampered area m [99.63% Clean, 98.58% Resample, 99.41% Lowpass]... 'Resample' denotes resampling the container audio at a 90% sampling rate (16000Hz->14400Hz). 'Lowpass' means applying low-pass filter to container audio A_con, cutting frequencies above a cutoff frequency (1000Hz).\" (Page 8, Sec. 4.7): \"alter the first 0.5s of this audio from 'there are many jobs for American' to 'there are few jobs for American.'\" (Note: Fig. 7 ROC curve is StegExpose steganalysis on container videos, not watermark-detection FPR calibration; Table 3 AUC is sample-level tamper localization AUC, not watermark detection ROC/AUC; no human listening test, RIR, physical playback, composite DSP degradation, or public code URL is reported.)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00226",
+  "_stage2_corrections": []
+}

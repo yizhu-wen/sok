@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"This paper presents a self-synchronizing blind audio watermarking method developed based on the distinctive features of multilevel discrete wavelet transform (MDWT) and discrete cosine transform (DCT).\" (Page 1); \"More specifically, the audio signal is decomposed using 11-level DWT before embedding the watermark.\" (Page 4); \"Eventually, the windowed signal and its complement in each frame are converted to DCT sequences. We then embed the watermark bit within the low-frequency region... Overall, the entire watermarking process is realized across the time, DCT, and DWT domains.\" (Page 7)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"To achieve frame synchronization, we modify the coefficients in the 11th approximation subband as a repetitive pattern of [-gamma gamma].\" (Page 4); \"Thus, we select the interval between two adjacent zero-crossings as a frame for the insertion of four binary bits... each section consists of 512 samples.\" (Page 6); \"Step 5 For each section, embed a watermark bit using RDM-WVM in the DCT domain. To reinforce security, the watermark bits are scrambled before embedding.\" (Page 8); \"The watermark bits used in the test were a series of alternating 1s and 0s of sufficient length to cover the entire host signal. We inserted a binary bit into the watermarking signal for every 512 samples, which resulted in a payload capacity of approximately 86.13 (~=44,100/512) bits per second (bps).\" (Page 8)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"In the proposed design, the repetitive pattern hidden in the 11th approximation subband is used to control frame synchronization, and the wideband signal covering the first to ninth detail subbands is used to hide binary information.\" (Page 1); \"a narrowband signal resembling a sinusoid with a periodicity of 10.76(~=44,100/(2^11 x 2)) Hz... a wideband signal containing frequency components spanning roughly from 43 to 22,050 Hz.\" (Page 4); \"in conjunction with perceptual masking... Function F(B_rep) denotes the auditory masking threshold characterized by the Bark-scale frequency B_rep\" (Page 6); \"Here, we gather coefficients ranging from 2 to 31. In other words, i_lb = 2 and i_ub = 31... For an interval of 512 samples at a rate of 44.1 kHz, the selected coefficients correspond to a frequency band from approximately 86 (~=22,050/512 x 2) to 1335 Hz (~=22,050/512 x 31).\" (Page 7)",
+  "dim3_freq_range_reported": "86-1335 Hz (DCT indices 2-31 within 43-22,050 Hz 1st-9th DWT detail subbands); ~10.76 Hz (11th DWT approximation subband for sync)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"We then modulate sigma_k using rational dither modulation (RDM)\" (Page 6); \"In this study, we performed the WVM in DCT domain... Binary embedding is performed by modulating the vector norm to comply with the RDM formula, namely hat_sigma_k = ||alpha y_W + y||.\" (Page 7)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Test materials comprised ten 30-s music clips collected from a variety of CDs... classical (2), pop (3), rock (3), and soundtracks (2).\" (Page 8); \"The quality of the resulting watermarked audio signals was evaluated according to the signal-to-noise ratio (SNR) defined in Eq.(26) as well as the PEAQ metric [23]... It renders an objective difference grade (ODG) between -4 and 0\" (Page 9); \"we examined the bit error rate (BER) between the recovered watermark tilde_B = {tilde_b_n} and original watermark B = {b_n}\" (Page 9); \"Table 2 Attack types and specifications: A Requantization ... B Amplitude scaling ... C Noise corruption (I) ... D Noise corruption (II) ... E Lowpass filtering ... F DA/AD conversion ... line-out is linked with the line-in using a cable line during playback and recording ... G Echo addition ... H Jittering ... I MPEG-3 (I) ... J MPEG-3 (II) ... K Cropping ... L Time shift by one sample ... M Time shift by three samples ... N-Q PSM (80%, 90%, 110%, 120%)\" (Page 10)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Music",
+  "uid": "W00222"
+}

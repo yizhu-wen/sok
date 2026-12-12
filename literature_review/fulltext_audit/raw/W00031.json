@@ -1,0 +1,49 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 2): \"written blindly into two parallel STFT channels: pseudo-random phase bins, and a quantization-index-modulation (QIM) code on log-magnitude differences of adjacent bins\". (Page 4): \"The host is transformed by a rectangular-window, non-overlapping STFT with NFFT=2048, X(i, k) = A(i, k) e^{j\\phi(i,k)}\" and \"The signal is rebuilt as s'(t) = ISTFT(A e^{j\\phi'})\". Only STFT is used (no cascaded second transform).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "(Page 3): \"S = Ed25519.Sign(Kpriv, M), P = len16(M) || M || S. P is encoded with a Reed–Solomon code over GF(2^8) with 30 parity bytes, which corrects up to 15 byte errors\". (Page 4): \"A public layout seed \\kappa = int(SHA-256(Kpub)[0:8]) mod 2^{32} selects everything. A generator seeded with \\kappa shuffles the phase bins... A permutation seeded with (\\kappa \\oplus 0xDEADBEEF) mod 2^{32} orders the fixed adjacent bin pairs\" (bin-selection permutation from public key, not payload scrambling). (Page 4): \"frames are grouped by G=8 (0.37 s at 44.1 kHz)... Each channel writes the 32-bit header three times and repeats the body r = max(1, min(R, \\lfloor(C-96)/|b|\\rfloor)) times... (Rp=1, Rm=5)\" and \"the stream header is outside the RS parity, so the verifier does not depend on it: it first tries the header value and otherwise searches all 160 admissible message lengths\". (Page 8): \"an optional decoder-side search over sample offsets and frame skips recovers all 26 tested shifts (0.976–0.997) and a 44-sample advance (0.859)\".",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 4): \"shuffles the phase bins K \\subset [60, 300) (1.29–6.46 kHz), a mid band chosen to survive resampling and low-pass filtering\" and \"orders the fixed adjacent bin pairs (k, k+1) of the band [100, 340) (2.15–7.32 kHz)\". (Page 7): \"the narrowband profile (magnitude band 345–3618 Hz, selected by the signer; the verifier tries both profiles)\". (Page 14, Table 3): \"Wideband profile (wb): phase bins 60–299 (edges 1292–6460 Hz); magnitude bins 100–339 (2153–7321 Hz). Narrowband profile (nb): phase bins 60–299; magnitude bins 16–167 (edges 345–3618 Hz)\". No psychoacoustic masking model is used (only silent-bin erasure at magnitude < 10^-6, Page 5).",
+  "dim3_freq_range_reported": "1.29–6.46 kHz (phase) and 2.15–7.32 kHz (magnitude, wideband default); 345–3618 Hz (magnitude, narrowband profile)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 1): \"a training-free cryptographic signing layer for audio... pseudo-random STFT phase-bin selection, and a redundant quantization-index-modulation (QIM) code on log-magnitude differences of adjacent bin pairs\". (Page 2): \"APC needs no training corpus, no GPU and no generator-specific model.\" (Page 4): \"\\Delta\\phi[n] = \\phi_{data}[n] - \\phi(i0, k)\" and \"a bit b snaps d to the nearest cell of a quantizer with step \\Delta=1.0 nat whose parity is b\".",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://gy19a.github.io/asymmetric-phase-coding-audio-watermarking-js/",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": true,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ",
+    "STOI",
+    "LSD/MCD/FAD/Mel-dist"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)",
+    "Other"
+  ],
+  "dim5_evidence_eval": "Imperceptibility & Listening test: (Page 6, Table 1): \"Identity quality: PESQ 3.82, SNR 21.4 dB, STOI 0.996, LSD 8.6 dB\". (Page 39): \"no listening test was run. All quality statements rest on objective metrics (PESQ, STOI, SNR, LSD) and an automatic speaker verifier.\" Robustness & FPR: (Page 8, Fig. 4c): \"Mean BER (APC)\" for phase and magnitude channels; (Page 6, Table 1): \"Verified (of 1,905)... No wrong-key (30,480) or unsigned (3,810) verification was accepted.\" (Page 9): \"APC accepted none of the wrong-key verifications of the main benchmark (30,480), the ablation arms (76,200), the speech envelope (261,000) and the music envelope (252,648), and none of the corresponding unsigned verifications... its 1,000 unsigned verifications on speech ran about 45 million candidate decodes without an acceptance\" and Fig. 5a \"Forgery acceptance rate (95% CP interval): 0/200 accepted\". Attacks: DSP (Page 5-8): \"MP3 and OGG-Vorbis at 128 kbps, FLAC... 44.1->16->44.1 kHz resampling, an 8 kHz zero-phase Butterworth low-pass\", \"AAC 128k\", \"Opus 128k\", \"Brown noise, 10 dB SNR\", \"12-bit requantization\", \"Packet loss 3%\", \"Loudness, -14 LUFS\", \"-23 LUFS\". Desync (Page 6-8): \"End crop 10%\", \"End crop 20%\", \"Tail 84% zeroed\", \"Head 20% zeroed\", \"Head 40% zeroed\", \"Shift, worst of 26 (search)\". AI/Neural (Page 8): \"We applied two pretrained enhancers to the signed clean clips... DNS64 [60] and DeepFilterNet3 [61]\". Composite (Page 7-8): \"Social upload chain\", \"Podcast chain\", \"Broadcast chain\", \"Archival chain\", \"Chain of 2 attacks\", \"Chain of 3 attacks\", \"Chain of 4 attacks\", \"Chain of 5 attacks\", \"five generations of MP3 at 128 kbps\". Physical vs Simulated RIR: (Page 5): \"The analog hole is outside the model: audio played through a loudspeaker and recaptured is a new recording\"; (Page 10): \"does not guarantee robustness to speed changes, pitch shifts, reverberation or playback and recapture\"; (Page 38): \"the MIT IR Survey ... are used for non-commercial academic evaluation only\" alongside (Page 13, Ref [65]): \"Statistics of natural reverberation\" (indicating simulated RIR evaluation in the appendix using MIT IR Survey). Open-source code (Page 2): \"Code and data: https://gy19a.github.io/asymmetric-phase-coding-audio-watermarking-js/.\"",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00031"
+}

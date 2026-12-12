@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The audio clip is divided into non-overlapping segments and DCT is applied to each. The DCT coefficients with frequencies in the interval [fl, fh] are then divided into fragments.\" (Page 4); \"The inverse operations of slicing and DCT are applied to reconstruct the watermarked audio.\" (Page 5)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"An ensemble of pseudorandom sequences is used in both the embedding and extraction stages, which acts as a secret key that guarantees the algorithm's accuracy and security.\" (Page 3); \"Instead, the seed sequence as a secret key is passed and the extraction end generates the ensemble of sequences itself.\" (Page 3-4); \"The audio clip corresponding to each invariant point contains the complete watermark information.\" (Page 5); \"The watermark information is repeatedly embedded into the embedding region corresponding to each invariant point... the final extracted watermark was determined through a voting mechanism\" (Page 5); \"To enhance the robustness of the watermarking algorithm against desynchronization attacks, LIPAS detects local invariant points as references for the watermark embedding regions.\" (Page 5)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Invariant feature / Peak / Energy",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The parameters fl and fh (shown in Figure 2) specify the frequency band of the audio coefficient fragments and the interval [2000, 5000] Hz is resilient to most filtering, compression attacks\" (Page 8); \"Table 1: fl = 2000 Hz, fh = 5000 Hz\" (Page 9); \"We adaptively compute the embedding strength based on the audio and spreading sequences, which avoids a massive optimization overhead and ensures the robustness.\" (Page 3)",
+  "dim3_freq_range_reported": "2000-5000 Hz",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"We provide a strategy that adaptively computes the corresponding embedding strength based on audio vectors and the ensemble of pseudorandom sequences as alpha = gamma max_k |x p_k^T|\" (Page 5); \"In this paper, the PA method [6] is used for watermark embedding, i.e., y = x + alpha * sign(x p_t^T) p_t\" (Page 5)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"SNR is used as one of the criteria... Another method that received much attention is perceptual evaluation of audio quality (PEAQ) [50]... It returns an objective difference grade (ODG)\" (Page 9); \"The detection rate (DR) between the embedded and the extracted watermark bits is used to evaluate the robustness under various attacks, which is defined as DR = Number of bits correctly extracted / Number of total bits * 100%\" (Page 9); \"Table 2 The attacks used to measure robustness: ASC, RSP, MP3, LPF, WGN, RQZ, CRP, JIT, TSF, TSM\" (Page 9)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00214"
+}

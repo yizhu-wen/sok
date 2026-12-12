@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"integrating Discrete Wavelet Transform (DWT), Graph-Based Transform (GBT), and Singular Value Decomposition (SVD)\" (Page 1); \"first uses DWT to decompose the audio into sub-bands and selects the robust LL sub-band, then applies GBT to the LL sub-band to extract structural features, performs SVD on the GBT features, embeds the watermark into the singular values\" (Page 6); \"forming a 'STFT conversion -> graph construction -> SGC cross-domain aggregation -> SVD embedding -> reversible encoding' processing chain\" (Page 7).",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "STFT/Spectrogram",
+    "DWT/LWT/DWPT/SWT",
+    "SVD/QR/Schur/Matrix",
+    "Other"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The network of the framework takes mono audio with a sampling rate of 16 kHz as the main input, and the Encoding Unit Length (EUL) is set to 1 s.\" (Page 4); \"The watermark information used in the framework is represented by a random binary vector with a length of K, and in this study, K is set to 128... This expansion is achieved using a linear layer\" (Page 6); \"A shift module \\Gamma_shift(.) is introduced into the framework to ensure that the decoder can still successfully extract the watermark even when there is an offset in the decoding position—an offset that may occur due to practical factors such as audio clipping or synchronization errors... training the framework with this shift module ensures that the decoder can adapt to such position offsets\" (Page 7). No ECC, scrambling, or cryptographic key is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Implicit neural / Localization",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "\"embed watermarks in the low-frequency band of audio via DWT (in frequency domain)\" (Page 1); \"X_LL \\in R^{B x 1 x W_LL x H_LL} is the low-frequency sub-band matrix, and the other sub-bands (X_LH, X_HL, X_HH) remain unchanged during the watermark embedding process... Therefore, the LL subband is selected as the optimal embedding region in this work.\" (Page 5); \"The invertible network uses n = 12 stacked invertible modules... x_l (representing the audio feature map, such as X_spec or X_LL)\" (Page 6). No psychoacoustic masking model or numeric Hz range is reported.",
+  "dim3_freq_range_reported": "Not reported (DWT LL sub-band)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 12,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"it mainly comprises three core components, a reversible encoder/decoder, a shift module, and an attack simulator. These components adopt an end-to-end training method, which enables seamless integration between them and joint optimization of the entire framework\" (Page 4); \"The invertible network uses n = 12 stacked invertible modules\" (Page 6); \"an attack simulator is designed, and this simulator includes 12 common audio processing attacks... Table 1: Details of attack simulator.\" (Page 8).",
+  "dim4_uses_inn": true,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ViSQOL"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"we adopt the standard watermark attack benchmark AudioMarkBench, which contains 15 audio watermarking attacks including twelve common attack types (B01–B12) and three unknown attack types (B13–B15), Experiments are conducted on the AudioMarkData dataset\" (Page 8); \"uses three core metrics for evaluation: Equal Error Rate (EER) (Brummer and de Villiers, 2013), Signal-to-Noise Ratio (SNR), and Voice Quality Objective Listening Test (VISQOL)... Detailed parameter information for Group 3 and Group 4 is provided in Table 1.\" (Page 9, where Table 1 on Page 8 lists Time stretch, Gaussian noise, Background noise, SoundStream, Opus, EnCodec, Quantization, Highpass filter, Lowpass filter, Smooth, Echo, MP3 compression); \"For unseen music audio B13–B15, the proposed methods achieve clear performance gains... we test it under three unseen real-world attack scenarios: environmental noise interference, network transmission distortion, and voice conversion.\" (Page 9); \"under noise addition and resampling attacks... under severe MP3 compression\" (Page 11); \"Data availability: Data will be made available on request.\" (Page 13).",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00178"
+}

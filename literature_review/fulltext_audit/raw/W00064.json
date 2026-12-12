@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "(Page 3) \"Consider a cover/host vector denoted as s. To embed a message vector m_i over s, the watermarked cover vector is set as s_QIM \\triangleq Q_{\\Lambda_i}(s) = Q_{\\Lambda_c}(s - d_i) + d_i.\" (Page 3) \"s_MME = W(s) = Q_{\\Lambda_i}(s) + (1 - \\alpha)(s - Q_{\\Lambda_i}(s)) = \\alpha Q_{\\Lambda_i}(s) + (1 - \\alpha)s\" (Page 7) \"They consist of 5 and 70 bipolar 16-bits Waveform Audio File Format (WAV) files, respectively... The cover vectors are generated from these datasets... we set \\alpha = 0.6569, \\Delta = 2000, \\Lambda_f = \\Delta Z^2, and \\Lambda_c = \\Delta 2^R Z^2.\" (Page 9) \"we draw the original, watermarked and restored signal... the wave forms of the original and the restored signals are basically the same.\" (Operates directly on N-dimensional vectors of time-domain WAV waveform samples using nested lattice QIM without any spectral transform.)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 3) \"Consider a cover/host vector denoted as s. To embed a message vector m_i over s... the information transmission rate per dimension of Lattice-QIM is simply R = (1/N) log |det J|.\" (Page 7) \"The cover vectors are generated from these datasets, and the messages are generated from uniform random distributions.\" (Page 7) \"BER = \\sum_{k=1}^M \\sum_{q=1}^N (x_{k,q} \\oplus x'_{k,q}) / (M * N), where x and x' separately represent the original and estimated messages, while q and k are dimensional and sample identifiers respectively.\" (No ECC, scrambling, cryptographic key, sync code, or temporal repetition is used.)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 7) \"They consist of 5 and 70 bipolar 16-bits Waveform Audio File Format (WAV) files, respectively... The cover vectors are generated from these datasets\" (Page 8) \"In addition to the simple integer lattice Z, the optimal lattices in 2, 4, and 8 dimensions are respectively A_2, D_4 and E_8.\" (Embedding modifies raw time-domain waveform sample vectors directly across the full signal without sub-band decomposition or psychoacoustic masking models.)",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 3) \"Definition 1 (MME Embedding). The watermarked cover vector is set as s_MME = W(s) = Q_{\\Lambda_i}(s) + (1 - \\alpha)(s - Q_{\\Lambda_i}(s)) = \\alpha Q_{\\Lambda_i}(s) + (1 - \\alpha)s, in which \\alpha is a chosen scaling factor such that (1 - \\alpha)(s - Q_{\\Lambda_i}(s)) \\in V_{\\Lambda_f}.\" (Page 4) \"Definition 2 (Noiseless MME Extraction). If the receiver's side has s_MME, the estimated cover vector can be accurately restored by \\hat{s} = W^{-1}(s_MME) = (s_MME - Q_{\\Lambda_f}(s_MME))/(1 - \\alpha) + Q_{\\Lambda_f}(s_MME)\"",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "(Page 7) \"In addition to the SWR metric, the objective difference grade (ODG) [23] is also introduced in the experiments, which is a popular metric to assess accurately the objective auditory perception and is produced by the Perceptual Evaluation of Audio Quality (PEAQ) measure standardized in the ITU-R BS. 1387 [26].\" (Page 7) \"In addition to the GSNR metric, we also introduce the bit error rate (BER) metric to exactly show the decoding error rates.\" (Page 8) \"With the same setting as in Fig. 6-(a), we further investigate the robustness performance of the watermarking algorithms against AWGN attacks. Fig. 8 has depicted the BER comparison for MME, Liang and IQIM.\" (Other robustness metric = GSNR; only AWGN noise attack is evaluated; no human listening test, no FPR evaluation, and no source code URL provided.)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00064"
+}

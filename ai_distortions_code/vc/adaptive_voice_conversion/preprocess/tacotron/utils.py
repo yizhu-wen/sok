@@ -8,7 +8,10 @@ from __future__ import print_function, division
 
 from .hyperparams import Hyperparams as hp
 import numpy as np
-import tensorflow as tf
+try:  # only needed by learning_rate_decay (training-time helper); inference does not use it
+    import tensorflow as tf
+except ModuleNotFoundError:
+    tf = None
 import librosa
 import copy
 #import matplotlib

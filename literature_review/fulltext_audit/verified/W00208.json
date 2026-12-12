@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"we utilize the STFT coefficients as inputs for the encoder network.\" (Page 3); \"We then perform inverse STFT to obtain audio frames Aw_i (i = 1, . . . , n) in temporal representation, and by concatenating them, we obtain the final watermarked audio Aw.\" (Page 5)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"The watermark sequence is composed of a synch code Usyn in {0, 1}^{Lsyn x 1} and binary watermark payload Uw in {0, 1}^{Lw x 1} of Lw bits. We choose M-sequence [28] as the synch code\" (Page 5); \"Each individual watermark bit is then determined as follows: U'_w(kLw + x) = 1 if Wk(x) > Lr*Lq/2, 0 otherwise... This procedure iterates by updating k <- k + 1 until k > Nw - 1.\" (Page 7); \"If the decoded payload length is less than the embedded payload length, any lost portions are considered as decoding errors. For example, if a portion of 20% samples are cropped out, the maximum ACC should be 80%.\" (Page 9); \"Additionally, the watermark and synchronization codes are encrypted with a key before embedding to enhance security.\" (Page 13)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"where m = 0, 1, . . . , Lt - 1 ... represents the windows index, omega = 0, 1, . . . , Lf - 1 (Lf = floor(N/2) + 1) is the frequency index... form a three-dimensional real-value STFT coefficient matrix (tensor) Si in R^{2 x Lt x Lf} (e.g., Lt = Lf = 128), which is then input to watermark encoder.\" (Page 4); \"we introduce the audio-perceptual loss LA based on MFCC (Mel-Frequency Cepstral Coefficients) to enhance the imperceptibility of the embedded watermark.\" (Page 8); \"It can be observed that DRAW tends to adaptively modify the original audio, especially by minimizing the modification in mute parts.\" (Page 9)",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": -1,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"The network of the encoder employs a Y-net structure, as illustrated in Fig. 3.\" (Page 4-5); \"a distortion layer [17], [30] is employed between the encoder and the decoders during training to simulate various attacks... There are three categories of attacks, including 1) common signal processing operations such as MP3 compression, resampling, etc, 2) desynchronization attacks such as cropping, Time Scale Modification (TSM), and padding, and 3) replay attack... The specific attack types, parameters, and their probabilities are shown in TABLE I.\" (Page 5; Table I rows not present in extracted text); \"we train a replay attack simulation network (RASN)... built upon SEGAN [40]... Once training is completed, we utilize RASN as a component in the distortion layer.\" (Page 5-6)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": true,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"We evaluated the imperceptibility of the embedded watermark using Signal-to-Noise Ratio (SNR), Objective Difference Grade (ODG) (only for music clips) and Perceptual Evaluation of Speech Quality (PESQ) (only for speech clips). We used Frame Synchronization Error Rate (FSER) to measure the reliability of synch codes... The decoding accuracy (ACC) is calculated as Number of correct decoded bits / Total number of embedded bits x 100%.\" (Page 9); \"under various signal processing operations commonly encountered, such as Gaussian noise, MP3 compression, and so on.\" (Page 10); \"under various desynchronization attacks, including jittering, random cropping, TSM and pitch scaling.\" (Page 10); \"we used an iPad Air3 as the playback device and an iPhone 13Pro as the recording device... three distinct recording scenarios: 1) large room (with lower reverberation); 2) small room (with higher reverberation); and 3) outdoor (with background noise).\" (Page 10); \"All of the Stirmark attacks were conducted using Stirmark for Audio v0.2 [46].\" (Page 11)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00208",
+  "_stage2_corrections": []
+}

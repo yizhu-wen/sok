@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 2) 'In the following, we consider two sorts of FFT-based audio watermarking implemented in a frame partition manner: a scheme designated as adaptive magnitude modulation (AMM) for binary embedding and the other named phase modulation (PM) for embedding numeric values.' (Page 6) 'Within each watermarking zone, we first apply the FFT to the audio signal and then perform AMM and PM on two index ranges of FFT coefficients separately... we take the inverse FFT of the modulated FFT sequence to restore the audio waveform.'",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "FFT/DFT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 2) 'we first partitioned the host audio into frames, each of which was then embedded with a piece of watermark information... the watermark also has to be divided into pieces to match the number of frames for watermarking.' (Page 6) 'both the binary logos and color image are scrambled using the Arnold transform [29] with separate encryption keys before watermarking. Overall, each audio frame contains three sorts of watermark information: (1) a 16-bit integer indicating the frame index, (2) binary bits accessed from a binary image logo, and (3) pixel values obtained from a color image.' (Page 7) 'Consequently, the \\hat{\\tau} leading to the minimum would be the optimal frame demarcation, i.e., \\hat{\\tau} = arg min_\\tau \\Phi(\\tau)... when the analysis frame is moved forward by one sample... when searching a wide range of possible time shifts.' (Page 8) 'the watermark embedding (including three binary logos and one color image, all of 64 x 64 pixels) thus required at least 256 frames, or equivalently a duration of 24.15 seconds to accommodate the entire watermark set.' (Arnold transform uses 'encryption keys' only for image scrambling; no cryptographic key is used in signal embedding/verification, and no ECC is used.)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 3) 'Here we choose low-frequency FFT coefficients to perform AMM... It has been demonstrated in [27] that the watermarked audio could sound perceptually indistinguishable from the original, providing \\Theta was maintained above the auditory masking threshold.' (Page 5) 'FIGURE 2. Illustration of phase modulation in the index range 85-132.' (Page 5-6) 'Figure 4 depicts the root-mean-squared (RMS) FFT magnitudes for the coefficients in the bark scale, which perceptually corresponds to critical bands of hearings. As revealed in Fig. 4, the FFT coefficients exhibit the highest power at the 2nd bark scale, and the power levels tend to be moderate after the 9st bark scale. Consequently, we chose kBit = 4 and kInt = 85 as the leading positions to perform the AMM and PM, respectively.' (Page 8) 'Since both FFT-AMM and PM have taken psychoacoustic properties into account in their scheme designs...'",
+  "dim3_freq_range_reported": "FFT indices 4-71 (AMM) and 85-132 (PM) with LW=4096 at 44.1 kHz (2nd and after 9th Bark scales)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 3) 'As the design of AMM inherits the principle of QIM [18], [19], the primary task here is to determine the size of the quantization step \\Delta(m) that is most suitable for the QIM.' (Page 4) 'our strategy for embedding a pixel value into a specific FFT coefficient consists in adjusting the proportion between the magnitudes of the real and imaginary parts.' (Page 6) 'The AMM is responsible for embedding 16 index bits and 48 information bits into the FFT sequence, while the PM hides 48 unsigned integers into the phase spectrum of the FFT coefficients in the second index range.'",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "(Page 8) 'we measured the degree of quality degradation using the signal-to-noise ratio (SNR), as defined in Eq. (24), in conjunction with the perceptual evaluation of audio quality (PEAQ) metric [33]... offers an objective difference grade (ODG) between -4 and 0.' (Page 9) 'we analyzed the bit error rate (BER) between the recovered watermark \\tilde{W}_b and the original watermark W_b... we assessed the zero-normalized cross-correlation (ZNCC) between the original and extracted watermarks... the audio compression attack using MPEG-1 Audio Layer III standard (or MPEG-3 for short) at 64 kbps... The jittering caused the most severe damage...' (Page 10) 'The addition of Gaussian noise could easily perturb the phase spectrum, as the ZNCC notably dropped from 0.908 to 0.660 when the SNR decreased from 30 to 20 dB. Since DA/AD conversion can be considered a composite effect of filtering and noise contamination... even in the worst case (i.e., jittering in Attack K)...' (Note: Table 2 details are omitted in text extraction.)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00792"
+}

@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "\"Watermarks are embedded by editing syllable durations (in frames) using the duration-controllable TTS model.\" (Page 1); \"For the i-th syllable, the LLM first predicts the duration probability distribution yi according to Eq. (1)... After sampling an initial duration di from yi, it is explicitly edited to yield d*_i... Conditioned on the edited duration d*_i, the LLM subsequently predicts the speech tokens si. Finally, the edited durations d* and speech tokens S are fed into the flow matching decoder to synthesize speech \\hat{O}.\" (Page 3)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"a watermark sequence w = {w1, . . . , wI} of the same length as the syllable sequence is defined. Specifically, for the i-th syllable, wi in {0, 1} dictates that its duration value should be even (wi = 0) or odd (wi = 1).\" (Page 2); \"In all experiments, the embedded watermark sequences were randomly generated.\" (Page 3); \"Given a speech utterance O and its corresponding transcription, the syllable sequence E is first obtained. Subsequently, the estimated duration sequence \\hat{d} = {\\hat{d}1, . . . , \\hat{d}I} is derived via the extractor in Fig. 1(b) according to Eq. (5).\" (Page 3); \"the encoded text and Mel-spectrogram features are concatenated and fed into a transformer. For each frame mt, the model predicts a probability distribution over the input syllables, denoted as at = {a1,t, . . . , aI,t}, where ai,t represents the probability that the t-th frame belongs to the i-th syllable.\" (Page 2)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Implicit neural / Localization",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "\"we propose DuraMark, a novel generative watermarking framework operating at the information level... Watermarks are embedded by editing syllable durations (in frames) using the duration-controllable TTS model.\" (Page 1); embedding operates solely on discrete syllable duration tokens d_i without frequency-axis sub-band selection or psychoacoustic masking (Pages 2-3).",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Generative latent / token bias",
+  "dim4_evidence": "\"After sampling an initial duration di from yi, it is explicitly edited to yield d*_i. Specifically, if di matches the target state (i.e., di mod 2 = wi), the edited duration is kept as d*_i = di. Otherwise, d*_i is set to either di + 1 or di - 1, depending on which candidate duration achieves a higher probability in yi.\" (Page 3); LLM, duration extractor, and flow matching decoder are trained with L_llm, L_dur, and L_flow = w_flow L_CFM + (1 - w_flow) L_guide with no training-time distortion/attack layer (Page 2).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "Subjective (MOS/MUSHRA/ABX/SDG)",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"We evaluate performance using the True Positive Rate at 1.0% False Positive Rate (TPR@1%FPR).\" (Page 3); \"To comprehensively evaluate robustness, the following attacks are considered: 1) Neural Codecs: EnCodec [13], DAC [14], SpeechTokenizer [15], and FACodec [24]; 2) Neural Vocoders: BigVGAN [16], Vocos [17], and HiFiGAN [18]; 3) Speech Enhancement: Demucs [25] and FRCRN [26]; 4) Lossy Compression: MP3, Opus, and bit-depth quantization; 5) Signal Processing: Gaussian/background noise, low-pass filtering, and window smoothing.\" (Page 4, Table 2); \"intelligibility is measured by the Character Error Rate (CER) using Whisper [27], while naturalness is evaluated via the Mean Opinion Score (MOS). For subjective evaluation, 20 sentences were randomly selected and assessed by eleven native speakers.\" (Page 4, Table 3); \"Audio samples are available at https://muzw.github.io/duramark_demo/.\" (Page 1, demo audio only, no code release stated).",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "In-generation AI",
+  "target_modality": "Speech",
+  "uid": "W00874"
+}

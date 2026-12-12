@@ -1,0 +1,49 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"First, the proposed embedding scheme applies two levels of 2D-Haar DWT to the input original audio signal. Schur decomposition is then applied on the HL2 sub-band, which gives two matrices (U and S).\" (Page 7); \"Step 2 (2D-Haar DWT): Apply two-level 2D-Haar DWT to A2D... Step 3 (Schur) Apply Schur decomposition on the second sub-band (HL2) generated from the previous step.\" (Page 7)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Step 1 (preprocessing): Extract the first channel A of the input stereo wave audio file and then convert it into a 2D matrix (A2D).\" (Page 7); \"Step 4 (input watermark image): The input watermark image is converted into binary image w... Step 5 (watermark preprocess): Convert watermark image w into vector and extract the foreground binary bits (wsi).\" (Page 8); \"Step 6 (embedding): Embed the binary bits of watermarking image (wsi) into the HL2 of the matrix S (SHL2) by substituting the watermarking bit (wsi) with the seventh LSB of the integer part in the diagonal coefficients in SHL2\" (Page 8); \"Furthermore, we plan to focus on developing a secure watermarking scheme based on the Schur decomposition and chaos theory for real time applications to maintain the security and other important parameters.\" (Page 20, confirming no chaos/scrambling/key in current scheme).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Schur decomposition is applied on the second sub-band HL2 generated from applying a second-level 2D-Haar DWT on the first channel of the original audio signal.\" (Page 1); \"Then, we further segmented the second band (HL1) into four new sub-bands based on a 2D-Haar DWT. Second, we applied Schur decomposition to the second sub-band HL2 to decompose the sub-band's coefficient matrix into two independent matrices U and S.\" (Page 19)",
+  "dim3_freq_range_reported": "Not reported (embeds in HL2 sub-band of 2-level 2D-Haar DWT)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Step 6 (embedding): Embed the binary bits of watermarking image (wsi) into the HL2 of the matrix S (SHL2) by substituting the watermarking bit (wsi) with the seventh LSB of the integer part in the diagonal coefficients in SHL2 (see Eq. (9)).\" (Page 8); \"Step 6 (extraction): Extract the embedded watermark bits from the diagonal elements of triangular matrix SHL2' as follows: wsi(ext)(i) = LSB(S'HL2(i,i))\" (Page 9)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"Ten participants listened to pairs of original and watermarked signals ten times for each pair and then reported the difference between the two audio signals. Based on the ITU-R BS.1284, the participants chose the appropriate scale from five impairment grades varying from 5.0 to 1.0... Table 2 presents the average SDGs...\" (Page 11); \"We used SNR and ODG to measure the proposed watermarking scheme's imperceptibility objectively.\" (Page 11); \"to evaluate the ODG value, we used the perceptual evaluation of audio quality (PEAQ) scheme, which simulates the human auditory system based on ITU-R BS.1387.\" (Page 12); \"we applied a set of common types of attacks to the watermarked audio and computed NC and BER metrics to test the robustness\" (Page 13); \"Table 4 Attack types and specifications: A Gaussian noise (15dB), B Gaussian noise (20dB), C Re-quantization (24), D Re-quantization (8), E Re-sampling (22.05), F Re-sampling (11.025), G Low-pass filter, H High-pass filter, I Echo, J MP3 compression (128), K MP3 compression (96), L Cropping (80%), M Cropping (50%), N Cropping (20%)\" (Page 15). Note: \"false positive rates\" appears only in general background on Page 2, not in experiments.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00072",
+  "_stage2_corrections": []
+}

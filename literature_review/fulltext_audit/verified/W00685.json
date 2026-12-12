@@ -1,0 +1,49 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"Our LinGuard implementation makes use of AudioSeal (Watermarking)\" (Page 1); \"where x is the speech signal, m is a b-bit message, and G(·) is the watermark generator. The watermarked signal is thus given by: y = x + δ (2) the detector D outputs a tensor of shape R^{L,1+b}: p = D(y)\" (Page 2). No analytical transform is applied.",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"A digital signature S is created using Kpriv... verified using Kpub\" and \"We propose Falcon 512 as signature algorithm\" with \"SHA-256 as example hashing algorithm\" (Pages 2-3); \"divided into I segments mi of duration DS which have to be embedded as a sequence of watermarks (I = 16 in case of AudioSeal and SHA256)... spread over the entire duration L of the speech\" and \"Lmin^S > 300ms provide good results (a BER of at least 10^-3)\" (Page 3); \"However, we do not explore error coding in this work and address robustness by ensuring sufficient duration\" (Page 3). No scrambling or synchronization code is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"δ = G(x, m)\" and \"y = x + δ\" where G is the AudioSeal neural watermark generator operating directly on the speech signal x without handcrafted sub-band restrictions or psychoacoustic masking models (Page 2). No frequency range or sub-band selection is reported.",
+  "dim3_freq_range_reported": "Not reported",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"Currently, AudioSeal [12] is the most advanced watermarking technique... Therefore we use AudioSeal in this work. We denote the watermark as: δ = G(x, m)... the detector D outputs a tensor of shape R^{L,1+b}: p = D(y)\" (Page 2). LinGuard uses pre-trained AudioSeal off-the-shelf and does not train a watermark embedder or insert a training distortion layer in this work; noise is only added at evaluation time (Page 3).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Using the detector, we recover the message and compute BER. The resulting plot is shown in Figure 2\" (Page 3); \"We repeated the experiment with additive noise in addition to the watermark so that the SNR = 35dB (PESQ = 3.5, where Perceptual Evaluation of Speech Quality (PESQ) is an objective alternative to subjective listening tests)\" (Page 3); \"measure the Word Error Rates (WER) and Character Error Rate (CER)... (1) raw speech signals, (2) watermarked speech signals, and (3) watermarked speech signals with additive noise (SNR = 35dB)\" (Page 4); \"Table 2. Average SV accuracy in the presence of watermark and noise\" (Page 4). No human listening test, watermark FPR/ROC/AUC/EER evaluation, desync/AI/RIR/physical/composite attack evaluation, or source code URL is reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00685",
+  "_stage2_corrections": [
+    "dim2_temporal_granularity: changed 'None' -> 'Block-level' (Section 2.4 partitions the speech signal into I=16 sequential segments of duration D_S >= 300 ms carrying watermark hash chunks, and Section 3.1 evaluates BER across segment durations L_S)."
+  ]
+}

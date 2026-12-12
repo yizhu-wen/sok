@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"Both the baseline and the proposed watermarks use the same weighted overlap-add (WOLA) implementation of the short-time Fourier transform (STFT) to represent a signal's local frequency content\" (Page 2-3, Section II-A). \"The proposed watermark improves synchronization efficiency by embedding and detecting the watermark in only the magnitude of the WOLA coefficients of the audio.\" (Page 4, Section III).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"For each track, a different pseudorandom key was used to generate the watermark signals w(n) and W(m, k) for the baseline and proposed techniques, respectively.\" (Page 8, Section V-A). \"Detection was run a second time for each track using an incorrect pseudorandom key to record the portion of blocks that triggered false alarms.\" (Page 9, Section V-A). \"Longer audio signals are watermarked by breaking the audio into segments of length N, and repeatedly embedding the same w(n) in each segment.\" (Page 2, Section II); \"Each watermark was N=221184 samples long (corresponding to M=432 WOLA frames, an approximately 5 second duration)\" and \"used 370 millisecond detection blocks (B=16384 samples, Bm=32 WOLA frames).\" (Page 8-9, Section V-A). \"blind dynamic time warping (DTW) detection (does not access original signal).\" (Page 1, Abstract; Page 5-7, Section III-B-3). \"neither technique includes any error correction coding\" (Page 10, Section V-B); \"The proposed watermark does not included data embedding.\" (Page 12, Section VI).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The ±1 chips span a midrange of frequencies k_low <= k <= k_high, avoiding both low frequencies that are susceptible to perceptual distortion and high frequencies that are commonly lost to audio compression. The midrange of frequencies is grouped into N_band bands... Outside the range k_low <= k <= k_high, W(m, k) is zero.\" (Page 4, Section III). \"FROM THE 512 WOLA FREQUENCY BINS, BINS 15 TO 250 (690 Hz TO 10.8 kHz) ARE CONSOLIDATED INTO N_BAND = 59 BANDS FOR EMBEDDING AND DETECTION\" (Page 9, Table I). \"First, a perceptual model is applied to each segment x(n) to determine masking thresholds T(m, k) as detailed in Appendix VI.\" (Page 3, Section II-B; Page 12, Appendix).",
+  "dim3_freq_range_reported": "690 Hz to 10.8 kHz (WOLA bins 15 to 250 out of 512 at 44.1 kHz)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Embedding modifies each coefficient's magnitude |X(m, k)| depending on both the sign of the ±1 chip in W(m, k) and the perceptual distortion limit T(m, k)... |Y| = |X| + alpha T W if |X| + alpha T W > 0, 0 otherwise... The watermarked audio segment y(n) is then reconstructed using the reverse WOLA transform, maintaining the original coefficients' phase angle X(m, k)\" (Page 4, Section III-A, Eq. 5-6).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": true,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"After embedding, the ODG for each watermarked audio track was determined using the automated PEAQ [27]\" and \"Considering the degradation inherent in analog playback this range of perceptual quality was reasonable and also found to be acceptable in limited blind subjective listening tests.\" (Page 8, Section V-A). \"Detection error tradeoff (DET) curves [32] are used to show the tradeoff between decreasing the threshold tau to avoid missing detections when the watermark was present and increasing tau to limit false alarms when the watermark was absent (or detection used a wrong key).\" (Page 9, Section V-A; Fig. 9). \"Each watermarked track was played using Harman/Kardon HK206 speakers and recorded using an Insignia NS-PAUM50 USB microphone... The proposed watermark correctly estimated the resynchronization shift for 70% of blocks across all 58 tracks\" (Page 9-10, Section V-B). \"Watermark performance was tested using four types of desynchronization: straightforward warping via resampling (modifies the pitch and duration), jitter (sinusoidal frequency modulation at an amplitude of 1 sample), time warping (pitch-invariant), and frequency scaling (time-invariant).\" (Page 10, Section V-C). \"detection robustness was tested after additive white Gaussian noise (AWGN) and Advanced Audio Coding (AAC) [34]. AAC was performed using FFmpeg [35] at bitrates from 8 to 128 kbps.\" (Page 11, Section V-E). \"Including the DTW operation, detecting the proposed watermark was about 300X faster than the baseline\" (Page 11, Section V-D, Table II).",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00102"
+}

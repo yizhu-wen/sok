@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 2) \"The DWT has also been used to encode secret data in digital sound signals. In the extraction phase, the inverse DWT extracts the hidden data from the carrier signal.\" (Page 6) \"These sub-bands are processed and it is subjected to the second level to generate 16 sub-bands... using this wavelet co-efficient B_HH and B_LL the data embedding process is performed.\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 3) \"the carrier audio signal is exposed to a random interval split-up, where the cover signal is divided into i number of frames... After finding the smallest block in the audio signal to embed the watermark in, DWT decomposition embeds the watermark in the audio signals.\" (Page 6) \"The extraction process is carried out based on information like wavelet embedded image, optimal point location, and the cover signal.\" No ECC, payload scrambling, or cryptographic key is used in Section 3.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 6) \"These sub-bands are processed and it is subjected to the second level to generate 16 sub-bands... using this wavelet co-efficient B_HH and B_LL the data embedding process is performed.\" No frequency range in Hz or psychoacoustic masking model is reported.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 3) \"From the generated signal blocks the optimal blocks for embedding the secret medical message or image are selected through the search location optimization on DCNN.\" Table 1 lists Conv2d, Leaky_re_lu, Max_pooling2d, Flatten, Dense layers (no INN). (Page 6) \"The embedding process is represented as E_tl(A, X) = \\omega_tl(A, X) + E_str * Sec^{sig}_{mbits}(A, X)\". No distortion layer is used during DCNN training.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "(Page 7) \"The effectiveness of the proposed digital audio watermarking system is evaluated by analyzing the metrics, such as Mean Square Error (MSE), Bit Error Rate (BER), and Signal-to-noise ratio (SNR).\" (Page 7) \"The analysis is done by including various types of noise such as salt and pepper noise, gaussian noise, and random noise, and without noise\". (Page 7) \"The proposed digital audio watermarking system is implemented in PYTHON and the system configuration of the implementation consists of the PyCharm software executed in Windows 10 system software.\" No listening test, FPR calibration, desync/RIR/physical/composite/AI attacks, or public code URL are reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00445"
+}

@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"the watermark is embedded into the coefficients of Discrete Wavelet Transformation (DWT) using quantization norms.\" (Page 1); \"For every frame A(n), approximation coefficients aEn and detail coefficients dEn are obtained using the P-level discrete wavelet transform.\" (Page 6); \"The vector norm is calculated on aEn and denoted as σn using (6)\" (Page 6). (DCT is only used in speech-based watermark generation, not cascaded in the music embedder.)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The music signal A is divided into N non-overlapping frames and denoted as { A(n), n = 1, 2, ..., N}.\" (Page 6); \"Steps from step2 to step6 are repeated until all watermark bits are embedded.\" (Page 6); \"the speech content can serve as a secure key that is only known by the music copyright owner.\" (Page 3); \"the copyright owner re-records the speech with identical content as a confidential key.\" (Page 7); \"without considering the robustness against deleting, insertion and other attacks\" (Page 15). No ECC, payload scrambling, cryptographic key, temporal repetition, or sync code is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Then every music segment performs the 2-level discrete wavelet transform to obtain approximate components aE2. After that, the copyright watermark is embedded to aE2.\" (Page 8); \"The duration of each music is from two to six minutes with 44.1kHz sampling rate.\" (Page 9).",
+  "dim3_freq_range_reported": "Not reported (2-level DWT approximation coefficients aE2)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"the watermarked norm can be calculated by (7)\" and \"The watermarked approximation coefficients aE′n can be re-calculated as (9)\" (Page 6); \"the watermark is embedded into the coefficients of Discrete Wavelet Transformation (DWT) using quantization norms.\" (Page 1). Purely analytical method with no neural training.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"objective assessment utilizes SNR as a metric to evaluate the imperceptibility of the embedded watermark.\" (Page 12); \"In subjective assessment, the waveforms of the original music and the watermarked music are compared, as depicted in Fig. 7.\" (Page 12, visual waveform comparison only, no human listening test); \"The robustness of the extracted watermark is evaluated against various attacks, including: (1) N_1: adding 30dB Gaussian noise... (2) F_18, F_10 and F_8: low pass filtering... (3) Q_1: re-quantization... (4) S_1 and S_2: altering the sampling rate... (5) S_3: changing the sampling rate... (6) C_1, C_2 and C_3: cropping 1000 sampling points from the beginning, middle, and end of the watermarked music, respectively.\" (Pages 13-14); \"the NC values and BER values of the extracted watermark is demonstrated in Tables 5 and 6.\" (Page 14); \"Data sharing not applicable to this article as no datasets were generated or analyzed during the current study.\" (Page 15).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Music",
+  "uid": "W00592"
+}

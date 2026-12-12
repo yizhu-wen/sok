@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"adds tiny perturbations into the host audio... xw(n) = x(n) + \\tilde{\\delta}(n)\" (Page 4-5); \"fed into the differentiable Mel frequency cepstrum coefficient (MFCC) layer, followed by 16 residual blocks\" (Page 5); \"fwsSNR... where Xi(k) and \\Delta i(k) are the FFT amplitudes corresponding to the host audio and tiny perturbation\" (Page 9).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo",
+    "Cepstrum/MFCC/LPC",
+    "FFT/DFT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The embedded watermark w is a binary string... polarized by polar(w)\" (Page 8); \"mean pooling layer to obtain a 512-dimensional feature\" (Page 5); \"quantity of total bits was set to 320 bits... Wwl of the whitening layer has a shape of 512 x 320\" (Page 11); \"watermark is randomly generated in the experiment\" (Page 13); \"experiments with CRP also demonstrate that the PTM is robust to audio samples shifting\" (Page 13). No ECC, scrambling, cryptographic key, temporal repetition, or sync code is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"adds tiny, imperceptible perturbations to the host audio\" (Page 1); \"frequency-weighted segmental signal-to-noise ratio (fwsSNR) [59] is adopted as the loss function... adaptively weights different frequency bands\" (Page 9); \"uses fswSNR as a loss, i.e., it is optimized accordingly for the human auditory system\" (Page 17). No explicit sub-band bounds or analytical psychoacoustic masking threshold model are used.",
+  "dim3_freq_range_reported": "Not reported",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 7,
+  "dim4_embedder_type": "Per-sample adversarial optim.",
+  "dim4_evidence": "\"relies only on a pre-trained differentiable decoder, while the embedding leverages an optimization algorithm to find a tiny perturbation to add to the host audio\" (Page 3); \"Adam [61] optimizer with a learning rate of 0.001 was used to solve Equation (16) over 300 iterations\" (Page 11); \"An attack simulation layer is utilized during embedding\" (Page 3); \"set T of audio attacks that contains combinations of attacks in addition to the transformations included in Table 1\" (Page 9), where Table 1 (Page 6) lists 7 distortion types (WGN, LPF, HPF, CRP, RVB, DEN, REC; excluding no-attack CLP), 5 of which (WGN, LPF, HPF, CRP, RVB) are also used as data augmentation during PTM training.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": true,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"imperceptibility of the watermark is evaluated by the signal-to-watermark ratio (SWR)\" (Page 11); \"bit detection rate (BDR) is used to evaluate the robustness\" (Page 11); Table 1 & Table 2 (Page 6, 12) evaluate CLP, WGN, LPF, HPF, CRP (\"actual random crop was applied\", Page 11), RVB (\"simulated by Pyroomacoustics [62] in a 9 m x 7.5 m x 3.5 m rectangular room\", Page 11), DEN (\"combination of WGN and LPF\", Page 6), and REC (\"combination of RVB, WGN, LPF, and HPF\", Page 6). No human listening test, FPR/ROC/EER, AI/neural attacks, real physical playback, or public code URL (\"The original contributions presented in the study are included in the article\", Page 19).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00053",
+  "_stage2_corrections": []
+}

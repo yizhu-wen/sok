@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"a 2-D matrix (A matrix) is gendered from transforming the 1-D cover audio signal. The SVD is made on the A matrix. A = U S VT\" (Page 5); \"The medical watermark1 and watermark2 are combined by employing wavelet-based image fusion to produce a fused watermark (W matrix).\" (Page 6)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The Arnold transform is performed on the W matrix\" (Page 6); \"extracted watermark (W* matrix) is converted using the reverse Arnold transform.\" (Page 7); \"a 2-D matrix (A matrix) is gendered from transforming the 1-D cover audio signal. The SVD is made on the A matrix.\" (Page 5)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"a 2-D matrix (A matrix) is gendered from transforming the 1-D cover audio signal.\" (Page 5); \"The W matrix is mixed with the SVs of the A matrix. D = S + α W... To retain the audio unembroidered, a trivial estimate of α is selected (0.01).\" (Page 6)",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The W matrix is mixed with the SVs of the A matrix. D = S + α W\" (Page 6); \"The SVD is made on the new modified matrix (D matrix) D = Uw Sw VT w\" (Page 6); \"Aw = U Sw VT\" (Page 6)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"The objective measurements are used in this work for assessment purposes.\" (Page 7); \"Signal-to-Noise Ratio (SNR)... Segmental Signal-to-Noise Ratio (SNRseg)... Log-Likelihood Ratio (LLR)\" (Page 8); \"Spectral Domain(SD)... Correlation Coefficient (Cr)\" (Page 9); \"presence of severe attacks such as noise attack, cropping attack, and wavelet compression attack, respectively.\" (Page 11); \"Data availability The data is available up to a request from the author.\" (Page 17)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00315",
+  "_stage2_corrections": []
+}

@@ -1,0 +1,48 @@
+{
+  "uid": "W00571",
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "dim1_domain": "Time/Waveform",
+  "dim1_transforms": [
+    "Time/Waveform/Echo",
+    "STFT/Spectrogram"
+  ],
+  "dim1_multi_transform": false,
+  "dim1_evidence": "(Page 1) \"We propose FusionMark, a post-hoc speech watermarking framework for low-degradation robust embedding that combines waveform-path residual embedding with multi-scale spectrogram-domain fusion.\"; (Page 3) \"The waveform path preserves local sample-level detail for residual embedding, while the spectrogram branch supplies spectral structure at several analysis-window lengths. Their fusion lets the embedding and extraction networks use both views of the same waveform carrier.\"; (Page 4) \"HILCodec incorporates multi-resolution log-magnitude short-time Fourier transform (STFT) features at multiple stages of its convolutional encoder... The final output is constrained to [-1, 1] by a hyperbolic tangent activation\".",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_cryptographic_key": false,
+  "dim2_temporal_granularity": "Frame-level",
+  "dim2_sync_mechanism": "None",
+  "dim2_evidence": "(Page 2) \"The detector follows the generator encoder's structure, whereas WaveVerify uses a mixture-of-experts detector with a separate sample-level locator.\"; (Page 5, Algorithm 2) \"Y[b, c, t] <- X[b, c, t] + alpha s[b, c] for all b, c, t\" (16-bit binary message m in {0,1}^{B x K} broadcast across time frames at multiple encoder scales); (Page 9) \"During training, a 16-bit binary watermark message was embedded into each 1-s input segment.\".",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Hybrid",
+  "dim3_freq_range_reported": "0-8000 Hz (16 kHz full-band waveform and ERB-spaced gammatone subbands)",
+  "dim3_psychoacoustic_masking": true,
+  "dim3_evidence": "(Page 2) \"A Multi-Scale Gammatone filter bank Discriminator (MSGD) evaluates speech through auditory subbands spaced on the equivalent rectangular bandwidth (ERB) scale at several temporal scales. This representation is intended to help the learned discriminator identify subband deviations over time and guide the generator toward preserving speech quality.\"; (Page 7) \"we obtain the F_r center frequencies f_{r,k} at scale r by uniformly sampling rho from rho(0) to rho(8000)\"; (Page 12) \"This speech-dependent residual pattern is consistent with auditory masking\".",
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_uses_inn": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 12,
+  "dim4_evidence": "(Page 3) \"The system has four parts: a generator, an attack layer, a detector, and a discriminator.\"; (Page 6, Section 2.3 & Table 1) \"To improve robustness against common signal operations, we include multiple attacks during training: Gaussian noise (GN), low-pass (LP) and high-pass (HP) filtering, time stretch (TS), time jittering (TJ), polarity inversion (PI), gain adjustment (GA), quantization (QN), phase shift (PS), MP3 compression (MP3), OGG compression (OGG), and AAC compression (AAC).\" (12 attack types in Table 1).",
+  "dim5_eval_imperceptibility_metrics": [
+    "PESQ",
+    "STOI",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_subjective_listening_test": true,
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": true,
+  "dim5_eval_composite_attacks": false,
+  "dim5_open_source_code": false,
+  "dim5_code_url": "",
+  "dim5_evidence_eval": "(Page 9) \"Objective speech quality is measured with PESQ, while intelligibility is measured with short-time objective intelligibility (STOI)... Watermark extraction accuracy is measured by BER... We conducted two DCR listening tests comparing FusionMark (FP32), FusionMark (FP16), AudioSeal, and WavMark on 1-s and 8-10-s speech segments, with 15 utterances and 15 listeners in each test.\"; (Page 9) \"Reverberation used 24 real REVERB2014 type1 room impulse responses (RIRs) from RIRS_NOISES (Ko et al., 2017). The convolved signals were aligned and cropped to 1 s\"; (Page 10, Tables 2-3) evaluates GN, LP, HP, TS, TJ, PI, GA, QN, PS, MP3, OGG, AAC, resampling, reverberation (24 RIRs), background music, Opus, G.722; (Page 14) \"This study primarily examined robustness to conventional signal-processing attacks. Robustness to neural reconstruction attacks, including neural codecs, remains to be systematically investigated.\"; (Page 15, Data availability) links LibriTTS and demo audio page only (https://lth456321.github.io/fusionmark-demo/), no source code.",
+  "_stage2_corrections": []
+}

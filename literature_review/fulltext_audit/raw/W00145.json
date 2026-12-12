@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"uses two different schemes to hide binary bits and auxiliary information within separate ranges of a fast Fourier transform (FFT) sequence.\" (Page 1); \"After applying FFT to the selected audio frame, two frequency ranges are allocated for the embedding of watermark bits and synchronous information. In this study, we adopt a frame length of 2^13; i.e., Lf = 8192.\" (Page 2)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "FFT/DFT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"For the sake of security, the watermark is scrambled using an encryption key.\" (Page 6); \"The auxiliary information consists of the synchronization code for frame alignment and a circularly shifted PBS for tag indexing.\" (Page 7); \"4 bits are used to denote the number of available frames in an audio segment and the remaining 7 bits indicate an index entry for all the watermark bits contained in that segment.\" (Page 7); \"RASE is first used a coarse tracker to locate the feature points in the watermarked audio.\" (Page 7); \"The next step is to piece all the retrieved watermark bits together as a whole. ... Finally, once all of the binary bits have been gathered together, the watermark is descrambled using the encryption key.\" (Page 8-9); \"the watermark bits used in the test were a series of alternating 1's and 0's long enough to cover the entire host signal.\" (Page 9)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"In this study, Nss was set at 1024 to enable reliable detection. Given that the sampling rate is 44.1 kHz, the involved FFT coefficients occupy a frequency range from 1103.6 to 6610.7 Hz for Lf = 8192 and kb = 205.\" (Page 5); \"AVNM is in charge of binary embedding in low-frequency FFT coefficients {X(k)| k = 1, 2, ... , 204}.\" (Page 6); \"ISS is adopted to embed auxiliary information in low-to-middle FFT coefficients {X(k)| k = 205, ... , 1228}\" (Page 7); \"In accordance to the auditory masking theory [27], [28], the inserted watermark will be inaudible if the distortion energy falls below the masking threshold for each critical band.\" (Page 4)",
+  "dim3_freq_range_reported": "1103.6 to 6610.7 Hz (ISS bins 205-1228); bins 1-204 (AVNM, ~5.4-1098.2 Hz) at 44.1 kHz",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Using QIM, the vector norm is modified according to the watermark bit w(i)\" (Page 3); \"An improved spread spectrum (ISS) scheme is developed to produce a striking correlation peak, which facilitates the detection of synchronization codes in the FFT domain.\" (Page 1); \"Once the modulated norm for the l_i-th vector is determined, the FFT coefficients associated with this particular vector can be modified as follows: X_hat(k_{l_i,n}) = X(k_{l_i,n}) * rho_hat_eta(l_i) / (rho(l_i) + epsilon)\" (Page 4)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"The test materials in the following experiments comprised sixty 30-second music clips drawn from RWC (Real World Computing) Music Genre Database [32].\" (Page 9); \"The quality of the resulting watermarked audio signals was assessed using signal-to-noise ratio (SNR), as defined in Eq. (32), in conjunction with the PEAQ metric [33].\" (Page 9); \"we defined a measure rho_c, which is the ratio of the correlation function at index zero to the root-mean-square values associated with other indexes (referred to as ''contrast ratio'')\" (Page 10); \"These attacks included resampling, requantization, amplitude scaling, noise corruption, lowpass filtering with different cutoff frequencies, DA/AD conversion, echo addition, MPEG-I layer 3 compression, and time shifting.\" (Page 10); \"The false alarm rate PFA is the probability of falsely reporting the presence of the PBS.\" (Page 11); \"Figure 11 depicts the receiver operating characteristic (ROC) curves corresponding to the cases considered in attacks F and K.\" (Page 11); \"We evaluated robustness against attacks by examining the bit error rate (BER)\" (Page 12); \"requantization, resampling, amplitude scaling, and zero thresholding attacks.\" (Page 12); \"Jittering attacks\" (Page 13); \"DA/AD conversion can be regarded as a composite effect of time-scaling, amplitude scaling, and noise corruption [34]\" (Page 13)",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Music",
+  "uid": "W00145"
+}

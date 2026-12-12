@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The AURA embedder receives two inputs: The magnitude spectrogram of a n seconds audio shaped S_mag\" (Page 1); \"yielding the watermarked magnitude S_wm = S_mag \\odot M. Finally, S_wm is recombined with the original signal's phase, S_phase, and synthesized back into a time-domain waveform via an Inverse STFT.\" (Page 2)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"and a binary secret key k \\in {0, 1}^{Nbits}... In our case, n = 2 and Nbits = 32.\" (Page 1); \"Operating on 2-second segments, AURA embeds a 32-bit payload(16 bps)\" (Page 3); \"for a 10-second clip with a 2s window and 0.5s decoding hop size (yielding 17 windows), if the message is perfectly decoded from 15 of them, the PWI is \\approx 88.2%.\" (Page 4)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"The final latent representation X_out from the Stegaformer backbone is projected through a linear layer and a Softplus activation function to generate the positive watermark mask M \\in R^{B\\times T\\times F}. This mask is then applied multiplicatively to the original magnitude spectrogram, yielding the watermarked magnitude S_wm = S_mag \\odot M.\" (Page 2); \"followed by the addition of perceptual losses from a BigVGAN [13] discriminator and a TF-loudness [14] module.\" (Page 2)",
+  "dim3_freq_range_reported": "Not explicitly reported (operates on full 48 kHz STFT spectrogram)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 22,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"Our encoder's core is the Stegaformer block, which enhances the standard Conformer architecture with a deep, key-driven conditioning mechanism... inserting a dedicated Feature-wise Linear Modulation (FiLM) layer [10] immediately after the LayerNorm layers... The decoder architecture is largely inherited from RobustDNN's decoder [9], with one key modification: we replace all LayerNorm layers with GroupNorm.\" (Page 2); \"Data Augmentation: To enhance robustness, AURA was trained with a diverse array of 22 audio transformations\" (Page 2)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": true,
+  "dim5_eval_attacks_simulated_rir": true,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "ViSQOL",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"Robustness was quantified by the average BER across the full suite of audio transformations... Perceptual quality was assessed using the objective ViSQOL [18] metric and a subjective ABX listening study [19]... with 24 volunteers\" (Page 3); \"Basic & Noise (N, SP, PK, AMP, BST, DK, QT, PHS), Filtering (LP, HP, SM, BF, SPAUG), Time/Pitch (RS, Echo, RV, SPD, PCH, SPCH), and Codec (MP3, AAC, Opus)\" (Page 3); \"Audio Recording(AR) via laptop speakers and re-recorded at a 30cm distance with iPhone 13; A full YouTube upload/download cycle(MPT); Aggressive Low-bit AAC compression(LC) to 32 kbps/16 kHz; 10x time-scale modification... (SD); Severe 80 % random cropping(RC)\" (Page 3); \"introduce the Persistent Window Index (PWI)\" (Page 4); \"Full results are available at: https://github.com/BIOVPEPPER/AURA_ICASSP_results.\" (Page 4)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00233",
+  "_stage2_corrections": []
+}

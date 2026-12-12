@@ -1,0 +1,49 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "\"we propose SSTMark, a training-free speech watermarking framework that operates at the semantic level through text watermarking.\" (Page 1); \"performs watermark injection and detection on the textual content recovered from speech.\" (Page 4); \"used Whisper Large-v3 [32] as the STT model A(·) in Eq. (5) and CosyVoice [9] as the TTS model T(·) in Eq. (9).\" (Page 5)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"The role of this key is not to encrypt the speech signal itself, but to control how watermark patterns are instantiated in the text space.\" (Page 4); \"by augmenting Eq. (1) with the key term h(k), the binary encoding of token x_i is defined as b_i = RandomBinary(h(k) ⊕ h(x_i) ⊕ h(x_{i-1})).\" (Page 5); \"watermark detection is formulated as a hypothesis test ... producing the watermark-related z-score z = D(x_sus; k).\" (Pages 3, 5)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "\"our method embeds and verifies watermark information at the semantic level rather than the signal level.\" (Page 3); \"we inject watermark information in the text space using the text watermarking operator\" (Page 5); \"all audio samples were resampled to 16 kHz.\" (Page 6)",
+  "dim3_freq_range_reported": "N/A (semantic/text token space; audio resampled to 16 kHz)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Generative latent / token bias",
+  "dim4_evidence": "\"First, our method is training-free and does not require attack-aware optimization during watermark embedding. In contrast, some prior speech watermarking methods enhance robustness by incorporating noise layers or simulated attack modules during training\" (Page 3); \"Replacing x_i with the selected candidate increases the proportion of bit-1 encodings in the rewritten text.\" (Page 3); \"the watermarked transcript x_wm is converted back into speech by a text-to-speech model T(·), yielding the final watermarked speech: s_wm = T(x_wm).\" (Page 5)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "LSD/MCD/FAD/Mel-dist",
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ",
+    "ViSQOL",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"thresholds were calibrated independently on clean non-watermarked speech samples to satisfy fixed FPR targets. Specifically, we used 1000 clean non-watermarked speech samples ... to achieve FPRs of 1×10^-2 and 1×10^-3. We then reported the corresponding true positive rates (TPRs) at these two operating points.\" (Page 6); \"used BERTScore [46] together with BLEU-2 and BLEU-4 [31] ... reported Fréchet Audio Distance (FAD) [33] ... speaker similarity, computed as the cosine similarity between speaker embeddings extracted by WavLM-Base-SV [5]\" (Page 6); \"considered Gaussian noise, low-pass filtering, high-pass filtering, speed perturbation, smoothing, and echo. For compression and neural codec perturbations, we considered MP3, quantization, SoundStream [43], Opus [35], and EnCodec [8].\" (Page 6); \"adopted HopSkipJumpAttack (HSJA) [3]. ... To assess speech fidelity after attack, we adopted PESQ, SI-SNR, and ViSQOL.\" (Page 8)",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00544",
+  "_stage2_corrections": []
+}

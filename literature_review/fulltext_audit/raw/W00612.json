@@ -1,0 +1,44 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"A Generator model takes a mel-spectrogram as input and outputs a corresponding synthetic speech waveform.\" (Page 3); \"Denote generated speech signal as x_gen = G(m), where G is the Generator model, and m is the mel-spectrum of the target waveform.\" (Page 3); \"The watermark detector model, WM, has exactly the same objective as D: assign a high score to x_real and a low score to x_gen\" (Page 4)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"this paper focuses on an simple zero-bit watermark: watermark is present in synthetic speech and not present in natural speech.\" (Page 3); \"Training segements are padded or randomly cropped to 8,192 samples with LFCC-LCNN and 65,536 samples with RawNet.\" (Page 4)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"Both ASVspoof 2021 baseline models are designed to operate at at 16 kHz sample rate, whereas the HiFi-GAN defaults to 22.05 kHz sample rate. To maintain compatibility with pre-trained models, we use a differentiable resampling layer between the Generator and watermark detector models.\" (Page 4); \"The maximum frequency covered by the filter is half of the Nyquist frequency.\" (Page 4)",
+  "dim3_freq_range_reported": "22.05 kHz generator output resampled to 16 kHz for detectors; LFCC-LCNN filterbank covers up to half Nyquist (4 kHz)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 2,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"their Generator acts as a watermark embedding model\" (Page 3); \"In Collaborator models, the gradients are allowed to flow back from the WM to G\" (Page 4); \"We apply two differentiable augmentation techniques to improve the robustness of the proposed collaborative watermarking method. First, time-stretching is implemented using linear interpolation. The time-scale factor is randomized uniformly between time-scale factors 0.9 and 1.1 and kept constant for each mini-batch. Second, additive noise samples are randomly drawn from the MUSAN database [29] noise subset. For simplicity, we keep the noise level constant at 10 dB SNR.\" (Page 4)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://ljuvela.github.io/CollaborativeWatermarkingDemo/",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"We conducted a mean opinion score (MOS) test to evaluate the perceptual effect of the proposed method... 3884 total ratings by 35 listeners were used in the analysis. Table 2 shows MOS values\" (Page 4-5); \"Table 1: EER (%) of experiment systems in clean, stretch, noise, and stretch plus noise (S+N) testing conditions.\" (Page 5); \"Source code and demonstration samples are available for readers^4. ^4 https://ljuvela.github.io/CollaborativeWatermarkingDemo/\" (Page 5)",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "In-generation AI",
+  "target_modality": "Speech",
+  "uid": "W00612"
+}

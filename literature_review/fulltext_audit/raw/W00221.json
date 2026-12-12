@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"Binary embedding is performed in the low-frequency approximation subband on a frame-by-frame basis after the application of 3-level lifting wavelet transform (LWT).\" (Page 1); \"we apply 9-level LWT to the host audio, (2) purge the content in the lowest subband (i.e., the 9th-level approximation subband), and (3) reconstruct the 3rd-level approximation coefficients.\" (Page 8-9). DFT/IDFT is used only in the separate synchronization extraction branch (Page 4), not cascaded in the watermark embedder.",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"To reinforce security, the watermark bits are scrambled before embedding.\" (Page 9); \"The watermark bits used in the test were a series of alternating 1 s and 0 s of sufficient length to cover the entire host signal. The proposed scheme inserted 2 binary bits into each frame containing 128 3rd-level approximation coefficients, thus resulting in a payload capacity of 86.13 bits per second (bps).\" (Page 10); \"A sinusoidal template with a period twice as greater as the frame length is inserted into the host audio for the purpose of synchronization. s'(n) = s(n) + \\gamma sin(2\\pi n/(2L_f))\" (Page 3); \"Extraction of the synchronous signal involves... DFT... A sinusoid of eight periods (i.e., 8P) is then used as the coefficients of a matched filter... frame boundaries can be detected by alternatively searching for the positive and negative peaks\" (Page 4). No ECC or cryptographic key is reported.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"we selected the 3rd-level approximation subband as an embedding target... The 3-level LWT renders an approximation subband roughly in the range of (0, 2.7 kHz)\" (Page 6); \"the 9th-level approximation subband is eliminated when retrieving the sorted sequence\" (Page 9); \"the extracted synchronous signal resembles a sinusoid of 21.53 (= 44,100/(2 L_f) = 44,100/2048) Hz. The insertion of a synchronous signal has the greatest effect on frequency components below 50 Hz\" (Page 8). No psychoacoustic masking model is used; parameters \\delta=0.15 and \\epsilon=0.2 are fixed constants (Page 7) and sync gain \\gamma uses RMS scaling (Page 3).",
+  "dim3_freq_range_reported": "(0, 2.7 kHz) for embedding (3rd-level LWT approximation subband, excluding 9th-level approximation subband); < 50 Hz (21.53 Hz) for sync template",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"A formula regulated by two controlling parameters is presented to carry out sorted sequence reconfiguration (SSR) without perturbing the magnitude order.\" (Page 1); \"Depending on whether the watermark bit is '1' or '0', these two parts are then linearly raised or lowered without moving the end points.\" via Eq. (15) (Page 7). Purely analytical method with no neural network or training distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"The quality of the resulting watermarked audio signals was assessed using the signal-to-noise ratio (SNR) defined in Eq. (17) in conjunction with the PEAQ metric [25]... It renders an objective difference grade (ODG)\" (Page 11); \"we compared the bit error rate (BER) of the recovered watermark\" (Page 12); Table 3 evaluates Requantization (A), Amplitude scaling (B), WGN SNR 30/20 dB (C, D), Lowpass filtering 4 kHz (E), cable-linked line-out to line-in DA/AD conversion via Realtek ALC892 (F), Echo addition 50 ms/5% (G), Jittering (H), MP3 128/64 kbps (I, J), Time shift 100/200 samples (K, L), and PSM 80%/90%/110%/120% resampling (M-P) (Page 12). No human listening test, FPR calibration, over-the-air loudspeaker/microphone playback, simulated RIR, composite attacks, neural attacks, or public code URL.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00221"
+}

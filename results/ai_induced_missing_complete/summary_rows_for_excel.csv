@@ -1,0 +1,19 @@
+sheet,method,metric,WM Only,AdaIn-VC,FragmentVC,MediumVC,YourTTS VC,RVC,Tacotron2 G-Lim,Tacotron2 H-GAN,Tacotron2 H-GAN*,Fastspeech2 G-Lim,Fastspeech2 H-GAN,Fastspeech2 H-GAN*,YourTTS
+AI-induced_distortion_accuracy,RobustDNN,Acc,0.982,0.5984,0.5898,0.6245,0.6305,0.5889,0.5453,0.6083,0.5879,0.5463,0.6108,0.5987,0.596
+AI-induced_distortion_accuracy (extra),RobustDNN,Acc std,0.065,0.1158,0.1081,0.1127,0.1245,0.1056,0.0632,0.1087,0.0993,0.067,0.108,0.104,0.1034
+AI-induced_distortion_accuracy (extra),RobustDNN,TPR @ nominal FPR<=1e-3,0.996,0.518,0.518,0.632,0.612,0.48,0.274,0.576,0.502,0.286,0.608,0.542,0.512
+AI-induced_distortion_accuracy (extra),RobustDNN,num clips,500,500,500,500,500,500,500,500,500,500,500,500,500
+AI-induced_distortion_accuracy (extra),RobustDNN,Acc of NON-watermarked audio after same attack (null),0.5859,0.575,0.5896,0.5788,0.5984,0.5878,0.5448,0.6176,0.6058,0.5416,0.6023,0.6032,0.6053
+AI-induced_distortion_accuracy (extra),RobustDNN,Detection rate of NON-watermarked audio after same attack (empirical FPR),0.466,0.442,0.506,0.448,0.526,0.474,0.266,0.598,0.548,0.27,0.548,0.54,0.556
+AI-induced_quality,RobustDNN,ViSQOL,4.8915,3.7167,2.9704,2.5688,3.903,4.0009,1.8506,2.7288,2.8034,1.9899,2.9693,3.0616,2.2783
+AI-induced_quality,RobustDNN,SECS,0.997,0.8398,0.7554,0.6815,0.9077,0.9466,0.7131,0.8759,0.8843,0.7025,0.8877,0.8961,0.8324
+AI-induced_quality,RobustDNN,MUSHRA (human listening test - not measured),,,,,,,,,,,,,
+AI-induced_distortion_accuracy,AWARE,Acc,1.0,0.6055,0.5611,0.5435,0.5974,0.5522,0.6198,0.5814,0.594,0.6596,0.6027,0.613,0.5622
+AI-induced_distortion_accuracy (extra),AWARE,Acc std,0.0,0.0867,0.0943,0.0874,0.0833,0.081,0.0897,0.0853,0.0846,0.0846,0.0793,0.0845,0.0804
+AI-induced_distortion_accuracy (extra),AWARE,TPR @ nominal FPR<=1e-3,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.002,0.0,0.002,0.0
+AI-induced_distortion_accuracy (extra),AWARE,num clips,500,500,500,500,500,500,500,500,500,500,500,500,500
+AI-induced_distortion_accuracy (extra),AWARE,Acc of NON-watermarked audio after same attack (null),0.5471,0.5627,0.5571,0.5449,0.5694,0.5454,0.5626,0.5485,0.5356,0.5652,0.5562,0.54,0.557
+AI-induced_distortion_accuracy (extra),AWARE,Detection rate of NON-watermarked audio after same attack (empirical FPR),0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+AI-induced_quality,AWARE,ViSQOL,4.84,3.7572,2.9717,2.5892,3.9252,4.0001,1.8477,2.7466,2.8084,1.8403,2.9018,2.9918,2.2904
+AI-induced_quality,AWARE,SECS,0.9899,0.8406,0.7509,0.6829,0.9083,0.9459,0.7019,0.8677,0.8747,0.6543,0.879,0.8818,0.8353
+AI-induced_quality,AWARE,MUSHRA (human listening test - not measured),,,,,,,,,,,,,

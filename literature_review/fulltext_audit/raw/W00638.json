@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"embedding a watermark into the histogram shape of the low-frequency component after the discrete wavelet transform (DWT) and reversibly hiding the distortion due to the robust watermark embedding as the compensation information\" (Page 2); \"In this article, a two-layer Haar DWT is exploited to extract the low-frequency components.\" (Page 5); \"Dividing the audio sequence into dot set and cross set... Embedding a bit m into e_i\" via time-domain prediction error expansion (Page 6).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"the robust watermark W is encrypted at first by using the logistic chaotic sequence... The sequence EN is used as a secret key to guarantee the security of the watermark in this article.\" (Page 4-5); \"the compressed additional information is permutated to get the encrypted additional information by using another encrypted sequence EN_1\" (Page 6); \"calculate the hash value of the robust watermarked audio\" (Page 6); \"compute the time-domain statistical histogram HS'... we select the samples in the amplitude range B = [-lambda A, lambda A]... A = (1/N) sum |f(i)|\" (Page 5, 7); \"The use of the histogram shape in the DWT low-frequency component as the exploited robust feature is: 1) mathematically invariant to TSM; 2) robust to random cropping attacks\" (Page 2). No ECC or temporal block repetition of the payload is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Invariant feature / Peak / Energy",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"embedding a watermark into the histogram shape of the low-frequency component after the discrete wavelet transform (DWT)\" (Page 2); \"The invariance of the histogram shape in the low-frequency sub-band of DWT is introduced to embed a robust message.\" (Page 4); \"a two-layer Haar DWT is exploited to extract the low-frequency components.\" (Page 5). Audio clips are 44.1 kHz mono (Page 8), with no explicit Hz/kHz sub-band boundaries or psychoacoustic masking reported.",
+  "dim3_freq_range_reported": "Not reported (2-layer Haar DWT low-frequency sub-band)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The specific modification method is f'_2(i) = f_2(i) - 2M\" and \"f'_1(i) = f_1(i) + 2M\" on DWT low-frequency coefficients to satisfy bin count ratios a/b >= T or b/a >= T (Page 5-6), followed by reversible prediction-error expansion \"E_i = 2e_i + m\" on time-domain dot/cross sets (Page 6). Purely analytical DSP method with no neural training or distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"signal-to-noise ratio (SNR) and perceptual evaluation of audio quality (PEAQ) are used to measure the imperceptibility of watermarked audio files objectively, and then a subjective test is performed. Bit error ratio (BER) is used to measure the robustness\" (Page 7-8); \"ten audio segments (including original and watermarked audio) are randomly selected, and 50 testers are randomly invited for the subjective tests\" (Page 9, Table 4); Digital DSP attacks: Gaussian noise 45/40/35 dB and LP 8/7/6 kHz (Table 5, Page 9), StirMark attacks including addbrumm_100, amplify, addnoise_100, compressor, extrastereo, FFT_realreverse, flipsample, normalize, rc_lowpass, smooth (Table 6, Page 9), MP3 128-48 kbps (Table 7, Page 9), TIPS 80%-120% (Table 10, Page 10); Desync attacks: Pitch-invariant TSM -20% to 20% (Table 8, Page 9), Resample TSM -20% to 20% (Table 9, Page 9), Jitter 1/10 to 1/500 and Crop 5%/10%/15% (Table 11, Page 10), plus StirMark cutsample/zerocross/zerolength/zeroremove (Table 6, Page 9). No FPR/AUC/EER, AI/neural attacks, physical/RIR attacks, composite attacks, or source code URL reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00638"
+}

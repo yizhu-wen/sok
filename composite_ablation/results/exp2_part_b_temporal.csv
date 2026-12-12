@@ -1,0 +1,4 @@
+variant,active_pct,snr_db,clean_pesq,Clean_acc,Clean_tpr,Prefix Cut 50% ([2-4s])_acc,Prefix Cut 50% ([2-4s])_tpr,Random Crop 25% (1.0s)_acc,Random Crop 25% (1.0s)_tpr,Random Crop 10% (0.4s)_acc,Random Crop 10% (0.4s)_tpr,Time Stretch 1.05x_acc,Time Stretch 1.05x_tpr,MP3 (128k) + Crop 25%_acc,MP3 (128k) + Crop 25%_tpr
+Dense Frame-Level (100%),100.0,22.07,3.69,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0
+Interleaved Sparse (50%),50.0,25.45,4.01,100.0,100.0,100.0,100.0,99.0,90.0,79.7,43.3,100.0,100.0,99.0,93.3
+Localized Single 1s Block (25%),25.0,26.92,4.22,99.7,96.7,50.3,0.0,70.7,40.0,70.0,33.3,99.7,96.7,69.7,36.7

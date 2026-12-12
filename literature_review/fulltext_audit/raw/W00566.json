@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"Here, the watermark is added to the \\ell the frame in the log-spectral domain using the short-time Fourier transform (STFT) X_dB(\\ell) = S_dB(\\ell) + \\delta w, (1) where S_dB(\\ell) = 20 log10(|S(k, \\ell)|), k is the frequency index, S(k, \\ell) is the discrete Fourier transform (DFT) of the \\ell th frame of s(n)\" (Page 1). \"The revised watermark sequence, w_lpc, is created by obtaining the LPC log-spectrum, X_lpc(k), for each frame of speech and adjusting the watermark strength along frequency as w_lpc(k) = w(k)\\delta\\gamma(X_lpc(k)).\" (Page 2). \"the input layer operates on the frequency indices of the cepstral-filtered decoded spectral frame corresponding to the embedded watermark... \\hat{X} = g(\\tilde{X}_dB)w, where \\tilde{X}_dB is the log power spectrum of a speech frame at indices where the watermark is encoded and g(\\cdot) is the cepstral filter.\" (Pages 3-4).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram",
+    "Cepstrum/MFCC/LPC"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The watermark is typically a pseudo-random sequence, w \\in \\{\\pm 1\\}^{N_w}\" (Page 1). \"each frame is encoded with the same pseudo-random sequence\" (Page 2). \"1 The problem of synchronisation is beyond the scope of this work.\" (Page 3). \"a frame size of 20 ms ... We evaluate not only at the single-frame level, but also the performance of the approaches when aggregating the outputs across speech frames within utterances.\" (Page 4). No ECC, scrambling, or cryptographic key is used or mentioned.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Frame-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"the watermark length N_w is 63 (element width: 50 Hz, watermark start frequency: 500 Hz, watermark end frequency: 3650 Hz, frame length 320 ms, each frame is encoded with the same pseudo-random sequence).\" (Page 2). \"with 16 kHz sampling frequency, a frame size of 20 ms and a watermark length N_w of 63 (element width: 50 Hz, watermark start frequency: 500 Hz, watermark end frequency: 3650 Hz).\" (Page 4). \"We introduce a watermark weighting scheme to reduce the strength \\delta dynamically along frequency at each frame based on the LPC log-spectrum.\" (Page 2). No psychoacoustic masking model is used.",
+  "dim3_freq_range_reported": "500 Hz - 3650 Hz",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Here, the watermark is added to the \\ell the frame in the log-spectral domain using the short-time Fourier transform (STFT) X_dB(\\ell) = S_dB(\\ell) + \\delta w... The watermarked time-domain signal x(n) is reconstructed from |X(k, \\ell)| and the phase of S(k, \\ell).\" (Page 1). \"w_lpc(k) = w(k)\\delta\\gamma(X_lpc(k)).\" (Page 2). For decoding only: \"The first model considered, model A, comprises a pair of dense layers with 64 and 32 units respectively using ReLU activation functions and a single-unit dense layer with linear activation as output... The second model, model B, uses a 1D convolutional layer (16 filters, kernel width 3), a 16 unit dense layer, and again a single-unit dense layer output\" (Page 3). \"Two different degradation scenarios were considered: (1) a downsampling operation to 8 kHz; and (2) a downsampling operation to 8 kHz followed by encoding with the Opus codec at 8 kpbs... the models were trained over 25 epochs using the RMSProp method to distinguish between frames with and without the watermark.\" (Page 4). Embedder is handcrafted with no neural training or differentiable distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "PESQ",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"We also have the related performance functions in terms of false alarm and false rejection probabilities... An important metric for this work is the equal error rate (EER), when P_FA = P_FR\" (Pages 1-2). \"For our experiments, we employed two objective audio quality metrics: the speech-specific perceptual evaluation of speech quality (PESQ) [13] and the open source implementation GstPEAQ [14] of perceptual evaluation of audio quality (PEAQ) [15, 16]\" (Page 2). \"In Fig. 3 we show the narrowband (NB) and wideband (WB) PESQ scores\" (Page 2). \"Prior to applying the decoding algorithm, the watermarked and watermark-free utterances were subjected to degradations: added white Gaussian noise for SNRs of 20 dB and 15 dB and a downsampling operation to 8 kHz. Fig. 4 shows the PESQ scores versus EER\" (Page 3). \"Two different degradation scenarios were considered: (1) a downsampling operation to 8 kHz; and (2) a downsampling operation to 8 kHz followed by encoding with the Opus codec at 8 kpbs... Fig. 7 and Fig. 8 show the EERs versus the number of aggregated frames for each of the degradation scenarios.\" (Page 4). No subjective listening test, no RIR/physical playback, no AI/neural attacks, no desync attacks, and no source code URL provided.",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00566"
+}

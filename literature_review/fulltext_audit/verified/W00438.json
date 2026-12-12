@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"the host signal performs discrete cosine transform and singular value decomposition to extract low and medium frequency features with good robustness.\" (Page 1); \"Secondly, xi is processed by DCT as di = DCT(xi), i ∈ [1, L]\" (Page 4); \"Then, dα_i and dβ_i are executed by SVD as Uα_i Σα_i VT_i,α = SVD(dα_i) [and] Uβ_i Σβ_i VT_i,β = SVD(dβ_i)\" (Page 4).",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"the classical Logistic chaotic map is used to generate the secret key sequence... The parameters used in this paper are a = 0.83 and p1 = 0.72, respectively.\" (Page 3); \"Next, w(i) is scrambled to ws(i) according to the idx, followed by diffusion with pb(i) as w(i) = ws(i) ⊕ pb(i)\" (Page 4); \"Firstly, x(i) is segmented into L non-overlapping frames xi, i ∈ [1, L]... the i-th encrypted watermark w(i) is embedded to the i-th singular value Υβ_i\" (Page 4, no ECC and no temporal repetition across blocks); \"we adopt a segmentation approach based on the number of embedded watermarks L rather than a fixed frame length... The scaling factor L caused by the desynchronization attacks is determined according to the residual-guided scaling factor estimation method... L = arg min_{L∈[L1,L2]}...\" where \"[L1, L2] denote the lower and upper bounds of the scaling factor L, which are set to [0.5, 1.5] with step 0.02 in this paper.\" (Page 5; brute-force search Algorithm 2 on Page 6).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"two non-overlapping frequency bands, [f1, f2] and [f3, f4], are used for watermark embedding. The low-frequency band [f1, f2], which offers better robustness, is utilized for quantizer construction, while the mid-frequency band [f3, f4] is utilized for watermark embedding to achieve better imperceptibility.\" (Page 4); \"As for the proposed scheme, the parameters are set as [f1, f2] = [500 Hz, 2500 Hz], [f3, f4] = [3000 Hz, 6000 Hz]\" (Page 11). No psychoacoustic masking model is used in embedding.",
+  "dim3_freq_range_reported": "[500 Hz, 2500 Hz] (quantizer construction) and [3000 Hz, 6000 Hz] (watermark embedding)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "Analytical DSP embedding without neural networks or training: \"The adaptive quantization step Γ is generated based on the global low-frequency feature information Υα_i as Γ = sum_{i=1}^L k Υα_i... After that, the i-th encrypted watermark w(i) is embedded to the i-th singular value Υβ_i according to the quantizer Q(Υβ_i; w(i), Γ) = [Υβ_i / Γ] Γ + dm\" (Page 4) followed by inverse SVD and IDCT (Page 5).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"we evaluate their impact on resistance to common signal processing and desynchronization attacks using the bit error rate (BER)\" (Page 9); \"Two widely used objective metrics for imperceptibility are SignaltoNoise Ratio (SNR) and Objective Difference Grade (ODG)\" (Page 10; PEAQ ITU-R BS.1387, no human listening test). \"The common signal processing attacks listed below are used to evaluate the robustness of each scheme. AM: Amplitude scaling... RS: Re-sampling attack... RQ: Re-quantization attack... LPF: Low-pass filtering... AWGN: Additive white Gaussian noise... MF: Median filtering... MP3: MPEG-1 Layer-III compression\" (Page 11). \"in addition to the previously analyzed time scaling modification (TSM) and pitch scaling modification (PSM), we further include jittering (JIT) and random cropping (CRP) attacks\" (Page 11). \"Ref. [36] resists recapture attacks, which are a more advanced form of desynchronization, while our method is vulnerable.\" (Page 14; no physical loudspeaker-microphone recording or simulated RIR/reverberation setup, no composite attacks, no AI/neural attacks, no FPR/ROC/AUC evaluation, and no public source code URL provided).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00438",
+  "_stage2_corrections": []
+}

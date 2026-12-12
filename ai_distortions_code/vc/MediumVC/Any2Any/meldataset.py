@@ -86,7 +86,13 @@ def mel_spectrogram(y, n_fft, num_mels, sampling_rate, hop_size, win_size, fmin,
 
 
 def get_spk_encoder(wav2mel_path, dvector_path):
-    wav2mel_model = torch.jit.load(wav2mel_path)
+    try:
+        wav2mel_model = torch.jit.load(wav2mel_path)
+    except RuntimeError:
+        # scripted sox op is unavailable in current torchaudio; use the equivalent Python module
+        from Any2Any.wav2mel_compat import Wav2Mel
+
+        wav2mel_model = Wav2Mel()
     dvector_model = torch.jit.load(dvector_path).eval()
     return wav2mel_model,dvector_model
 

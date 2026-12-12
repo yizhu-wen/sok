@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"we use the signal energy ratio (SER) feature for watermarking. For the N length audio X = {x (i) , 1 ≤i ≤N} and the N length signal Y = {y (i) , 1 ≤i ≤N}, the SER X to Y is defined in Eq. (1). SERX_Y = 10 lg (sum_{i=1}^N (x(i)/y(i))^2)\" (Page 4); \"x'(i) = x(i) × sqrt(10^((QSERX_Y - SERX_Y)/10))\" (Page 5); \"We embed Ci in EA1i, by using the Eq. (12)... We embed FNi = {n1, n2, · · · , nM} into EA2i and EA3i, respectively.\" (Page 7)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"where k is the initial value of the logistic map, as the key of the watermarking system.\" (Page 4); \"by using the same scrambling method shown in Eq. (7) and Eq. (8), we scramble the compressed data. After scrambling, the compressed data to be embedded into the i-th frame is denoted by Ci, Ci = Da(i), 1 ≤i ≤P.\" (Page 7); \"For the i-th frame EAi, the frame number i is mapped to FNi = {n1, n2, · · · , nM}... which will be embedded in i-th frame EAi.\" (Page 7); \"Then we move the window and verify the next L/P samples in the same way, until we find the L/P continuous samples which can pass the verification, denoted by WAi'.\" (Page 8); \"The pseudo-random sequence is generated based on the logistic chaotic mapping, in which the initial value is the secret key.\" (Page 13)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"We split the i-th frame EAi into three segments, denoted by EA1i, EA2i and EA3i, respectively... We embed Ci in EA1i, by using the Eq. (12)... We embed FNi = {n1, n2, · · · , nM} into EA2i and EA3i, respectively.\" (Page 7); \"All the audio are 16-bit quantified mono signals and sampled at 44.1 kHz.\" (Page 9)",
+  "dim3_freq_range_reported": "Not specified (full-band time-domain, 44.1 kHz sampling rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"based on Eq. (6), we can design the watermarking method by quantifying the SER feature.\" (Page 5); \"We embed Ci in EA1i, by using the Eq. (12)... If the feature SER2i,1 is quantified to QSER2i,1, the samples belonging to EA2i,1 can be quantified by using the Eq. (14).\" (Page 7)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": false,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"we select 500 WAVE format audio as the test signals, including 200 pieces of popular music and 300 recorded signals (150 telephone recordings and 150 live recordings)... All the audio are 16-bit quantified mono signals and sampled at 44.1 kHz.\" (Page 9); \"We provide all the original and decrypted signals to the 15 audience. They give SDG values according to the scoring criteria.\" (Page 10); \"We delete 1/8, 1/4, 3/8 and 1/2 of the samples of encrypted audio. After that we reconstruct the deleted samples. We test the maximum SDG (M_SDG) of all the reconstructed signals... For the objective method, we calculate the SNR of the reconstructed signal.\" (Page 10); \"We take these three attack methods as examples to give the tamper location and tamper recovery methods in the following. 1) DELETION ATTACK... 2) SUBSTITUTION ATTACK: We select 6000 samples randomly to substitute the samples... 3) INSERTION ATTACK: We randomly select some samples from other encrypted audio and insert them into the current signal... For the deletion and insertion attack, they firstly destroys the synchronization of the encrypted data.\" (Page 14-15)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00642",
+  "_stage2_corrections": []
+}

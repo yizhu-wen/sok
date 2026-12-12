@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"we embed a watermark into a feature domain mapped by a deep neural network... add small perturbations to the original audio so that the features extracted by the network point to a specific feature\" (Page 1); \"The input audio is first fed into the differentiable MFCC (Mel Frequency Cepstrum Coefficient) layer, followed by 6 residual blocks... to obtain a 320-dimensional deep feature.\" (Page 2); \"watermarked audio Aw = Ao + \\tilde{δ}\" (Page 3)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo",
+    "Cepstrum/MFCC/LPC"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"We employ RS (Reed-Solomon) error correcting code... encode a 64-bit (8-byte) message string as a 320-bit (40-byte) watermark string\" (Page 3); \"adaptive mean pooling to obtain a 320-dimensional deep feature\" (Page 2); \"resists reverberation and cropping without auxiliary techniques\" (Page 4)",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"samplerate of 44100Hz and a duration of 30s\" (Page 4); \"impose a limitation on the magnitude of the perturbation δ using the loss function LA := ||δ||_2^2 / Size(δ), where the denominator indicates averaging over all channels and samples of δ.\" (Page 3); \"differentiable MFCC (Mel Frequency Cepstrum Coefficient) layer\" (Page 2)",
+  "dim3_freq_range_reported": "Not specified (44.1 kHz sampling rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 4,
+  "dim4_embedder_type": "Per-sample adversarial optim.",
+  "dim4_evidence": "\"Eq. (3) can be solved by the typical method of adversarial attacks [6, 24], \\tilde{δ} = argmin_δ l'(A, δ, w)\" (Page 3); \"Adam [26] optimizer with a learning rate of 0.001 are used to solve Eq. (4) over 300 iterations.\" (Page 4); \"Consider a collection T of augmenting transforms that contain additive noise, random crop, lowpass filtering, and reverberation transforms.\" (Page 2); \"The collection of augmenting transforms T mentioned in Section 3.1 is likewise employed during the watermark embedding... Since all the augmenting transform t \\in T and the feature extractor f_θ are differentiable\" (Page 3)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": true,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"The imperceptibility of the watermark is evaluated by SWR (Signal Watermark Ratio)... The BDR (Bit Detection Rate) is used to evaluate the robustness\" (Page 4); \"attacks used at training network, watermark embedding and evaluation are presented in Tab. 1\": \"WGN\" (20dB SNR), \"LPF\" (Butterworth 8kHz cutoff), \"CRP\" (Random Crop retaining 80%, \"use the actual crop\" during evaluation), \"RVB\" (\"simulated by Pyroomacoustics [27] with a 9 × 7.5 × 3.5m^3 rectangular room\") (Page 4); \"WGN and LPF were combined and participated in the experiments\" (Page 4), \"WGN+LFP\" in Table 2 and \"WGN+LPF\" in Fig. 4(f) (Page 5)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Music",
+  "uid": "W00058"
+}

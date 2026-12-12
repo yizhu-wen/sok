@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"In the first variant, the time-frequency mapping is performed by Modified Discrete Cosine Transform (MDCT). For the second variant, the time-frequency mapping is performed by the Discrete Cosine Transform (DCT).\" (Page 1); \"It is an audio watermarking technique operating in the frequency domain while using the psychoacoustic model 1 of the MPEG1 standard.\" (Page 6); \"These last two are deduced from the FFT spectrum. The power spectrum Xn(k) expressed in dB\" (Page 5). Each variant uses a single embedding transform (MDCT or DCT), while FFT is only used inside HPM1 for tonal position search, so transforms are not cascaded for embedding.",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT",
+    "FFT/DFT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"We will use Hamming (12.8), a linear error correction code.\" (Page 9); \"Subsequently, we will duplicate each bit of the sequence bin, NBn times.\" (Page 9); \"Subsequently, each bit of the mark to be inserted is duplicated NBn times to be injected on all the blocks of the signal.\" (Page 14); \"This list of positions of the tonal components must be secured by the tattooist and constitute the secret key C which must be transmitted to the detector.\" (Page 10). No payload scrambling, no cryptographic/PRNG key (C is only the HPM1 tonal position list), and no synchronization mechanism (fixed 512-sample block indexing).",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"We chose to insert the mark bits into the low frequencies band... The interval of the low frequencies band is fixed at 384 coefficients.\" (Page 8); \"the search for insertion positions is based on a human psychoacoustic model (HPM1)... We are going to inject the watermarking bits into the tonal components\" (Page 8); \"set the band of low frequencies LowfreqDCT... search for insertion positions in LowfreqIDCT by applying the HPM1.\" (Page 12).",
+  "dim3_freq_range_reported": "Low-frequency band (384 of 512 coefficients per block at 44.1 kHz; HPM1 tonal search across 0-20 kHz)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"audio watermarking technique, substitutive, operating in the frequency domain [8, 21] and using the LSB and the properties of the psychoacoustic model 1.\" (Page 6); \"Next, we substitute the least significant bit (LSB) of each component with the current bit of the tattoo message.\" (Page 10). Purely analytical Traditional embedder with no neural training or distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"we chose to calculate two measures: the SNR and the ODG score given by the PEAQ algorithm.\" (Page 14); \"test the robustness of our technique with its two variants against several types of attacks... proposed by Stirmark audio V0.2 and the compression / decompression attack MP3 carried out by the tool “lame.exe” with three rates 128 Kbit / s, 96 Kbit / s and 64 Kbit / s... calculating the correlation... normalized inter-correlation formula\" (Page 17); \"addbrumm, fft_real_reverse, compressor, fft_hlpass, fft_invert, rc_highpass, rc_lowpass, invert, lsbzero... Addsinus, flipp_sample, and smooth... Amplify, copy of samples among others (copysample) and the addition of an echo\" (Page 19); \"not resisted against resampling attack and we obtained for all signals values of NC = 0.\" (Page 20); \"resists against the attack Addnoise (NC = 1)\" (Page 23). No human listening tests, no FPR-calibrated evaluation, no composite attacks, no RIR/physical tests, and no source code URL provided.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00298"
+}

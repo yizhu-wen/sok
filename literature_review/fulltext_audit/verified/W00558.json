@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"a two-level one-dimensional (1-D) DWT is employed to decompose the speech signal into a single approximation subband and two detail subbands. Here, the second-level DWT is performed on the approximation coefficients obtained from the first-level DWT of the host speech signal. The Daubechies-8 basis [29] is used as a wavelet function.\" (Page 2)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"The header of each package consists of a 15-bit message produced by a [11, 15] BCH encoder [39].\" (Page 7); \"To reinforce security, we scrambled the watermark using the Arnold transform [40]... Multiple watermarks can be embedded as long as the speech file is of sufficient length. When reconstructing the watermark, we employ a majority voting scheme to verify each retrieved bit in cases where multiple copies are received.\" (Page 8); \"Step 0 Scramble the watermark logo using an encryption key and convert the results to a bit stream.\" (Page 8); \"apply the inverse Arnold transform to descramble the matrix using the correct key.\" (Page 9); \"we divide the watermark bits into several packages, each containing a header in conjunction with a series of watermark bytes.\" (Page 6); \"The synchronization code is then detected using a matched filter.\" (Page 4)",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"the resulting second-level approximation subband occupies a frequency range roughly between 0 and 2000 Hz, while the secondlevel detail subband spans 2000 to 4000 kHz.\" (Page 2); \"we selected the second-level approximation subband for the embedding of binary information and reserved the second-level detail subband for frame synchronization on condition that the speech is sampled at 16 kHz.\" (Page 5); \"we derive the local energy level from previous coefficients in a recursive manner... adapting the quantization step according to the intensity of the speech segment.\" (Page 3)",
+  "dim3_freq_range_reported": "0-2000 Hz (watermark bits in 2nd-level approximation) and 2000-4000 Hz (sync codes in 2nd-level detail) at 16 kHz sampling rate",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"the embedding of a binary bit wk within Gk is achieved by modulating the coefficient mean mk, which is defined as follows, using quantization index modulation (QIM) [30]\" (Page 3); \"Following the acquisition of m̂k as in Eq. (3), binary embedding in each subgroup is accomplished by modifying the corresponding DWT coefficients.\" (Page 4)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"We measured the variations in signal-to-noise ratio (SNR), mean opinion score of listening quality objective (MOS-LQO), and bit error rate (BER)\" and \"MOS-LQO is the consequence of the perceptual evaluation of speech quality (PESQ) metric [42]\" (Page 10); \"The competence of the proposed method was verified by inspecting the frequency counts of miss and false alarm in the presence of various attacks.\" (Page 10); \"As revealed by the results in Table 3, the false alarm events seldom occurred because of the choice of a relative high detection threshold, i.e., T = 0.45Lcode = 54.\" (Page 10); Table 2 lists attacks A-N including Resampling, Requantization, Low-pass/High-pass filtering, Amplitude scaling, White Gaussian noise, DA/AD conversion via line-out/line-in cable, Echo addition, Jittering (\"Randomly deleting or adding one sample for every 100 samples\"), G.722/G.726 speech coding, and Time-shift by 1 sample (Page 12).",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00558",
+  "_stage2_corrections": []
+}

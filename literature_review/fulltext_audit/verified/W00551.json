@@ -1,0 +1,49 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"Each speech frame is then passed through a linear prediction (LP) analysis filter... In this study, we used the LP order of 12 (M = 12).\" (Page 4); \"a normalization method is applied based on the ratio of the power spectral density of both modified signals\" (Page 5); \"complex pole positions, statistical features of LSF pairs from the frequency-response envelope, and power spectral density... The power spectral density is obtained, using the Fourier transform.\" (Page 8)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Cepstrum/MFCC/LPC",
+    "FFT/DFT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The watermarked bit-stream (w(k)) is set in accordance with the hidden information in a binary stream representation... The watermarked signal (y(n)) is determined by bit-inverse switching between the modified signals (a0 and a1) and the watermarked bit-stream (w(k)).\" (Page 5); \"we use the sliding window technique to obtain more analysis speech frames for optimizing the data-detection process... majority voting of the detected bit in all sliding window sub-frames in the corresponding watermarked frame.\" (Page 8); \"we defined the watermarked bit-stream (w(k)) as a random binary stream with the length depending on the payload.\" (Page 10) No ECC, scrambling, cryptographic key, or synchronization code is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The McAdams coefficient (α) corresponds to the power of complex poles. The manipulation of alpha results in angle shifting of complex pole positions (φα)\" (Page 4); \"We unified the sampling rate of both corpora to 16 kHz.\" (Page 9) with LSF1–LSF12 spanning 0–8000 Hz in Figure 5 (Page 7). No sub-band restriction or psychoacoustic masking model is used in embedding.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Two McAdams coefficients are used in the embedding process to represent binary bit-'0' (α0) and bit-'1' (α1)... The watermarked signal (y(n)) is determined by bit-inverse switching between the modified signals (a0 and a1) and the watermarked bit-stream (w(k)).\" (Page 5); \"a machine learning model is constructed to blindly detect watermarks on the basis of those cues as features and is based on a random forest algorithm\" (Page 5-6); \"We generate two modified speech signals through McAdams coefficient modification (a0(n) and a1(n)), following the process explained in Section 3.1 for the training process.\" (Page 6)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "PESQ",
+    "LSD/MCD/FAD/Mel-dist"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)",
+    "Detection Accuracy / F1 / Precision / Recall"
+  ],
+  "dim5_evidence_eval": "\"The objective evaluation of our proposed speech watermarking method... The metrics for evaluating the inaudibility requirement are log spectral distance (LSD) [24] and perceptual evaluation of speech quality (PESQ) [25] ITU-T P.862.\" (Page 9); \"For evaluating watermark detection accuracy and security level, we used the bit error rate (BER), false acceptance rate (FAR), false rejection rate (FRR), and F1-score... For robustness evaluation, we considered eight cases of non-malicious signal processing operations, i.e., normal (no attack), down-sampling to 12 kHz (resample-12), up-sampling to 24 kHz (resample-24), bit compression to 8 bits (requant-8), bit extension to 24 bits (requant-24), conversion to Ogg format (Ogg), conversion to MPEG-4 Part 14 or MP4 format (MP4), and conversion to G723.1 codec (G723).\" (Page 10); \"we provide demo speech outputs from our proposed method that can be accessed publicly at [26].\" (Page 11)",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00551",
+  "_stage2_corrections": []
+}

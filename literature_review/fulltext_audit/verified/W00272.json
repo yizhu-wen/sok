@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"the 3-level DTCWT is applied on each segment using filters designed specifically to have shift invariance, then FrCMT is applied on the approximation coefficients of DTCWT.\" (Page 1); \"The combination of these two transforms results in the new hybrid transform DTCWT-FrCMT\" (Page 2)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "Other"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"the watermark is encrypted, by the MLNCML chaotic system (Zhang & Wang, 2014), before embedding it in the original audio signal.\" (Page 6); \"The initial values of the MLNCML (including ε, η, μ and the initial value x0 of logistic mapping) are used as security keys ... noted \\\"Key1\\\"\" (Page 7); \"The fractional order value, noted \\\"Key2\\\", enhance the security\" (Page 7); \"Segment the original audio signal S into N × M/4 audio segments ... the bits of the watermark will be evenly distributed over the entire audio signal S\" (Page 7); \"without using synchronization code technique.\" (Page 2)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"To take advantage of the low frequency coefficients, which are less sensitive to the human hearing system, the approximation coefficients A3a and A3b (low frequencies) are taken into account in the embedding procedure.\" (Page 7)",
+  "dim3_freq_range_reported": "Not reported (3-level DTCWT low-frequency approximation coefficients)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"a sequence of watermark bits is embedded in the FrCMT coefficients by quantizing their relative energy.\" (Page 1); \"embed the watermark in each FrCMa_m by quantizing the relative energy Em\" (Page 7)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"The imperceptibility of the proposed scheme was evaluated objectively using Signal-to-Noise Ratio (SNR) ... along with the Segmental Signal-to-Noise Ratio (SSNR)\" (Page 8); \"Regarding the robustness of the proposed scheme, it is evaluated using the Bit Error Rate (BER)\" (Page 8); \"Re-sampling ... Requantizing ... Additive white Gaussian noise (AWGN) ... Echo Addition ... Random cropping ... Low-pass filtering ... High-pass filtering ... Amplitude scaling ... MP3 compression ... Shifting\" (Pages 8-9)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00272",
+  "_stage2_corrections": []
+}

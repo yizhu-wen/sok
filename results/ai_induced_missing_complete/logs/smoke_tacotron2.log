@@ -1,0 +1,89 @@
+envs/tts_vc/lib/python3.11/site-packages/TTS/tts/models/base_tts.py:55: UserWarning: The `ap`, `tokenizer`, `speaker_manager` and `language_manager` arguments are deprecated and will be removed soon. You can safely leave them out.
+  warnings.warn(
+Dataset `` has no language specified.
+ > Training Environment:
+ | > Backend: Torch
+ | > Mixed precision: False
+ | > Precision: float32
+ | > Current device: 0
+ | > Num. of GPUs: 1
+ | > Num. of CPUs: 24
+ | > Num. of Torch Threads: 24
+ | > Torch seed: 54321
+ | > Torch CUDNN: True
+ | > Torch CUDNN deterministic: False
+ | > Torch CUDNN benchmark: False
+ | > Torch TF32 MatMul: False
+ > Start Tensorboard: tensorboard --logdir=experiments/_smoke/coqui/tacotron2__smoke-December-06-2026_09+09AM-36d7091
+ > Restoring from model_file.pth ...
+ > Restoring Model...
+ > Model restored from step 278000
+
+ > Model has 28149714 parameters
+
+[4m[1m > EPOCH: 0/0[0m
+ --> experiments/_smoke/coqui/tacotron2__smoke-December-06-2026_09+09AM-36d7091
+Prepared 200 training utterances at experiments/_smoke/dataset
+Copied from pretrained config ~/.local/share/tts/tts_models--en--ljspeech--tacotron2-DDC/config.json: use_phonemes, phoneme_language, text_cleaner, characters, add_blank, enable_eos_bos_chars, r, double_decoder_consistency, ddc_r, attention_type, attention_heads, attention_norm, attention_win, windowing, use_forward_attn, forward_attn_mask, transition_agent, location_attn, bidirectional_decoder, memory_size, prenet_type, prenet_dropout, prenet_dropout_at_inference, stopnet, separate_stopnet
+  0%|          | 0/198 [00:00<?, ?it/s]100%|██████████| 198/198 [00:00<00:00, 26748.01it/s]
+
+[1m > TRAINING (2026-12-06 09:09:13) [0m
+
+[1m   --> TIME: 2026-12-06 09:09:21 -- STEP: 0/6 -- GLOBAL_STEP: 0[0m
+     | > current_lr: 0.0001  (0.0001)
+     | > decoder_loss: 0.4265348017215729  (0.4265348017215729)
+     | > postnet_loss: 0.3762573301792145  (0.3762573301792145)
+     | > stopnet_loss: 0.020164240151643753  (0.020164240151643753)
+     | > ga_loss: 0.0007242189021781087  (0.0007242189021781087)
+     | > decoder_diff_spec_loss: 0.36256909370422363  (0.36256909370422363)
+     | > postnet_diff_spec_loss: 0.2938917875289917  (0.2938917875289917)
+     | > decoder_ssim_loss: 0.15715885162353516  (0.15715885162353516)
+     | > postnet_ssim_loss: 0.1412367820739746  (0.1412367820739746)
+     | > loss: 0.4631974995136261  (0.4631974995136261)
+     | > align_error: 0.5390775501728058  (0.5390775501728058)
+     | > grad_norm: tensor(2.4379, device='cuda:0')  (tensor(2.4379, device='cuda:0'))
+     | > step_time: 3.2258  (3.225846767425537)
+     | > loader_time: 4.8976  (4.897623777389526)
+
+warning: audio amplitude out of range, auto clipped.
+  0%|          | 0/2 [00:00<?, ?it/s]100%|██████████| 2/2 [00:00<00:00, 5165.40it/s]
+
+[1m > EVALUATION [0m
+
+[1m   --> STEP: 0[0m
+     | > decoder_loss: 0.47160476446151733  (0.47160476446151733)
+     | > postnet_loss: 0.3681631088256836  (0.3681631088256836)
+     | > stopnet_loss: 0.02308187074959278  (0.02308187074959278)
+     | > ga_loss: 0.0003749573661480099  (0.0003749573661480099)
+     | > decoder_diff_spec_loss: 0.35095420479774475  (0.35095420479774475)
+     | > postnet_diff_spec_loss: 0.24309536814689636  (0.24309536814689636)
+     | > decoder_ssim_loss: 0.22605383396148682  (0.22605383396148682)
+     | > postnet_ssim_loss: 0.1881725788116455  (0.1881725788116455)
+     | > loss: 0.48696762323379517  (0.48696762323379517)
+     | > align_error: 0.37055355310440063  (0.37055355310440063)
+
+
+  [1m--> EVAL PERFORMANCE[0m
+     | > avg_loader_time: 1.071845293045044 [0m(+0.0)
+     | > avg_decoder_loss: 0.47160476446151733 [0m(+0.0)
+     | > avg_postnet_loss: 0.3681631088256836 [0m(+0.0)
+     | > avg_stopnet_loss: 0.02308187074959278 [0m(+0.0)
+     | > avg_ga_loss: 0.0003749573661480099 [0m(+0.0)
+     | > avg_decoder_diff_spec_loss: 0.35095420479774475 [0m(+0.0)
+     | > avg_postnet_diff_spec_loss: 0.24309536814689636 [0m(+0.0)
+     | > avg_decoder_ssim_loss: 0.22605383396148682 [0m(+0.0)
+     | > avg_postnet_ssim_loss: 0.1881725788116455 [0m(+0.0)
+     | > avg_loss: 0.48696762323379517 [0m(+0.0)
+     | > avg_align_error: 0.37055355310440063 [0m(+0.0)
+
+ > BEST MODEL : experiments/_smoke/coqui/tacotron2__smoke-December-06-2026_09+09AM-36d7091/best_model_7.pth
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+
+real	0m59.911s
+user	3m7.794s
+sys	0m5.185s

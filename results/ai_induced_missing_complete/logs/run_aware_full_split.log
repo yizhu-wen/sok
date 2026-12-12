@@ -1,0 +1,88 @@
+[full-split] all 12600 training clips present
+[aware] stage hifigan finished in 2771 s
+[aware] stage tacotron2 finished in 4597 s
+[aware] stage fastspeech2 finished in 7392 s
+[aware] Tacotron2 acoustic checkpoint: experiments/aware_tacotron2/coqui/tacotron2_aware_tacotron2-December-06-2026_09+48PM-36d7091/checkpoint_3900.pth
+[aware] Tacotron2/gl: 500 wavs
+[aware] Tacotron2/u_hifi: 500 wavs
+[aware] Tacotron2/fine_hifi: 500 wavs
+[aware] FastSpeech2 acoustic checkpoint: experiments/aware_fastspeech2/coqui/fastspeech2_aware_fastspeech2-December-06-2026_09+48PM-36d7091/checkpoint_15600.pth
+[aware] FastSpeech2/gl: 500 wavs
+[aware] FastSpeech2/u_hifi: 500 wavs
+[aware] FastSpeech2/fine_hifi: 500 wavs
+[aware] stage generate finished in 964 s
+[aware] FastSpeech2 best-val-mel checkpoint: step 390 ; final checkpoint: step 15600
+[aware] FastSpeech2 best-val/gl: 500 wavs
+[aware] FastSpeech2 best-val/u_hifi: 500 wavs
+[aware] FastSpeech2 best-val/fine_hifi: 500 wavs
+[aware] stage generate_fs2_bestval finished in 401 s
+decode done: 500 listed, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__tacotron2_glim__decode.csv
+quality done: 500 listed, 500 newly scored, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__tacotron2_glim__quality.csv
+[aware] tacotron2_glim evaluated (500 wavs on disk)
+decode done: 500 listed, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__tacotron2_hgan__decode.csv
+quality done: 500 listed, 500 newly scored, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__tacotron2_hgan__quality.csv
+[aware] tacotron2_hgan evaluated (500 wavs on disk)
+decode done: 500 listed, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__tacotron2_hgan_star__decode.csv
+quality done: 500 listed, 500 newly scored, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__tacotron2_hgan_star__quality.csv
+[aware] tacotron2_hgan_star evaluated (500 wavs on disk)
+decode done: 500 listed, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__fastspeech2_glim__decode.csv
+quality done: 500 listed, 500 newly scored, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__fastspeech2_glim__quality.csv
+[aware] fastspeech2_glim evaluated (500 wavs on disk)
+decode done: 500 listed, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__fastspeech2_hgan__decode.csv
+quality done: 500 listed, 500 newly scored, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__fastspeech2_hgan__quality.csv
+[aware] fastspeech2_hgan evaluated (500 wavs on disk)
+decode done: 500 listed, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__fastspeech2_hgan_star__decode.csv
+quality done: 500 listed, 500 newly scored, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__fastspeech2_hgan_star__quality.csv
+[aware] fastspeech2_hgan_star evaluated (500 wavs on disk)
+decode done: 500 listed, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__fastspeech2_bestval_glim__decode.csv
+quality done: 500 listed, 500 newly scored, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__fastspeech2_bestval_glim__quality.csv
+[aware] fastspeech2_bestval_glim evaluated (500 wavs on disk)
+decode done: 500 listed, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__fastspeech2_bestval_hgan__decode.csv
+quality done: 500 listed, 500 newly scored, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__fastspeech2_bestval_hgan__quality.csv
+[aware] fastspeech2_bestval_hgan evaluated (500 wavs on disk)
+decode done: 500 listed, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__fastspeech2_bestval_hgan_star__decode.csv
+quality done: 500 listed, 500 newly scored, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/aware__fastspeech2_bestval_hgan_star__quality.csv
+[aware] fastspeech2_bestval_hgan_star evaluated (500 wavs on disk)
+decode done: 500 listed, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/robustdnn__null12600_fastspeech2_glim__decode.csv
+decode done: 500 listed, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/robustdnn__null12600_tacotron2_hgan__decode.csv
+decode done: 500 listed, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/robustdnn__null12600_fastspeech2_hgan__decode.csv
+decode done: 500 listed, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/robustdnn__null12600_tacotron2_glim__decode.csv
+decode done: 500 listed, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/robustdnn__null12600_fastspeech2_hgan_star__decode.csv
+decode done: 500 listed, 0 missing on disk -> results/ai_induced_missing_complete/per_clip_logs/raw/robustdnn__null12600_tacotron2_hgan_star__decode.csv
+robustdnn_tacotron2: 10 epochs, last logged step 3875, avg_decoder_loss first 0.2648 -> min 0.2342 (epoch 9) -> last 0.2342; mean of last 5 epochs 0.2353
+robustdnn_fastspeech2: 40 epochs, last logged step 15550, avg_loss_spec first 0.5021 -> min 0.5021 (epoch 0) -> last 0.5626; mean of last 5 epochs 0.5660
+robustdnn_hifigan: 25 epochs, last logged step 19675, avg_loss_1 first 15.5793 -> min 14.2228 (epoch 22) -> last 14.3911; mean of last 5 epochs 14.2853
+aware_tacotron2: 10 epochs, last logged step 3875, avg_decoder_loss first 0.2524 -> min 0.2225 (epoch 9) -> last 0.2225; mean of last 5 epochs 0.2236
+aware_fastspeech2: 40 epochs, last logged step 15550, avg_loss_spec first 0.4531 -> min 0.4531 (epoch 0) -> last 0.4942; mean of last 5 epochs 0.4970
+aware_hifigan: 25 epochs, last logged step 19675, avg_loss_1 first 16.1263 -> min 14.7545 (epoch 16) -> last 15.0726; mean of last 5 epochs 14.9161
+aware2k_tacotron2: 63 epochs, last logged step 3900, avg_decoder_loss first 0.3485 -> min 0.2139 (epoch 47) -> last 0.2151; mean of last 5 epochs 0.2154
+aware2k_fastspeech2: 252 epochs, last logged step 15600, avg_loss_spec first 0.5216 -> min 0.4975 (epoch 11) -> last 0.6659; mean of last 5 epochs 0.6197
+aware2k_hifigan: 159 epochs, last logged step 19850, avg_loss_1 first 17.4839 -> min 15.0937 (epoch 150) -> last 15.3126; mean of last 5 epochs 15.3068
+wrote results/ai_induced_missing_complete/training_curves.csv (3034 rows)
+== RobustDNN  wm_only acc 0.982  clean {'acc_mean': 0.5859, 'acc_std': 0.1014, 'acc_max': 1.0, 'num_clips': 500, 'false_positives_at_threshold': 233, 'empirical_fpr_at_threshold': 0.466}
+  AdaIn-VC               complete  n 500 acc 0.5984 +- 0.1158 tpr 0.518 visqol 3.7167 secs 0.8398 invalid 0 {} | null acc 0.575 det 0.442
+  FragmentVC             complete  n 500 acc 0.5898 +- 0.1081 tpr 0.518 visqol 2.9704 secs 0.7554 invalid 0 {} | null acc 0.5896 det 0.506
+  MediumVC               complete  n 500 acc 0.6245 +- 0.1127 tpr 0.632 visqol 2.5688 secs 0.6815 invalid 12 {'silent': 1, 'low_secs': 12} | null acc 0.5788 det 0.448
+  YourTTS VC             complete  n 500 acc 0.6305 +- 0.1245 tpr 0.612 visqol 3.903 secs 0.9077 invalid 0 {} | null acc 0.5984 det 0.526
+  RVC                    complete  n 500 acc 0.5889 +- 0.1056 tpr 0.48 visqol 4.0009 secs 0.9466 invalid 0 {} | null acc 0.5878 det 0.474
+  Tacotron2 G-Lim        complete  n 500 acc 0.5453 +- 0.0632 tpr 0.274 visqol 1.8506 secs 0.7131 invalid 0 {} | null acc 0.5448 det 0.266
+  Tacotron2 H-GAN        complete  n 500 acc 0.6083 +- 0.1087 tpr 0.576 visqol 2.7288 secs 0.8759 invalid 0 {} | null acc 0.6176 det 0.598
+  Tacotron2 H-GAN*       complete  n 500 acc 0.5879 +- 0.0993 tpr 0.502 visqol 2.8034 secs 0.8843 invalid 0 {} | null acc 0.6058 det 0.548
+  Fastspeech2 G-Lim      complete  n 500 acc 0.5463 +- 0.067 tpr 0.286 visqol 1.9899 secs 0.7025 invalid 1 {'low_secs': 1} | null acc 0.5416 det 0.27
+  Fastspeech2 H-GAN      complete  n 500 acc 0.6108 +- 0.108 tpr 0.608 visqol 2.9693 secs 0.8877 invalid 0 {} | null acc 0.6023 det 0.548
+  Fastspeech2 H-GAN*     complete  n 500 acc 0.5987 +- 0.104 tpr 0.542 visqol 3.0616 secs 0.8961 invalid 0 {} | null acc 0.6032 det 0.54
+  YourTTS                complete  n 500 acc 0.596 +- 0.1034 tpr 0.512 visqol 2.2783 secs 0.8324 invalid 0 {} | null acc 0.6053 det 0.556
+== AWARE  wm_only acc 1.0  clean {'acc_mean': 0.5471, 'acc_std': 0.0874, 'acc_max': 0.85, 'num_clips': 500, 'false_positives_at_threshold': 0, 'empirical_fpr_at_threshold': 0.0}
+  AdaIn-VC               complete  n 500 acc 0.6055 +- 0.0867 tpr 0.0 visqol 3.7572 secs 0.8406 invalid 0 {} | null acc 0.5627 det 0.0
+  FragmentVC             complete  n 500 acc 0.5611 +- 0.0943 tpr 0.0 visqol 2.9717 secs 0.7509 invalid 0 {} | null acc 0.5571 det 0.0
+  MediumVC               complete  n 500 acc 0.5435 +- 0.0874 tpr 0.0 visqol 2.5892 secs 0.6829 invalid 13 {'silent': 3, 'low_secs': 13} | null acc 0.5449 det 0.0
+  YourTTS VC             complete  n 500 acc 0.5974 +- 0.0833 tpr 0.0 visqol 3.9252 secs 0.9083 invalid 0 {} | null acc 0.5694 det 0.0
+  RVC                    complete  n 500 acc 0.5522 +- 0.081 tpr 0.0 visqol 4.0001 secs 0.9459 invalid 0 {} | null acc 0.5454 det 0.0
+  Tacotron2 G-Lim        complete  n 500 acc 0.6198 +- 0.0897 tpr 0.0 visqol 1.8477 secs 0.7019 invalid 2 {'runaway_duration': 2} | null acc 0.5626 det 0.0
+  Tacotron2 H-GAN        complete  n 500 acc 0.5814 +- 0.0853 tpr 0.0 visqol 2.7466 secs 0.8677 invalid 0 {} | null acc 0.5485 det 0.0
+  Tacotron2 H-GAN*       complete  n 500 acc 0.594 +- 0.0846 tpr 0.0 visqol 2.8084 secs 0.8747 invalid 1 {'runaway_duration': 1} | null acc 0.5356 det 0.0
+  Fastspeech2 G-Lim      complete  n 500 acc 0.6596 +- 0.0846 tpr 0.002 visqol 1.8403 secs 0.6543 invalid 6 {'low_secs': 6} | null acc 0.5652 det 0.0
+  Fastspeech2 H-GAN      complete  n 500 acc 0.6027 +- 0.0793 tpr 0.0 visqol 2.9018 secs 0.879 invalid 0 {} | null acc 0.5562 det 0.0
+  Fastspeech2 H-GAN*     complete  n 500 acc 0.613 +- 0.0845 tpr 0.002 visqol 2.9918 secs 0.8818 invalid 0 {} | null acc 0.54 det 0.0
+  YourTTS                complete  n 500 acc 0.5622 +- 0.0804 tpr 0.0 visqol 2.2904 secs 0.8353 invalid 0 {} | null acc 0.557 det 0.0
+[full-split] pipeline finished

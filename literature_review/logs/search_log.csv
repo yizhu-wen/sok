@@ -1,0 +1,57 @@
+search_id,date,source,query_label,query,returned_count,fetched_count
+OA-01,2026-11-30,OpenAlex,title: audio watermarking,"title.search:""audio watermarking"",publication_year:2017-2026",520,520
+OA-02,2026-11-30,OpenAlex,title: speech watermarking,"title.search:""speech watermarking"",publication_year:2017-2026",72,72
+OA-03,2026-11-30,OpenAlex,title: voice watermarking,"title.search:""voice watermarking"",publication_year:2017-2026",3,3
+OA-04,2026-11-30,OpenAlex,title: music watermarking,"title.search:""music watermarking"",publication_year:2017-2026",1,1
+OA-05,2026-11-30,OpenAlex,title: acoustic watermarking,"title.search:""acoustic watermarking"",publication_year:2017-2026",4,4
+OA-06,2026-11-30,OpenAlex,title: audio watermark,"title.search:""audio watermark"",publication_year:2017-2026",520,520
+OA-07,2026-11-30,OpenAlex,title: speech watermark,"title.search:""speech watermark"",publication_year:2017-2026",72,72
+OA-08,2026-11-30,OpenAlex,title: voice watermark,"title.search:""voice watermark"",publication_year:2017-2026",3,3
+OA-09,2026-11-30,OpenAlex,title: music watermark,"title.search:""music watermark"",publication_year:2017-2026",1,1
+OA-10,2026-11-30,OpenAlex,title: (audio|speech|voice|music|acoustic|timbre|vocoder|tts) AND (watermark|watermarking),"title.search:(audio OR speech OR voice OR music OR acoustic OR timbre OR vocoder OR speaker OR singing) AND (watermark OR watermarking),publication_year:2017-2026",852,852
+OA-11,2026-11-30,OpenAlex,title_abs: neural/generative/deep audio/speech watermarking,"title_and_abstract.search:(neural OR generative OR ""deep learning"" OR ""voice cloning"" OR deepfake) AND (audio OR speech OR voice) AND (watermark OR watermarking),publication_year:2017-2026",414,400
+OA-12,2026-11-30,OpenAlex,title_abs: re-recording/over-the-air audio watermarking,"title_and_abstract.search:(""re-recording"" OR ""over-the-air"" OR recapturing OR ""acoustic channel"") AND (audio OR speech) AND (watermark OR watermarking),publication_year:2017-2026",15,15
+OA-13,2026-11-30,OpenAlex,title_abs: audio watermark attack/benchmark/removal,"title.search:(attack OR removal OR benchmark OR robustness OR proactive OR localized) AND (audio OR speech OR voice OR ""ai-generated"") AND (watermark OR watermarking),publication_year:2017-2026",253,253
+OA-14,2026-11-30,OpenAlex,boundary: fragile/zero audio watermarking,"title.search:(fragile OR ""zero-watermarking"" OR ""zero watermarking"") AND (audio OR speech OR voice OR music),publication_year:2017-2026",103,103
+OA-15,2026-11-30,OpenAlex,surveys: multimedia/AI watermarking surveys,"title.search:(survey OR review) AND (watermarking OR watermark) AND (audio OR multimedia OR speech OR ""artificial intelligence""),publication_year:2017-2026",21,21
+CR-01,2026-11-30,Crossref,title: audio watermarking,"query.title=""audio watermarking"" [2017-2026]",41872,572
+CR-02,2026-11-30,Crossref,title: speech watermarking,"query.title=""speech watermarking"" [2017-2026]",121811,729
+CR-03,2026-11-30,Crossref,title: voice watermarking,"query.title=""voice watermarking"" [2017-2026]",60496,272
+CR-04,2026-11-30,Crossref,title: music watermarking,"query.title=""music watermarking"" [2017-2026]",110188,555
+CR-05,2026-11-30,Crossref,title: acoustic watermarking,"query.title=""acoustic watermarking"" [2017-2026]",107284,793
+CR-06,2026-11-30,Crossref,title: audio watermark,"query.title=""audio watermark"" [2017-2026]",34488,225
+CR-07,2026-11-30,Crossref,title: speech watermark,"query.title=""speech watermark"" [2017-2026]",114094,709
+DBLP-NOTE,2026-11-30,DBLP,DBLP API automated query status,HTTP 202 anti-bot challenge returned; covered instead via OpenAlex + Crossref top-venue queries,0,0
+OA-16,2026-11-30,OpenAlex,2025-2026 broad audio/speech/music/voice watermarking (title+abs),"title_and_abstract.search:(""audio watermarking"" OR ""speech watermarking"" OR ""voice watermarking"" OR ""music watermarking"" OR ""audio watermark"" OR ""speech watermark""),publication_year:2025-2026",184,184
+OA-17,2026-11-30,OpenAlex,proactive/voice-cloning/deepfake/codec watermarking (title),"title.search:(watermark OR watermarking) AND (cloning OR deepfake OR codec OR vocoder OR synthesis OR tts OR synthetic OR speaker OR singing OR prosody OR localized),publication_year:2017-2026",320,320
+OA-18,2026-11-30,OpenAlex,top-venue AI-generated watermarking mentioning audio/speech,"title_and_abstract.search:(watermark OR watermarking) AND (audio OR speech OR voice) AND (""IEEE Symposium on Security and Privacy"" OR ""USENIX Security"" OR ""NDSS"" OR ""CCS"" OR ""ICML"" OR ""NeurIPS"" OR ""ICLR"" OR ""Interspeech"" OR ""ICASSP""),publication_year:2017-2026",1,1
+CR-V01,2026-11-30,Crossref,IEEE S&P watermark,container=IEEE Symposium on Security and Privacy AND title=watermark [2017-2026],297,200
+CR-V02,2026-11-30,Crossref,ACM CCS / AsiaCCS watermark,container=Computer and Communications Security AND title=watermark [2017-2026],222,200
+CR-V03,2026-11-30,Crossref,IEEE ICASSP watermark,"container=IEEE International Conference on Acoustics, Speech and Signal Processing AND title=watermark [2017-2026]",586,200
+CR-V04,2026-11-30,Crossref,ISCA Interspeech watermark,container=Interspeech AND title=watermark [2017-2026],6,6
+CR-V05,2026-11-30,Crossref,IEEE TIFS audio/speech watermark,container=IEEE Transactions on Information Forensics and Security AND title=watermark [2017-2026],385,200
+CR-V06,2026-11-30,Crossref,IEEE/ACM TASLP watermark,"container=Transactions on Audio, Speech, and Language Processing AND title=watermark [2017-2026]",188,188
+CR-V07,2026-11-30,Crossref,ACM Multimedia watermark,container=ACM International Conference on Multimedia AND title=watermark [2017-2026],457,200
+CR-V08,2026-11-30,Crossref,Signal Processing (Elsevier) audio watermark,container=Signal Processing AND title=watermark [2017-2026],113,113
+CR-V09,2026-11-30,Crossref,Digital Signal Processing audio watermark,container=Digital Signal Processing AND title=watermark [2017-2026],123,123
+CR-V10,2026-11-30,Crossref,IEEE Access audio watermark,container=IEEE Access AND title=watermark [2017-2026],226,200
+CR-V11,2026-11-30,Crossref,Multimedia Tools and Applications audio watermark,container=Multimedia Tools and Applications AND title=watermark [2017-2026],114,114
+AX-01,2026-11-30,arXiv,arXiv title: (audio|speech|voice|music|timbre) AND watermark*,(ti:audio OR ti:speech OR ti:voice OR ti:music OR ti:timbre OR ti:acoustic OR ti:singing) AND (ti:watermark OR ti:watermarking),106,100
+AX-02,2026-11-30,arXiv,arXiv cs.SD/eess.AS: watermark*,"(cat:cs.SD OR cat:eess.AS) AND (ti:watermark OR ti:watermarking OR abs:""audio watermarking"" OR abs:""speech watermarking"")",90,89
+OA-V01,2026-11-30,OpenAlex-VenueSweep,Venue sweep: USENIX Security (USENIX Security Symposium),"locations.source.id:S4306421123,title_and_abstract.search:(watermark OR watermarking) AND (audio OR speech OR voice OR music OR acoustic OR timbre OR vocoder),publication_year:2017-2026",1,1
+OA-V02,2026-11-30,OpenAlex-VenueSweep,Venue sweep: NDSS (Network and Distributed System Security Sympo),"locations.source.id:S4306420590,title_and_abstract.search:(watermark OR watermarking) AND (audio OR speech OR voice OR music OR acoustic OR timbre OR vocoder),publication_year:2017-2026",1,1
+OA-V03,2026-11-30,OpenAlex-VenueSweep,Venue sweep: IEEE S&P (IEEE Symposium on Security and Privacy (S&P)),"locations.source.id:S4210233669|S4306418620,title_and_abstract.search:(watermark OR watermarking) AND (audio OR speech OR voice OR music OR acoustic OR timbre OR vocoder),publication_year:2017-2026",1,1
+OA-V04,2026-11-30,OpenAlex-VenueSweep,Venue sweep: ACM CCS (ACM SIGSAC Conference on Computer and Communi),"locations.source.id:S4393917527,title_and_abstract.search:(watermark OR watermarking) AND (audio OR speech OR voice OR music OR acoustic OR timbre OR vocoder),publication_year:2017-2026",0,0
+OA-V05,2026-11-30,OpenAlex-VenueSweep,Venue sweep: AsiaCCS (ACM Asia Conference on Computer and Communica),"locations.source.id:S4363609011,title_and_abstract.search:(watermark OR watermarking) AND (audio OR speech OR voice OR music OR acoustic OR timbre OR vocoder),publication_year:2017-2026",1,1
+OA-V06,2026-11-30,OpenAlex-VenueSweep,Venue sweep: TASLP (IEEE/ACM Transactions on Audio Speech and Lan),"locations.source.id:S4210169297,title_and_abstract.search:(watermark OR watermarking),publication_year:2017-2026",9,9
+OA-V07,2026-11-30,OpenAlex-VenueSweep,Venue sweep: Interspeech (Interspeech (USB)),"locations.source.id:S4393918409,title_and_abstract.search:(watermark OR watermarking),publication_year:2017-2026",21,21
+OA-V08,2026-11-30,OpenAlex-VenueSweep,Venue sweep: ICASSP (IEEE International Conference on Acoustics Sp),"locations.source.id:S4363607879|S7407085919,title_and_abstract.search:(watermark OR watermarking),publication_year:2017-2026",96,96
+OA-V09,2026-11-30,OpenAlex-VenueSweep,Venue sweep: ICLR (International Conference on Learning Represen),"locations.source.id:S4306419637,title_and_abstract.search:(watermark OR watermarking) AND (audio OR speech OR voice OR music OR acoustic OR timbre OR vocoder),publication_year:2017-2026",0,0
+OA-V10,2026-11-30,OpenAlex-VenueSweep,Venue sweep: NeurIPS (neural information processing systems),"locations.source.id:S4363606243,title_and_abstract.search:(watermark OR watermarking) AND (audio OR speech OR voice OR music OR acoustic OR timbre OR vocoder),publication_year:2017-2026",3,3
+OA-V11,2026-11-30,OpenAlex-VenueSweep,Venue sweep: ICML (International Conference on Machine Learning),"locations.source.id:S4306419644|S4306419645,title_and_abstract.search:(watermark OR watermarking) AND (audio OR speech OR voice OR music OR acoustic OR timbre OR vocoder),publication_year:2017-2026",5,5
+OA-V12,2026-11-30,OpenAlex-VenueSweep,Venue sweep: SpeechComm (Speech Communication),"locations.source.id:S128025751|S7407089324,title_and_abstract.search:(watermark OR watermarking),publication_year:2017-2026",2,2
+OA-V13,2026-11-30,OpenAlex-VenueSweep,Venue sweep: CSL (Computer Speech & Language),"locations.source.id:S91252481,title_and_abstract.search:(watermark OR watermarking),publication_year:2017-2026",2,2
+MAN-01,2026-11-30,ManualProceedingsCheck,Manual verification: AudioMarkNet: Audio Watermarking for Deepfake Spee,AudioMarkNet: Audio Watermarking for Deepfake Speech Detection,1,1
+MAN-02,2026-11-30,ManualProceedingsCheck,Manual verification: AUDIO WATERMARK: Dynamic and Harmless Watermark fo,AUDIO WATERMARK: Dynamic and Harmless Watermark for Black-box Voice Dataset Copyright Protection,1,1
+MAN-03,2026-11-30,ManualProceedingsCheck,Manual verification: Desynchronization Attacks Resilient Watermarking M,Desynchronization Attacks Resilient Watermarking Method Based on Frequency Singular Value Coefficient Modification,1,1
+MAN-04,2026-11-30,ManualProceedingsCheck,"Manual verification: Audio Watermarking: Review, Analysis, and Classifi","Audio Watermarking: Review, Analysis, and Classification of the Most Recent Conventional Cutting-Edge Results",1,1

@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"First, a Short-Time Fourier Transform (STFT) is performed to obtain the time-frequency spectrogram of the original audio signal. Then, MERE extracted the main energy region of the spectrogram. Consequently, the main energy region is divided into several non-overlapping regions in the time domain... Subsequently, DCT is applied to each embedding frame and its corresponding adjacent frame to extract their frequency domain coefficients... Finally, an Inverse Discrete Cosine Transform (IDCT) is conducted to generate the local watermarked audio signal in the time domain.\" (Page 3). STFT is used only to extract the time-domain region, while the embedder applies a single analytical transform (DCT/IDCT) to the time-domain frames rather than cascading two transforms.",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram",
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"First, the Local Feature Embedding Region is divided into non-overlapping frames, each frame is defined as an embedding frame Frame with the size of x, each Frame carries one watermark bit.\" (Page 5). Localization/synchronization relies on re-extracting the stable main energy region without sync codes: \"MERE extracted the main energy region of the spectrogram... Stable Frequency and Energy Region Extractor is applied to find the local feature embedding region\" (Page 3) and \"Based on the selected local feature region, which is then divided into non-overlapping frames, each frame is defined as an extraction frame EFrame.\" (Page 7). No ECC, payload scrambling, or cryptographic keys are used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Invariant feature / Peak / Energy",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "\"By identifying the low-frequency region within the time-frequency spectrogram using the proposed MERE, which is also the main energy region, the local feature embedding region is extracted. MERE, which combines DeepCut [36] and the Adaptive Graph Attention Module (AGAM), is achieved through unsupervised learning\" (Page 3). Then \"Stable Frequency and Energy Region Extractor is applied\" (Page 5) and \"we select the mid-frequency coefficients of each DCT frame as the embedding frame coefficients Framec and adjacent frame coefficients AFramec.\" (Page 6). No explicit Hz/kHz bounds or psychoacoustic masking models are reported.",
+  "dim3_freq_range_reported": "Not reported",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Subsequently, the difference between the frames FrameDiff is adjusted in the predefined range to embed the local watermark. To better balance inaudibility and robustness, the adjustment length LAdjust has been adaptively modified in Algorithm 1. The watermarked coefficient wmc is then obtained. The detailed steps for wmc are provided in Algorithm 2.\" (Page 6). The unsupervised MERE region extractor is trained solely with Normalized Cut loss LAGAM in Eq. (3) (Page 4) without any attack/distortion layer, and the embedder itself is purely analytical quantization of DCT coefficients.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"evaluate the inaudibility and robustness of the proposed scheme using 30 audio signals from the MIT Media Lab database... Signal-to-Noise Ratio (SNR) [40] is calculated in Equation (12)... Robustness is assessed by Bit Error Rate (BER) [41] and Normalized Cross-Correlation (NCC) [23]\" (Page 8). \"average SNR value is 32.5956 dB\" (Page 9). \"The robustness of the proposed scheme is evaluated under different attacks, including geometric distortions such as amplitude scaling and cropping, common signal processing such as MP3 compression, Gaussian noise, low-pass filtering and resampling.\" (Page 10). No human listening tests, FPR/ROC calibration, AI/neural attacks, physical/simulated RIR attacks, composite attacks, or open-source code URLs are present.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00394"
+}

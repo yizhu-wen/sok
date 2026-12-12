@@ -1,108 +1,147 @@
-# Is Audio Watermarking Robust to Removal Attacks? A Comprehensive Measurement Study
+# SoK: Is Audio Watermarking Robust to Removal Attacks?
 
-This repository contains the experiment code and audio demo for the measurement
-study:
+Artifact for the ACM AsiaCCS 2027 submission *"SoK: Is Audio Watermarking
+Robust to Removal Attacks?"*. It contains everything behind the paper's
+three contributions: the systematic review of 195 audio watermarking methods,
+the robustness benchmark of 10 open-source baselines under 136 removal-attack
+settings, and the targeted composite-attack and ablation studies. A
+Docker + Gradio demo lets you run the benchmark's watermarks and digital
+attacks on your own audio.
 
-> **Is Audio Watermarking Robust to Removal Attacks? A Comprehensive Measurement
-> Study**
+![Interactive demo](assets/demo-screenshot.png)
 
-## Paper Snapshot
+## Repository map
 
-The benchmark reproduces 10 audio watermarking methods:
-
-| Method | Type | Runner |
+| Module (Appendix A) | Folder | Paper |
 | --- | --- | --- |
-| AudioSeal | AI-based | `scripts/13_large_audioseal.py` |
-| WavMark | AI-based | `scripts/13_large_wavmark.py` |
-| SilentCipher | AI-based | `scripts/13_large_silentcipher.py` |
-| Timbre | AI-based | `scripts/13_large_timbre.py` |
-| RobustDNN / DNN-WM | AI-based | `scripts/13_large_dnn.py` |
-| AWARE | AI-based | `scripts/13_large_aware.py` |
-| audiowmark | Traditional / CLI | `scripts/13_large_audiowmark.py` |
-| FSVC | Traditional | `scripts/13_large_kosta.py` |
-| Patchwork | Traditional | `scripts/13_large_kosta.py` |
-| Norm-space | Traditional | `scripts/13_large_kosta.py` |
+| **1. Systematic review**: search pipeline, PRISMA screening logs, ICORE 2026 / SJR 2025 venue audit, 195-paper two-stage full-text audit with page-numbered verbatim quotes | [`literature_review/`](literature_review/README.md) | Sections 2, 4; Appendix C |
+| **2. Robustness benchmark**: 10 baselines, 5 datasets, 136 attack settings; the full 53 × 136 accuracy matrix | `accuracy.xlsx`, `scripts/`, `ai_distortions_code/`, `repos/`, [`results/`](results/README.md) | Sections 5–7.2; Appendix E |
+| **3. Composite attacks, fixed-FPR (≤ 10⁻³) detection, controlled Timbre ablation** | [`composite_ablation/`](composite_ablation/README.md) | Section 7.3 |
+| Interactive demo (Docker + Gradio) | `demo/`, `Dockerfile`, `install.sh`, `install_local.sh` | — |
 
-The evaluation covers 5 speech/music datasets, 3 attack families
-(digital-level, physical-level, AI-induced), and 127 attack settings. No
-evaluated method is robust to every tested quality-preserving removal attack;
-pitch shift, physical re-recording, and AI-induced voice conversion or TTS are
-the major failure modes.
-
-## Interactive Watermarking Demo (Docker + Gradio)
-
-An evaluation-friendly, one-command package of the benchmark: upload a single
-audio file, embed watermarks with one or more methods, apply digital-level
-distortions, and inspect robustness metrics — all from a browser UI.
-
-![Gradio demo interface](assets/demo-screenshot.png)
-
-### Quick start
-
-```bash
-./install.sh
+```text
+.
+├── accuracy.xlsx                 # 53 × 136 robustness matrix + quality sheets
+├── literature_review/            # Module 1
+├── scripts/                      # Module 2: benchmark runners (13_*), timing (14_*), plots
+│   ├── ai_induced/               #   RobustDNN / AWARE VC + TTS runs
+│   └── timing_10models/          #   10-baseline latency benchmark (Table 13)
+├── ai_distortions_code/          # Module 2: VC (5 models) and TTS (3 backbones) attack runners
+├── repos/                        # vendored Timbre, AWARE, RobustDNN code + checkpoints
+├── results/                      # raw outputs (AI-induced RobustDNN / AWARE, latency)
+├── composite_ablation/           # Module 3
+├── demo/                         # Gradio app + method workers
+└── demo_audio_clips/, index.html # listening examples for every attack family
 ```
 
-The script:
+## Evaluated watermarking methods
 
-1. installs Docker if it is missing (Linux; on macOS it points you to Docker
-   Desktop),
-2. builds the demo image (all Python and system dependencies across three
-   isolated environments, the `audiowmark` CLI compiled from source, and
-   pre-downloaded model checkpoints for AudioSeal / WavMark / SilentCipher;
-   Timbre / RobustDNN checkpoints are vendored under `repos/`),
-3. starts the demo at <http://localhost:7860>.
+| Method | Type | Payload (bits) | Benchmark runner |
+| --- | --- | ---: | --- |
+| Timbre | AI-based | 10 | `scripts/13_large_timbre.py` |
+| AudioSeal | AI-based | 16 | `scripts/13_large_audioseal.py` |
+| WavMark | AI-based | 16 (+16 sync) | `scripts/13_large_wavmark.py` |
+| SilentCipher | AI-based | 40 (15 in Section 7.3) | `scripts/13_large_silentcipher.py` |
+| RobustDNN | AI-based | 512 | `scripts/13_large_dnn.py` |
+| AWARE | AI-based | 20 | `scripts/13_large_aware.py` |
+| audiowmark | Traditional | 128 | `scripts/13_large_audiowmark.py` |
+| FSVC | Traditional | 40 | `scripts/13_large_kosta.py` |
+| Patchwork | Traditional | 40 | `scripts/13_large_kosta.py` |
+| Norm-space | Traditional | 40 | `scripts/13_large_kosta.py` |
 
-### No Docker / no sudo
+## Attack settings (136)
 
-On a shared server or cluster where you cannot install or run Docker, use the
-native installer instead — it needs no root and builds the same three isolated
-Python environments under `envs/`:
+| Family | Settings | Baselines | Code |
+| --- | ---: | ---: | --- |
+| Digital-level: pitch shift, time stretch, Gaussian noise, bitcrush, MP3, background noise, cutting, high-/low-pass, sample suppression, resampling, reverberation | 114 | 10 | `scripts/benchmark_utils.py` |
+| Physical-level: loudspeaker-to-microphone re-recording at 0.5 / 2.5 / 5 m and two device swaps | 5 | 9 (AWARE released after the recording session) | recorded audio; quality in `accuracy.xlsx` |
+| AI-induced: AdaIn-VC, FragmentVC, MediumVC, YourTTS VC, RVC; YourTTS, Tacotron2 and FastSpeech2 with Griffin-Lim / HiFi-GAN / fine-tuned HiFi-GAN | 17 | 10 | `ai_distortions_code/`, `scripts/ai_induced/` |
 
-```bash
-./install_local.sh            # add --cpu to force CPU-only torch wheels
-```
-
-It requires only `python3.10` or `python3.11` (with `venv`) and network
-access; CUDA torch wheels are installed automatically when a GPU is detected.
-`ffmpeg` is fetched from PyPI if it is not already on `PATH`. `audiowmark` is
-built from source only when its C++ dependencies happen to be present —
-otherwise that single method shows as unavailable and the other nine work
-normally.
-
-To view a demo running on a remote server, forward the port:
-
-```bash
-ssh -L 7860:localhost:7860 <user>@<server>
-```
+The benchmark runner's distortion table also contains two resampling targets
+(16 kHz and 22.05 kHz) that leave 16 kHz audio unchanged; they are not counted
+in the 114 digital settings reported in the paper.
 
 ## Datasets
 
-Five public speech/music datasets, randomly sampled with a fixed seed (42):
+All audio is normalized to 16 kHz. Clips are sampled with a fixed seed (42).
 
 | Dataset | Domain | Clips used | Source |
 | --- | --- | --- | --- |
-| LJSpeech | speech | 2,000 of 13,100 | <https://keithito.com/LJ-Speech-Dataset/> |
-| LibriSpeech | speech | 2,000 sampled | <https://www.openslr.org/12> |
-| DAPS | speech | 100 sampled | <https://zenodo.org/records/4660670> |
-| M4Singer | music (singing) | 2,000 sampled | <https://github.com/M4Singer/M4Singer> |
-| MoisesDB | music (multitrack) | 2,000 sampled | <https://github.com/moises-ai/moises-db> |
+| LJSpeech | speech | 2,000 (digital); 500 held-out test + 12,600 training (AI-induced) | <https://keithito.com/LJ-Speech-Dataset/> |
+| LibriSpeech | speech | 2,000; 30 `test-clean` clips for Section 7.3 | <https://www.openslr.org/12> |
+| DAPS | speech | `clean` studio subset (100 recordings, 20 speakers × 5 scripts) | <https://zenodo.org/records/4660670> |
+| M4Singer | music (singing) | 2,000 | <https://github.com/M4Singer/M4Singer> |
+| MoisesDB | music (multitrack) | 2,000 | <https://github.com/moises-ai/moises-db> |
 
-## Running Benchmark
+`scripts/16_sample_dataset.py` draws the samples (for DAPS, point it at the
+`clean/` folder, which holds exactly the 100 recordings). Background noise
+uses DEMAND and reverberation uses the AIR impulse responses.
 
-One command runs all 10 methods × all automated attack settings × every dataset
-present under `SOK_DATASET_DIR`:
+## Running the benchmark
+
+One command runs all 10 methods over every automated digital-level setting on
+every dataset present under `SOK_DATASET_DIR`:
 
 ```bash
 ./run_benchmarks.sh                              # everything
 ./run_benchmarks.sh --methods audioseal,kosta    # a subset
 ```
 
-For each method and dataset, the runner embeds the watermark, applies 116
-automated attack settings across 12 distortion types (pitch shift, time stretch,
-Gaussian noise, bitcrush, MP3, background noise, cutting, high/low-pass, sample
-suppression, resampling, reverberation), decodes the watermark from each
-distorted clip, and measures bit accuracy plus SI-SNR, PESQ, ESTOI, ViSQOL, and
-SECS against the clean original. The physical re-recording and AI-induced
-attacks (under `ai_distortions_code/`) that complete the 127 settings need
-hardware or separate model pipelines and are not part of this script.
+For each method and dataset the runner embeds the watermark, applies the
+digital-level attacks, decodes, and measures bit recovery accuracy plus
+SI-SNR, PESQ, ESTOI, ViSQOL and SECS against the clean original. Each method
+has its own environment manifest in `requirements/` because their
+dependencies conflict.
+
+The AI-induced attacks need their own model pipelines: see
+`ai_distortions_code/vc/README.md`, `ai_distortions_code/tts/README.md` and,
+for RobustDNN and AWARE, [`scripts/ai_induced/`](scripts/ai_induced/README.md).
+The 10-baseline latency numbers come from `scripts/timing_10models/`.
+`scripts/plot_ai_radars.py` redraws the AI-induced radar charts from
+`accuracy.xlsx`.
+
+## Interactive demo (Docker + Gradio)
+
+Upload an audio clip, embed it with any of the 10 watermarks, apply
+digital-level attacks, and compare bit recovery, SI-SNR, ViSQOL and the
+decoded payload, with spectrograms of the original, watermarked and attacked
+audio.
+
+```bash
+./install.sh
+```
+
+The script installs Docker if it is missing (Linux; on macOS it points you to
+Docker Desktop), builds the image, and starts the demo at
+<http://localhost:7860>. The image is CPU-only and bundles three isolated
+Python environments, the `audiowmark` CLI built from source, and the model
+checkpoints (pre-downloaded at build time). The first build takes
+20–40 minutes.
+
+**No Docker or no sudo.** On a shared server, build the same three
+environments under `envs/` without root:
+
+```bash
+./install_local.sh            # add --cpu to force CPU-only torch wheels
+```
+
+It needs `python3.10` or `python3.11` with `venv`. CUDA wheels are used when a
+GPU is detected; `ffmpeg` is fetched from PyPI if missing; `audiowmark` is
+built only when its C++ dependencies are present (otherwise that one method
+shows as unavailable). For a demo running on a remote server, forward the
+port with `ssh -L 7860:localhost:7860 <user>@<server>`.
+
+## Ethics
+
+All experiments use public datasets and ran offline. The VC and TTS attack
+code wraps publicly released models and is provided so that the benchmark can
+be reproduced and extended by watermark designers.
+
+## Licenses
+
+Vendored third-party code keeps its own license file: `repos/*/LICENSE`,
+`composite_ablation/traditional_wm/LICENSE`, and the upstream projects under
+`ai_distortions_code/`. The source datasets are not redistributed (links
+above); `demo_audio_clips/` holds short derived listening examples, and
+`composite_ablation/data/` holds the 43 LibriSpeech clips (CC BY 4.0) used in
+Section 7.3.

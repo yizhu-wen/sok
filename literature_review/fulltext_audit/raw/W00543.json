@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"this paper transforms the clean/noisy speech into a matrix in the time-frequency (T-F) domain with short-time Fourier transform (STFT)\" (Page 2); \"RPCA as a convex problem is a matrix factorization algorithm... decomposes it into a sparse matrix S... and a low-rank matrix L... punished by the nuclear norm ||·||_* (i.e., the sum of singular values)\" (Page 2); \"(i) Original signal, x(n), is first segmented into frames, xm(n). STFT is applied to each frame to calculate its spectrogram. (ii) The sparse component of spectrogram is extracted using RPCA . (iii) LP analysis is applied to the sparse component to calculate the formants and LSFs... (v) LSFs will be converted back to LP coefficients to calculate the modified sparse component. (vi) The modified sparse component and low-rank component (obtained in (ii)) will be combined together and converted to watermarked frame, ym(n), using inverse STFT (ISTFT).\" (Page 3)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "STFT/Spectrogram",
+    "SVD/QR/Schur/Matrix",
+    "Cepstrum/MFCC/LPC"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"(iv) Each frame will be embedded with one-bit watermark by shifting the penultimate LSF according to Eq. (5) or Eq. (6)... (vii) Finally, all watermarked frames will be connected together to construct the watermarked signal, y(n).\" (Page 3); \"Embedded watermark was a random binary sequence. Embedding capacities were set as 4, 8, 16, 32, 64, 128, 200, and 400 bps.\" (Page 3); no ECC, scrambling, cryptographic key, or synchronization code is described.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Watermarks are embedded into the formants of relatively low power by controlling line spectral frequencies (LSFs) to maintain the speech quality.\" (Page 1); \"the influences caused by LSF deviations can be limited to local spectra\" (Page 3); \"Formants in low frequencies are important for speech quaility and speech recognition, thus this paper chooses formants in high frequencies which have relatively low power for watermark embedding. As shown in Fig. 4(a), suppose the last two formants of one speech frame are controlled by four LSFs, φa, φb, φc, and φd... formants are manipulated by shifting only one LSF, i.e., the penultimate LSF (last LSF but one), φc.\" (Page 3)",
+  "dim3_freq_range_reported": "Not reported (high-frequency / last two formants)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"If watermark w = 0, φc is shifted so that the bandwidth relationship between Dbc and Dcd is fixed as Eq. (5); if watermark w = 1, the bandwidth relationship is fixed as Eq. (6), where γ (γ>1.0) is used to control how much the formant is manipulated. Dbc = γ × Dcd, w = 0; Dbc = 1/γ × Dcd, w = 1\" (Page 3); purely analytical DSP method with no neural network training or distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "PESQ",
+    "LSD/MCD/FAD/Mel-dist"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Inaudibility was checked by log-spectrum distortion (LSD) [26] and perceptual evaluation of speech quality (PESQ) [27].\" (Page 3); \"Robustness was checked by Bit Detection Rate (BDR), i.e., the ratio between correctly extracted watermarks and embedded watermarks.\" (Page 4); \"Robustness was first evaluated against normal watermark extraction and speech processing including re-sampling at 24 kHz and 12 kHz, re-quantization with 24 bits and 8 bits, speech analysis/synthesis by gammatone filter-bank (GTFB) and STFT, and signal amplifying by 2.0 times.\" (Page 4); \"We also applied four typical speech codecs to the watermarked speech, i.e., G.711, G723.1, G.726, and G.729.\" (Page 4)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00543"
+}

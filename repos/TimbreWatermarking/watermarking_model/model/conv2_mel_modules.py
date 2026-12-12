@@ -73,7 +73,7 @@ def get_vocoder(device):
         config = json.load(f)
     config = hifigan.AttrDict(config)
     vocoder = hifigan.Generator(config)
-    ckpt = torch.load("./hifigan/model/VCTK_V1/generator_v1")
+    ckpt = torch.load("./hifigan/model/VCTK_V1/generator_v1", map_location="cpu", weights_only=False)
     vocoder.load_state_dict(ckpt["generator"])
     vocoder.eval()
     vocoder.remove_weight_norm()

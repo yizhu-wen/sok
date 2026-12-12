@@ -1,0 +1,83 @@
+# Full-Text Verified Audit Summary ($N = 195 / 195$, 100.0%)
+
+## Group Sizes
+- **All Verified**: 195/195 (100.0%)
+- **Traditional**: 120/195 (61.5%)
+- **Post-hoc AI**: 53/195 (27.2%)
+- **In-generation AI**: 22/195 (11.3%)
+- **Stage-2 Verifier Corrections**: 22/195 papers modified (24 field-level fixes)
+
+## Module 1: Representation Domain
+- **All Verified (n=195)**: Transform: 143/195 (73.3%), Time/Waveform: 29/195 (14.9%), Generative Latent/Codec/Token: 23/195 (11.8%)
+- **Traditional (n=120)**: Transform: 107/120 (89.2%), Time/Waveform: 13/120 (10.8%)
+- **Post-hoc AI (n=53)**: Transform: 35/53 (66.0%), Time/Waveform: 14/53 (26.4%), Generative Latent/Codec/Token: 4/53 (7.5%)
+- **In-generation AI (n=22)**: Generative Latent/Codec/Token: 19/22 (86.4%), Time/Waveform: 2/22 (9.1%), Transform: 1/22 (4.5%)
+
+## Module 1b: Specific Transforms (multi-label)
+- **All Verified (n=195)**: DWT/LWT/DWPT/SWT: 53/195 (27.2%), DCT/MDCT/IntDCT: 43/195 (22.1%), Time/Waveform/Echo: 38/195 (19.5%), STFT/Spectrogram: 36/195 (18.5%), SVD/QR/Schur/Matrix: 35/195 (17.9%), Generative Latent/Codec/Token: 23/195 (11.8%), FFT/DFT: 19/195 (9.7%), Other: 17/195 (8.7%), Cepstrum/MFCC/LPC: 11/195 (5.6%), EMD/IMF: 4/195 (2.1%)
+- **Traditional (n=120)**: DWT/LWT/DWPT/SWT: 44/120 (36.7%), DCT/MDCT/IntDCT: 41/120 (34.2%), SVD/QR/Schur/Matrix: 32/120 (26.7%), Time/Waveform/Echo: 17/120 (14.2%), FFT/DFT: 15/120 (12.5%), Other: 15/120 (12.5%), STFT/Spectrogram: 6/120 (5.0%), Cepstrum/MFCC/LPC: 6/120 (5.0%), EMD/IMF: 4/120 (3.3%)
+- **Post-hoc AI (n=53)**: STFT/Spectrogram: 26/53 (49.1%), Time/Waveform/Echo: 18/53 (34.0%), DWT/LWT/DWPT/SWT: 9/53 (17.0%), Cepstrum/MFCC/LPC: 5/53 (9.4%), Generative Latent/Codec/Token: 4/53 (7.5%), FFT/DFT: 3/53 (5.7%), SVD/QR/Schur/Matrix: 3/53 (5.7%), DCT/MDCT/IntDCT: 2/53 (3.8%), Other: 2/53 (3.8%)
+- **In-generation AI (n=22)**: Generative Latent/Codec/Token: 19/22 (86.4%), STFT/Spectrogram: 4/22 (18.2%), Time/Waveform/Echo: 3/22 (13.6%), FFT/DFT: 1/22 (4.5%)
+
+## Module 1c: Multi-Transform Cascades
+- **All Verified (n=195)**: Multi-transform (>=2): 39/195 (20.0%)
+- **Traditional (n=120)**: Multi-transform (>=2): 36/120 (30.0%)
+- **Post-hoc AI (n=53)**: Multi-transform (>=2): 3/53 (5.7%)
+- **In-generation AI (n=22)**: Multi-transform (>=2): 0/22 (0.0%)
+
+## Module 2: Redundancy & Synchronization
+- **All Verified (n=195)**: ECC 20/195 (10.3%); Scrambling 47/195 (24.1%); Keyed/Crypto 74/195 (37.9%)
+  - Granularity: None: 133/195 (68.2%), Block-level: 35/195 (17.9%), Frame-level: 20/195 (10.3%), Sample-level: 4/195 (2.1%), Unclear: 3/195 (1.5%)
+  - Sync: None: 121/195 (62.1%), Sync code / Header: 31/195 (15.9%), Sliding window / Brute-force / DTW: 18/195 (9.2%), Implicit neural / Localization: 13/195 (6.7%), Invariant feature / Peak / Energy: 12/195 (6.2%)
+- **Traditional (n=120)**: ECC 14/120 (11.7%); Scrambling 47/120 (39.2%); Keyed/Crypto 61/120 (50.8%)
+  - Granularity: None: 91/120 (75.8%), Block-level: 23/120 (19.2%), Frame-level: 4/120 (3.3%), Unclear: 2/120 (1.7%)
+  - Sync: None: 71/120 (59.2%), Sync code / Header: 28/120 (23.3%), Invariant feature / Peak / Energy: 11/120 (9.2%), Sliding window / Brute-force / DTW: 10/120 (8.3%)
+- **Post-hoc AI (n=53)**: ECC 5/53 (9.4%); Scrambling 0/53 (0.0%); Keyed/Crypto 8/53 (15.1%)
+  - Granularity: None: 27/53 (50.9%), Frame-level: 12/53 (22.6%), Block-level: 10/53 (18.9%), Sample-level: 3/53 (5.7%), Unclear: 1/53 (1.9%)
+  - Sync: None: 34/53 (64.2%), Implicit neural / Localization: 8/53 (15.1%), Sliding window / Brute-force / DTW: 7/53 (13.2%), Sync code / Header: 3/53 (5.7%), Invariant feature / Peak / Energy: 1/53 (1.9%)
+- **In-generation AI (n=22)**: ECC 1/22 (4.5%); Scrambling 0/22 (0.0%); Keyed/Crypto 5/22 (22.7%)
+  - Granularity: None: 15/22 (68.2%), Frame-level: 4/22 (18.2%), Block-level: 2/22 (9.1%), Sample-level: 1/22 (4.5%)
+  - Sync: None: 16/22 (72.7%), Implicit neural / Localization: 5/22 (22.7%), Sliding window / Brute-force / DTW: 1/22 (4.5%)
+
+## Module 3: Spectral Allocation
+- **All Verified (n=195)**: Psychoacoustic masking 29/195 (14.9%)
+  - Coverage: Band-limited: 104/195 (53.3%), Full-band: 65/195 (33.3%), N/A (Latent/Token): 22/195 (11.3%), Unclear: 4/195 (2.1%)
+  - Selection: Handcrafted: 127/195 (65.1%), Learned: 26/195 (13.3%), N/A (Latent/Token): 22/195 (11.3%), Hybrid: 16/195 (8.2%), Unclear: 4/195 (2.1%)
+- **Traditional (n=120)**: Psychoacoustic masking 21/120 (17.5%)
+  - Coverage: Band-limited: 87/120 (72.5%), Full-band: 29/120 (24.2%), Unclear: 4/120 (3.3%)
+  - Selection: Handcrafted: 115/120 (95.8%), Unclear: 4/120 (3.3%), Hybrid: 1/120 (0.8%)
+- **Post-hoc AI (n=53)**: Psychoacoustic masking 8/53 (15.1%)
+  - Coverage: Full-band: 33/53 (62.3%), Band-limited: 16/53 (30.2%), N/A (Latent/Token): 4/53 (7.5%)
+  - Selection: Learned: 23/53 (43.4%), Hybrid: 15/53 (28.3%), Handcrafted: 11/53 (20.8%), N/A (Latent/Token): 4/53 (7.5%)
+- **In-generation AI (n=22)**: Psychoacoustic masking 0/22 (0.0%)
+  - Coverage: N/A (Latent/Token): 18/22 (81.8%), Full-band: 3/22 (13.6%), Band-limited: 1/22 (4.5%)
+  - Selection: N/A (Latent/Token): 18/22 (81.8%), Learned: 3/22 (13.6%), Handcrafted: 1/22 (4.5%)
+
+## Module 4: Embedder & Distortion Layer
+- **All Verified (n=195)**: INN 7/195 (3.6%); Distortion Layer 45/195 (23.1%) (enumerated attacks: min=1, median=6, max=22)
+  - Embedder: Handcrafted coeff./phase mod.: 127/195 (65.1%), Trained neural encoder / INN: 47/195 (24.1%), Generative latent / token bias: 17/195 (8.7%), Per-sample adversarial optim.: 4/195 (2.1%)
+- **Traditional (n=120)**: INN 0/120 (0.0%); Distortion Layer 0/120 (0.0%)
+  - Embedder: Handcrafted coeff./phase mod.: 120/120 (100.0%)
+- **Post-hoc AI (n=53)**: INN 6/53 (11.3%); Distortion Layer 36/53 (67.9%) (enumerated attacks: min=1, median=7, max=22)
+  - Embedder: Trained neural encoder / INN: 41/53 (77.4%), Handcrafted coeff./phase mod.: 7/53 (13.2%), Per-sample adversarial optim.: 4/53 (7.5%), Generative latent / token bias: 1/53 (1.9%)
+- **In-generation AI (n=22)**: INN 1/22 (4.5%); Distortion Layer 9/22 (40.9%) (enumerated attacks: min=2, median=4, max=13)
+  - Embedder: Generative latent / token bias: 16/22 (72.7%), Trained neural encoder / INN: 6/22 (27.3%)
+
+## Module 5: Optimization & Evaluation Setup (Full-Text Ground Truth)
+- **All Verified (n=195)**: Subjective listening 56/195 (28.7%); Watermark FPR/ROC/AUC 37/195 (19.0%); Open-source code 27/195 (13.8%)
+  - Attacks evaluated: Digital DSP 181/195 (92.8%); Desync 111/195 (56.9%); AI/Neural 32/195 (16.4%); Physical real over-the-air 10/195 (5.1%); Simulated RIR 14/195 (7.2%); Composite/Combined 35/195 (17.9%)
+  - Imperceptibility metrics: SNR/PSNR/SegSNR/SDR: 138/195 (70.8%), ODG/PEAQ: 60/195 (30.8%), Subjective (MOS/MUSHRA/ABX/SDG): 56/195 (28.7%), PESQ: 53/195 (27.2%), Other: 39/195 (20.0%), STOI: 19/195 (9.7%), LSD/MCD/FAD/Mel-dist: 19/195 (9.7%), ViSQOL: 12/195 (6.2%), UTMOS/DNSMOS/NISQA: 5/195 (2.6%)
+  - Robustness metrics: BER / Bit Accuracy: 146/195 (74.9%), NC / NCC / Correlation: 53/195 (27.2%), Other: 46/195 (23.6%), FPR / TPR / FNR / ROC / AUC / EER (watermark): 39/195 (20.0%), Detection Accuracy / F1 / Precision / Recall: 23/195 (11.8%)
+- **Traditional (n=120)**: Subjective listening 36/120 (30.0%); Watermark FPR/ROC/AUC 9/120 (7.5%); Open-source code 1/120 (0.8%)
+  - Attacks evaluated: Digital DSP 111/120 (92.5%); Desync 65/120 (54.2%); AI/Neural 3/120 (2.5%); Physical real over-the-air 4/120 (3.3%); Simulated RIR 5/120 (4.2%); Composite/Combined 12/120 (10.0%)
+  - Imperceptibility metrics: SNR/PSNR/SegSNR/SDR: 96/120 (80.0%), ODG/PEAQ: 56/120 (46.7%), Subjective (MOS/MUSHRA/ABX/SDG): 36/120 (30.0%), PESQ: 16/120 (13.3%), Other: 15/120 (12.5%), LSD/MCD/FAD/Mel-dist: 6/120 (5.0%), STOI: 3/120 (2.5%), ViSQOL: 2/120 (1.7%)
+  - Robustness metrics: BER / Bit Accuracy: 96/120 (80.0%), NC / NCC / Correlation: 51/120 (42.5%), Other: 23/120 (19.2%), FPR / TPR / FNR / ROC / AUC / EER (watermark): 11/120 (9.2%), Detection Accuracy / F1 / Precision / Recall: 4/120 (3.3%)
+- **Post-hoc AI (n=53)**: Subjective listening 11/53 (20.8%); Watermark FPR/ROC/AUC 15/53 (28.3%); Open-source code 17/53 (32.1%)
+  - Attacks evaluated: Digital DSP 51/53 (96.2%); Desync 30/53 (56.6%); AI/Neural 21/53 (39.6%); Physical real over-the-air 6/53 (11.3%); Simulated RIR 8/53 (15.1%); Composite/Combined 17/53 (32.1%)
+  - Imperceptibility metrics: SNR/PSNR/SegSNR/SDR: 42/53 (79.2%), PESQ: 31/53 (58.5%), Subjective (MOS/MUSHRA/ABX/SDG): 11/53 (20.8%), Other: 11/53 (20.8%), STOI: 9/53 (17.0%), ViSQOL: 7/53 (13.2%), ODG/PEAQ: 4/53 (7.5%), LSD/MCD/FAD/Mel-dist: 4/53 (7.5%), UTMOS/DNSMOS/NISQA: 3/53 (5.7%)
+  - Robustness metrics: BER / Bit Accuracy: 42/53 (79.2%), FPR / TPR / FNR / ROC / AUC / EER (watermark): 16/53 (30.2%), Other: 16/53 (30.2%), Detection Accuracy / F1 / Precision / Recall: 11/53 (20.8%), NC / NCC / Correlation: 2/53 (3.8%)
+- **In-generation AI (n=22)**: Subjective listening 9/22 (40.9%); Watermark FPR/ROC/AUC 13/22 (59.1%); Open-source code 9/22 (40.9%)
+  - Attacks evaluated: Digital DSP 19/22 (86.4%); Desync 16/22 (72.7%); AI/Neural 8/22 (36.4%); Physical real over-the-air 0/22 (0.0%); Simulated RIR 1/22 (4.5%); Composite/Combined 6/22 (27.3%)
+  - Imperceptibility metrics: Other: 13/22 (59.1%), Subjective (MOS/MUSHRA/ABX/SDG): 9/22 (40.9%), LSD/MCD/FAD/Mel-dist: 9/22 (40.9%), STOI: 7/22 (31.8%), PESQ: 6/22 (27.3%), ViSQOL: 3/22 (13.6%), UTMOS/DNSMOS/NISQA: 2/22 (9.1%)
+  - Robustness metrics: FPR / TPR / FNR / ROC / AUC / EER (watermark): 12/22 (54.5%), Detection Accuracy / F1 / Precision / Recall: 8/22 (36.4%), BER / Bit Accuracy: 8/22 (36.4%), Other: 7/22 (31.8%)
+

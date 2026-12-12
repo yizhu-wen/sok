@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "\"we introduce the first statistical watermarking framework for auto-regressive speech generation models. By leveraging and modifying the statistical algorithms from the KGW watermark [15] and DiPmark [16]\" (Page 1); \"Calculate KGW or DiP-reweight PW (·|x−m:i−1, θi). Sample the next token xi from PW (·|x−m:i−1, θi). return Speech audio wav = D(x1:n).\" (Page 3)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"Each code, θi, is derived from a secret key, key ∈ K, and the n-gram preceding context xt−n:t−1.\" (Page 2); \"Generate the permutation θi = h(key, xi−a:i−1).\" (Page 3); \"Considering a sequence of speech tokens x1:n, the null hypothesis H0 states that x1:n was generated without regard to the watermarking rules. Here, LG represents the number of green tokens in x1:n... We define Φ(x1:n) := (LG −0.5n)/√n\" (Page 3); \"re-encoding speech tokens x1:n = E(wav). for i = 2, ..., n do\" (Page 3)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "\"The Nu centroid indices can be used as tokens in an LLM setting. During inference, the generated unit sequence is converted to a waveform by a vocoder [25].\" (Page 2); \"Sample the next token xi from PW (·|x−m:i−1, θi).\" (Page 3)",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Generative latent / token bias",
+  "dim4_evidence": "\"The reweight strategy stands as the foundation of the watermark algorithm by shaping the distribution of watermarked content. In this section, we will introduce the two reweight strategy we used in our work, the KGW-reweight [15] and DiP-reweight [16].\" (Page 2); \"Following the KGW-reweight and DIP-reweight, the next token xt is sampled from the watermarked distribution PW instead of the original distribution PM. The algorithm is detailed in Alg. 1.\" (Page 3)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": false,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "LSD/MCD/FAD/Mel-dist"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"We utilize SpiritLM [5] for speech generation tasks to assess the effectiveness of our proposed speech watermark. Following [15, 22], we employ a subset of the C4 dataset [26]... Additionally, we incorporate one dataset from MMW [27], Dolly CW [28], and one tasks from WaterBench [29] into our evaluation. Metrics. Following the evaluation metric of the previous works [21, 16], we report the true positive rate at guaranteed false positive rates, i.e., TPR@FPR={1%, 0.1%}. For distortion-free validation, we calculate the FAD scores [30] between the watermarked audios and the unwatermarked audios with the same prompts.\" (Page 4); \"Notice, the detection results are based on the waveform re-encoding.\" (Page 4); \"we compare the detectability of our speech watermark on the original generated token sequences against the re-encoded token sequences from the generated speech audios.\" (Page 4)",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "In-generation AI",
+  "target_modality": "Speech",
+  "uid": "W00660",
+  "_stage2_corrections": []
+}

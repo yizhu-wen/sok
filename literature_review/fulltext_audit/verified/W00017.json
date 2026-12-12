@@ -1,0 +1,50 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"we insert the watermark into the middle-frequency bands after performing the DCT transform... After performing frame division of the original audio signal, the DCT transform was applied to the resulting frames.\" (Page 6); \"Each non-overlapped frame 'sframe' has a sample size of 384. These frames are used later to embed the watermark bits after a 384-DCT transform... Getting the DSP from the first HPM1 stage, we calculate its envelope using the LPC envelope estimation 'Env'.\" (Page 9); For the second scheme (DCT-MLP-LSB): \"Each block was transformed in the spectral domain by using DCT.\" (Page 17). Only single-transform DCT is used for embedding (LPC/HPM1 are used only to locate embedding positions, not cascaded transforms on coefficients).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT",
+    "Cepstrum/MFCC/LPC"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "No cryptographic key or scrambling is used: \"Another specificity of this scheme is the completely blind detection process, in contrary with previous schemes [2], [30], because neither the original audio signal nor the secure key is saved and transmitted to the receiver.\" (Page 6); \"The searched frames and insertion positions constitute the proposed audio watermarking key. It is essential to note that this key is not transferred secretly to the receiver but is recalculated in the detection process\" (Page 10). For ECC: Scheme 1 (DCT-NN-HPM) uses a 32x32 binary image (Page 10) without ECC, while Scheme 2 (DCT-MLP-LSB) uses Hamming ECC: \"in order to improve the robustness propriety, a Hamming encoder (8, 12) is applied... The watermark is constructed by Hamming decoding of the retrieved binary vector.\" (Page 17). For sync/granularity: \"It is important to note that the localized middle-frequency band should be significantly narrow so that it will be the same calculated during the detection process. Consequently, the retrieved band, frames and insertion positions remain identical to those calculated in the embedding process. This, ensures the watermark resynchronization after attacks and signal processing.\" (Page 9); \"ensures the re-synchronization of de-synchronized frames and correspondent insertion positions in the case of de-synchronizing attacks.\" (Page 10).",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Invariant feature / Peak / Energy",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"we insert the watermark into the middle-frequency bands after performing the DCT transform.\" (Page 6); \"exploitation of the perceptual masking frequency of the Human Psychoacoustic Model HPM [69] associated with the Linear Predictive Coding LPC [70] spectral envelope estimation of the digital audio file. In fact, after studying the HPM, we obtained the masking threshold curve Ltg [69] and compared it with the LPC envelope to hide the watermark under this curve properly and imperceptibly.\" (Page 6); \"Fig. 5 displays in the middle frequency band [4 KHz, 11 Khz] the LPC envelope estimation 'Env' of the PSD of an elected audio frame and the matching calculated 'Ltg'.\" (Page 9); \"after localizing a narrow middle-frequency band depending on the audio signal characteristics, we compute the positive differences in this band so that the LPC envelope was below Ltg. Subsequently, we calculate the maximum difference from the deliberated positive differences. The frequency sample corresponding to this maximum difference covers the watermark bit.\" (Page 10); Scheme 2: \"The embedding region was selected in the middle-frequency band.\" (Page 17).",
+  "dim3_freq_range_reported": "4 kHz - 11 kHz (narrow middle-frequency band)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"we have involved neural network architecture in the insertion and detection processes\" (Page 1); \"we exploited the BPNN architecture in the embedding and extraction processes [30]. The basic idea is to establish a relationship between the frequency samples around a central sample by using the BPNN model. In fact, for a selected transformed sample I(x), the NN is trained using the eight neighbors as the input vector and the value of the sample as the output. The BPNN architecture covers three layers: an input layer with eight neurons, a hidden layer with nine neurons, and an output layer with a single neuron... When BPNN training is completed, a set of synaptic weights (wi), characterizing the behavior of the trained network, can be obtained and used in the BPNN simulation of the embedding and extraction processes.\" (Page 6). No distortion/attack layer is inserted during NN training (attacks are only applied at test time, Pages 10-12). Scheme 2 uses an MLP for audio content classification followed by DCT-LSB embedding (Pages 16-17).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "Imperceptibility of proposed schemes was evaluated objectively via SNR and ODG only: \"the obtained SNR values, depicted in Fig. 8.a, are between 39 dB and 52 dB... Another well-known objective metric is used in Fig. 8-b and called Objective Difference Grade (ODG)\" (Page 10); \"SNR values more than 40 dB in all cases... all corresponding ODG values are close to 0\" (Page 20). Note: SDG tests in Tables 2-5 were only a preliminary study on unwatermarked original WAVE files before watermarking (\"Preliminary study of original WAVE signals is performed before the watermarking process... applied all Stirmark attacks to the original audio signals\", Pages 6-7), not on watermarked audio. Robustness metrics: \"normalized cross-correlation NC [2], [30] and the Bit Error Rate BER [2], [72], [73].\" (Page 10); no FPR/FAR/ROC/AUC/EER evaluation is conducted (only fixed thresholds NC > 0.7 and BER < 0.3 on Page 10). Attacks tested: \"standard lame Audio Encoder [30]... standard StirMark Benchmark for Audio (SMBA) tool with default parameters [71] and Audacity 2.3.3... three MP3 compression rates (128, 96 and 64Kbps)\" (Page 10); Stirmark part-1, part-2, and selected part-3 attacks \"'addsinus' (number 43), 'echo' (number 44) and 'flippsample' (number 45)\" (Page 8, Figs. 10-12); \"Cut_replace_samples_1, Cut_replace_samples_10, and Cut_replace_samples_20 (numbers 24, 25, and 26) are combinations of two attacks 'cutsamples' (number 51) and 'copysamples' (number 52)... we combine two attacks and perceive their effects on the watermark.\" (Pages 7-8, categorized in Table 3 / Stirmark part-1 and tested in Fig. 10). No AI/neural attacks, physical playback, RIR simulation, or open-source code URL are reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00017",
+  "_stage2_corrections": [
+    "dim3_band_selection: changed from \"Hybrid\" to \"Handcrafted\" because both Scheme 1 (middle-frequency band [4 kHz, 11 kHz] + analytical HPM1 Ltg vs LPC envelope max positive difference) and Scheme 2 (middle-frequency band mean DCT value) select bands/positions using purely handcrafted analytical rules without a learned band-selection network (the BPNN is only trained on the 8 neighboring DCT samples around the already-selected frequency sample)."
+  ]
+}

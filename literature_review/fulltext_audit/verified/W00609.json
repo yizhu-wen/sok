@@ -1,0 +1,50 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"This paper presents an approach for speech watermarking based on empirical mode decomposition (EMD) in different transform domains and singular value decomposition (SVD).\" (Page 1); \"Then, the watermark is inserted into one of IMF components in time or different transform domains like DST, DCT and DWT using SVD as shown in Fig. 3.\" (Page 4); \"From the simulation results, we find that the embedded watermark in the first IMF component in DST domain provides the best result.\" (Page 3)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "EMD/IMF",
+    "Other",
+    "DCT/MDCT/IntDCT",
+    "DWT/LWT/DWPT/SWT",
+    "SVD/QR/Schur/Matrix",
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The obtained IMF component is converted from 1D to 2D (C matrix).\" (Page 5); \"The watermark (W matrix) is embedded to the SVs of the IMF matrix. D = S + dW\" (Page 5); \"If the matrices of S, Uw, and Vw are given by sharing between transmitter and receiver.\" (Page 6) — No ECC, payload scrambling, cryptographic key, sync code, or block/frame repetition is used in the proposed watermarking scheme.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"From the simulation results, we find that the embedded watermark in the first IMF component in DST domain provides the best result.\" (Page 3); \"Also, we find that a lower frequency component is separated from the high frequency components. As each IMFn has a lower frequency oscillation than IMFn−1.\" (Page 5); \"The watermark is extracted from the enhanced first IMF component and features are extracted from remaining IMF components.\" (Page 7)",
+  "dim3_freq_range_reported": "Not reported",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The 2D IMF matrix C is decomposed by singular value decomposition... The watermark (W matrix) is embedded to the SVs of the IMF matrix. D = S + dW\" (Page 5); \"In the training mode, the feature extraction is applied on the original speech signal using MFCC. Then, the resultant feature vector is applied to ANN to classification.\" (Page 3) — Watermark embedding is purely analytical with no neural training or distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"The quality of the watermarking procedure in different transform domains is measured based on speech quality metrics... such as spectral distortion (SD), log-likelihood ratio (LLR), the correlation coefficient between original and watermarked speech signals CS and correlation coefficient between original and extracted watermark CW.\" (Page 9); \"The robustness of the watermarking procedure has been studied in the existence of various attacks such as AWGN attack, wavelet compression attack, and lowpass filtering attack as shown in Figs. 10, 11, 12.\" (Page 10) — Note: Tables 1-5 report CW, SD, LLR, and CS (imperceptibility SNR is mentioned in the abstract/conclusion but not numerically reported in Section 4.1). No human listening test, FPR calibration, desync/physical/RIR/AI/composite attacks, or source code URL are reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00609",
+  "_stage2_corrections": []
+}

@@ -1,0 +1,249 @@
+count,venue_type,venue,issns
+25,journal,eProceedings of Engineering,2355-9365
+11,journal,IEICE Technical Report; IEICE Tech. Rep.,
+8,book series,"Smart innovation, systems and technologies",2190-3018;2190-3026
+8,book series,Lecture notes in computer science,0302-9743;1611-3349
+8,journal,Prosiding - Seminar Nasional Teknik Elektro UIN Sunan Gunung Djati Bandung,
+7,book series,SpringerBriefs in speech technology,2191-737X;2191-7388
+5,book series,Lecture notes in networks and systems,2367-3370;2367-3389
+5,journal,International Journal of Advanced Research in Computer Science,0976-5697
+5,book series,Lecture notes in electrical engineering,1876-1100;1876-1119
+5,conference,Asia-Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC),
+4,book series,Springer briefs in electrical and computer engineering,2191-8112;2191-8120
+4,journal,Security and Communication Networks,1939-0114;1939-0122
+4,conference,IEEE Global Conference on Consumer Electronics (GCCE),
+4,conference,International Conference on Culture-oriented Science & Technology (ICCST),
+4,book series,Studies in computational intelligence,1860-949X;1860-9503
+4,journal,ReTII,1907-5995
+4,journal,Prosiding SENIATI,2085-4218
+3,book series,Advances in intelligent systems and computing,2194-5357;2194-5365
+3,book series,Signals and communication technology,1860-4862;1860-4870
+3,journal,International Journal for Research in Applied Science and Engineering Technology,2321-9653
+3,journal,International Journal of Innovative Technology and Exploring Engineering,2278-3075
+3,book series,Lecture notes on data engineering and communications technologies,2367-4512;2367-4520
+3,conference,"International Conference on Control, Electronics, Renewable Energy and Communications (ICCEREC)",
+3,journal,International Journal of Trend in Scientific Research and Development,2456-6470
+3,journal,Journal of Emerging Technologies and Innovative Research,2349-5162
+3,journal,ELKOMIKA Jurnal Teknik Energi Elektrik Teknik Telekomunikasi & Teknik Elektronika,2338-8323;2459-9638
+3,conference,Journal of Physics Conference Series,1742-6588;1742-6596
+3,conference,International Conference on Signal Processing Systems (ICSPS),
+3,conference,IberSPEECH,
+2,journal,The Journal of the Korean Institute of Information and Communication Engineering,2234-4772;2288-4165
+2,journal,International journal of advance research and innovative ideas in education,2395-4396
+2,journal,International Journal of Advance Engineering and Research Development,2348-4470;2348-6406
+2,conference,Telecommunications Forum (TELFOR),
+2,conference,"International Conference on Electrical, Computer and Communication Engineering",
+2,conference,IEEE International Conference for Convergence in Technology (I2CT),
+2,conference,IOP Conference Series Materials Science and Engineering,1757-8981;1757-899X
+2,conference,MATEC Web of Conferences,2261-236X;2274-7214
+2,journal,JOURNAL OF INFORMATICS AND TELECOMMUNICATION ENGINEERING,2549-6247;2549-6255
+2,journal,Diyala Journal for Pure Science,2222-8373;2518-9255
+2,journal,Advances in Multimedia,1687-5680;1687-5699
+2,conference,International Conference on Information and Communication Technology Convergence (ICTC),
+2,book series,"Lecture notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering",1867-8211;1867-822X
+2,conference,International Conference on Computer and Communication Systems (ICCCS),
+2,journal,TELKOMNIKA (Telecommunication Computing Electronics and Control),1693-6930;2302-9293
+2,journal,International Journal of Engineering & Technology,2227-524X
+2,conference,International Conference on Cloud Computing and Big Data Analytics (ICCCBDA),
+2,conference,IEEE International Symposium on Future Telecommunication Technologies (SOFTT),
+2,journal,Jurnal Elektronika dan Telekomunikasi,1411-8289;2527-9955
+2,conference,"International Conference on Artificial Intelligence, Blockchain, Cloud Computing, and Data Analytics (ICoABCD)",
+2,journal,Journal of Research in Science Computing and Engineering,1656-1996
+2,journal,J. Inf. Hiding Multim. Signal Process.,
+2,book series,Communications in computer and information science,1865-0929;1865-0937
+2,conference,International Conference on Telecommunications and Signal Processing (TSP),
+2,conference,"International Conference on Advances in Electrical, Computing, Communication and Sustainable Technologies (ICAECT)",
+2,conference,IEEE Asia Pacific Conference on Wireless and Mobile (APWiMob),
+2,conference,"International Conference on Electronics, Communication and Aerospace Technology (ICECA)",
+2,conference,Iranian Conference on Signal Processing and Intelligent Systems (ICSPIS),
+2,conference,International Conference on Speech Database and Assessments,2163-3479
+2,conference,International Joint Symposium on Artificial Intelligence and Natural Language Processing (iSAI-NLP),
+2,conference,"IEEE International Conference on Trust, Privacy and Security in Intelligent Systems and Applications (TPS-ISA)",
+2,journal,INTERANTIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT,2582-3930
+2,conference,IEEE International Conference on Consumer Electronics - Taiwan (ICCE-Taiwan),
+1,journal,International Journal of Engineering Research and,1860-4862;1860-4870;2278-0181
+1,book series,"Advances in information security, privacy, and ethics book series",1948-9730;1948-9749
+1,,Signals and Communication Technology,1860-4862;1860-4870
+1,journal,Journal of Communication Engineering & Systems,2249-8613;2321-5151
+1,journal,IETE Journal of Education,0970-1664;0974-7338;2455-4383
+1,conference,IEEE International Conference on Electronics and Communication Engineering (ICECE),
+1,journal,Journal of Critical Reviews,2394-5125
+1,journal,International journal of scientific and technology research,2277-8616
+1,conference,International Symposium on Electronics and Telecommunications (ISETC),
+1,journal,International Journal of Engineering Technology and Management Sciences,2581-4621
+1,conference,"International Conference on Automation, Cognitive Science, Optics, Micro Electro-Mechanical System, and Information Technology (ICACOMIT)",
+1,journal,Journal of Advanced Research in Dynamical and Control Systems,1943-023X
+1,conference,"International Conference on Signal Processing, Communication and Networking (ICSCN)",
+1,journal,IJARCCE,2278-1021;2319-5940
+1,journal,International Journal of Engineering Research and Applications,2248-9622
+1,conference,International Conference on Graphics and Signal Processing (ICGSP),
+1,journal,"World Academy of Science, Engineering and Technology, International Journal of Electrical, Computer, Energetic, Electronic and Communication Engineering",
+1,conference,"International Conference on Artificial Intelligence, Big Data and Algorithms (CAIBDA)",
+1,conference,International Conference on Microelectronics,
+1,conference,"International Technical Conference on Circuits/Systems, Computers and Communications (ITC-CSCC)",
+1,conference,International Conference on Research in Computational Intelligence and Communication Networks (ICRCICN),
+1,conference,IEEE International Conference on Consumer Electronics-Asia (ICCE-Asia),
+1,ebook platform,IntechOpen eBooks,
+1,journal,Academic Journal of Computing & Information Science,2616-5775
+1,journal,Proceedings of Tomsk State University of Control Systems and Radioelectronics,1818-0442
+1,journal,Indian Journal of Public Health Research & Development,0976-0245;0976-5506
+1,conference,"IEEE International Conference on Power Electronics, Intelligent Control and Energy Systems",
+1,conference,"International Conference on Circuits, Controls and Communications (CCUBE)",
+1,journal,European Scholar Journal,2660-5562
+1,conference,International Conference on Business Analytics for Technology and Security (ICBATS),
+1,book series,Frontiers in artificial intelligence and applications,0922-6389;1879-8314
+1,conference,International Conference on Computer Science and Communication Technology (ICCSCT),
+1,conference,IEEE International Conference on Data Science in Cyberspace,
+1,conference,AIP conference proceedings,0094-243X;1551-7616;1935-0465
+1,conference,International Conference on Computer and Automation Engineering,
+1,conference,IEEE International Midwest Symposium on Circuits and Systems (MWSCAS),1548-3746;1558-3899
+1,conference,IEEE Jordan International Joint Conference on Electrical Engineering and Information Technology (JEEIT),
+1,book series,Lecture notes in computational vision and biomechanics,2212-9391;2212-9413
+1,journal,International Journal of Basic and Applied Sciences,2227-5053
+1,journal,Journal of Computational and Theoretical Nanoscience,1546-1955;1546-1963
+1,journal,International Journal of Computer Sciences and Engineering,2347-2693
+1,conference,International Symposium on Telecommunications,
+1,journal,International Journal of Nonlinear Dynamics and Control,2050-6902;2050-6910
+1,journal,المجلة العراقية لتكنولوجيا المعلومات,
+1,conference,Signal Processing and Communications Applications Conference (SIU),
+1,journal,ICTACT Journal on Image and Video Processing,0976-9099;0976-9102
+1,conference,International Conference on Signal Processing and Integrated Networks (SPIN),
+1,journal,Journal of Information Security,2153-1234;2153-1242
+1,conference,IEEE International Conference on Artificial Intelligence for Learning and Optimization (ICoAILO),
+1,conference,"International Conference on Intelligent and Innovative Technologies in Computing, Electrical and Electronics (IITCEE)",
+1,,Current Trends in Computer Science and Mechanical Automation Vol.2,
+1,conference,International Conference on Trends in Electronics and Informatics (ICOEI),
+1,journal,International Journal of Advanced Science and Technology,2005-4238;2207-6360
+1,conference,International Conference on Innovation & Growth in Next-Gen Intelligent Technology & Engineering (IGNITE),
+1,journal,International Journal of Scientific Research in Science Engineering and Technology,2394-4099;2395-1990
+1,conference,IEEE International Symposium on the Internet of Sounds (IS2),
+1,journal,International journal of mechanical and production engineering research and development,2249-6890;2249-8001
+1,conference,International Conference on Watermarking and Image Processing (ICWIP),
+1,conference,International Conference on Communication and Electronics Systems (ICCES),
+1,journal,JUSTISI,1979-7532;2686-0821
+1,ebook platform,Book Publisher International (a part of SCIENCEDOMAIN International),
+1,conference,"International Conference on Information Technology, Information Systems and Electrical Engineering (ICITISEE)",
+1,journal,Journal of Intelligence and Information Systems,2288-4866;2288-4882
+1,conference,2020 27th International Conference on Telecommunications (ICT),
+1,conference,International Conference on Information Communication and Signal Processing (ICICSP),
+1,conference,IEEE International Conference on Digital Signal Processing (DSP),
+1,conference,"International Conference on Advances in Computing, Communication and Networking (ICAC2N)",
+1,conference,International Conference on Signal Processing and Computer Science (SPCS),
+1,journal,IEICE INFORMATION AND SYSTEMS SOCIETY JOURNAL,2189-9797;2189-9819
+1,conference,International Conference on Pervasive Computing and Social Networking (ICPCSN),
+1,journal,المجلة الدولية للعلوم الهندسية وتقنية المعلومات.,2410-4132;2410-4256
+1,conference,International Symposium on Computing and Networking Workshops (CANDARW),
+1,conference,"International Conference on Advances in Computing, Communication and Materials (ICACCM)",
+1,,SpringerBriefs in Speech Technology,2191-737X;2191-7388
+1,conference,IEEE URUCON,
+1,conference,International Conference on Contemporary Computing,2572-6110
+1,conference,"International Conference on Computer Systems, Electronics and Control (ICCSEC)",
+1,ebook platform,Wiley eBooks,
+1,conference,International Conference on Information Communication and Management (ICICM),
+1,conference,IEEE India Conference,
+1,journal,International Journal of Students Research in Technology & Management,2321-2543
+1,conference,2026 11th International Conference on Signal and Image Processing (ICSIP),
+1,conference,International Conference on Advanced Technologies in Energy and Informatic (ICATEI),
+1,journal,International Journal of Multimedia and Image Processing,2042-4647
+1,conference,International Conference on Aviation Safety and Information Technology (ICASIT),
+1,conference,International Conference on Electronic Information Engineering and Data Processing (EIEDP),
+1,conference,"IEEE International Conference on Power, Control, Signals and Instrumentation Engineering (ICPCSI)",
+1,conference,International Conference on Intelligent Technologies for Sustainable Electric and Communications Systems (iTech SECOM),
+1,conference,2018 6th International Conference on Information and Communication Technology (ICoICT),
+1,journal,Techno Com,1412-2693;2356-2579
+1,conference,"2025 9th International Conference On Electrical, Electronics And Information Engineering (ICEEIE)",
+1,journal,International Journal of Advanced Intelligence Paradigms,1755-0386;1755-0394
+1,conference,International Conference on Information Technology and Digital Applications (ICITDA),
+1,conference,International Conference on Computing Communication Control and automation,
+1,journal,Wireless Communications and Mobile Computing,1530-8669;1530-8677
+1,journal,Journal of Optimization in Soft Computing (JOSC)  بهينه سازي در محاسبات نرم,3041-8534
+1,journal,TEKTRIKA - Jurnal Penelitian dan Pengembangan Telekomunikasi Kendali Komputer Elektrik dan Elektronika,2502-1990;2502-2105
+1,conference,International Symposium on Multimedia and Communication Technology (ISMAC),
+1,journal,Journal of Applied Technology and Informatics Indonesia,2807-3347
+1,journal,JOURNAL OF ELECTRICAL AND SYSTEM CONTROL ENGINEERING,2549-628X;2549-6298
+1,journal,Jurnal Teknologi Informasi dan Ilmu Komputer,2355-7699;2528-6579
+1,conference,International Conference on Natural Language and Speech Processing (ICNLSP),
+1,journal,International Journal of Communication Systems and Network Technologies,2053-6283
+1,conference,International Congress on Image and Signal Processing (CISP),
+1,conference,The Speaker and Language Recognition Workshop (Odyssey),
+1,conference,FORTEI-International Conference on Electrical Engineering (FORTEI-ICEE),
+1,conference,International Conference on Artificial Intelligence in Information and Communication (ICAIIC),
+1,conference,IEEE International Symposium for Design and Technology in Electronic Packaging (SIITME),
+1,conference,"Conference on Privacy, Security and Trust",
+1,journal,Service Science and Management,2324-7908;2324-7916
+1,conference,"International Conference on Computing, Electronics & Communications Engineering (iCCECE)",
+1,conference,International Conference on Computer Applications & Information Security (ICCAIS),
+1,conference,International Conference on Artificial Intelligence and Smart Energy (ICAIS),
+1,conference,"International Conference on Reliability, Infocom Technologies and Optimization (Trends and Future Directions) (ICRITO)",
+1,ebook platform,Springer eBooks,
+1,conference,ACM Turing Celebration Conference - China (ACM TURC),
+1,conference,IEEE International Conference on Communication Technology (ICCT),
+1,conference,Panhellenic Conference on Informatics,
+1,journal,International Journal of Engineering Research and Science & Technology,2319-5991
+1,conference,"Advances in Economics, Business and Management Research",2352-5428;2731-7854
+1,,SpringerBriefs in Electrical and Computer Engineering,2191-8112;2191-8120
+1,conference,Symposium on Security and Privacy in Speech Communication (SPSC),
+1,conference,International ISC Conference on Information Security and Cryptology (ISCISC),
+1,journal,International Journal of Scientific Research in Science and Technology,2395-6011;2395-602X
+1,journal,TECHSI - Jurnal Teknik Informatika,2302-4836;2614-6029
+1,conference,International Conference on Intelligent Computing and Signal Processing (ICSP),
+1,journal,Bulletin of Lviv State University of Life Safety,2078-4643;2708-1389
+1,conference,IEEE International Conference on Electronics Information and Emergency Communication,
+1,conference,"IEEE Advanced Information Technology, Electronic and Automation Control Conference (IAEAC)",
+1,conference,IEEE International Conference on Signal and Image Processing (ICSIP),
+1,journal,Applied Information Technology And Computer Science,2773-5141
+1,conference,"International Conference on Informatics, Electronics & Vision (ICIEV)",
+1,journal,Security and Privacy,2475-6725
+1,conference,"International Conference on Systems, Signals and Image Processing",
+1,journal,Системи управління навігації та зв’язку Збірник наукових праць,2073-7394
+1,conference,International Symposium on Artificial Intelligence and Robotics (ISAIR),
+1,conference,International Conference on Advances in Electronics Computers and Communications,
+1,conference,International Conference on Computer Information Science and Application Technology (CISAT),
+1,journal,Indonesian Journal of Electrical Engineering and Computer Science,2502-4752;2502-4760
+1,conference,2018 6th International Conference on Multimedia Computing and Systems (ICMCS),
+1,journal,Pamukkale University Journal of Engineering Sciences,1300-7009;2147-5881
+1,conference,International Conference on Scientific and Academic Research (ICSAR),
+1,journal,INFORMATICS AND MATHEMATICAL METHODS IN SIMULATION,2223-5744;2226-1923
+1,conference,International Conference on Emerging Engineering Technologies and Applications (IC-EETA),
+1,journal,JOSTECH Journal of Science and Technology,2798-0057;2798-2696
+1,conference,International Conference on Computational Intelligence & Communication Technology (CICT),
+1,journal,International Journal of Progressive Sciences and Technologies,2509-0119
+1,conference,International Workshop on Signal Design and its Applications in Communications,
+1,journal,METHODIKA Jurnal Teknik Informatika dan Sistem Informasi,2442-7861;2614-3143
+1,conference,Mexican International Conference on Computer Science,
+1,journal,Politechnical student journal,2541-8009
+1,book series,EAI/Springer Innovations in Communication and Computing,2522-8595;2522-8609
+1,conference,CEUR Workshop Proceedings,1613-0073
+1,conference,"International Conference on Advances in Electronics, Control and Communication Systems (ICAECCS)",
+1,conference,"International Conference on Communication System, Computing and IT Applications (CSCITA)",
+1,journal,Journal of Informatics and Computer Science (JINACS),2686-2220
+1,journal,Mustansiriyah Journal for Sciences and Education,2709-3166;2709-3174
+1,other,IEEE Standards,
+1,journal,Electronic Imaging,2470-1173
+1,journal,Journal of Generative Intelligence E: 3117-6429 P: 3117-6437,3117-6429;3117-6437
+1,journal,INTERNATIONAL JOURNAL OF CREATIVE RESEARCH THOUGHTS,2320-2882
+1,conference,"International Conference on Big Data, Artificial Intelligence and Internet of Things Engineering (ICBAIE)",
+1,journal,Journal of Multidisciplinary Sciences and Innovations,2751-4390
+1,conference,IEEE International Conference on Signal and Image Processing Applications (ICSIPA),
+1,journal,Journal of Kufa for Mathematics and Computer,2076-1171;2518-0010
+1,conference,IEEE International Conference on Communication Systems and Network Technologies (CSNT),
+1,conference,"International Conference on Electrical, Computer and Energy Technologies (ICECET)",
+1,journal,International Journal of Research and Review in Applied Science Humanities and Technology,3048-975X
+1,journal,Malaysian Journal of Science Health & Technology,2601-0003
+1,conference,CHI Conference on Human Factors in Computing Systems,
+1,conference,International Conference on Multidisciplinary Innovations for Smart & Sustainable Future (MISSF),
+1,conference,"Conference proceedings/Conference proceedings - IEEE International Conference on Systems, Man, and Cybernetics",1062-922X;2577-1655
+1,journal,Advances in Economics Management and Political Sciences,2754-1169;2754-1177
+1,ebook platform,Focal Press eBooks,
+1,conference,International Conference on Automation and Computation (AUTOCOM),
+1,conference,2017 IEEE Asia Pacific Conference on Wireless and Mobile (APWiMob),
+1,journal,Jurnal Nasional SAINS dan TEKNIK,3047-3292
+1,conference,"2025 Fifth International Conference on Advances in Electrical, Computing, Communication and Sustainable Technologies (ICAECT)",
+1,journal,International Journal of Engineering and Advanced Technology,2249-8958
+1,journal,SMART MOVES JOURNAL IJOSCIENCE,2582-4600
+1,journal,Asian Journal of Research in Computer Science,2581-8260
+1,conference,Proceedings of the 22nd International Conference on Security and Cryptography,
+1,journal,World Journal of Advanced Research and Reviews,2581-9615
+1,conference,"International Conference on Artificial Intelligence, Human-Computer Interaction and Robotics (AIHCIR)",
+1,,Frontiers in Artificial Intelligence and Applications,0922-6389;1879-8314
+1,journal,J Forensic Sci. 2010 Jul;55(4):1080-7,

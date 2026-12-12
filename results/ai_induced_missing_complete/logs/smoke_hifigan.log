@@ -1,0 +1,595 @@
+ > Training Environment:
+ | > Backend: Torch
+ | > Mixed precision: False
+ | > Precision: float32
+ | > Current device: 0
+ | > Num. of GPUs: 1
+ | > Num. of CPUs: 24
+ | > Num. of Torch Threads: 24
+ | > Torch seed: 54321
+ | > Torch CUDNN: True
+ | > Torch CUDNN deterministic: False
+ | > Torch CUDNN benchmark: False
+ | > Torch TF32 MatMul: False
+ > Start Tensorboard: tensorboard --logdir=experiments/_smoke_voc/hifigan/hifigan_tacotron2__smoke_voc-December-06-2026_09+16AM-36d7091
+ > Restoring from pretrained_hifigan_converted.pth ...
+ > Restoring Model...
+ > Partial model initialization...
+ | > Layer missing in the model definition: model_g.conv_pre.weight_g
+ | > Layer missing in the model definition: model_g.conv_pre.weight_v
+ | > Layer missing in the model definition: model_g.ups.0.weight_g
+ | > Layer missing in the model definition: model_g.ups.0.weight_v
+ | > Layer missing in the model definition: model_g.ups.1.weight_g
+ | > Layer missing in the model definition: model_g.ups.1.weight_v
+ | > Layer missing in the model definition: model_g.ups.2.weight_g
+ | > Layer missing in the model definition: model_g.ups.2.weight_v
+ | > Layer missing in the model definition: model_g.ups.3.weight_g
+ | > Layer missing in the model definition: model_g.ups.3.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.0.convs1.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.0.convs1.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.0.convs1.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.0.convs1.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.0.convs1.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.0.convs1.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.0.convs2.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.0.convs2.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.0.convs2.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.0.convs2.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.0.convs2.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.0.convs2.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.1.convs1.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.1.convs1.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.1.convs1.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.1.convs1.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.1.convs1.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.1.convs1.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.1.convs2.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.1.convs2.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.1.convs2.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.1.convs2.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.1.convs2.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.1.convs2.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.2.convs1.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.2.convs1.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.2.convs1.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.2.convs1.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.2.convs1.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.2.convs1.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.2.convs2.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.2.convs2.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.2.convs2.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.2.convs2.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.2.convs2.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.2.convs2.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.3.convs1.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.3.convs1.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.3.convs1.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.3.convs1.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.3.convs1.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.3.convs1.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.3.convs2.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.3.convs2.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.3.convs2.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.3.convs2.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.3.convs2.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.3.convs2.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.4.convs1.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.4.convs1.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.4.convs1.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.4.convs1.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.4.convs1.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.4.convs1.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.4.convs2.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.4.convs2.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.4.convs2.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.4.convs2.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.4.convs2.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.4.convs2.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.5.convs1.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.5.convs1.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.5.convs1.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.5.convs1.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.5.convs1.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.5.convs1.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.5.convs2.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.5.convs2.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.5.convs2.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.5.convs2.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.5.convs2.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.5.convs2.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.6.convs1.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.6.convs1.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.6.convs1.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.6.convs1.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.6.convs1.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.6.convs1.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.6.convs2.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.6.convs2.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.6.convs2.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.6.convs2.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.6.convs2.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.6.convs2.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.7.convs1.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.7.convs1.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.7.convs1.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.7.convs1.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.7.convs1.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.7.convs1.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.7.convs2.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.7.convs2.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.7.convs2.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.7.convs2.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.7.convs2.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.7.convs2.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.8.convs1.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.8.convs1.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.8.convs1.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.8.convs1.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.8.convs1.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.8.convs1.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.8.convs2.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.8.convs2.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.8.convs2.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.8.convs2.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.8.convs2.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.8.convs2.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.9.convs1.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.9.convs1.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.9.convs1.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.9.convs1.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.9.convs1.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.9.convs1.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.9.convs2.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.9.convs2.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.9.convs2.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.9.convs2.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.9.convs2.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.9.convs2.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.10.convs1.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.10.convs1.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.10.convs1.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.10.convs1.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.10.convs1.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.10.convs1.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.10.convs2.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.10.convs2.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.10.convs2.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.10.convs2.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.10.convs2.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.10.convs2.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.11.convs1.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.11.convs1.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.11.convs1.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.11.convs1.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.11.convs1.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.11.convs1.2.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.11.convs2.0.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.11.convs2.0.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.11.convs2.1.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.11.convs2.1.weight_v
+ | > Layer missing in the model definition: model_g.resblocks.11.convs2.2.weight_g
+ | > Layer missing in the model definition: model_g.resblocks.11.convs2.2.weight_v
+ | > Layer missing in the model definition: model_g.conv_post.weight_g
+ | > Layer missing in the model definition: model_g.conv_post.weight_v
+ | > Layer missing in the checkpoint: model_g.conv_pre.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.conv_pre.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.ups.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.ups.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.ups.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.ups.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.ups.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.ups.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.ups.3.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.ups.3.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.0.convs1.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.0.convs1.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.0.convs1.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.0.convs1.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.0.convs1.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.0.convs1.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.0.convs2.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.0.convs2.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.0.convs2.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.0.convs2.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.0.convs2.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.0.convs2.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.1.convs1.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.1.convs1.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.1.convs1.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.1.convs1.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.1.convs1.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.1.convs1.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.1.convs2.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.1.convs2.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.1.convs2.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.1.convs2.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.1.convs2.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.1.convs2.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.2.convs1.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.2.convs1.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.2.convs1.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.2.convs1.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.2.convs1.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.2.convs1.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.2.convs2.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.2.convs2.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.2.convs2.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.2.convs2.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.2.convs2.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.2.convs2.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.3.convs1.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.3.convs1.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.3.convs1.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.3.convs1.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.3.convs1.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.3.convs1.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.3.convs2.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.3.convs2.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.3.convs2.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.3.convs2.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.3.convs2.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.3.convs2.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.4.convs1.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.4.convs1.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.4.convs1.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.4.convs1.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.4.convs1.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.4.convs1.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.4.convs2.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.4.convs2.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.4.convs2.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.4.convs2.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.4.convs2.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.4.convs2.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.5.convs1.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.5.convs1.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.5.convs1.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.5.convs1.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.5.convs1.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.5.convs1.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.5.convs2.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.5.convs2.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.5.convs2.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.5.convs2.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.5.convs2.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.5.convs2.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.6.convs1.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.6.convs1.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.6.convs1.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.6.convs1.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.6.convs1.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.6.convs1.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.6.convs2.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.6.convs2.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.6.convs2.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.6.convs2.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.6.convs2.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.6.convs2.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.7.convs1.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.7.convs1.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.7.convs1.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.7.convs1.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.7.convs1.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.7.convs1.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.7.convs2.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.7.convs2.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.7.convs2.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.7.convs2.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.7.convs2.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.7.convs2.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.8.convs1.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.8.convs1.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.8.convs1.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.8.convs1.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.8.convs1.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.8.convs1.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.8.convs2.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.8.convs2.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.8.convs2.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.8.convs2.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.8.convs2.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.8.convs2.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.9.convs1.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.9.convs1.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.9.convs1.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.9.convs1.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.9.convs1.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.9.convs1.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.9.convs2.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.9.convs2.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.9.convs2.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.9.convs2.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.9.convs2.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.9.convs2.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.10.convs1.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.10.convs1.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.10.convs1.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.10.convs1.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.10.convs1.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.10.convs1.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.10.convs2.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.10.convs2.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.10.convs2.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.10.convs2.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.10.convs2.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.10.convs2.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.11.convs1.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.11.convs1.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.11.convs1.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.11.convs1.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.11.convs1.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.11.convs1.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.11.convs2.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.11.convs2.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.11.convs2.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.11.convs2.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.resblocks.11.convs2.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.resblocks.11.convs2.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_g.conv_post.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_g.conv_post.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.convs.0.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.convs.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.convs.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.convs.1.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.convs.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.convs.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.convs.2.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.convs.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.convs.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.convs.3.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.convs.3.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.convs.3.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.convs.4.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.convs.4.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.convs.4.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.conv_post.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.conv_post.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.0.conv_post.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.convs.0.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.convs.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.convs.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.convs.1.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.convs.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.convs.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.convs.2.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.convs.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.convs.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.convs.3.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.convs.3.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.convs.3.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.convs.4.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.convs.4.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.convs.4.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.conv_post.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.conv_post.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.1.conv_post.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.convs.0.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.convs.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.convs.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.convs.1.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.convs.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.convs.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.convs.2.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.convs.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.convs.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.convs.3.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.convs.3.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.convs.3.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.convs.4.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.convs.4.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.convs.4.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.conv_post.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.conv_post.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.2.conv_post.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.convs.0.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.convs.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.convs.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.convs.1.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.convs.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.convs.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.convs.2.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.convs.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.convs.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.convs.3.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.convs.3.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.convs.3.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.convs.4.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.convs.4.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.convs.4.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.conv_post.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.conv_post.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.3.conv_post.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.convs.0.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.convs.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.convs.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.convs.1.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.convs.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.convs.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.convs.2.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.convs.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.convs.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.convs.3.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.convs.3.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.convs.3.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.convs.4.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.convs.4.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.convs.4.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.conv_post.bias
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.conv_post.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.mpd.discriminators.4.conv_post.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.0.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.0.weight_orig
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.0.weight_u
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.0.weight_v
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.1.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.1.weight_orig
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.1.weight_u
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.1.weight_v
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.2.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.2.weight_orig
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.2.weight_u
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.2.weight_v
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.3.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.3.weight_orig
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.3.weight_u
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.3.weight_v
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.4.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.4.weight_orig
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.4.weight_u
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.4.weight_v
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.5.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.5.weight_orig
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.5.weight_u
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.5.weight_v
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.6.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.6.weight_orig
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.6.weight_u
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.convs.6.weight_v
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.conv_post.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.conv_post.weight_orig
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.conv_post.weight_u
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.0.conv_post.weight_v
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.0.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.1.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.2.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.3.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.3.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.3.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.4.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.4.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.4.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.5.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.5.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.5.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.6.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.6.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.convs.6.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.conv_post.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.conv_post.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.1.conv_post.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.0.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.0.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.0.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.1.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.1.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.1.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.2.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.2.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.2.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.3.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.3.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.3.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.4.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.4.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.4.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.5.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.5.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.5.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.6.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.6.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.convs.6.parametrizations.weight.original1
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.conv_post.bias
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.conv_post.parametrizations.weight.original0
+ | > Layer missing in the checkpoint: model_d.msd.discriminators.2.conv_post.parametrizations.weight.original1
+ | > 78 / 404 layers are restored.
+ > Model restored from step 250000
+
+ > Model has 71653105 parameters
+
+[4m[1m > EPOCH: 0/1[0m
+ --> experiments/_smoke_voc/hifigan/hifigan_tacotron2__smoke_voc-December-06-2026_09+16AM-36d7091
+
+[1m > TRAINING (2026-12-06 09:16:23) [0m
+Prepared 200 vocoder utterances at experiments/_smoke_voc/dataset
+Copied from pretrained config ~/.local/share/tts/vocoder_models--en--ljspeech--hifigan_v2/config.json: generator_model, generator_model_params, discriminator_model
+Converted legacy GAN checkpoint ~/.local/share/tts/vocoder_models--en--ljspeech--hifigan_v2/model_file.pth -> experiments/_smoke_voc/pretrained_hifigan_converted.pth (234 tensors)
+Generator fully restored; 194 discriminator tensors are not in the checkpoint and start from random init.
+
+[1m   --> TIME: 2026-12-06 09:16:28 -- STEP: 0/12 -- GLOBAL_STEP: 0[0m
+     | > current_lr_0: 1e-05  (1e-05)
+     | > current_lr_1: 1e-05  (1e-05)
+     | > D_mse_gan_loss: 0.9886967539787292  (0.9886967539787292)
+     | > D_mse_gan_real_loss: 0.9885520339012146  (0.9885520339012146)
+     | > D_mse_gan_fake_loss: 0.00014472677139565349  (0.00014472677139565349)
+     | > loss_0: 0.9886967539787292  (0.9886967539787292)
+     | > grad_norm_0: tensor(0.9428, device='cuda:0')  (tensor(0.9428, device='cuda:0'))
+     | > G_l1_spec_loss: 0.4099615812301636  (0.4099615812301636)
+     | > G_mse_fake_loss: 0.9763389825820923  (0.9763389825820923)
+     | > G_feat_match_loss: 0.002648373367264867  (0.002648373367264867)
+     | > G_gen_loss: 18.448270797729492  (18.448270797729492)
+     | > G_adv_loss: 1.262363314628601  (1.262363314628601)
+     | > loss_1: 19.710634231567383  (19.710634231567383)
+     | > grad_norm_1: tensor(249.6616, device='cuda:0')  (tensor(249.6616, device='cuda:0'))
+     | > step_time: 2.672  (2.6720237731933594)
+     | > loader_time: 3.1986  (3.198568105697632)
+
+
+[1m > EVALUATION [0m
+
+
+  [1m--> EVAL PERFORMANCE[0m
+     | > avg_loader_time: 0.5486185550689697 [0m(+0.0)
+     | > avg_D_mse_gan_loss: 0.8276932835578918 [0m(+0.0)
+     | > avg_D_mse_gan_real_loss: 0.8175004124641418 [0m(+0.0)
+     | > avg_D_mse_gan_fake_loss: 0.010192863643169403 [0m(+0.0)
+     | > avg_loss_0: 0.8276932835578918 [0m(+0.0)
+     | > avg_G_l1_spec_loss: 0.3940945267677307 [0m(+0.0)
+     | > avg_G_mse_fake_loss: 0.8174999356269836 [0m(+0.0)
+     | > avg_G_feat_match_loss: 0.0030073209200054407 [0m(+0.0)
+     | > avg_G_gen_loss: 17.7342529296875 [0m(+0.0)
+     | > avg_G_adv_loss: 1.1422905921936035 [0m(+0.0)
+     | > avg_loss_1: 18.876543045043945 [0m(+0.0)
+
+ > BEST MODEL : experiments/_smoke_voc/hifigan/hifigan_tacotron2__smoke_voc-December-06-2026_09+16AM-36d7091/best_model_13.pth
+
+[4m[1m > EPOCH: 1/1[0m
+ --> experiments/_smoke_voc/hifigan/hifigan_tacotron2__smoke_voc-December-06-2026_09+16AM-36d7091
+
+[1m > TRAINING (2026-12-06 09:16:36) [0m
+
+[1m   --> TIME: 2026-12-06 09:16:43 -- STEP: 12/12 -- GLOBAL_STEP: 25[0m
+     | > current_lr_0: 9.990000000000001e-06  (9.990000000000003e-06)
+     | > current_lr_1: 9.990000000000001e-06  (9.990000000000003e-06)
+     | > D_mse_gan_loss: 0.6833505630493164  (0.7575821230808893)
+     | > D_mse_gan_real_loss: 0.6356411576271057  (0.7318587054808935)
+     | > D_mse_gan_fake_loss: 0.04770941659808159  (0.02572339284233749)
+     | > loss_0: 0.6833505630493164  (0.7575821230808893)
+     | > grad_norm_0: tensor(0.7416, device='cuda:0')  (tensor(0.7911, device='cuda:0'))
+     | > G_l1_spec_loss: 0.39509817957878113  (0.397262545923392)
+     | > G_mse_fake_loss: 0.6152009963989258  (0.7144599507252375)
+     | > G_feat_match_loss: 0.0035770537797361612  (0.0033908342787375054)
+     | > G_gen_loss: 17.7794189453125  (17.8768146832784)
+     | > G_adv_loss: 1.0015227794647217  (1.0806700487931569)
+     | > loss_1: 18.780941009521484  (18.95748456319173)
+     | > grad_norm_1: tensor(320.6996, device='cuda:0')  (tensor(233.0589, device='cuda:0'))
+     | > step_time: 0.091  (0.24707597494125366)
+     | > loader_time: 0.0007  (0.08693395058314006)
+
+
+[1m > EVALUATION [0m
+
+
+  [1m--> EVAL PERFORMANCE[0m
+     | > avg_loader_time:[92m 0.3059096336364746 [0m(-0.24270892143249512)
+     | > avg_D_mse_gan_loss:[92m 0.6418114304542542 [0m(-0.1858818531036377)
+     | > avg_D_mse_gan_real_loss:[92m 0.5790266990661621 [0m(-0.23847371339797974)
+     | > avg_D_mse_gan_fake_loss:[91m 0.06278476119041443 [0m(+0.052591897547245026)
+     | > avg_loss_0:[92m 0.6418114304542542 [0m(-0.1858818531036377)
+     | > avg_G_l1_spec_loss:[92m 0.38764265179634094 [0m(-0.0064518749713897705)
+     | > avg_G_mse_fake_loss:[92m 0.5790335536003113 [0m(-0.23846638202667236)
+     | > avg_G_feat_match_loss:[91m 0.0030220933258533478 [0m(+1.4772405847907066e-05)
+     | > avg_G_gen_loss:[92m 17.443920135498047 [0m(-0.2903327941894531)
+     | > avg_G_adv_loss:[92m 0.905419647693634 [0m(-0.23687094449996948)
+     | > avg_loss_1:[92m 18.349340438842773 [0m(-0.5272026062011719)
+
+ > BEST MODEL : experiments/_smoke_voc/hifigan/hifigan_tacotron2__smoke_voc-December-06-2026_09+16AM-36d7091/best_model_26.pth
+
+real	0m28.808s
+user	5m0.258s
+sys	0m5.314s

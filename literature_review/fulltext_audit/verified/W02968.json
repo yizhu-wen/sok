@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The first is to transform speech from the time domain into the frequency domain via the short-time Fourier transform (STFT)... These perturbations are added to the original STFT results... apply inverse STFT to transform data in the frequency domain back to waveforms in the time domain.\" (Page 5-6); \"Input to the decoder is the log-scaled magnitude of STFT results calculated from 1-second speech sections.\" (Page 6)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"In the experiments, we used 16-bit watermarks, which can represent 65,536 different users.\" (Page 8); \"Specifically, original speech is sequentially divided into 1-second sections. Then, the encoder is applied to embed watermarks into all these sections.\" (Page 7); \"Given a suspect speech, we first divide it into 1-second sections before applying the decoder to retrieve watermarks in each section.\" (Page 7); no ECC, scrambling, cryptographic key, or synchronization mechanism is described.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "\"In practice, perturbations are only added to the low-frequency components.\" (Page 5); \"Second, the masking threshold in acoustics suggests that a loud sound will make a soft sound inaudible if they are close in frequency [28].\" (Page 5-6, qualitative motivation only, no masking model implemented); \"Our watermarks were applied to frequency components between 100 Hz to 1,000 Hz where the power of the human voice is concentrated.\" (Page 8).",
+  "dim3_freq_range_reported": "100 Hz - 1,000 Hz",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 1,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"Our encoder f is a deep neural network (DNN) composed of wav2vec 2.0 [2], a Long Short-Term Memory (LSTM) layer, and fully connected (FC) layers.\" (Page 5); \"In comparison with the encoder, the architecture of the decoder g is simpler. It stacks multiple convolutional layers and 2 FC layers.\" (Page 6); \"We train the encoder and decoder simultaneously in an end-to-end way... To improve the robustness of our watermarks, we occasionally add Gaussian noise to both watermarked and original speech before inputting them into the decoder.\" (Page 7).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://zenodo.org/records/14722182",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"We use Perceptual Evaluation of Speech Quality (PESQ) and Signal-to-noise Ratio (SNR) to evaluate the quality of watermarked speech.\" (Page 8); \"We use the following metrics to evaluate the detection of fake speech: Undetected Fake Length (UFL)... Binary Undetected Fake Length (BUFL)... False Positive Rate (FPR)... True Positive Rate (TPR)... Binary True Positive Rate (BTPR)... Equal Error Rate (EER)... Binary Equal Error Rate (BEER)\" (Page 7); \"Time domain attacks include White Noise (WN), Resampling (RS), Median Filter (MF), Sample Suppression (SS), Amplitude Scaling (AS), Quantization (QT), and Echo Addition (EA). Frequency domain attacks include MP3, Opus, Low-pass Filtering (LP), High-pass Filtering (HP), and Noise Reduction (NR).\" (Page 11); \"In this work, we considered 3 adaptive attacks... Band-stop Filters... Denoising Autoencoder... Adaptive Iteration Attack\" (Page 11-12); \"We compare Timbre Watermarking and our method using a simple ensemble attack, which first adds white noise, then down-samples audio to an 8,000 sampling rate, before up-sampling it back to the original sampling rate.\" (Page 14); \"We have not investigated the scenario where watermarked speech is played through a physical speaker and received by a microphone... RIR... We leave these as topics for future work.\" (Page 15); \"Our code and artifacts are also available online... https://zenodo.org/records/14722182.\" (Page 2, 16).",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W02968",
+  "_stage2_corrections": []
+}

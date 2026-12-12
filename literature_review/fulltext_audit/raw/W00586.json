@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 1) \"This paper presents a blind speech watermarking algorithm that adopts different strategies to embed synchronization codes and information bits into separate DWT subbands... a bipolar synchronization code sequence is substituted for the noisy part of the inverse filtered excitation in the 2nd level detail subband... As for the binary embedding in the 2nd level approximation subband, we improve the adaptive mean modulation scheme...\" (Page 3) \"Following the two-level DWT and frame selection, the processing flow is split in two branches.\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "(Page 3) \"the synchronization code is inserted in the leading position of every embeddable segment in the 2nd level detail subband... The first n binary bits in the leading embeddable frame are assigned as the entry to a watermark of 2^n bytes. The remaining vacancies in other embeddable frames are reserved to accommodate information bits.\" (Page 8) \"The watermark bits for the test were a series of alternate 1s and 0s of sufficient length to cover the entire host signal. For the sake of security, the watermark has been scrambled using chaotic mixtures prior to embedding. Specifically, we applied the mixed skew tent map [11] to encrypt and decrypt the bit sequence... The initial value h(0) \\in (0, 1) serves as an encryption key.\"",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 3) \"The left branch is responsible for hiding synchronization codes into the 2nd level detail subband, while the right branch is in charge of binary embedding in the 2nd level approximation subband.\" (Page 4) \"The basic idea of spectral shaping is to emphasize the prominent spectral peaks of the speech signal, while attenuating spectral valleys between the prominences. Hence, in the coding process the speech quality can be perceptually improved by allocating more coding noise to spectral peaks and reducing the amount of noise in spectral valleys.\" (Page 7) \"according to the auditory masking theory [13,34], the inserted watermark will be inaudible if the resulting distortion falls below the masking threshold. Given that speech is sampled at 16 kHz, the 2nd level approximation subband roughly spans from 0 to 2 kHz.\"",
+  "dim3_freq_range_reported": "0-2 kHz (2nd-level approximation subband at 16 kHz fs; sync code in 2nd-level detail subband)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 4-5) \"we resort to a perceptually-based additive modulation scheme that allows the synchronization code to be detected in a coefficient-by-coefficient manner... Once the impulsive components are properly screened, the synchronization code is mixed with the noisy components through additive modulation\" (Page 6-7) \"IAMM first divides a speech frame divided into small subgroups, each containing l_s (= 20) approximate coefficients. Our goal here is to modify the mean of each subgroup using QIM... The conflict between the QIM and the adaptability in quantization steps can be resolved by minimizing the energy variation over the entire frame and tuning the coefficients in each subgroup.\"",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "(Page 8) \"We measured the signal-to-noise ratio (SNR) along with mean opinion score of listening quality objective (MOS-LQO), and the false alarm and misdetection rates... MOS-LQO is the computed result of the perceptual evaluation of speech quality (PESQ) metric [21].\" (Page 8-9) \"The attacks considered in this study include A. Resampling... B. Requantization... C. Lowpass filtering (I): 4 kHz... D. Lowpass filtering (II): 1 kHz... E. Amplitude scaling... F. Noise corruption (I): 30 dB... G. Noise corruption (II): 20 dB... H. DA/AD conversion... performed through an onboard Realtek ALC892 audio codec, of which the line-out is linked with the line-in using a cable line during playback and recording. I. Echo addition... J. Jittering: Randomly deleting or adding one sample for every 100 samples within each frame. K. G.722 speech coding... L. G.726 speech coding... M. G.723.1 speech coding... N. G.729 speech coding...\" (Page 9, Table 2) \"Occurrences of the false rejection (FR) and false alarm (FA) of the synchronization code with respect to three different thresholds, termed \\Omega, in the presence of various attacks.\" (Page 10) \"we examined the bit error rate (BER)... Table 4 presents the average BERs for the four methods in the presence of various attacks.\"",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00586"
+}

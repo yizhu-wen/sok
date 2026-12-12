@@ -1,0 +1,14 @@
+# Environment used for the released Experiment 1 / 2 results (Python 3.11).
+numpy==1.26.4
+scipy==1.13.1
+librosa==0.11.0
+soundfile==0.14.0
+pyyaml==6.0.4
+pesq==0.0.4
+pystoi==0.4.1
+imageio-ffmpeg==0.8.2
+torch==2.15.0
+torchaudio==2.11.1
+audioseal==0.2.1
+wavmark==0.0.3
+silentcipher==1.0.5

@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"each block is decomposed with a two-level DWT, and then the approximate low-frequency sub-band coefficients are decomposed by SVD transform to obtain a diagonal matrix.\" (Page 1); \"Decompose the host audio signal, A with the two-level wavelet transform to get the decomposed vectors V1, V2... Calculate the SVD of each block of CA2 for the two channels\" (Page 4); \"db-4 wavelet is applied with two decomposition levels.\" (Page 6)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"Encrypt both watermark images, w1(i, j) and w2(i, j) using an Arnold chaotic map with a secret key to produce encrypted versions w1e(i, j) and w2e(i, j).\" (Page 3); \"We have used 13-bit Barker code... B13 = [1 1 1 1 1 0 0 1 1 0 1 0 1]\" (Page 3); \"Insert the synchronization code within the lowered-dimension vector with the structure shown in Fig. 1 [Synchronization code | Watermark bits | Synchronization code] to form the watermark bit streams.\" (Page 3-4); \"Search for the synchronization code on the reconstructed bit stream on w'1c and w'2c to obtain the 1-D scrambled bit streams\" (Page 5); \"DPL = 2Nt / L bps where L is the length of the original audio signal in seconds, and Nt is the total number of watermark bits embedded into the original audio signal.\" (Page 7)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"the approximate low-frequency sub-band coefficients are decomposed by SVD transform\" (Page 1); \"V1 = {CA2, CD2, CD1}1, for channel 1 ... Calculate the SVD of each block of CA2 for the two channels\" (Page 4); \"A'1 = IDWT{CA'2, CD2, CD1}1\" (Page 5)",
+  "dim3_freq_range_reported": "Not reported in Hz (2-level DWT approximate low-frequency sub-band CA2)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The prepared watermarking and synchronization code bit stream is embedded into the diagonal matrix using QIM.\" (Page 1); \"select S1(1,1) for the 1st channel and S2(1,1) of the 2nd channel... Obtain the modified versions of S1(1, 1) and S2(1, 1) due to watermark embedding as follows: S~1(1,1) = q x P1 if w1c(i)=1 and mod(P1,2)=0 or if w1c(i)=0 and mod(P1,2)=1, do nothing elsewhere\" (Page 4)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"Experimental results show that the transparency and imperceptibility of the proposed algorithm is satisfied, and that robustness is strong against popular audio signal processing attacks.\" (Page 1); \"Simulations are performed with MATLAB 7.5 and Cool Edit pro 2.0. Five different types of music (classical-folk-trumpet-blues-country) have been used for performance evaluation\" (Page 5); \"A commonly used method in the simulations is the signal-to-noise ratio (SNR)... Table 1 shows the SNR for different audio signals\" (Page 6); \"the embedded watermarks should not be removed or eliminated by unauthorized distributors using common signal processing techniques. NCC, and BER are good measurements of robustness... Table 3 shows a comparison between the different algorithms in the presence of different attacks.\" (Page 6) [Note: Tables 2, 3, and 4 are not included in the provided excerpt due to References stripping on Page 7.]",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00439",
+  "_stage2_corrections": []
+}

@@ -1,0 +1,51 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"we convert the audio signal into a high-dimensional T-F representation by using short-time Fourier transform (STFT).\" (Page 3); \"By incorporating the original phase magnitude, the subspaces, Mk, 1 <= k <= K, can be converted back into K time-domain subsignals\" (Page 4); \"Watermarks are embedded into each selected pair of subsignals using ys(n) = x1_s(n) * h1_s(n) + x2_s(n) * h2_s(n)\" (Page 5); \"we apply real cepstrum analysis on each subsignal\" (Page 6). Single analytical STFT/ISTFT decomposition (with SSC clustering) followed by time-domain echo convolution and cepstrum extraction; does not cascade >=2 analytical transforms in the embedder.",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram",
+    "Time/Waveform/Echo",
+    "Cepstrum/MFCC/LPC"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"We significantly improve the security of conventional echo hiding methods even without using a PN sequence.\" (Page 2); \"The original audio signal is first divided into non-overlapping audio segments, denoted by x(n).\" (Page 3); \"we embedded watermarks (random binary codes) in the left ones.\" (Page 8); \"Only one pair of subsignals was embedded with watermarks for each K (i.e., S = 1 in Eq. (23)).\" (Page 8); \"the subspace recovery performance was very sensitive to these two parameters [alpha_z and rho] and the subspaces could only be fully recovered when all the parameters were correct\" (Page 11). No ECC, scrambling, cryptographic key, sync code, or payload repetition is used; one bit is embedded sequentially per non-overlapping segment.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The T-F representation of x(n), D in C^(F x T), consisting of F frequency bins and T time frames, is then computed.\" (Page 3); \"found that the frequency response of consecutive kernels had a much lower amplitude (close to 1) than that of the conventional kernel in low critical bands, which effectively reduced the sound distortions.\" (Page 5); \"Each track has a 44.1-kHz sampling frequency and 16-bit quantization [32].\" (Page 8). Embedding operates over full-band time-domain subsignals reconstructed from all F STFT frequency bins without restricting to a sub-band or computing a psychoacoustic masking model.",
+  "dim3_freq_range_reported": "None specified (full-band at 44.1 kHz sampling rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"For ps in PS, we use paired kernels hs(n) = {h1_s(n), h2_s(n)} to embed watermarks\" (Page 5); \"The watermarked signal y(n) is obtained by adding all modified and un-modified subsignals\" (Page 5); \"In the extraction process, the watermarked signal, denoted by y(n), is decomposed with SSC using the same parameters as those in the embedding process to recover K watermarked subsignals\" (Page 6). Purely analytical DSP/echo-hiding method with no neural network or training distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": true,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "LSD/MCD/FAD/Mel-dist",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"Inaudibility of the proposed method was measured using log spectrum distortion (LSD) [33], perceptual evaluation of audio quality (PEAQ) [34], and signal-to-noise ratio (SNR).\" (Page 8); \"The robustness was measured by bit detection rate (BDR)\" (Page 8); \"We also investigated the inaudibility of the proposed method ('Prop-o&c') with an ABX listening test. Four subjects (two male and two female) aged between 20 and 35 years with normal hearing participated in the test.\" (Page 9); \"the subspace recovery performance is given by the percentage of correctly assigned T-F time frames (%).\" (Page 11); \"The attacks we tested included requantization with 8 bits (RQZ), resampling at 36 kHz (RES), amplitude scaling by 1.2 times (APS), lossy compression using Mp3 128 kbps, 96 kbps, 64 kbps-mono (MP3-128, MP3-96, and MP3-64), white Gaussian noise (WGN) addition of SNR 20 dB, bandpass filtering (BPF) with a passband of [2, 16] kHz, lowpass filtering (LPF) with a cutoff frequency of 8 kHz, highpass filtering (HPF) with a cutoff frequency of 12 kHz, and reverberation (RVB) with the reverberation time of 20 ms.\" (Page 12). No FPR/ROC/AUC/EER evaluation, no desync/AI/physical-playback/composite attacks, and no public code URL reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W02912",
+  "_stage2_corrections": []
+}

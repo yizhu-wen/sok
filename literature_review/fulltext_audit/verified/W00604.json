@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"We used the discrete wavelet transform (DWT) after framing the signal, and then we applied the discrete cosine transform (DCT) on each frame.\" (Page 1); \"Step 4: Apply 1-level DWT with 'db1' produces cA1 and cD1 ... Step 5: apply DCT on cA1 produces vector named V\" (Page 5)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"The decryption of signal depends on the scrambling key which can be employed as secret key and defines the number of times it has been scrambled.\" (Page 4); \"Step 2: For the input speech/audio signal x decomposed into N × N segments; Step 3: Scramble watermark image WI N x N by Arnold transform using a key and restructure into one dimensional; W = {w(j), 1 <= j <= J}, where J = N x N; For each frame (F_j, 1 <= j <= N x N) apply the steps (4 ~ 12)\" (Page 5); Extraction \"Step 1: For the input speech/audio signal x' decomposed into N × N segments... Step 4: Apply inverse of Arnold transform using key used in the embedding process to produce the watermark image\" (Page 5)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"we use the Haar wavelet function (filter) implemented in MATLAB to obtain approximation coefficients which are less sensitive for the human auditory system when we embed the watermark image. In our case one level decomposition is enough.\" (Page 2); \"we apply DWT to extract the approximation coefficients and put the watermark bits there, where the human auditory system is less sensitive.\" (Page 4); \"Step 4: Apply 1-level DWT with 'db1' produces cA1 and cD1 ... Step 5: apply DCT on cA1 produces vector named V\" (Page 5)",
+  "dim3_freq_range_reported": "Not reported (1-level DWT low-frequency approximation sub-band cA1)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Step 6: decompose the vector V into two (correlated) sub-vectors V1 and V2 using the following sub-sampling operations ... Step 7: Apply the norm of V1 and V2 produces nrmV1 and nrmV2 ... Step 8: Embedding the bit nrm = (nrmV1 + nrmV2)/2, If (W(j) = 1) nrmV1 = nrm + Delta; nrmV2 = nrm - Delta; Else nrmV1 = nrm - Delta; nrmV2 = nrm + Delta; ... Step 9: Construct V'1 and V'2 with modified norm of each segment\" (Page 5)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"we use various measurements to assess the quality of the watermarked speech/audio signal. The first is signal-to-noise ratio (SNR) ... The second is the Segmental Signal-to-Noise Ratio (SSNR) ... Ten listeners participated in the practical test and asked to classify the difference between the original and the watermarked speech/audio in terms of 5-points Mean Opinion Score (MOS)\" (Page 6); \"this simulation examines the bit error rates (BER) ... Also we employed normalized correlation coefficient (NC) ... separately we attack the watermarked version using typical signal processing manipulations.\" (Page 6); \"AWGN ... Re-sampling: The watermarked speech/audio was down-sampled to half the original sampling rate and then up-sampled back to the original sampling rate. Re-quantization: 16 bits per sample watermarked speech/audio signals is quantized down to 8 bits per sample. Echo: We add an echo signal with a different delay and decay of to the watermarked speech/audio signal. Amplification: The amplitude of the watermarked speech/audio signal is rescaled by ±10%, ±15% and ±20%. Cropping: We set the number of samples of the watermarked speech/audio signal to zero randomly.\" (Page 8)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00604",
+  "_stage2_corrections": []
+}

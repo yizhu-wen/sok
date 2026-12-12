@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"We first divide the audio signal into frames. Then, We use the linear layer of the neural network to map the watermarked signal W to match the length of each frame of the speech signal X. Xframe = Enframe(X)\" (Page 5); \"combining the low-frequency component of the output audio signal using the Overlap operation: Xrev = Overlap(Xj)\" (Page 6).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Wi = Repeat(Linear(Watermarki))\" and \"where B represents the batch size, C denotes the number of channels, L is the length of each frame, and F is the number of frames\" (Page 5); \"obtained by averaging the message output with shape W in R^{B x C x L x F} over the last dimension, followed by applying the reverse operation of the embedding process\" (Page 6). No ECC, scrambling, cryptographic key, or sync code is reported.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Frame-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"Xframe = Enframe(X)\" processes the full framed signal through INN blocks without explicit sub-band restriction (Page 5); \"we introduce a low-frequency loss, measuring the distance between the low-frequency coefficients of the original audio and watermark-embedded audio: Llow = MSE(Xac, XW_ac)\" (Page 7); \"For the Mel spectrum, some small gaps can be found in the first frequency band, but the overall concealment is still very strong\" (Page 9).",
+  "dim3_freq_range_reported": "Not reported",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": -1,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"Our neural network consist of j identical Invertible Blocks\" (Page 5); \"To enhance watermark embedding, we utilize the DenseNet[20] architecture\" (Page 6); \"we introduce signal modifications during training, such as filtering, audio compression, time-domain distortions, frequency-domain distortions, and noise, among others. During training, each batch is subjected to a different type of distortion\" (Page 7). Exact distortion count in the training layer is unspecified (\"among others\").",
+  "dim4_uses_inn": true,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Signal-to-Noise Ratio (SNR) and Perceptual Evaluation of Speech Quality (PESQ) as objective indicators of audio quality... PESQ was developed to provide a standardized and objective method of assessment, replacing traditional subjective evaluation methods. For accurate watermark extraction, we have adopted the accuracy (ACC) as an evaluation metric.\" (Page 8); Table 1 evaluates \"Speed\", \"Random noise\", \"Echo\", \"Low pass\", \"High pass\", \"Band pass\", \"Smooth\", \"Boost\", \"Duck\", \"Recount 8bit\", \"Mp3\", \"Change top\", \"White noise\", \"Resample\", and \"midfilt\" (Page 8); \"while our method can achieve an average of 95.62% correctness for Time Stretch\" (Page 8); generative audio from Vall-E, MusicLM, and Natural Speech is used as carrier audio rather than as neural attacks (Page 10).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00868"
+}

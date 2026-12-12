@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Convert multiple pairs."""
 
+import os
 import warnings
 from pathlib import Path
 from functools import partial
@@ -21,7 +22,7 @@ def parse_args():
     """Parse command-line arguments."""
     parser = ArgumentParser()
     parser.add_argument("info_path", type=str)
-    parser.add_argument("output_dir", type=str, default=".")
+    parser.add_argument("output_dir", type=str)  # always passed by generate.py; newer jsonargparse rejects positional defaults
     parser.add_argument("-c", "--ckpt_path", default="checkpoints/fragmentvc.pt")
     parser.add_argument("-w", "--wav2vec_path", default="checkpoints/wav2vec_small.pt")
     parser.add_argument("-v", "--vocoder_path", default="checkpoints/vocoder.pt")
@@ -55,7 +56,8 @@ def main(
 ):
     """Main function."""
 
-    device = torch.device("cpu")
+    # CPU by default (original behaviour); set FRAGMENTVC_DEVICE=cuda to run the same graph on GPU.
+    device = torch.device(os.environ.get("FRAGMENTVC_DEVICE", "cpu"))
 
     wav2vec = load_pretrained_wav2vec(wav2vec_path).to(device)
     print("[INFO] Wav2Vec is loaded from", wav2vec_path)
@@ -96,7 +98,9 @@ def main(
         tgt_mel = torch.FloatTensor(tgt_mel.T).unsqueeze(0).to(device)
 
         with torch.no_grad():
-            src_feat = wav2vec.extract_features(src_wav, None)[0]
+            src_feat = wav2vec.extract_features(src_wav, None)
+            # fairseq<=0.10 returns (x, padding_mask); fairseq>=0.12 returns {"x": ..., ...}
+            src_feat = src_feat["x"] if isinstance(src_feat, dict) else src_feat[0]
 
             out_mel, attn = model(src_feat, tgt_mel)
             out_mel = out_mel.transpose(1, 2).squeeze(0)

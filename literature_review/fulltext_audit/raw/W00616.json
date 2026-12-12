@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"we embed the watermark in the short-time Fourier transform (STFT) spectrum\" (Page 1); \"we apply the STFT operator to the carrier audio: (St, Pt) = STFT(xt)... from which the watermarked audio is reconstructed via inverse STFT: xwm = ISTFT(Fconv3(Ft), phase)\" (Page 5); \"the watermark embedding and extraction processes, which are both performed in the STFT domain.\" (Page 7).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The platform assigns each registered user a unique binary watermark sequence wori ∈ [0, 1]1×L... and may also apply encryption for enhanced security.\" (Page 4); \"Inspired by Timbrewatermark [1], we use a linear layer to embed the message into a latent representation consistent with the spectral feature dimension and replicate it along the time axis... Wt = Repeat(Flinear(wori), T)\" (Page 6); \"temporal average pooling is applied over the time dimension... wde = Flinear(mean(Fde_conv2(Sf_wm)), T).\" (Page 6); \"Potential cross-segment synchronization issues caused by audio cropping can be addressed through synchronization techniques, such as synchronization signals, exhaustive search, and audio-feature-based synchronization\" (Page 13).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Frame-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "\"St denotes the STFT magnitude spectrum of xt, represented as a two-dimensional feature map of size F × T, where F is the number of frequency bins and T is the number of time frames.\" (Page 5); \"we select the following STFT parameters as a balanced configuration: wl = 1024, hl = 256, f = 1024.\" (Page 5); \"We introduce adaptive channel weighting combined with a psychoacoustic masking-based perceptual loss\" (Page 2); \"TF-Loudness leverages the psycho-acoustic property of the human auditory system... averaging over all frequency bands and time segments.\" (Pages 7-8).",
+  "dim3_freq_range_reported": "Not reported (full STFT magnitude spectrum, F×T bins with f=1024)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 3,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"the encoder first processes the magnitude spectrum through a stack of ConvBNReLU block Fconv1... attach a squeeze-and-excitation network (SENet) [25]... reconstructed via inverse STFT: xwm = ISTFT(Fconv3(Ft), phase)\" (Pages 5-6); \"C. Distortion Layers: 1) Voice Conversion: we introduce a VC-based distortion layer to simulate real world VC... employ TriAAN-VC as the surrogate model... matched vocoder ParallelWaveGAN [28]... 2) Benign Post-Processing: we introduce a stochastic noise distortion layer during the second and third training stages. This layer randomly applies one of the following three operations: white noise addition, low pass filtering and no processing\" (Page 7).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"For objective fidelity assessment, we computed the perceptual evaluation of speech quality (PESQ) and the signal-to-noise ratio (SNR) between the original and watermarked audios. In addition, we conducted a mean opinion score (MOS) test to subjectively evaluate the perceptual quality from a human listener perspective. To measure the reliability of watermark extraction under different distortion conditions, we used the bitwise accuracy (Acc)\" (Page 9); \"experiment with 10 participants, including 5 audio-analysis researchers and 5 non-expert listeners. Each participant rated the fidelity of watermarked audio... using the Mean Opinion Score (MOS)\" (Page 10); \"we employed four ZSVC models, including AdaIN-VC [7], TriAAN-VC [6], FragmentVC [18], and S2VC [20]\" (Page 9); \"in our preliminary experiments, VocaLock already demonstrated strong robustness to other common benign operations such as cropping, resampling, and compression, while white noise and low-pass filtering remained the most challenging benign distortions\" (Page 7); \"Table IV presents robustness results under ZSVC and benign post-processing.\" (Page 11).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00616"
+}

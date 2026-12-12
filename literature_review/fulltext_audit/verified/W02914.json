@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "(Page 2) \"we propose an NLEG step, which modifies the host signal according to a time delay sequence.\" (Page 2-3) \"\\tilde{S}_i(n) = S_i(\\alpha_i \\cdot n), i = 1, 2, . . . , J, (1) where S_i(n) is the ith time-domain segment of the host audio signal S(n), \\tilde{S}_i(n) is ith time-domain segment of the modified signal \\tilde{S}(n) after NLEG... \\tilde{S}_i(n) is calculated using interpolation.\" (Page 3) \"S_L(n) = G(n) \\otimes S(n), (2) where \\otimes denotes the convolution operator and G(n) is the LP filter kernel with the cut-off frequency of f_c.\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 3) \"In fact, there is no extraction step at the receiver end for the non-linear-echo generated using the proposed NLEG.\" (Page 3) \"We first design a CTD matrix to generate the non-linear-echo for the NLEG copies. Denote the CTD matrix as P with size M \\times N_c... The linear coding is adopted to generate the CTD sequences. Denote C(M, d) as a linear codebook, where d is the minimum hamming distance between any two codewords.\" (Page 4) \"The M bits CTD sequences will be applied on the first M segments. The (M + 1)th segment will be modified accordingly to make the total length of the modified signal after NLEG match the total length of the host signal.\" (Page 6-7) \"As the CTD sequence is not decoded at the receiver side in the proposed NLEG, there is no need to communicate, remember or store these parameters after embedding, which means these parameters can be considered as secret keys... the scaling factors for the sub-blocks are randomly initialized during the NLEG process and will not be stored in the system\". (Note: C(M,d) ensures Hamming separation across copies rather than ECC decoding, and no cryptographic key or extraction/verification step exists in NLEG.)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 3) \"In order to make sure the non-linear-echo effect will not be removed by compression or filtering attacks, we will implement the NLEG in a selected frequency band. We will use a LP filter with the cut-off frequency f_c to filter out the high frequency component S_H from the host audio signal S and keep only the low and mid frequency band S_L\". (Page 9) \"Since the NLEG is operated in the selected low frequency band of the host signal, it is resistant to the LP filtering attack.\" (Exact numeric value of f_c is not stated in text.)",
+  "dim3_freq_range_reported": "Not numerically specified (low and mid frequency band below LP cut-off f_c)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 4-6) Analytical time-domain scaling and interpolation of low-pass sub-blocks: \"A_{i,j} = [\\alpha_{i1,j}, \\alpha_{i2,j}, . . . , \\alpha_{iK,j}], (19) where \\alpha_{ik,j}... is the scaling factor randomly chosen from the scaling factor pool \\alpha(n)\", iteratively adjusted via Algorithm 1 (Eq. 26 & 29) until time delay constraints are met, then applied as \"\\hat{U}_{i,j} = [U_{i1,j}(\\alpha_{i1,j} \\cdot n), . . . , U_{iK,j}(\\alpha_{iK,j} \\cdot n)]\" (Page 6, Eq. 31) and \"\\hat{S}_j = \\hat{U}_j + S_H\" (Page 6, Eq. 35). No neural network or training distortion layer is used.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "Detection Accuracy / F1 / Precision / Recall",
+    "Other"
+  ],
+  "dim5_evidence_eval": "(Page 4) \"The perceptual quality is measured by the objective difference grade (ODG) [30] value using OPERA V3.8, PEAQ Advanced.\" (Page 9, Table II & Page 12, Table IV) Signal processing attacks evaluated: \"LP filtering (cut-off frequency 8 kHz), MP3 compression (compression rate 128 kbps [and 64 kbps]), and AAC compression (compression rate 128 kbps)... Gaussian noise addition (SNR 30 dB), quantization (16 bits to 8 bits [and 12 bits]), and amplitude scaling (scaling factor 90% [and 80%])\". (Page 10, Table III & Page 13, Table V) Desynchronization attacks evaluated: \"cropping (rates 5%, 10%, and 50%), jittering (rates 1%, 5%, and 10%), PITS (scaling factors 95%, 99%, 101%, and 105%) and TIPS (scaling factors 95%, 99%, 101%, and 105%)\". (Page 9-10, Section III-D, Tables II & III) Composite/enhanced collusion attacks evaluated: averaging collusion combined with each of the above signal processing and desynchronization attacks. (Page 12-13) When NLEG is combined with [25], traitor-tracing is measured by \"detection rate (DR)\" (\"consider a detection is successful if the number of the incorrectly detected bits over the total number of bits embedded is less than 0.15\"), while NLEG signal-layer anti-collusion robustness is measured by ODG degradation of colluded copies (\"evaluated solely by the ODG values of the colluded copies\", Page 13). No human listening test, no watermark FPR/ROC/AUC/EER calibration, no AI/neural attacks, no physical playback or simulated RIR, and no public code URL.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W02914",
+  "_stage2_corrections": []
+}

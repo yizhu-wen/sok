@@ -1,0 +1,49 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "Stage 1 uses a single Fourier transform/inverse Fourier transform for spectral cropping: \"Given a voice example x, we employ a Fourier transform algorithm to decompose the audio into individual components (frequency w) and their corresponding intensities (amplitude m), referred to as frequency spectrum xspec... Then, we utilize an inverse transform to construct a new voice example\" (Page 6). Stage 2 provides two watermark variants: Volto+ in the time domain (\"Superimpose watermark: \\tilde{x} = \\hat{x} + tw_i\", Page 8) and Volto* in the frequency domain (\"A Fourier transform function U is added at the beginning of the generator to map the time-domain watermark to the frequency domain. Conversely, an inverse Fourier transform function Z is appended to the end of the discriminator\", Page 9).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "FFT/DFT",
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "No ECC, scrambling, or cryptographic key is used. Volto+ embeds a speaker-specific Gaussian noise segment once at a temporal position: \"For the i-th speaker, we construct a unique Gaussian-noise segment located at the i-th temporal position of the waveform.\" (Page 9). Volto* embeds a global frequency-domain perturbation via residual addition: \"spec' = U(\\hat{x}) \\oplus G(tw)\" (Page 8), and ownership verification probes a suspected SR model directly: \"each trained model is probed with three types of queries... Verification is considered successful when the query is accepted as the enrolled speaker.\" (Page 11).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "Stage 1 removes frequency bins across the spectrum using an amplitude threshold and ACO (\"restrict the candidate pool to frequencies with amplitudes below a predefined threshold t\", Page 8) without restricting to a fixed Hz sub-band. Stage 2 Volto* embeds globally across the spectrum via a learned generator (\"transforms the time-domain watermark into a global representation in the frequency domain\", Page 9; \"for Volto*, the frequency-domain watermark is distributed globally\", Page 15), and Volto+ adds broadband Gaussian noise in the time domain (Page 9). No explicit embedding frequency range or formal psychoacoustic masking model is reported (only PESQ is used in ACO efficiency eq. 4, Page 8).",
+  "dim3_freq_range_reported": "Not reported",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "Volto* trains a U-Net generator-discriminator pair: \"we employ a generator-discriminator architecture similar to generative adversarial networks (GANs)... Both the generator G and discriminator D are based on U-Net architectures.\" (Page 9), and \"In Volto, since the generator is pre-trained, only the feature removal and watermark embedding steps are timed.\" (Page 12). Training losses (Eqs. 7-9, Page 9) pass Z(U(x) \\oplus G(tw)) directly to discriminator D without any simulated attack/distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "PESQ",
+    "SNR/PSNR/SegSNR/SDR",
+    "UTMOS/DNSMOS/NISQA",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "Detection Accuracy / F1 / Precision / Recall",
+    "Other"
+  ],
+  "dim5_evidence_eval": "Imperceptibility evaluated with PESQ and SNR (Tables II, VI, VII, VIII), predictive MOS models (\"Since large-scale human listening tests are costly and difficult to reproduce, we employ two state-of-the-art predictive Mean Opinion Score (MOS) models, i.e., WV-MoS [74] and UT-MoS [75]\", Page 13, Table V), and waveform/spectral bandwidth residuals (Figs. 5-6). Robustness/verification evaluated via \"WATERMARKING VERIFICATION ACCURACY\" (Table III, Page 12) and speaker recognition ACC/EER (\"Evaluation Metrics: ... Equal Error Rate (EER)... Accuracy (ACC)\", Page 10) for unlearnability. Digital DSP attacks tested individually in Section VI.A: \"we downsample the audio signals to 8000Hz, 10000Hz, and 12000Hz... compress the audio files using the MP3 format at bitrates of 64 kbps, 128 kbps, and 192 kbps... quantize the audio signals using various bit depths, such as 8, 9, and 10 bits.\" (Page 15, Table VII). No desync, AI/neural attacks, RIR, physical playback, composite attacks, watermark FPR/ROC calibration, or public code URL reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00812"
+}

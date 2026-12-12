@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The host audio is split into consecutive nonoverlapping frames and DCT is applied on each frame; the medium frequency components of the DCT coefficients are selected as the embedding regions\" (Page 11); \"an inverse DCT is performed on the coefficients to obtain the audio frames\" (Page 11).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"the M-bit watermark (bM-1, k) is repeatedly embedded into different signal vectors xγ, where γ is an integer in the interval [0, Γ), where Γ is the number of repetitions in DR.\" (Page 10); \"The host audio is split into consecutive nonoverlapping frames and DCT is applied on each frame\" (Page 11); \"advanced attacks such as crop, framing errors and playback scaling are also possible with watermarked audio. It is difficult to resist these attacks by considering only the embedding and extraction algorithms.\" (Page 20); \"Our algorithms are not resistant to white-box attacks in which the attackers knows this algorithm.\" (Page 21). No ECC, payload scrambling, secret key, or synchronization header/mechanism is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"the medium frequency components of the DCT coefficients are selected as the embedding regions and grouped as vectors xγ.\" (Page 11); \"the framed audio segment had 2048 samples and we used the 256th to 511th DCT coefficients as the embedding region, which corresponded to the frequency interval [2756, 5512] Hz.\" (Page 12). No psychoacoustic masking model is used.",
+  "dim3_freq_range_reported": "[2756, 5512] Hz (256th to 511th DCT coefficients of 2048-sample frames at 44.1 kHz)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The embedding approach is as follows, y = x - (-1)^bM-1 αpk\" (Page 6); \"The M-bit watermark is represented in the form of (bM-1, k) and repeatedly embedded into multiple signal vectors xγ according to Equation (12), resulting in watermarked vectors yγ.\" (Page 11); \"Replace xγ correspondingly by the watermarked vector yγ. The DCT coefficients are reorganized, and then an inverse DCT is performed on the coefficients to obtain the audio frames.\" (Page 11). Purely analytical spread-spectrum embedding without neural training or distortion layers.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"We selected 1000 stereo audio tracks with a sample rate of 44.1 kHz and a duration of 30 s from the FMA dataset [35] for the experiments.\" (Page 12); \"The embedding distortion SWR (signal-to-watermark ratio) was employed to evaluate the watermark imperceptibility.\" (Page 12); \"evaluated using the watermark group extraction precision (GEP)... watermark bit detection rate (BDR).\" (Page 12); \"Table 1. The attacks used to evaluate robustness and embedding capacity... WGN... MP3... RSP... LPF... ASC... RQZ... DLY\" (Page 18); \"Data Availability Statement: Not applicable.\" (Page 22). No human listening test, FPR calibration, desync/composite/AI/RIR/physical attacks, or public code URL is reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00146"
+}

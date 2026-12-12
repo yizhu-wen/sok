@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"each segment x_{i,j} is transformed using the DCT to obtain its frequency representation X_{i,j} = {X_{i,j}(1), X_{i,j}(2), . . . , X_{i,j}(S)}.\" (Page 4); \"the modified DCT coefficients are concatenated with the unaltered coefficients to reconstruct the complete frame. Applying the inverse DCT to all frames yields the final watermarked audio signal, denoted by x'.\" (Page 6)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"divide x into N non-overlapping frames of equal length M... Each frame x_i is further divided into two disjoint segments of equal length\" (Page 4); \"Let w = {w_1, w_2, . . . , w_N} \\in {0, 1}^N represent the binary watermark sequence... watermark information is embedded by adjusting the energy ratio between two adjacent segments within the mid-frequency band of each frame.\" (Page 5); \"suppose we are extracting a watermark bit w''_i from the segment x''_i... w''_i = 0, if E''_{i,1} >= E''_{i,2}, 1, otherwise.\" (Page 6); \"600 equal-length frames\" for 20 s audio at 30 bps (Page 13). No ECC, scrambling, cryptographic key, or synchronization header/alignment search is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"the watermark is embedded into the mid-frequency band. Mathematically, the mid-frequency range can be defined by [f_low, f_high], where f_low and f_high are the lower and upper bounds, respectively. These are computed as f_low = \\eta_1 S and f_high = \\eta_2 S\" (Page 4); \"we define a buffer zone with width \\xi on both sides of the embedding band and apply a gradual scaling adjustment to the coefficients within this zone\" (Page 6); \"the lower and upper frequency bounds are set to f_low = 3000 Hz and f_high = 4000 Hz, corresponding to the proportional parameters \\eta_1 = 0.1361 and \\eta_2 = 0.1814, respectively. The buffer compensation width is configured as \\xi = 500 Hz\" (Page 9).",
+  "dim3_freq_range_reported": "3000-4000 Hz (core band) with 500 Hz buffer zones on each side (2500-4500 Hz total)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"the segment energies are adjusted to meet Equation (4) using two scaling factors \\beta and \\gamma, i.e., E'_{i,1} = \\beta^2 E_{i,1}, E'_{i,2} = \\gamma^2 E_{i,2}.\" (Page 5); \"we discuss our optimization strategy for selecting the parameters \\beta and \\gamma, with the objective of minimizing the distortion introduced to the DCT coefficients while preserving the watermark embedding conditions... we take the derivative with respect to \\gamma and set it to zero\" (Page 7).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"To assess the perceptual quality of the watermarked audio, two commonly used objective metrics are employed: Signal-to-Noise Ratio (SNR) and Objective Difference Grade (ODG).\" (Page 9-10); \"To evaluate the robustness of the embedded watermark against common signal processing attacks, two additional metrics are adopted: Bit Error Rate (BER) and Normalized Cross-Correlation (NCC).\" (Page 10); Common DSP attacks evaluated in Table 1: \"Noise attack: Additive white Gaussian noise (AWGN)... Quantization attack... Amplitude attack... Echo attack... MP3 attack... AAC attack... Resampling attack... Low-pass filter attack... High-pass filter attack\" (Page 11-12); Desynchronization attacks evaluated in Table 2 and Fig. 6: \"Jitter: A certain proportion of sample points from each segment of the watermarked signal is randomly removed. TSM: The duration of the signal is modified while the pitch remains unchanged. PSM: The pitch of the signal is altered while maintaining its duration.\" (Page 12-13, 15); \"The source code and further experimental data are available on reasonable request from the corresponding author.\" (Page 16).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00153",
+  "_stage2_corrections": []
+}

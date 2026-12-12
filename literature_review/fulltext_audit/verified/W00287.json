@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"One-dimensional Stationary Wavelet Transform (SWT) is then applied to the audio segments and using the SS algorithm to embed watermark information into these audio segments. Finally, the watermarked signal is recovered by inverse One-D SWT transform. To eliminate the existence of the host signal interference, we use the method proposed in [20] to modify the SWT coefficients.\" (Page 4); \"In this paper, we use SWT [39] to handle this problem.\" (Page 6)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"And the recipient can recover the watermark information by using a secret key which is the same as the embedding process.\" (Page 1); \"p is Pseudo-Noise (PN) sequence which is used as a secret key while embedding watermarks.\" (Page 3); \"we use the preferred pair of two m-sequence as the seed PN sequence. All PN sequences can be generated from these two sequences... if each audio segment can embed n_b watermark bits, it can form a total of N_b different watermark sequences, where N_b = 2^{n_b}.\" (Page 4); \"assume we have a string of secret information 'digitalwatermark' containing 16 characters, each of which needs to be converted to a 7-bit watermark. Therefore, the total bits we embedded is 16x7=112 bits.\" (Page 7); \"In order to extract feature points, we first need to calculate the second-order derivative of the host audio signal... The magnitude of the second-order derivative audio signal will be used as the response of audio clip calculated by the proposed audio feature point detector, as shown in (14) R(x) = (f''(x))^2. The points with the largest response... are extracted as feature points... In this paper, n is defined as 16.\" (Page 5)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Invariant feature / Peak / Energy",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Unclear",
+  "dim3_band_selection": "Unclear",
+  "dim3_evidence": "\"we choose to embed watermark bits into frequency domain due to the better imperceptibility and robustness... In this paper, we use SWT [39] to handle this problem... where \\hat{c}_{j,k} and \\hat{d}_{j,k} are the discrete approximation coefficient and detail coefficient, respectively.\" (Page 6); \"modify the SWT coefficients.\" (Page 4) — the paper defines approximation and detail coefficients of SWT without specifying which sub-bands, decomposition levels, or frequency range are modified, and uses no psychoacoustic masking.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"the embedding function in [20] is applied to watermarking y_n = x_n + \\alpha (x_n p_t^T / |x_n p_t^T|) p_t.\" (Page 3); \"using the SS algorithm to embed watermark information into these audio segments... we use the method proposed in [20] to modify the SWT coefficients.\" (Page 4); \"through extensive experiments, \\alpha is set to 0.27.\" (Page 8)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"The objective quality test is measured by Signal-to-Noise Ratio (SNR) (as shown in (24)).\" (Page 7); \"The subjective listening test in this paper used is Subject Difference Grade (SDG) score [40]... ten listeners are asked to listen to the pairs of the audio chip. And then they have to give a score of each watermarked audio signal.\" (Page 7); \"And the corresponding SNR and SDG is 26.82 dB and -0.9, respectively.\" (Page 8); \"we employ Bit Error Rate (BER) defined below to test the robustness\" (Page 8); Common attacks evaluated: \"Re-quantization attack\", \"Noise attack\" (15 dB, 10 dB), \"Amplitude attack\" (1.5x, 2.2x), \"MP3 attack\" (96 kbps, 64 kbps), \"AAC attack\" (96 kbps), \"High-Pass Filtering (HPF)\" (100 Hz), \"Low-Pass Filtering (LPF)\" (8000 Hz) (Page 8); Desynchronization attacks evaluated: \"10% CF\", \"10% CM\", \"10% CB\", \"1/1500 Jittering\", \"1/1000 Jittering\", \"1/500 Jittering\", \"+5% Pitch invariant TSM\", \"-5% Pitch invariant TSM\", \"+15% Pitch invariant TSM\", \"-15% Pitch invariant TSM\" (Page 9).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00287",
+  "_stage2_corrections": []
+}

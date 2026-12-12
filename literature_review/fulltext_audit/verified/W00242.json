@@ -1,0 +1,49 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"This paper introduces a blind symmetric audio watermarking algorithm based on parametric Slant-Hadamard transform (PSHT) and Hessenberg decomposition (HD).\" (Page 1); \"2. PSHT is applied on each matrix Ci and transformed matrix Ti is obtained.\" (Page 5); \"5. The Zmax is selected for decomposition and for simplicity it is represented as Ri. HD is then performed on the selected n×n matrix Ri , which is represented by: Ri = Pi × Hi × PTi\" (Page 6).",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "SVD/QR/Schur/Matrix",
+    "Other"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"The proposed method uses a logistic map which encompasses the chaotic characteristic to encrypt the binary watermark image... u(i) = z(i) ⊕ r(i), 1 ≤ i ≤ M × M\" (Pages 4-5); \"In this process, y(1), a, and b can be used as a secret key K.\" (Page 5); \"The host signal Y is firstly divided into M×M non-overlapping frames... A binary watermark image and the corresponding encrypted watermark image with size 32×32 are shown in Figure 3. Thus, one watermark bit is embedded in each frame.\" (Pages 5, 9); \"1. The attacked watermarked audio Y∗ is firstly divided into M×M non-overlapping frames\" (Page 8).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"3. Then, each transformed matrix Ti is sub-divided into N non-overlapping blocks B = {Bj, 1 ≤ j ≤ N} of size n×n and sum of the absolute mean of each block is calculated... 4. Find Zmax = max{Z1, Z2, Z3, . . . , ZN} of the blocks... 5. The Zmax is selected for decomposition and for simplicity it is represented as Ri.\" (Pages 5-6); \"HD is applied on matrix Ri with size 8×8 for better computation cost of space and time.\" (Page 9).",
+  "dim3_freq_range_reported": "Not reported (selects 8x8 PSHT sub-block with maximum absolute mean Zmax)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"7. The watermark bit is embedded into the Euclidean normalization ni of the 1st column of Hessenberg matrix Hi.\" (Page 6); \"8. Finally, the largest coefficient denoted by Hi(k,1)largest of the 1st column of Hessenberg matrix is modified using the following equation: H'i(k,1)largest = |Hi(k,1)largest| × n'i / ni\" (Page 7).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"In this study, 10 participants were blindly given both the original and watermarked signals and were asked to differentiate these two signals based on a subjective difference grade (SDG)... Subjective evaluation was also conducted by another technique known as the ABX method. The test was evaluated with the help of 10 subjects.\" (Page 10); \"The objective assessment is generally measured by the SNR of the watermarked audio... Moreover, objective assessment was also conducted using object difference grade (ODG), which is one of the output obtained from the perceptual evaluation of audio quality (PEAQ)\" (Pages 10-11); \"The robustness of our proposed algorithm has been evaluated using (1) normalized correlation (NC) and (2) bit error rate (BER).\" (Page 11); \"For evaluating the robustness, various common signal processing attacks were applied on the watermarked audio signals which are given below: 1. Noise addition... 2. Cropping: A number of 1000 samples of the watermarked audio were removed from different positions, and then, these samples were replaced with the watermarked audio signal attacked by additive white Gaussian noise. 3. Re-sampling... 4. Re-quantization... 5. Compression... 6. Noise Reduction... 7. Echo addition... 8. Distortion... 9. Amplification... 10. Delay... 11. Invert... 12. Low-Pass Filter\" (Pages 11-12).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "Music",
+  "uid": "W00242",
+  "_stage2_corrections": []
+}

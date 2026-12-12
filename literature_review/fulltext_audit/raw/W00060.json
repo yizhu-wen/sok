@@ -1,0 +1,44 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"the first step involves applying the Short-time Fourier Transform (STFT) to the input audio x\" (Page 3); \"we partition the magnitude spectrogram M into two parts: the low-frequency components (0–8 kHz), denoted by M_l... Subsequent spectrogram watermark embedding is performed exclusively on M_l\" (Page 3); \"reconstructed using the Inverse Short-Time Fourier Transform (ISTFT)\" (Page 4).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"each bit of the watermark is considered a separate unit, embedding it into each audio frame\" (Page 2); \"we repeat it N times via an element-wise operation, resulting in an extended watermark vector with a length of N·L\" (Page 4); \"we do not consider using synchronization codes to calculate the corresponding ACC metric\" (Page 6); \"the proposed method overlooks the watermark localization issue. Relying on external positioning techniques, such as traditional synchronization codes, adds complexity and compromises the method’s reliability.\" (Page 12).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "\"we partition the magnitude spectrogram M into two parts: the low-frequency components (0–8 kHz), denoted by M_l \\in R^{1\\times 160\\times 1001}, and the high-frequency components of the magnitude spectrogram M (above 8 kHz), represented by M_h \\in R^{1\\times 321\\times 1001}. Subsequent spectrogram watermark embedding is performed exclusively on M_l, while ensuring that both the phase spectrogram P and M_h remain unchanged.\" (Page 3).",
+  "dim3_freq_range_reported": "0-8 kHz",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 1,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"Utilizing the U-Net architecture, this encoder can efficiently integrate the watermark within the latent space representation of M_{l w}\" (Page 3); \"integrating the trained ReDS with fixed parameters as distortion simulator, we insert it between the watermark embedding and extraction for training the overall framework\" (Page 2); \"the proposed method is trained exclusively on a single type of AR distortion.\" (Page 7).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://github.com/gylin2/DeepAWR",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": true,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"employ Signal-to-Noise-Ratio (SNR) to assess the quality of watermarked audio\" (Page 6); \"bit recovery accuracy (ACC)\" and \"highest bit recovery accuracy (bACC)\" (Page 6); \"evaluate the method’s robustness against AR with different distances (50 cm, 100 cm, and 150 cm)\" (Page 7), \"small room\", \"large laboratory environment and an open outdoor environment\" (Page 9), and multiple devices (Page 11); \"Gaussian Noise (GN...), MP3 compression (MP3...), Low-pass Filtering (LF...), Re-Sampling (RS...), Sample Dropout (SD, drop (zero) a sample every 100 sample points), Amplitude Modification (AM...), Re-Quantization (RQ...), and Median Filtering (MF...)\" (Page 7); \"less effective in handling desynchronization distortions, such as time-scaling\" (Page 12); \"Code is available at https://github.com/gylin2/DeepAWR\" (Page 7).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00060"
+}

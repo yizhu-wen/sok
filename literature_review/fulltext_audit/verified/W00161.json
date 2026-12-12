@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"Similar to the SS-based audio watermarking methods in [3], [7] and [8], the proposed method also performs watermarking in the DCT domain.\" (Page 3); \"Step 1: Apply DCT to x_org(n) by (8) and (9) and divide the DCT coefficients corresponding to the frequency range [f_l, f_h] into N segments x_1, x_2, ..., x_N.\" (Page 5)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"Instead, we only need to pass the seed PN sequence p_0 to the decoding end, from which p_1, p_2, ..., p_{N_p} can be generated. In this way, the seed PN sequence p_0 also acts as the secret key for watermark extraction, without which the embedded watermark bits cannot be extracted.\" (Page 4); \"Based on the embedding function in (13), the rest of the watermark bits can be embedded into other audio segments accordingly.\" (Page 4); \"its current form is not robust against desynchronisation attack.\" (Page 8)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"we only utilize those DCT coefficients corresponding to a frequency range [f_1, f_2] to embed watermark information.\" (Page 3); \"For our method, the simulation parameters are: f_1 = 4 kHz, f_2 = 7 kHz... Here, f_1 = 4 kHz and f_2 = 7 kHz are chosen empirically by jointly considering the robustness against compression and filtering attacks, and the required frequency span sufficient for achieving 84 bps embedding rate.\" (Page 7)",
+  "dim3_freq_range_reported": "4-7 kHz",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"we perform watermark embedding as follows: y_i = x_i + \\alpha_i (x_i p_t^T / |x_i p_t^T|) p_t\" (Page 4); \"the formula (14) is a simple and closed-form solution to selecting the embedding parameter \\alpha_i.\" (Page 5)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"the perceptual quality of the proposed watermarking method and those in [5]-[8] is assessed by using the perceptual evaluation of audio quality (PEAQ) algorithm [32]... returns a parameter called objective difference grade (ODG) ranging between -4 and 0.\" (Page 6); \"employ the detection rate (DR) defined below to measure the robustness... DR = (Number of watermarks correctly extracted / Number of watermarks embedded) x 100%.\" (Page 6); \"Closed-loop attack... Re-quantization attack... Noise attack... Amplitude attack... MP3 attack... AAC attack... High-pass filtering (HPF)... Low-pass filtering (LPF)\" (Page 7); \"we considered the closed loop and noise addition (10 dB and 5 dB) attacks.\" (Page 9)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00161",
+  "_stage2_corrections": []
+}

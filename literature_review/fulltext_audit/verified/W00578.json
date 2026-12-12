@@ -1,0 +1,49 @@
+{
+  "uid": "W00578",
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "dim1_domain": "Time/Waveform",
+  "dim1_transforms": [
+    "Time/Waveform/Echo",
+    "Cepstrum/MFCC/LPC"
+  ],
+  "dim1_multi_transform": false,
+  "dim1_evidence": "(Paper Page 1) \"we have proposed a novel speech watermarking method based on vowel and non-vowel frame segmentation using the Linear predictive analysis (LPA) method.\"; (Paper Page 3, Sec 3.2) \"LPA depends on the possibility that a speech sample can be approximated, or anticipated, as a linear combination of past speech samples. The autocorrelation method is used to obtain the linear predictive coefficients.\"; (Paper Page 4, Algorithm 2) \"est_{i,j} + err_{i,j} <- LPA(V_{i,j}); modified(est_{i,j}) <- embed(min(W_{i,j})); S' <- modified(est) + err + NV\".",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_cryptographic_key": false,
+  "dim2_temporal_granularity": "None",
+  "dim2_sync_mechanism": "Invariant feature / Peak / Energy",
+  "dim2_evidence": "(Paper Page 3, Algorithm 1) \"Step 1: On input speech signal S(n), use zero frequency filtering method to find the epoch locations. Step 2: At each epoch location, identify 30% glottal cycle and compute DFT. Step 3: Compute the spectral energy (range 500-2500 Hz)... Step 6 (a): Set threshold value = 0.5* mean slope values... Step 7: Finally, the location of vowel segments... are obtained\"; (Paper Page 4) \"Take Gray scale baboon image for the watermark (WI). Select minimum value from each row of watermark image and apply embedding process.\"; (Paper Page 5, Algorithm 3) \"Apply Algorithm 1 to divide the received speech signal S' into vowel segments V and non-vowel NV parts\".",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_freq_range_reported": "500-2500 Hz for vowel segmentation; full-band 16 kHz speech LPA frames",
+  "dim3_psychoacoustic_masking": false,
+  "dim3_evidence": "(Paper Page 3, Algorithm 1) \"Compute the spectral energy (range 500-2500 Hz)\" used for vowel/non-vowel boundary detection; (Paper Page 4, Sec 3.2-3.3) handcrafted selection of vowel frames via spectral flatness and embedding into the minimum value of each 20 ms LP predicted frame without a psychoacoustic masking model.",
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_uses_inn": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_evidence": "(Paper Page 4, Algorithm 2) handcrafted LPA predicted-sample modification \"modified(est_{i,j}) <- embed(min(W_{i,j}))\"; (Paper Page 10, Sec 6) \"In the future, we may explore the proposed method with machine learning or deep learning concept.\".",
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Subjective (MOS/MUSHRA/ABX/SDG)",
+    "Other"
+  ],
+  "dim5_subjective_listening_test": true,
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_open_source_code": false,
+  "dim5_code_url": "",
+  "dim5_evidence_eval": "(Paper Page 5, Sec 4.1) \"The digital requirements are justified by the robustness (using NC, BER), imperceptibility (using PSNR, MSE), and capacity... Signal to noise ratio (SNR)\"; (Paper Page 6, Sec 4.2) \"We have considered 20 research scholars (experts in judging the speech signal) as the listeners. Each listener gave MOS score for each speech wave file.\" (average MOS 4.55 in Table 7, Paper Page 9); (Paper Pages 7-9, Tables 3, 4, 6) evaluates AWGN, car noise, factory noise, LPF (4 kHz), HPF (50 Hz), BPF (0.3-3.3 kHz), CELP9600, CELP16K, amplitude variation, resample 8 kHz, requantization, A-law, and mu-law on 400 TIMIT speech sentences (16 kHz); no desync/composite/AI/physical attacks and no public source code URL.",
+  "_stage2_corrections": []
+}

@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"we assume that the watermark is embedded in selected DCT coefficients of audio blocks.\" (Page 1); \"the embedding is restricted to mid-range DCT coefficients, i.e., in the range kL to kH.\" (Page 2)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"Different keys could be used for the generation of the watermark and the sign sequence to allow for increased accuracy or multiple access watermarking.\" (Page 3); \"Nr denotes the number of repeats of the set of segments, Ns denotes the number of segments of basic watermark building blocks\" (Page 3); \"the watermark is inserted every 4 seconds in the same host audio, i.e., ~600 watermarks.\" (Page 4); \"synchronization could be achieved at a sample-level by brute-force computation of \\rho(t)... we scan through a non-watermarked audio of duration ~41 min every 5 milliseconds.\" (Page 3, Page 4)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"the embedding is restricted to mid-range DCT coefficients, i.e., in the range kL to kH.\" (Page 2); \"the watermark strength at each block is proportional to the signal strength, i.e., \\eta_{n,i} = \\beta g_{n,i}\" (Page 3)",
+  "dim3_freq_range_reported": "Not reported (mid-range DCT coefficients kL to kH)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"the watermark embedding equation in (1) is modified to \\tilde{x} = x - <x, v1>v1 + \\eta v1\" (Page 2); \"A second encoding utilizes a sequence of \\pm 1 to modify the binary phase of the watermark in each block.\" (Page 3)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": true,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"simulated reverberation effect added to the watermarked audio source.\" (Page 2); \"The proposed algorithm was implemented in python for a real-time demo with consumer-grade loudspeakers and microphones. We did extensive evaluation to compute the Receiver Operating Characteristic (ROC) curve... For false accept rate calculation, we scan through a non-watermarked audio of duration ~41 min every 5 milliseconds.\" (Page 4); \"evaluated versus standard audio processing operations, e.g., lowpass filtering, highpass filtering, and mp3 compression. ... The subjective quality of the watermarked audio was evaluated by 10 expert listeners and was shown to be indistinguishable from original audio.\" (Page 4); \"we applied measured reverberation filters to the watermarked audio prior to the detector.\" (Page 4); \"Finally, we evaluated the combined impact of clock drift and reverberation. In this experiment, both the encoder and the decoder run at the same sampling frequency, but the decoder clock is perturbed by different ppm values\" (Page 4). Note: While a real-time demo with loudspeakers/microphones is mentioned, all reported ROC evaluations applied measured RIR filters and simulated clock drift in software rather than empirical physical loudspeaker-to-microphone re-recording.",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00092",
+  "_stage2_corrections": [
+    "dim5_eval_attacks_physical_real: changed true -> false (Page 4 mentions implementing a Python real-time demo with consumer-grade loudspeakers and microphones, but all reported evaluation experiments in Section 4 used software-applied simulated/measured reverberation filters and software-perturbed decoder clock drift in ppm rather than empirical physical loudspeaker-to-microphone re-recording evaluations)."
+  ]
+}

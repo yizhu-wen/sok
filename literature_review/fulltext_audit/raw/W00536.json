@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"When embedding a watermark signal, a host speech segment is first decomposed into an excitation signal and a vocal tract filter using the LP analysis technique.\" (Page 3); \"At the embedder, the power normalization criterion is first imposed on a passband watermark signal by forcing its power level to be the same as the original passband excitation of the cover speech, and a synthesis filter is then used to spectrally shape the scaled watermark signal. At the extractor, a bandpass filter is first used to get rid of the out-of-band signal, and an analysis filter is then employed to compensate for the distortion introduced by the synthesis filter.\" (Page 1)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Cepstrum/MFCC/LPC"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The robustness in terms of the bit error ratio (BER) in the detected watermark bits is measured, without any error correction coding being applied.\" (Page 13); \"In this study, a 2-s unvoiced speech excerpt is used for timing synchronization or sampling clock recovery. This is not the main focus of this study, so this matter is not further treated and hereafter a perfect timing synchronization is assumed.\" (Page 8); \"the bit rate of the secret message is set to be 200 bits/s, and every bit can by represented by 40 samples.\" (Page 9); \"For n=1:N // embedding frame by frame\" (Page 8) — sequential binary message stream modulated and embedded frame-by-frame without payload repetition, ECC, scrambling, or cryptographic key.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"In the original excitation signal, its frequency range is divided into two parts, i.e., a lower part from 0 to 2.5 kHz and a higher part from 2.5 to 4 kHz. By applying the concept of replacing certain excitation signal components, a subband component in the high-frequency region is then exchanged by a watermark signal\" (Page 3); \"the carrier center frequency is set to be 3000 Hz, which indicates that the passband ranges from 2900 Hz to 3100 Hz.\" (Page 9); \"Table 2 Parametric settings for filters ... Pass frequency 1: 2900 Hz, Pass frequency 2: 3100 Hz\" (Page 9). Power normalization matches passband excitation energy (\"g<-||epb,n||/||wn||\", Page 8) without an analytical psychoacoustic masking model (despite a loose mention of \"masking thresholds\" on Page 16).",
+  "dim3_freq_range_reported": "2900-3100 Hz (within 2.5-4 kHz high-frequency subband of 0-4 kHz narrowband speech)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"the binary sequence bk{+1, -1} is used, for simplicity, to represent the secret message. First, bk passes through the impulse modulator... This signal then passes through the baseband transmit shaping filter... a(n) is amplitude modulated by the carrier cos(2*pi*fc*n)\" (Page 6); \"g <- ||epb,n||/||wn|| // scaling factor; wn <- g*wn // power normalization; xpb,n <- Filter(sigma_n, an, wn) // new passband signal; xfb,n <- xsb,n+xpb,n // watermarked signal\" (Page 8). Purely analytical DSP method with no neural training.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"The speech quality in the output is evaluated by the mean opinion score (MOS), ranging from 1 to 5, and by using the International Telecommunication Union (ITU) recommendation P.800... In our experiment, 20 responders are included for this test.\" (Page 12); \"Here, segmental SNR (SegSNR), log likelihood ratio (LLR), Itakura-Saito (IS) distortion, and perceptual evaluation of speech quality (PESQ) are used as the measures.\" (Page 13); \"Table 5 Transmission channel attacks for simulations: Bandpass filtering, Flat-fading, AWGN, FIR linear phase filtering, IIR non-linear, non-minimum phase filtering, Transcoding\" across composite scenarios \"PSTN, Cellular, VoIP, Radio\" (Page 13); \"Among the four real applications, the VoIP case has the best performance while the radio case has the worst performance because more attacks are imposed on the watermarked speech.\" (Page 14).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00536"
+}

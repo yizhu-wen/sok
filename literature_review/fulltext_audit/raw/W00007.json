@@ -1,0 +1,44 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 3) \"first divides the medical cover audio into two independent embedding domains by the frequency domain transform function F\"; Eq. (1): \"al = (a1+a2)/2, ah = a1 - a2\" (single integer Haar/S-transform decomposition into low- and high-frequency sub-bands).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "(Page 7) \"every sub-audio is embedded with a 1-bit watermark w in {0, 1}\"; (Page 8) \"select the secret key T > |S|_max\"; (Page 9) \"the p-th sub-audio of the watermark is extracted by the key T by Eq. (17).\" No ECC, payload scrambling, or sync code is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 3) \"Robust watermark is embedded into the low-frequency embedding domain Al... difference between Al and Awl is reversibly embedded in the high-frequency embedding domain Ah\"; (Page 5) \"thresholds H1, H2 in (0,1) of the Hurst exponent are used to determine the embedding position\"; (Page 8) \"the minimum masking threshold t is determined by the psychoacoustic model [31].\"",
+  "dim3_freq_range_reported": "Not reported (qualitative low-frequency domain A_l and high-frequency domain A_h only)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 7) Eq. (12) handcrafted sample-pair difference modulation in Al; (Page 6 & 8) Eq. (8) & (16) difference histogram shifting via integer transformation in Ah. Purely analytical scheme with no neural network or training distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "(Page 9) \"The audio data used is taken from LJ Speech Dataset... Use Signal-to-Noise Ratio (SNR) to evaluate the imperceptibility\"; (Page 10) \"calculating the bit error rate (BER) of the extracted watermark\"; (Page 11) \"under MP3 compression, resampling, re-quantization, and (AWGN)... resampling (44.1-22.05-44.1 kHz) and re-quantization (16-8-16 bits).\" No human listening test, FPR/ROC, desync, AI/neural, physical/RIR, composite attacks, or code URL reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00007"
+}

@@ -1,0 +1,834 @@
+['infer/modules/train/preprocess.py', 'watermarked_audio/clean/test500', '40000', '4', 'third_party/RVC/logs/ljs_clean_test500', 'False', '3.7']
+start preprocess
+['infer/modules/train/preprocess.py', 'watermarked_audio/clean/test500', '40000', '4', 'third_party/RVC/logs/ljs_clean_test500', 'False', '3.7']
+watermarked_audio/clean/test500/LJ001-0015.wav->Suc.
+watermarked_audio/clean/test500/LJ001-0079.wav->Suc.
+watermarked_audio/clean/test500/LJ001-0153.wav->Suc.
+watermarked_audio/clean/test500/LJ002-0105.wav->Suc.
+watermarked_audio/clean/test500/LJ002-0220.wav->Suc.
+watermarked_audio/clean/test500/LJ002-0261.wav->Suc.
+watermarked_audio/clean/test500/LJ003-0011.wav->Suc.
+watermarked_audio/clean/test500/LJ003-0159.wav->Suc.
+watermarked_audio/clean/test500/LJ003-0299.wav->Suc.
+watermarked_audio/clean/test500/LJ004-0024.wav->Suc.
+watermarked_audio/clean/test500/LJ004-0239.wav->Suc.
+watermarked_audio/clean/test500/LJ005-0099.wav->Suc.
+watermarked_audio/clean/test500/LJ005-0257.wav->Suc.
+watermarked_audio/clean/test500/LJ006-0021.wav->Suc.
+watermarked_audio/clean/test500/LJ006-0082.wav->Suc.
+watermarked_audio/clean/test500/LJ006-0149.wav->Suc.
+watermarked_audio/clean/test500/LJ007-0075.wav->Suc.
+watermarked_audio/clean/test500/LJ007-0112.wav->Suc.
+watermarked_audio/clean/test500/LJ007-0158.wav->Suc.
+watermarked_audio/clean/test500/LJ008-0085.wav->Suc.
+watermarked_audio/clean/test500/LJ008-0182.wav->Suc.
+watermarked_audio/clean/test500/LJ008-0266.wav->Suc.
+watermarked_audio/clean/test500/LJ009-0074.wav->Suc.
+watermarked_audio/clean/test500/LJ009-0126.wav->Suc.
+watermarked_audio/clean/test500/LJ009-0194.wav->Suc.
+watermarked_audio/clean/test500/LJ010-0027.wav->Suc.
+watermarked_audio/clean/test500/LJ010-0065.wav->Suc.
+watermarked_audio/clean/test500/LJ010-0219.wav->Suc.
+watermarked_audio/clean/test500/LJ010-0297.wav->Suc.
+watermarked_audio/clean/test500/LJ011-0141.wav->Suc.
+watermarked_audio/clean/test500/LJ012-0049.wav->Suc.
+watermarked_audio/clean/test500/LJ012-0189.wav->Suc.
+watermarked_audio/clean/test500/LJ012-0257.wav->Suc.
+watermarked_audio/clean/test500/LJ013-0055.wav->Suc.
+watermarked_audio/clean/test500/LJ013-0109.wav->Suc.
+watermarked_audio/clean/test500/LJ014-0121.wav->Suc.
+watermarked_audio/clean/test500/LJ014-0171.wav->Suc.
+watermarked_audio/clean/test500/LJ014-0224.wav->Suc.
+watermarked_audio/clean/test500/LJ014-0326.wav->Suc.
+watermarked_audio/clean/test500/LJ015-0025.wav->Suc.
+watermarked_audio/clean/test500/LJ015-0052.wav->Suc.
+watermarked_audio/clean/test500/LJ015-0231.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0007.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0089.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0192.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0241.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0277.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0367.wav->Suc.
+watermarked_audio/clean/test500/LJ017-0035.wav->Suc.
+watermarked_audio/clean/test500/LJ017-0108.wav->Suc.
+watermarked_audio/clean/test500/LJ017-0183.wav->Suc.
+watermarked_audio/clean/test500/LJ017-0231.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0159.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0218.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0276.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0349.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0055.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0169.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0202.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0270.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0335.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0368.wav->Suc.
+watermarked_audio/clean/test500/LJ020-0093.wav->Suc.
+watermarked_audio/clean/test500/LJ021-0040.wav->Suc.
+watermarked_audio/clean/test500/LJ021-0115.wav->Suc.
+watermarked_audio/clean/test500/LJ023-0033.wav->Suc.
+watermarked_audio/clean/test500/LJ023-0122.wav->Suc.
+watermarked_audio/clean/test500/LJ024-0054.wav->Suc.
+watermarked_audio/clean/test500/LJ025-0118.wav->Suc.
+watermarked_audio/clean/test500/LJ026-0052.wav->Suc.
+watermarked_audio/clean/test500/LJ026-0148.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0023.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0168.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0289.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0410.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0462.wav->Suc.
+watermarked_audio/clean/test500/LJ029-0052.wav->Suc.
+watermarked_audio/clean/test500/LJ029-0197.wav->Suc.
+watermarked_audio/clean/test500/LJ030-0032.wav->Suc.
+watermarked_audio/clean/test500/LJ030-0105.wav->Suc.
+watermarked_audio/clean/test500/LJ030-0197.wav->Suc.
+watermarked_audio/clean/test500/LJ031-0041.wav->Suc.
+watermarked_audio/clean/test500/LJ031-0165.wav->Suc.
+watermarked_audio/clean/test500/LJ032-0025.wav->Suc.
+watermarked_audio/clean/test500/LJ032-0103.wav->Suc.
+watermarked_audio/clean/test500/LJ032-0206.wav->Suc.
+watermarked_audio/clean/test500/LJ033-0056.wav->Suc.
+watermarked_audio/clean/test500/LJ033-0152.wav->Suc.
+watermarked_audio/clean/test500/LJ033-0205.wav->Suc.
+watermarked_audio/clean/test500/LJ034-0097.wav->Suc.
+watermarked_audio/clean/test500/LJ034-0166.wav->Suc.
+watermarked_audio/clean/test500/LJ035-0155.wav->Suc.
+watermarked_audio/clean/test500/LJ036-0169.wav->Suc.
+watermarked_audio/clean/test500/LJ037-0053.wav->Suc.
+watermarked_audio/clean/test500/LJ037-0248.wav->Suc.
+watermarked_audio/clean/test500/LJ038-0047.wav->Suc.
+watermarked_audio/clean/test500/LJ039-0076.wav->Suc.
+watermarked_audio/clean/test500/LJ039-0125.wav->Suc.
+watermarked_audio/clean/test500/LJ039-0192.wav->Suc.
+watermarked_audio/clean/test500/LJ040-0052.wav->Suc.
+watermarked_audio/clean/test500/LJ040-0201.wav->Suc.
+watermarked_audio/clean/test500/LJ041-0199.wav->Suc.
+watermarked_audio/clean/test500/LJ042-0135.wav->Suc.
+watermarked_audio/clean/test500/LJ001-0051.wav->Suc.
+watermarked_audio/clean/test500/LJ001-0094.wav->Suc.
+watermarked_audio/clean/test500/LJ001-0173.wav->Suc.
+watermarked_audio/clean/test500/LJ002-0106.wav->Suc.
+watermarked_audio/clean/test500/LJ002-0225.wav->Suc.
+watermarked_audio/clean/test500/LJ002-0289.wav->Suc.
+watermarked_audio/clean/test500/LJ003-0088.wav->Suc.
+watermarked_audio/clean/test500/LJ003-0211.wav->Suc.
+watermarked_audio/clean/test500/LJ003-0319.wav->Suc.
+watermarked_audio/clean/test500/LJ004-0036.wav->Suc.
+watermarked_audio/clean/test500/LJ005-0019.wav->Suc.
+watermarked_audio/clean/test500/LJ005-0248.wav->Suc.
+watermarked_audio/clean/test500/LJ005-0264.wav->Suc.
+watermarked_audio/clean/test500/LJ006-0040.wav->Suc.
+watermarked_audio/clean/test500/LJ006-0084.wav->Suc.
+watermarked_audio/clean/test500/LJ006-0202.wav->Suc.
+watermarked_audio/clean/test500/LJ007-0076.wav->Suc.
+watermarked_audio/clean/test500/LJ007-0125.wav->Suc.
+watermarked_audio/clean/test500/LJ007-0170.wav->Suc.
+watermarked_audio/clean/test500/LJ008-0098.wav->Suc.
+watermarked_audio/clean/test500/LJ008-0206.wav->Suc.
+watermarked_audio/clean/test500/LJ009-0037.wav->Suc.
+watermarked_audio/clean/test500/LJ009-0084.wav->Suc.
+watermarked_audio/clean/test500/LJ009-0172.wav->Suc.
+watermarked_audio/clean/test500/LJ009-0276.wav->Suc.
+watermarked_audio/clean/test500/LJ010-0030.wav->Suc.
+watermarked_audio/clean/test500/LJ010-0083.wav->Suc.
+watermarked_audio/clean/test500/LJ010-0228.wav->Suc.
+watermarked_audio/clean/test500/LJ011-0041.wav->Suc.
+watermarked_audio/clean/test500/LJ011-0245.wav->Suc.
+watermarked_audio/clean/test500/LJ012-0054.wav->Suc.
+watermarked_audio/clean/test500/LJ012-0194.wav->Suc.
+watermarked_audio/clean/test500/LJ012-0271.wav->Suc.
+watermarked_audio/clean/test500/LJ013-0091.wav->Suc.
+watermarked_audio/clean/test500/LJ013-0213.wav->Suc.
+watermarked_audio/clean/test500/LJ014-0128.wav->Suc.
+watermarked_audio/clean/test500/LJ014-0186.wav->Suc.
+watermarked_audio/clean/test500/LJ014-0233.wav->Suc.
+watermarked_audio/clean/test500/LJ015-0001.wav->Suc.
+watermarked_audio/clean/test500/LJ015-0027.wav->Suc.
+watermarked_audio/clean/test500/LJ015-0144.wav->Suc.
+watermarked_audio/clean/test500/LJ015-0266.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0049.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0117.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0205.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0248.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0283.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0380.wav->Suc.
+watermarked_audio/clean/test500/LJ017-0050.wav->Suc.
+watermarked_audio/clean/test500/LJ017-0133.wav->Suc.
+watermarked_audio/clean/test500/LJ017-0189.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0031.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0206.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0231.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0278.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0354.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0129.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0179.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0221.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0289.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0344.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0371.wav->Suc.
+watermarked_audio/clean/test500/LJ021-0012.wav->Suc.
+watermarked_audio/clean/test500/LJ021-0078.wav->Suc.
+watermarked_audio/clean/test500/LJ021-0139.wav->Suc.
+watermarked_audio/clean/test500/LJ023-0047.wav->Suc.
+watermarked_audio/clean/test500/LJ024-0018.wav->Suc.
+watermarked_audio/clean/test500/LJ024-0102.wav->Suc.
+watermarked_audio/clean/test500/LJ025-0129.wav->Suc.
+watermarked_audio/clean/test500/LJ026-0054.wav->Suc.
+watermarked_audio/clean/test500/LJ027-0006.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0136.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0212.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0340.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0416.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0494.wav->Suc.
+watermarked_audio/clean/test500/LJ029-0060.wav->Suc.
+watermarked_audio/clean/test500/LJ030-0006.wav->Suc.
+watermarked_audio/clean/test500/LJ030-0035.wav->Suc.
+watermarked_audio/clean/test500/LJ030-0125.wav->Suc.
+watermarked_audio/clean/test500/LJ030-0238.wav->Suc.
+watermarked_audio/clean/test500/LJ031-0058.wav->Suc.
+watermarked_audio/clean/test500/LJ031-0185.wav->Suc.
+watermarked_audio/clean/test500/LJ032-0027.wav->Suc.
+watermarked_audio/clean/test500/LJ032-0164.wav->Suc.
+watermarked_audio/clean/test500/LJ032-0261.wav->Suc.
+watermarked_audio/clean/test500/LJ033-0072.wav->Suc.
+watermarked_audio/clean/test500/LJ033-0159.wav->Suc.
+watermarked_audio/clean/test500/LJ034-0035.wav->Suc.
+watermarked_audio/clean/test500/LJ034-0117.wav->Suc.
+watermarked_audio/clean/test500/LJ034-0197.wav->Suc.
+watermarked_audio/clean/test500/LJ035-0164.wav->Suc.
+watermarked_audio/clean/test500/LJ037-0001.wav->Suc.
+watermarked_audio/clean/test500/LJ037-0061.wav->Suc.
+watermarked_audio/clean/test500/LJ037-0249.wav->Suc.
+watermarked_audio/clean/test500/LJ038-0264.wav->Suc.
+watermarked_audio/clean/test500/LJ039-0088.wav->Suc.
+watermarked_audio/clean/test500/LJ039-0139.wav->Suc.
+watermarked_audio/clean/test500/LJ039-0207.wav->Suc.
+watermarked_audio/clean/test500/LJ040-0097.wav->Suc.
+watermarked_audio/clean/test500/LJ041-0022.wav->Suc.
+watermarked_audio/clean/test500/LJ042-0097.wav->Suc.
+watermarked_audio/clean/test500/LJ042-0194.wav->Suc.
+watermarked_audio/clean/test500/LJ001-0063.wav->Suc.
+watermarked_audio/clean/test500/LJ001-0096.wav->Suc.
+watermarked_audio/clean/test500/LJ001-0186.wav->Suc.
+watermarked_audio/clean/test500/LJ002-0171.wav->Suc.
+watermarked_audio/clean/test500/LJ002-0253.wav->Suc.
+watermarked_audio/clean/test500/LJ002-0298.wav->Suc.
+watermarked_audio/clean/test500/LJ003-0107.wav->Suc.
+watermarked_audio/clean/test500/LJ003-0230.wav->Suc.
+watermarked_audio/clean/test500/LJ003-0324.wav->Suc.
+watermarked_audio/clean/test500/LJ004-0077.wav->Suc.
+watermarked_audio/clean/test500/LJ005-0072.wav->Suc.
+watermarked_audio/clean/test500/LJ005-0252.wav->Suc.
+watermarked_audio/clean/test500/LJ005-0265.wav->Suc.
+watermarked_audio/clean/test500/LJ006-0043.wav->Suc.
+watermarked_audio/clean/test500/LJ006-0088.wav->Suc.
+watermarked_audio/clean/test500/LJ006-0268.wav->Suc.
+watermarked_audio/clean/test500/LJ007-0085.wav->Suc.
+watermarked_audio/clean/test500/LJ007-0130.wav->Suc.
+watermarked_audio/clean/test500/LJ007-0233.wav->Suc.
+watermarked_audio/clean/test500/LJ008-0121.wav->Suc.
+watermarked_audio/clean/test500/LJ008-0215.wav->Suc.
+watermarked_audio/clean/test500/LJ009-0041.wav->Suc.
+watermarked_audio/clean/test500/LJ009-0106.wav->Suc.
+watermarked_audio/clean/test500/LJ009-0184.wav->Suc.
+watermarked_audio/clean/test500/LJ009-0280.wav->Suc.
+watermarked_audio/clean/test500/LJ010-0038.wav->Suc.
+watermarked_audio/clean/test500/LJ010-0157.wav->Suc.
+watermarked_audio/clean/test500/LJ010-0257.wav->Suc.
+watermarked_audio/clean/test500/LJ011-0048.wav->Suc.
+watermarked_audio/clean/test500/LJ012-0015.wav->Suc.
+watermarked_audio/clean/test500/LJ012-0067.wav->Suc.
+watermarked_audio/clean/test500/LJ012-0219.wav->Suc.
+watermarked_audio/clean/test500/LJ013-0005.wav->Suc.
+watermarked_audio/clean/test500/LJ013-0098.wav->Suc.
+watermarked_audio/clean/test500/LJ014-0029.wav->Suc.
+watermarked_audio/clean/test500/LJ014-0142.wav->Suc.
+watermarked_audio/clean/test500/LJ014-0194.wav->Suc.
+watermarked_audio/clean/test500/LJ014-0265.wav->Suc.
+watermarked_audio/clean/test500/LJ015-0005.wav->Suc.
+watermarked_audio/clean/test500/LJ015-0036.wav->Suc.
+watermarked_audio/clean/test500/LJ015-0194.wav->Suc.
+watermarked_audio/clean/test500/LJ015-0289.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0054.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0125.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0233.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0264.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0314.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0417.wav->Suc.
+watermarked_audio/clean/test500/LJ017-0059.wav->Suc.
+watermarked_audio/clean/test500/LJ017-0134.wav->Suc.
+watermarked_audio/clean/test500/LJ017-0190.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0129.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0211.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0244.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0288.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0042.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0145.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0180.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0241.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0317.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0348.wav->Suc.
+watermarked_audio/clean/test500/LJ020-0085.wav->Suc.
+watermarked_audio/clean/test500/LJ021-0025.wav->Suc.
+watermarked_audio/clean/test500/LJ021-0091.wav->Suc.
+watermarked_audio/clean/test500/LJ021-0140.wav->Suc.
+watermarked_audio/clean/test500/LJ023-0056.wav->Suc.
+watermarked_audio/clean/test500/LJ024-0019.wav->Suc.
+watermarked_audio/clean/test500/LJ025-0081.wav->Suc.
+watermarked_audio/clean/test500/LJ025-0157.wav->Suc.
+watermarked_audio/clean/test500/LJ026-0108.wav->Suc.
+watermarked_audio/clean/test500/LJ027-0176.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0138.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0226.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0349.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0421.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0502.wav->Suc.
+watermarked_audio/clean/test500/LJ029-0096.wav->Suc.
+watermarked_audio/clean/test500/LJ030-0014.wav->Suc.
+watermarked_audio/clean/test500/LJ030-0063.wav->Suc.
+watermarked_audio/clean/test500/LJ030-0162.wav->Suc.
+watermarked_audio/clean/test500/LJ031-0008.wav->Suc.
+watermarked_audio/clean/test500/LJ031-0109.wav->Suc.
+watermarked_audio/clean/test500/LJ031-0189.wav->Suc.
+watermarked_audio/clean/test500/LJ032-0045.wav->Suc.
+watermarked_audio/clean/test500/LJ032-0180.wav->Suc.
+watermarked_audio/clean/test500/LJ033-0042.wav->Suc.
+watermarked_audio/clean/test500/LJ033-0093.wav->Suc.
+watermarked_audio/clean/test500/LJ033-0174.wav->Suc.
+watermarked_audio/clean/test500/LJ034-0041.wav->Suc.
+watermarked_audio/clean/test500/LJ034-0123.wav->Suc.
+watermarked_audio/clean/test500/LJ035-0014.wav->Suc.
+watermarked_audio/clean/test500/LJ036-0067.wav->Suc.
+watermarked_audio/clean/test500/LJ037-0002.wav->Suc.
+watermarked_audio/clean/test500/LJ037-0081.wav->Suc.
+watermarked_audio/clean/test500/LJ037-0252.wav->Suc.
+watermarked_audio/clean/test500/LJ039-0027.wav->Suc.
+watermarked_audio/clean/test500/LJ039-0096.wav->Suc.
+watermarked_audio/clean/test500/LJ039-0148.wav->Suc.
+watermarked_audio/clean/test500/LJ039-0227.wav->Suc.
+watermarked_audio/clean/test500/LJ040-0110.wav->Suc.
+watermarked_audio/clean/test500/LJ041-0070.wav->Suc.
+watermarked_audio/clean/test500/LJ042-0130.wav->Suc.
+watermarked_audio/clean/test500/LJ042-0198.wav->Suc.
+watermarked_audio/clean/test500/LJ001-0072.wav->Suc.
+watermarked_audio/clean/test500/LJ001-0102.wav->Suc.
+watermarked_audio/clean/test500/LJ002-0096.wav->Suc.
+watermarked_audio/clean/test500/LJ002-0174.wav->Suc.
+watermarked_audio/clean/test500/LJ002-0260.wav->Suc.
+watermarked_audio/clean/test500/LJ002-0299.wav->Suc.
+watermarked_audio/clean/test500/LJ003-0140.wav->Suc.
+watermarked_audio/clean/test500/LJ003-0282.wav->Suc.
+watermarked_audio/clean/test500/LJ004-0009.wav->Suc.
+watermarked_audio/clean/test500/LJ004-0083.wav->Suc.
+watermarked_audio/clean/test500/LJ005-0086.wav->Suc.
+watermarked_audio/clean/test500/LJ005-0253.wav->Suc.
+watermarked_audio/clean/test500/LJ005-0294.wav->Suc.
+watermarked_audio/clean/test500/LJ006-0044.wav->Suc.
+watermarked_audio/clean/test500/LJ006-0137.wav->Suc.
+watermarked_audio/clean/test500/LJ007-0071.wav->Suc.
+watermarked_audio/clean/test500/LJ007-0090.wav->Suc.
+watermarked_audio/clean/test500/LJ007-0150.wav->Suc.
+watermarked_audio/clean/test500/LJ008-0054.wav->Suc.
+watermarked_audio/clean/test500/LJ008-0181.wav->Suc.
+watermarked_audio/clean/test500/LJ008-0228.wav->Suc.
+watermarked_audio/clean/test500/LJ009-0061.wav->Suc.
+watermarked_audio/clean/test500/LJ009-0124.wav->Suc.
+watermarked_audio/clean/test500/LJ009-0192.wav->Suc.
+watermarked_audio/clean/test500/LJ009-0286.wav->Suc.
+watermarked_audio/clean/test500/LJ010-0062.wav->Suc.
+watermarked_audio/clean/test500/LJ010-0158.wav->Suc.
+watermarked_audio/clean/test500/LJ010-0281.wav->Suc.
+watermarked_audio/clean/test500/LJ011-0118.wav->Suc.
+watermarked_audio/clean/test500/LJ012-0021.wav->Suc.
+watermarked_audio/clean/test500/LJ012-0188.wav->Suc.
+watermarked_audio/clean/test500/LJ012-0230.wav->Suc.
+watermarked_audio/clean/test500/LJ013-0045.wav->Suc.
+watermarked_audio/clean/test500/LJ013-0104.wav->Suc.
+watermarked_audio/clean/test500/LJ014-0094.wav->Suc.
+watermarked_audio/clean/test500/LJ014-0146.wav->Suc.
+watermarked_audio/clean/test500/LJ014-0199.wav->Suc.
+watermarked_audio/clean/test500/LJ014-0306.wav->Suc.
+watermarked_audio/clean/test500/LJ015-0007.wav->Suc.
+watermarked_audio/clean/test500/LJ015-0043.wav->Suc.
+watermarked_audio/clean/test500/LJ015-0218.wav->Suc.
+watermarked_audio/clean/test500/LJ015-0308.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0077.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0137.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0238.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0274.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0347.wav->Suc.
+watermarked_audio/clean/test500/LJ016-0426.wav->Suc.
+watermarked_audio/clean/test500/LJ017-0102.wav->Suc.
+watermarked_audio/clean/test500/LJ017-0164.wav->Suc.
+watermarked_audio/clean/test500/LJ017-0226.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0130.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0215.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0262.wav->Suc.
+watermarked_audio/clean/test500/LJ018-0309.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0052.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0161.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0201.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0248.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0318.wav->Suc.
+watermarked_audio/clean/test500/LJ019-0355.wav->Suc.
+watermarked_audio/clean/test500/LJ020-0092.wav->Suc.
+watermarked_audio/clean/test500/LJ021-0026.wav->Suc.
+watermarked_audio/clean/test500/LJ021-0110.wav->Suc.
+watermarked_audio/clean/test500/LJ023-0016.wav->Suc.
+watermarked_audio/clean/test500/LJ023-0089.wav->Suc.
+watermarked_audio/clean/test500/LJ024-0034.wav->Suc.
+watermarked_audio/clean/test500/LJ025-0098.wav->Suc.
+watermarked_audio/clean/test500/LJ026-0034.wav->Suc.
+watermarked_audio/clean/test500/LJ026-0140.wav->Suc.
+watermarked_audio/clean/test500/LJ027-0178.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0145.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0278.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0357.wav->Suc.
+watermarked_audio/clean/test500/LJ028-0459.wav->Suc.
+watermarked_audio/clean/test500/LJ029-0004.wav->Suc.
+watermarked_audio/clean/test500/LJ029-0114.wav->Suc.
+watermarked_audio/clean/test500/LJ030-0021.wav->Suc.
+watermarked_audio/clean/test500/LJ030-0084.wav->Suc.
+watermarked_audio/clean/test500/LJ030-0196.wav->Suc.
+watermarked_audio/clean/test500/LJ031-0014.wav->Suc.
+watermarked_audio/clean/test500/LJ031-0122.wav->Suc.
+watermarked_audio/clean/test500/LJ032-0012.wav->Suc.
+watermarked_audio/clean/test500/LJ032-0085.wav->Suc.
+watermarked_audio/clean/test500/LJ032-0204.wav->Suc.
+watermarked_audio/clean/test500/LJ033-0055.wav->Suc.
+watermarked_audio/clean/test500/LJ033-0120.wav->Suc.
+watermarked_audio/clean/test500/LJ033-0183.wav->Suc.
+watermarked_audio/clean/test500/LJ034-0072.wav->Suc.
+watermarked_audio/clean/test500/LJ034-0134.wav->Suc.
+watermarked_audio/clean/test500/LJ035-0082.wav->Suc.
+watermarked_audio/clean/test500/LJ036-0104.wav->Suc.
+watermarked_audio/clean/test500/LJ037-0007.wav->Suc.
+watermarked_audio/clean/test500/LJ037-0208.wav->Suc.
+watermarked_audio/clean/test500/LJ038-0035.wav->Suc.
+watermarked_audio/clean/test500/LJ039-0059.wav->Suc.
+watermarked_audio/clean/test500/LJ039-0118.wav->Suc.
+watermarked_audio/clean/test500/LJ039-0154.wav->Suc.
+watermarked_audio/clean/test500/LJ040-0018.wav->Suc.
+watermarked_audio/clean/test500/LJ040-0176.wav->Suc.
+watermarked_audio/clean/test500/LJ041-0195.wav->Suc.
+watermarked_audio/clean/test500/LJ042-0133.wav->Suc.
+watermarked_audio/clean/test500/LJ042-0219.wav->Suc.
+watermarked_audio/clean/test500/LJ042-0221.wav->Suc.
+watermarked_audio/clean/test500/LJ043-0047.wav->Suc.
+watermarked_audio/clean/test500/LJ044-0004.wav->Suc.
+watermarked_audio/clean/test500/LJ044-0125.wav->Suc.
+watermarked_audio/clean/test500/LJ044-0158.wav->Suc.
+watermarked_audio/clean/test500/LJ045-0033.wav->Suc.
+watermarked_audio/clean/test500/LJ045-0092.wav->Suc.
+watermarked_audio/clean/test500/LJ045-0190.wav->Suc.
+watermarked_audio/clean/test500/LJ045-0234.wav->Suc.
+watermarked_audio/clean/test500/LJ046-0092.wav->Suc.
+watermarked_audio/clean/test500/LJ046-0179.wav->Suc.
+watermarked_audio/clean/test500/LJ047-0022.wav->Suc.
+watermarked_audio/clean/test500/LJ047-0075.wav->Suc.
+watermarked_audio/clean/test500/LJ047-0158.wav->Suc.
+watermarked_audio/clean/test500/LJ048-0033.wav->Suc.
+watermarked_audio/clean/test500/LJ048-0143.wav->Suc.
+watermarked_audio/clean/test500/LJ048-0252.wav->Suc.
+watermarked_audio/clean/test500/LJ049-0115.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0004.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0056.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0118.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0188.wav->Suc.
+watermarked_audio/clean/test500/LJ042-0230.wav->Suc.
+watermarked_audio/clean/test500/LJ043-0107.wav->Suc.
+watermarked_audio/clean/test500/LJ044-0013.wav->Suc.
+watermarked_audio/clean/test500/LJ044-0135.wav->Suc.
+watermarked_audio/clean/test500/LJ044-0224.wav->Suc.
+watermarked_audio/clean/test500/LJ045-0045.wav->Suc.
+watermarked_audio/clean/test500/LJ045-0096.wav->Suc.
+watermarked_audio/clean/test500/LJ045-0194.wav->Suc.
+watermarked_audio/clean/test500/LJ046-0016.wav->Suc.
+watermarked_audio/clean/test500/LJ046-0105.wav->Suc.
+watermarked_audio/clean/test500/LJ046-0191.wav->Suc.
+watermarked_audio/clean/test500/LJ047-0049.wav->Suc.
+watermarked_audio/clean/test500/LJ047-0093.wav->Suc.
+watermarked_audio/clean/test500/LJ047-0197.wav->Suc.
+watermarked_audio/clean/test500/LJ048-0053.wav->Suc.
+watermarked_audio/clean/test500/LJ048-0197.wav->Suc.
+watermarked_audio/clean/test500/LJ048-0288.wav->Suc.
+watermarked_audio/clean/test500/LJ049-0154.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0022.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0069.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0137.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0209.wav->Suc.
+watermarked_audio/clean/test500/LJ043-0010.wav->Suc.
+watermarked_audio/clean/test500/LJ043-0140.wav->Suc.
+watermarked_audio/clean/test500/LJ044-0047.wav->Suc.
+watermarked_audio/clean/test500/LJ044-0137.wav->Suc.
+watermarked_audio/clean/test500/LJ044-0237.wav->Suc.
+watermarked_audio/clean/test500/LJ045-0082.wav->Suc.
+watermarked_audio/clean/test500/LJ045-0177.wav->Suc.
+watermarked_audio/clean/test500/LJ045-0216.wav->Suc.
+watermarked_audio/clean/test500/LJ046-0033.wav->Suc.
+watermarked_audio/clean/test500/LJ046-0111.wav->Suc.
+watermarked_audio/clean/test500/LJ046-0226.wav->Suc.
+watermarked_audio/clean/test500/LJ047-0056.wav->Suc.
+watermarked_audio/clean/test500/LJ047-0097.wav->Suc.
+watermarked_audio/clean/test500/LJ047-0202.wav->Suc.
+watermarked_audio/clean/test500/LJ048-0069.wav->Suc.
+watermarked_audio/clean/test500/LJ048-0200.wav->Suc.
+watermarked_audio/clean/test500/LJ048-0289.wav->Suc.
+watermarked_audio/clean/test500/LJ049-0196.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0029.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0084.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0161.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0223.wav->Suc.
+watermarked_audio/clean/test500/LJ043-0016.wav->Suc.
+watermarked_audio/clean/test500/LJ043-0188.wav->Suc.
+watermarked_audio/clean/test500/LJ044-0105.wav->Suc.
+watermarked_audio/clean/test500/LJ044-0139.wav->Suc.
+watermarked_audio/clean/test500/LJ045-0015.wav->Suc.
+watermarked_audio/clean/test500/LJ045-0090.wav->Suc.
+watermarked_audio/clean/test500/LJ045-0178.wav->Suc.
+watermarked_audio/clean/test500/LJ045-0228.wav->Suc.
+watermarked_audio/clean/test500/LJ046-0055.wav->Suc.
+watermarked_audio/clean/test500/LJ046-0113.wav->Suc.
+watermarked_audio/clean/test500/LJ047-0015.wav->Suc.
+watermarked_audio/clean/test500/LJ047-0073.wav->Suc.
+watermarked_audio/clean/test500/LJ047-0126.wav->Suc.
+watermarked_audio/clean/test500/LJ047-0240.wav->Suc.
+watermarked_audio/clean/test500/LJ048-0112.wav->Suc.
+watermarked_audio/clean/test500/LJ048-0222.wav->Suc.
+watermarked_audio/clean/test500/LJ049-0022.wav->Suc.
+watermarked_audio/clean/test500/LJ049-0202.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0031.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0090.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0162.wav->Suc.
+watermarked_audio/clean/test500/LJ050-0235.wav->Suc.
+end preprocess
+['infer/modules/train/extract/extract_f0_print.py', 'third_party/RVC/logs/ljs_clean_test500', '4', 'rmvpe']
+todo-f0-280
+f0ing,now-0,all-280,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/0_1.wav
+f0ing,now-56,all-280,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/190_3.wav
+f0ing,now-112,all-280,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/282_1.wav
+f0ing,now-168,all-280,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/372_0.wav
+f0ing,now-224,all-280,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/464_3.wav
+todo-f0-280
+f0ing,now-0,all-280,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/0_3.wav
+f0ing,now-56,all-280,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/190_4.wav
+f0ing,now-112,all-280,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/282_3.wav
+f0ing,now-168,all-280,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/372_1.wav
+f0ing,now-224,all-280,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/465_0.wav
+todo-f0-280
+f0ing,now-0,all-280,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/100_1.wav
+f0ing,now-56,all-280,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/191_1.wav
+f0ing,now-112,all-280,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/283_1.wav
+f0ing,now-168,all-280,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/372_3.wav
+f0ing,now-224,all-280,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/465_2.wav
+todo-f0-279
+f0ing,now-0,all-279,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/100_2.wav
+f0ing,now-55,all-279,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/190_1.wav
+f0ing,now-110,all-279,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/280_0.wav
+f0ing,now-165,all-279,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/368_2.wav
+f0ing,now-220,all-279,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/45_1.wav
+f0ing,now-275,all-279,-third_party/RVC/logs/ljs_clean_test500/1_16k_wavs/94_2.wav
+envs/rvc/lib/python3.10/site-packages/fairseq/checkpoint_utils.py:315: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  state = torch.load(f, map_location=torch.device("cpu"))
+2026-12-06 10:54:43 | INFO | fairseq.tasks.hubert_pretraining | current directory is third_party/RVC
+2026-12-06 10:54:43 | INFO | fairseq.tasks.hubert_pretraining | HubertPretrainingTask Config {'_name': 'hubert_pretraining', 'data': 'metadata', 'fine_tuning': False, 'labels': ['km'], 'label_dir': 'label', 'label_rate': 50.0, 'sample_rate': 16000, 'normalize': False, 'enable_padding': False, 'max_keep_size': None, 'max_sample_size': 250000, 'min_sample_size': 32000, 'single_target': False, 'random_crop': True, 'pad_audio': False}
+2026-12-06 10:54:43 | INFO | fairseq.models.hubert.hubert | HubertModel Config: {'_name': 'hubert', 'label_rate': 50.0, 'extractor_mode': default, 'encoder_layers': 12, 'encoder_embed_dim': 768, 'encoder_ffn_embed_dim': 3072, 'encoder_attention_heads': 12, 'activation_fn': gelu, 'layer_type': transformer, 'dropout': 0.1, 'attention_dropout': 0.1, 'activation_dropout': 0.0, 'encoder_layerdrop': 0.05, 'dropout_input': 0.1, 'dropout_features': 0.1, 'final_dim': 256, 'untie_final_proj': True, 'layer_norm_first': False, 'conv_feature_layers': '[(512,10,5)] + [(512,3,2)] * 4 + [(512,2,2)] * 2', 'conv_bias': False, 'logit_temp': 0.1, 'target_glu': False, 'feature_grad_mult': 0.1, 'mask_length': 10, 'mask_prob': 0.8, 'mask_selection': static, 'mask_other': 0.0, 'no_mask_overlap': False, 'mask_min_space': 1, 'mask_channel_length': 10, 'mask_channel_prob': 0.0, 'mask_channel_selection': static, 'mask_channel_other': 0.0, 'no_mask_channel_overlap': False, 'mask_channel_min_space': 1, 'conv_pos': 128, 'conv_pos_groups': 16, 'latent_temp': [2.0, 0.5, 0.999995], 'skip_masked': False, 'skip_nomask': False, 'checkpoint_activations': False, 'required_seq_len_multiple': 2, 'depthwise_conv_kernel_size': 31, 'attn_type': '', 'pos_enc_type': 'abs', 'fp16': False}
+envs/rvc/lib/python3.10/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+['infer/modules/train/extract_feature_print.py', 'cuda', '1', '0', '0', 'third_party/RVC/logs/ljs_clean_test500', 'v2', 'False']
+third_party/RVC/logs/ljs_clean_test500
+load model(s) from assets/hubert/hubert_base.pt
+move model to cuda
+all-feature-1119
+all-feature-done
+INFO:ljs_clean_test500:{'train': {'log_interval': 200, 'seed': 1234, 'epochs': 20000, 'learning_rate': 0.0001, 'betas': [0.8, 0.99], 'eps': 1e-09, 'batch_size': 4, 'fp16_run': True, 'lr_decay': 0.999875, 'segment_size': 12800, 'init_lr_ratio': 1, 'warmup_epochs': 0, 'c_mel': 45, 'c_kl': 1.0}, 'data': {'max_wav_value': 32768.0, 'sampling_rate': 40000, 'filter_length': 2048, 'hop_length': 400, 'win_length': 2048, 'n_mel_channels': 125, 'mel_fmin': 0.0, 'mel_fmax': None, 'training_files': './logs/ljs_clean_test500/filelist.txt'}, 'model': {'inter_channels': 192, 'hidden_channels': 192, 'filter_channels': 768, 'n_heads': 2, 'n_layers': 6, 'kernel_size': 3, 'p_dropout': 0, 'resblock': '1', 'resblock_kernel_sizes': [3, 7, 11], 'resblock_dilation_sizes': [[1, 3, 5], [1, 3, 5], [1, 3, 5]], 'upsample_rates': [10, 10, 2, 2], 'upsample_initial_channel': 512, 'upsample_kernel_sizes': [16, 16, 4, 4], 'use_spectral_norm': False, 'gin_channels': 256, 'spk_embed_dim': 109}, 'model_dir': './logs/ljs_clean_test500', 'experiment_dir': './logs/ljs_clean_test500', 'save_every_epoch': 10, 'name': 'ljs_clean_test500', 'total_epoch': 50, 'pretrainG': 'third_party/RVC/assets/pretrained_v2/f0G40k.pth', 'pretrainD': 'third_party/RVC/assets/pretrained_v2/f0D40k.pth', 'version': 'v2', 'gpus': '0', 'sample_rate': '40k', 'if_f0': 1, 'if_latest': 1, 'save_every_weights': '0', 'if_cache_data_in_gpu': 0}
+envs/rvc/lib/python3.10/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+DEBUG:infer.lib.infer_pack.models:gin_channels: 256, self.spk_embed_dim: 109
+DEBUG:root:./logs/ljs_clean_test500/D_2333333.pth
+third_party/RVC/infer/lib/train/utils.py:102: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint_dict = torch.load(checkpoint_path, map_location="cpu")
+INFO:root:Loaded model weights
+INFO:root:Loaded checkpoint './logs/ljs_clean_test500/D_2333333.pth' (epoch 10)
+INFO:ljs_clean_test500:loaded D
+DEBUG:root:./logs/ljs_clean_test500/G_2333333.pth
+INFO:root:Loaded model weights
+INFO:root:Loaded checkpoint './logs/ljs_clean_test500/G_2333333.pth' (epoch 10)
+third_party/RVC/infer/modules/train/train.py:265: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = GradScaler(enabled=hps.train.fp16_run)
+third_party/RVC/infer/lib/train/data_utils.py:114: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  spec = torch.load(spec_filename)
+third_party/RVC/infer/lib/train/data_utils.py:114: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  spec = torch.load(spec_filename)
+third_party/RVC/infer/lib/train/data_utils.py:114: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  spec = torch.load(spec_filename)
+third_party/RVC/infer/lib/train/data_utils.py:114: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  spec = torch.load(spec_filename)
+third_party/RVC/infer/modules/train/train.py:431: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=hps.train.fp16_run):
+third_party/RVC/infer/modules/train/train.py:459: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=False):
+envs/rvc/lib/python3.10/site-packages/torch/functional.py:730: UserWarning: stft with return_complex=False is deprecated. In a future pytorch release, stft will return complex tensors for all inputs, and return_complex=False will raise an error.
+Note: you can still call torch.view_as_real on the complex output to recover the old return format. (Triggered internally at /pytorch/aten/src/ATen/native/SpectralOps.cpp:875.)
+  return _VF.stft(  # type: ignore[attr-defined]
+third_party/RVC/infer/modules/train/train.py:478: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=False):
+third_party/RVC/infer/modules/train/train.py:488: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=hps.train.fp16_run):
+third_party/RVC/infer/modules/train/train.py:491: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=False):
+envs/rvc/lib/python3.10/site-packages/torch/autograd/graph.py:824: UserWarning: Grad strides do not match bucket view strides. This may indicate grad was not created according to the gradient layout contract, or that the param's strides changed since DDP was constructed.  This is not an error, but may impair performance.
+grad.sizes() = [64, 1, 4], strides() = [4, 1, 1]
+bucket_view.sizes() = [64, 1, 4], strides() = [4, 4, 1] (Triggered internally at /pytorch/torch/csrc/distributed/c10d/reducer.cpp:328.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+INFO:ljs_clean_test500:Train Epoch: 10 [42%]
+INFO:ljs_clean_test500:[2600, 9.987507028906759e-05]
+INFO:ljs_clean_test500:loss_disc=3.863, loss_gen=3.461, loss_fm=9.689,loss_mel=19.161, loss_kl=1.771
+DEBUG:matplotlib:matplotlib data path: envs/rvc/lib/python3.10/site-packages/matplotlib/mpl-data
+DEBUG:matplotlib:CONFIGDIR=~/.config/matplotlib
+DEBUG:matplotlib:interactive is False
+DEBUG:matplotlib:platform is linux
+third_party/RVC/infer/modules/train/train.py:431: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=hps.train.fp16_run):
+third_party/RVC/infer/modules/train/train.py:459: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=False):
+third_party/RVC/infer/modules/train/train.py:478: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=False):
+third_party/RVC/infer/modules/train/train.py:488: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=hps.train.fp16_run):
+third_party/RVC/infer/modules/train/train.py:491: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast(enabled=False):
+INFO:root:Saving model and optimizer state at epoch 10 to ./logs/ljs_clean_test500/G_2333333.pth
+INFO:root:Saving model and optimizer state at epoch 10 to ./logs/ljs_clean_test500/D_2333333.pth
+INFO:ljs_clean_test500:====> Epoch: 10 [2026-12-06 10:58:26] | (0:03:08.802241)
+INFO:ljs_clean_test500:Train Epoch: 11 [14%]
+INFO:ljs_clean_test500:[2800, 9.986258590528146e-05]
+INFO:ljs_clean_test500:loss_disc=3.209, loss_gen=3.478, loss_fm=13.776,loss_mel=20.948, loss_kl=1.081
+INFO:ljs_clean_test500:Train Epoch: 11 [87%]
+INFO:ljs_clean_test500:[3000, 9.986258590528146e-05]
+INFO:ljs_clean_test500:loss_disc=3.760, loss_gen=3.325, loss_fm=9.311,loss_mel=20.582, loss_kl=1.599
+INFO:ljs_clean_test500:====> Epoch: 11 [2026-12-06 11:01:14] | (0:02:47.798391)
+INFO:ljs_clean_test500:Train Epoch: 12 [59%]
+INFO:ljs_clean_test500:[3200, 9.98501030820433e-05]
+INFO:ljs_clean_test500:loss_disc=3.554, loss_gen=3.365, loss_fm=11.566,loss_mel=20.133, loss_kl=1.250
+INFO:ljs_clean_test500:====> Epoch: 12 [2026-12-06 11:04:07] | (0:02:53.206857)
+INFO:ljs_clean_test500:Train Epoch: 13 [32%]
+INFO:ljs_clean_test500:[3400, 9.983762181915804e-05]
+INFO:ljs_clean_test500:loss_disc=3.597, loss_gen=3.650, loss_fm=10.246,loss_mel=20.680, loss_kl=1.250
+INFO:ljs_clean_test500:====> Epoch: 13 [2026-12-06 11:06:44] | (0:02:36.890006)
+INFO:ljs_clean_test500:Train Epoch: 14 [4%]
+INFO:ljs_clean_test500:[3600, 9.982514211643064e-05]
+INFO:ljs_clean_test500:loss_disc=3.806, loss_gen=3.658, loss_fm=10.740,loss_mel=20.449, loss_kl=1.912
+INFO:ljs_clean_test500:Train Epoch: 14 [77%]
+INFO:ljs_clean_test500:[3800, 9.982514211643064e-05]
+INFO:ljs_clean_test500:loss_disc=3.790, loss_gen=4.034, loss_fm=9.324,loss_mel=19.299, loss_kl=1.865
+INFO:ljs_clean_test500:====> Epoch: 14 [2026-12-06 11:09:21] | (0:02:37.064213)
+INFO:ljs_clean_test500:Train Epoch: 15 [49%]
+INFO:ljs_clean_test500:[4000, 9.981266397366609e-05]
+INFO:ljs_clean_test500:loss_disc=3.484, loss_gen=3.422, loss_fm=11.354,loss_mel=21.192, loss_kl=1.506
+INFO:ljs_clean_test500:====> Epoch: 15 [2026-12-06 11:12:11] | (0:02:49.701378)
+INFO:ljs_clean_test500:Train Epoch: 16 [22%]
+INFO:ljs_clean_test500:[4200, 9.980018739066937e-05]
+INFO:ljs_clean_test500:loss_disc=3.402, loss_gen=3.785, loss_fm=9.047,loss_mel=19.474, loss_kl=1.823
+INFO:ljs_clean_test500:Train Epoch: 16 [94%]
+INFO:ljs_clean_test500:[4400, 9.980018739066937e-05]
+INFO:ljs_clean_test500:loss_disc=3.666, loss_gen=3.565, loss_fm=10.221,loss_mel=19.945, loss_kl=1.728
+INFO:ljs_clean_test500:====> Epoch: 16 [2026-12-06 11:14:59] | (0:02:47.790841)
+INFO:ljs_clean_test500:Train Epoch: 17 [67%]
+INFO:ljs_clean_test500:[4600, 9.978771236724554e-05]
+INFO:ljs_clean_test500:loss_disc=3.704, loss_gen=3.549, loss_fm=10.134,loss_mel=19.990, loss_kl=0.731
+INFO:ljs_clean_test500:====> Epoch: 17 [2026-12-06 11:17:32] | (0:02:33.633096)
+INFO:ljs_clean_test500:Train Epoch: 18 [39%]
+INFO:ljs_clean_test500:[4800, 9.977523890319963e-05]
+INFO:ljs_clean_test500:loss_disc=3.580, loss_gen=3.547, loss_fm=9.860,loss_mel=20.150, loss_kl=1.351
+INFO:ljs_clean_test500:====> Epoch: 18 [2026-12-06 11:20:06] | (0:02:33.249846)
+INFO:ljs_clean_test500:Train Epoch: 19 [12%]
+INFO:ljs_clean_test500:[5000, 9.976276699833672e-05]
+INFO:ljs_clean_test500:loss_disc=3.585, loss_gen=3.701, loss_fm=8.763,loss_mel=19.145, loss_kl=1.761
+INFO:ljs_clean_test500:Train Epoch: 19 [84%]
+INFO:ljs_clean_test500:[5200, 9.976276699833672e-05]
+INFO:ljs_clean_test500:loss_disc=3.513, loss_gen=3.958, loss_fm=13.469,loss_mel=21.323, loss_kl=1.309
+INFO:ljs_clean_test500:====> Epoch: 19 [2026-12-06 11:22:36] | (0:02:30.338065)
+INFO:ljs_clean_test500:Train Epoch: 20 [57%]
+INFO:ljs_clean_test500:[5400, 9.975029665246193e-05]
+INFO:ljs_clean_test500:loss_disc=3.597, loss_gen=3.829, loss_fm=12.584,loss_mel=19.714, loss_kl=1.886
+INFO:root:Saving model and optimizer state at epoch 20 to ./logs/ljs_clean_test500/G_2333333.pth
+INFO:root:Saving model and optimizer state at epoch 20 to ./logs/ljs_clean_test500/D_2333333.pth
+INFO:ljs_clean_test500:====> Epoch: 20 [2026-12-06 11:25:17] | (0:02:40.546931)
+INFO:ljs_clean_test500:Train Epoch: 21 [29%]
+INFO:ljs_clean_test500:[5600, 9.973782786538036e-05]
+INFO:ljs_clean_test500:loss_disc=3.810, loss_gen=4.015, loss_fm=12.758,loss_mel=20.083, loss_kl=0.902
+INFO:ljs_clean_test500:====> Epoch: 21 [2026-12-06 11:27:51] | (0:02:34.177330)
+INFO:ljs_clean_test500:Train Epoch: 22 [1%]
+INFO:ljs_clean_test500:[5800, 9.972536063689719e-05]
+INFO:ljs_clean_test500:loss_disc=3.678, loss_gen=3.525, loss_fm=10.510,loss_mel=20.905, loss_kl=1.545
+INFO:ljs_clean_test500:Train Epoch: 22 [74%]
+INFO:ljs_clean_test500:[6000, 9.972536063689719e-05]
+INFO:ljs_clean_test500:loss_disc=3.711, loss_gen=3.287, loss_fm=11.278,loss_mel=19.557, loss_kl=1.528
+INFO:ljs_clean_test500:====> Epoch: 22 [2026-12-06 11:30:44] | (0:02:52.614672)
+INFO:ljs_clean_test500:Train Epoch: 23 [46%]
+INFO:ljs_clean_test500:[6200, 9.971289496681757e-05]
+INFO:ljs_clean_test500:loss_disc=3.530, loss_gen=3.445, loss_fm=9.578,loss_mel=20.045, loss_kl=1.229
+INFO:ljs_clean_test500:====> Epoch: 23 [2026-12-06 11:33:22] | (0:02:38.705923)
+INFO:ljs_clean_test500:Train Epoch: 24 [19%]
+INFO:ljs_clean_test500:[6400, 9.970043085494672e-05]
+INFO:ljs_clean_test500:loss_disc=3.857, loss_gen=4.020, loss_fm=9.674,loss_mel=19.655, loss_kl=1.211
+INFO:ljs_clean_test500:Train Epoch: 24 [91%]
+INFO:ljs_clean_test500:[6600, 9.970043085494672e-05]
+INFO:ljs_clean_test500:loss_disc=3.722, loss_gen=3.574, loss_fm=10.837,loss_mel=19.903, loss_kl=1.543
+INFO:ljs_clean_test500:====> Epoch: 24 [2026-12-06 11:36:08] | (0:02:45.752449)
+INFO:ljs_clean_test500:Train Epoch: 25 [64%]
+INFO:ljs_clean_test500:[6800, 9.968796830108985e-05]
+INFO:ljs_clean_test500:loss_disc=3.862, loss_gen=3.162, loss_fm=8.706,loss_mel=18.600, loss_kl=1.069
+INFO:ljs_clean_test500:====> Epoch: 25 [2026-12-06 11:38:43] | (0:02:34.577405)
+INFO:ljs_clean_test500:Train Epoch: 26 [36%]
+INFO:ljs_clean_test500:[7000, 9.967550730505221e-05]
+INFO:ljs_clean_test500:loss_disc=3.735, loss_gen=3.592, loss_fm=10.514,loss_mel=18.721, loss_kl=1.010
+INFO:ljs_clean_test500:====> Epoch: 26 [2026-12-06 11:41:19] | (0:02:36.030064)
+INFO:ljs_clean_test500:Train Epoch: 27 [9%]
+INFO:ljs_clean_test500:[7200, 9.966304786663908e-05]
+INFO:ljs_clean_test500:loss_disc=3.896, loss_gen=4.173, loss_fm=12.258,loss_mel=21.142, loss_kl=1.417
+INFO:ljs_clean_test500:Train Epoch: 27 [81%]
+INFO:ljs_clean_test500:[7400, 9.966304786663908e-05]
+INFO:ljs_clean_test500:loss_disc=3.707, loss_gen=3.737, loss_fm=9.981,loss_mel=19.061, loss_kl=1.499
+INFO:ljs_clean_test500:====> Epoch: 27 [2026-12-06 11:43:34] | (0:02:15.228294)
+INFO:ljs_clean_test500:Train Epoch: 28 [54%]
+INFO:ljs_clean_test500:[7600, 9.965058998565574e-05]
+INFO:ljs_clean_test500:loss_disc=3.527, loss_gen=3.423, loss_fm=10.446,loss_mel=19.363, loss_kl=1.249
+INFO:ljs_clean_test500:====> Epoch: 28 [2026-12-06 11:45:58] | (0:02:24.290215)
+INFO:ljs_clean_test500:Train Epoch: 29 [26%]
+INFO:ljs_clean_test500:[7800, 9.963813366190753e-05]
+INFO:ljs_clean_test500:loss_disc=4.096, loss_gen=3.313, loss_fm=10.247,loss_mel=19.919, loss_kl=1.250
+INFO:ljs_clean_test500:Train Epoch: 29 [99%]
+INFO:ljs_clean_test500:[8000, 9.963813366190753e-05]
+INFO:ljs_clean_test500:loss_disc=3.548, loss_gen=3.653, loss_fm=11.332,loss_mel=20.311, loss_kl=1.902
+INFO:ljs_clean_test500:====> Epoch: 29 [2026-12-06 11:48:27] | (0:02:28.980644)
+INFO:ljs_clean_test500:Train Epoch: 30 [71%]
+INFO:ljs_clean_test500:[8200, 9.962567889519979e-05]
+INFO:ljs_clean_test500:loss_disc=3.709, loss_gen=3.824, loss_fm=10.547,loss_mel=19.630, loss_kl=1.286
+INFO:root:Saving model and optimizer state at epoch 30 to ./logs/ljs_clean_test500/G_2333333.pth
+INFO:root:Saving model and optimizer state at epoch 30 to ./logs/ljs_clean_test500/D_2333333.pth
+INFO:ljs_clean_test500:====> Epoch: 30 [2026-12-06 11:51:01] | (0:02:33.426212)
+INFO:ljs_clean_test500:Train Epoch: 31 [43%]
+INFO:ljs_clean_test500:[8400, 9.961322568533789e-05]
+INFO:ljs_clean_test500:loss_disc=3.577, loss_gen=4.000, loss_fm=11.223,loss_mel=19.908, loss_kl=1.308
+INFO:ljs_clean_test500:====> Epoch: 31 [2026-12-06 11:52:56] | (0:01:54.656493)
+INFO:ljs_clean_test500:Train Epoch: 32 [16%]
+INFO:ljs_clean_test500:[8600, 9.960077403212722e-05]
+INFO:ljs_clean_test500:loss_disc=3.591, loss_gen=3.693, loss_fm=10.536,loss_mel=19.412, loss_kl=1.400
+INFO:ljs_clean_test500:Train Epoch: 32 [88%]
+INFO:ljs_clean_test500:[8800, 9.960077403212722e-05]
+INFO:ljs_clean_test500:loss_disc=3.565, loss_gen=3.719, loss_fm=12.017,loss_mel=21.286, loss_kl=1.417
+INFO:ljs_clean_test500:====> Epoch: 32 [2026-12-06 11:54:16] | (0:01:20.758828)
+INFO:ljs_clean_test500:Train Epoch: 33 [61%]
+INFO:ljs_clean_test500:[9000, 9.95883239353732e-05]
+INFO:ljs_clean_test500:loss_disc=3.638, loss_gen=3.656, loss_fm=12.161,loss_mel=20.466, loss_kl=1.424
+INFO:ljs_clean_test500:====> Epoch: 33 [2026-12-06 11:55:36] | (0:01:19.754397)
+INFO:ljs_clean_test500:Train Epoch: 34 [33%]
+INFO:ljs_clean_test500:[9200, 9.957587539488128e-05]
+INFO:ljs_clean_test500:loss_disc=3.601, loss_gen=3.544, loss_fm=10.283,loss_mel=18.246, loss_kl=1.791
+INFO:ljs_clean_test500:====> Epoch: 34 [2026-12-06 11:56:55] | (0:01:19.164007)
+INFO:ljs_clean_test500:Train Epoch: 35 [6%]
+INFO:ljs_clean_test500:[9400, 9.956342841045691e-05]
+INFO:ljs_clean_test500:loss_disc=3.787, loss_gen=3.972, loss_fm=9.826,loss_mel=18.923, loss_kl=0.954
+INFO:ljs_clean_test500:Train Epoch: 35 [78%]
+INFO:ljs_clean_test500:[9600, 9.956342841045691e-05]
+INFO:ljs_clean_test500:loss_disc=3.553, loss_gen=3.589, loss_fm=10.981,loss_mel=19.487, loss_kl=1.613
+INFO:ljs_clean_test500:====> Epoch: 35 [2026-12-06 11:58:16] | (0:01:20.864321)
+INFO:ljs_clean_test500:Train Epoch: 36 [51%]
+INFO:ljs_clean_test500:[9800, 9.95509829819056e-05]
+INFO:ljs_clean_test500:loss_disc=4.128, loss_gen=3.769, loss_fm=7.346,loss_mel=17.733, loss_kl=1.255
+INFO:ljs_clean_test500:====> Epoch: 36 [2026-12-06 11:59:27] | (0:01:11.252952)
+INFO:ljs_clean_test500:Train Epoch: 37 [23%]
+INFO:ljs_clean_test500:[10000, 9.953853910903285e-05]
+INFO:ljs_clean_test500:loss_disc=3.778, loss_gen=3.642, loss_fm=11.047,loss_mel=18.174, loss_kl=1.111
+INFO:ljs_clean_test500:Train Epoch: 37 [96%]
+INFO:ljs_clean_test500:[10200, 9.953853910903285e-05]
+INFO:ljs_clean_test500:loss_disc=3.429, loss_gen=3.611, loss_fm=10.868,loss_mel=18.753, loss_kl=0.989
+INFO:ljs_clean_test500:====> Epoch: 37 [2026-12-06 12:00:29] | (0:01:01.240209)
+INFO:ljs_clean_test500:Train Epoch: 38 [68%]
+INFO:ljs_clean_test500:[10400, 9.952609679164422e-05]
+INFO:ljs_clean_test500:loss_disc=3.669, loss_gen=3.371, loss_fm=8.996,loss_mel=19.290, loss_kl=0.896
+INFO:ljs_clean_test500:====> Epoch: 38 [2026-12-06 12:01:26] | (0:00:57.403359)
+INFO:ljs_clean_test500:Train Epoch: 39 [41%]
+INFO:ljs_clean_test500:[10600, 9.951365602954526e-05]
+INFO:ljs_clean_test500:loss_disc=3.686, loss_gen=3.461, loss_fm=8.745,loss_mel=18.750, loss_kl=1.277
+INFO:ljs_clean_test500:====> Epoch: 39 [2026-12-06 12:02:22] | (0:00:56.368996)
+INFO:ljs_clean_test500:Train Epoch: 40 [13%]
+INFO:ljs_clean_test500:[10800, 9.950121682254156e-05]
+INFO:ljs_clean_test500:loss_disc=3.346, loss_gen=3.842, loss_fm=11.705,loss_mel=18.645, loss_kl=0.651
+INFO:ljs_clean_test500:Train Epoch: 40 [86%]
+INFO:ljs_clean_test500:[11000, 9.950121682254156e-05]
+INFO:ljs_clean_test500:loss_disc=4.000, loss_gen=3.706, loss_fm=11.633,loss_mel=19.707, loss_kl=1.536
+INFO:root:Saving model and optimizer state at epoch 40 to ./logs/ljs_clean_test500/G_2333333.pth
+INFO:root:Saving model and optimizer state at epoch 40 to ./logs/ljs_clean_test500/D_2333333.pth
+INFO:ljs_clean_test500:====> Epoch: 40 [2026-12-06 12:03:13] | (0:00:50.611036)
+INFO:ljs_clean_test500:Train Epoch: 41 [58%]
+INFO:ljs_clean_test500:[11200, 9.948877917043875e-05]
+INFO:ljs_clean_test500:loss_disc=3.697, loss_gen=3.893, loss_fm=12.491,loss_mel=20.232, loss_kl=1.730
+INFO:ljs_clean_test500:====> Epoch: 41 [2026-12-06 12:04:00] | (0:00:46.615750)
+INFO:ljs_clean_test500:Train Epoch: 42 [30%]
+INFO:ljs_clean_test500:[11400, 9.947634307304244e-05]
+INFO:ljs_clean_test500:loss_disc=3.595, loss_gen=3.892, loss_fm=8.912,loss_mel=19.474, loss_kl=1.104
+INFO:ljs_clean_test500:====> Epoch: 42 [2026-12-06 12:04:48] | (0:00:48.525859)
+INFO:ljs_clean_test500:Train Epoch: 43 [3%]
+INFO:ljs_clean_test500:[11600, 9.94639085301583e-05]
+INFO:ljs_clean_test500:loss_disc=3.455, loss_gen=3.681, loss_fm=12.222,loss_mel=20.503, loss_kl=1.364
+INFO:ljs_clean_test500:Train Epoch: 43 [75%]
+INFO:ljs_clean_test500:[11800, 9.94639085301583e-05]
+INFO:ljs_clean_test500:loss_disc=3.335, loss_gen=3.677, loss_fm=11.479,loss_mel=19.255, loss_kl=1.304
+INFO:ljs_clean_test500:====> Epoch: 43 [2026-12-06 12:05:33] | (0:00:44.331628)
+INFO:ljs_clean_test500:Train Epoch: 44 [48%]
+INFO:ljs_clean_test500:[12000, 9.945147554159202e-05]
+INFO:ljs_clean_test500:loss_disc=3.609, loss_gen=3.989, loss_fm=12.063,loss_mel=19.260, loss_kl=1.384
+INFO:ljs_clean_test500:====> Epoch: 44 [2026-12-06 12:06:45] | (0:01:12.267973)
+INFO:ljs_clean_test500:Train Epoch: 45 [20%]
+INFO:ljs_clean_test500:[12200, 9.943904410714931e-05]
+INFO:ljs_clean_test500:loss_disc=3.333, loss_gen=3.980, loss_fm=11.525,loss_mel=19.543, loss_kl=1.353
+INFO:ljs_clean_test500:Train Epoch: 45 [93%]
+INFO:ljs_clean_test500:[12400, 9.943904410714931e-05]
+INFO:ljs_clean_test500:loss_disc=3.835, loss_gen=3.025, loss_fm=7.835,loss_mel=16.682, loss_kl=1.406
+INFO:ljs_clean_test500:====> Epoch: 45 [2026-12-06 12:08:29] | (0:01:43.637274)
+INFO:ljs_clean_test500:Train Epoch: 46 [65%]
+INFO:ljs_clean_test500:[12600, 9.942661422663591e-05]
+INFO:ljs_clean_test500:loss_disc=3.623, loss_gen=3.426, loss_fm=8.283,loss_mel=16.828, loss_kl=1.496
+INFO:ljs_clean_test500:====> Epoch: 46 [2026-12-06 12:10:12] | (0:01:43.570883)
+INFO:ljs_clean_test500:Train Epoch: 47 [38%]
+INFO:ljs_clean_test500:[12800, 9.941418589985758e-05]
+INFO:ljs_clean_test500:loss_disc=3.735, loss_gen=4.003, loss_fm=8.142,loss_mel=18.441, loss_kl=1.071
+INFO:ljs_clean_test500:====> Epoch: 47 [2026-12-06 12:11:57] | (0:01:44.733033)
+INFO:ljs_clean_test500:Train Epoch: 48 [10%]
+INFO:ljs_clean_test500:[13000, 9.940175912662009e-05]
+INFO:ljs_clean_test500:loss_disc=3.516, loss_gen=3.884, loss_fm=12.652,loss_mel=19.344, loss_kl=1.131
+INFO:ljs_clean_test500:Train Epoch: 48 [83%]
+INFO:ljs_clean_test500:[13200, 9.940175912662009e-05]
+INFO:ljs_clean_test500:loss_disc=3.624, loss_gen=3.476, loss_fm=9.120,loss_mel=18.623, loss_kl=1.487
+INFO:ljs_clean_test500:====> Epoch: 48 [2026-12-06 12:13:46] | (0:01:49.496911)
+INFO:ljs_clean_test500:Train Epoch: 49 [55%]
+INFO:ljs_clean_test500:[13400, 9.938933390672926e-05]
+INFO:ljs_clean_test500:loss_disc=3.632, loss_gen=3.242, loss_fm=10.155,loss_mel=18.918, loss_kl=0.856
+INFO:ljs_clean_test500:====> Epoch: 49 [2026-12-06 12:15:36] | (0:01:49.676162)
+INFO:ljs_clean_test500:Train Epoch: 50 [28%]
+INFO:ljs_clean_test500:[13600, 9.937691023999092e-05]
+INFO:ljs_clean_test500:loss_disc=3.575, loss_gen=3.539, loss_fm=9.399,loss_mel=19.281, loss_kl=1.276
+INFO:root:Saving model and optimizer state at epoch 50 to ./logs/ljs_clean_test500/G_2333333.pth
+INFO:root:Saving model and optimizer state at epoch 50 to ./logs/ljs_clean_test500/D_2333333.pth
+INFO:ljs_clean_test500:====> Epoch: 50 [2026-12-06 12:17:42] | (0:02:06.213922)
+INFO:ljs_clean_test500:Training is done. The program is closed.
+INFO:ljs_clean_test500:saving final ckpt:Success.
+~/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 20 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+
+$ envs/rvc/bin/python infer/modules/train/preprocess.py watermarked_audio/clean/test500 40000 4 third_party/RVC/logs/ljs_clean_test500 False 3.7
+
+
+$ envs/rvc/bin/python infer/modules/train/extract/extract_f0_print.py third_party/RVC/logs/ljs_clean_test500 4 rmvpe
+
+
+$ envs/rvc/bin/python infer/modules/train/extract_feature_print.py cuda 1 0 0 third_party/RVC/logs/ljs_clean_test500 v2 False
+
+wrote third_party/RVC/logs/ljs_clean_test500/filelist.txt
+
+$ envs/rvc/bin/python infer/modules/train/train.py -e ljs_clean_test500 -sr 40k -f0 1 -bs 4 -te 50 -se 10 -l 1 -c 0 -sw 0 -v v2 -g 0 -pg third_party/RVC/assets/pretrained_v2/f0G40k.pth -pd third_party/RVC/assets/pretrained_v2/f0D40k.pth
+
+wrote third_party/RVC/logs/ljs_clean_test500/added_IVF4127_Flat_nprobe_1_ljs_clean_test500_v2.index

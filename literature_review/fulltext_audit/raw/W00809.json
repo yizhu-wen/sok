@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"the STFT of x yields the original complex spectrogram S. A watermark encoder, conditioned on the speaker-specific identity code ws [19], maps H to a spectral perturbation ∆spec, which is additively injected into the 100–1000 Hz band of S. The watermarked waveform is reconstructed via inverse STFT: x˜ = iSTFT (S + ∆spec(H, ws))\" (Page 2); \"It extracts the embedded code directly from the STFT magnitude of the received audio: wˆ = Dϕ (log |STFT(˜x)|)\" (Page 2).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The binary watermark is encoded using Hamming (6,3) error correction [20], producing a 36-bit sequence from an original 16-bit code. This sequence is repeatedly embedded over 1-second audio segments sampled at 16 kHz. During detection, segments are decoded independently and aggregated via majority voting\" (Page 3); \"Audio is processed in 1 s nonoverlapping chunks.\" (Page 3); \"matches decoded bits against the watermark pool via Hamming similarity (threshold 0.7), and applies majority voting across chunks for source tracing.\" (Page 4).",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "\"additively injected into the 100–1000 Hz band of S.\" (Page 2); \"Phoneme boundaries are obtained using Montreal Forced Aligner (MFA) [14], from which we construct a spectral stability mask M(f, t) within the 100–1000 Hz band, corresponding to formant-dominated steady-state regions.\" (Page 3); \"phoneme embeddings Pt modulate the state transition through a gating mechanism: Gt = σ(WpPt)\" (Page 3); \"Embedding band: 100–1000 Hz (|F|=29 bins).\" (Page 3).",
+  "dim3_freq_range_reported": "100–1000 Hz",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 1,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"The system features a dual-branch input where frozen XLS-R 300M features H and the speaker identity ws condition the encoder... The encoder and CNN decoder are trained end-to-end.\" (Page 2); \"The watermark decoder shares no parameters with the encoder.\" (Page 2); \"To ensure robustness, the watermarked speech x˜ undergoes differentiable purification attacks via PhonePuRe (RevDiffWave + Refiner). The encoder is optimized to resist this purification through the adversarial loss Lpur.\" (Page 2); \"each model is adversarially fine-tuned against the PhonePuRe two-stage purification (RevDiffWave + spectral Refiner), applied with probability ppur=0.3 in a stop-gradient fashion.\" (Page 4).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://github.com/Silence-ai423/phoneme-aware-mamba-watermark",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": false,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"Source code is available at https://github.com/Silence-ai423/phoneme-aware-mamba-watermark.\" (Page 1); \"Imperceptibility: SNR (dB) measures signal distortion (higher is better); PESQ [22] ranges from 1–5 and evaluates perceptual speech quality (higher is better). Accuracy: Bit-level accuracy (%) quantifies correct watermark bit recovery. Defense: TPR/Tracing Accuracy (%) measures successful source identification; UFL (%) reflects spoofing false acceptance under watermarking (lower is better); Retain. Rate (%) measures watermark robustness after purification (higher is better).\" (Page 3); \"Table 1: Watermark robustness before/after PhonePuRe purification across encoder types\" (Page 4); \"An attacker fine-tunes YourTTS and sv2TTS on the watermarked data, then generates 15 cloned utterances per speaker (11×15=165 total).\" (Page 4); \"Table 2: Source tracing on TTS-cloned speech (11 speakers, 165 utterances).\" reporting \"TPR (%)\" and \"UFL (s)\" (Page 4); \"Table 3: Speech quality of watermarked audio.\" reporting \"SNR (dB)\" and \"PESQ\" (Page 4).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00809"
+}

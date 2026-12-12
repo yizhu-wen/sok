@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"the next part of information is watermarked by audio signal which is decomposed into various sub bands using the Multi-resolution complex dual tree wavelet method.\" (Page 1); \"dual complex tree wavelet method is applied to decompose the signal into various bands. The method estimate the complex transform of signal by applying the discrete wavelet transform in the form dual tree.\" (Page 4). Note: a separate image half uses YIQ and Hidden Markov tree contourlet (\"counter let\") wavelet with Laplacian pyramid and directional filter bank (Page 7), while the audio branch uses only the single dual-tree DWT transform.",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"The authentication code consists of three stages such as key generation, signing process and verifying process in which the key generation algorithm selects key from the key space in the random manner. Then the signing algorithm returns the tag to each key and the related decomposed signal information.\" (Page 6); no ECC, bit/chaotic payload permutation (note: the \"scrambled image\" in Fig. 4a refers to HMT contourlet wavelet decomposition, not permutation), temporal framing/repetition, or synchronization codes are described for the audio payload (Pages 4-8).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"From the decomposed audio signal, the message authentication code based watermarks have been embedded in the lower frequency coefficients.\" (Page 1); \"From the decomposed various coefficient bands, the optimized coefficients are selected using the fireflies algorithm [14]... according to the attractiveness and intensity value of the particular coefficient.\" (Pages 5-6). No specific Hz frequency range or sampling rate is reported, and no psychoacoustic masking is used in the proposed method.",
+  "dim3_freq_range_reported": "Not reported",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"the optimized coefficients are selected which are watermarked by applying the message authentication code.\" (Page 6); \"the embedded process is performed by using the Dead zone quantization process which is optimized with the help of the Fireflies algorithm\" (Page 1); \"combined to gather for making the efficient watermarked image which is done with the help of the dead zone quantization [19].\" (Page 8). No neural training or distortion layer is used.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "NC / NCC / Correlation",
+    "Detection Accuracy / F1 / Precision / Recall"
+  ],
+  "dim5_evidence_eval": "\"evaluated with the help of the peak signal to noise ratio, normalized correlation, error rate and accuracy of the security measure.\" (Page 8); Table 1 evaluates PSNR under \"Salt and pepper (0.0001)\", \"Gaussian G = 0, h = 0.000001\", and \"Speckle G = 0.000001\" noise attacks (Page 9); Fig. 6 reports Normalized Correlation (NC) (Pages 9-10); Table 2 reports \"MSE, PSNR, NCC, SC, NAE\" (Page 10); Fig. 7 reports \"Error rate\" (MSE) and Fig. 8 reports \"Accuracy\" (\"97.90%\") (Page 11). Note: BER is mentioned in the Abstract/Intro problem statement (Pages 1-3) but is not reported in Section 4 experiments. No human listening tests, FPR/ROC/EER evaluations, composite attacks, desync/RIR/AI/physical attacks, or code URLs are provided.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00819"
+}

@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The watermarking process begins with the computation of the Short-Time Fourier Transform (STFT) of the input audio signal x(t)\" (Page 4); \"ASWE embeds watermarks in the frequency domain using adaptive spectral modifications... beginning with STFT decomposition of the input signal x(t).\" (Page 6).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"The embedding mask is generated as 8key(k,l) = PRNG(h||k||l), where h is the NTRU public key from Equation (19)... only entities possessing the corresponding NTRU private key can generate valid watermark patterns\" (Page 4); \"QSKMS ={LWE-token encryption ∪NTRU key exchange}\" (Page 6); \"X˜(k,l) = X(k,l) + αembed(k,l) · W(k,l) · 8key(k,l)\" (Page 4) and \"for each spectral patch Pi ∈ Xtest do... Cavg ← Cconf/Npatches\" in Algorithm 1 (Page 6), without specifying payload bit-length, ECC, scrambling, or synchronization codes.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Unclear",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"the ASWE utilizes psychoacoustic modeling to ensure perceptual transparency... Mperceptual(k,l) represents the perceptual masking threshold\" (Page 4); \"derived from simultaneous and temporal masking analysis\" (Page 6); \"reducing computation through selective processing of only important spectral regions. The selective processing criterion utilizes energy-based thresholding: Pprocess(f, τ) = 1 if |X(f, τ)|2>ϵenergy\" (Page 7), with no fixed frequency sub-band bounds reported.",
+  "dim3_freq_range_reported": "Not reported",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The watermark payload W(k,l) is embedded through spectral coefficient modification: X˜(k,l) = X(k,l) + αembed(k,l) · W(k,l) · 8key(k,l)\" (Page 4); \"The Neural Autoencoder Detection Unit employs a lightweight convolutional autoencoder architecture specifically designed for robust watermark detection under adversarial conditions\" (Page 4-5), trained with minimax adversarial perturbations \"minθe,θd maxδ E[Lreconstruction(X + δ, Xˆ) + λLdetection(X + δ)]\" with \"||δ||∞≤ϵ\" (Page 5) rather than a neural embedder distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ",
+    "STOI",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "Detection Accuracy / F1 / Precision / Recall"
+  ],
+  "dim5_evidence_eval": "\"Table II confirms its higher detection accuracy (95.5%) across all eight attack types, including strong performance under quantum-enhanced attacks and adversarial perturbations.\" (Page 8); \"Q-AudioShield delivers higher audio quality, with improved PESQ, STOI, SNR, and very low THD+N\" (Page 9); \"achieving 95.5% detection accuracy, 4.32 PESQ... Limitations include performance degradation at SNR < 5 dB (87% accuracy)\" (Page 10-11). Note: Tables I-VII cell contents are omitted in the extracted text; no FPR/ROC/AUC/EER results, human listening tests, desync, physical playback, simulated RIR, composite attacks, or source code URL appear in the paper text.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00397"
+}

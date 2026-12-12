@@ -1,0 +1,44 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"This paper extends our previous work on collaborative watermarking [18] of neural vocoders to use channel augmentation with non-differentiable audio codecs and neural audio codecs.\" (Page 1); \"using a waveform-domain straight-through-estimator for gradient approximation.\" (Page 1); \"Based on HiFi-GAN [28], a Generator network attempts to generate synthetic speech, given a mel-spectrogram as input.\" (Page 2); \"where x is the raw waveform, \\hat{x} is the decoded signal waveform\" (Page 2); \"Detection was conducted by feeding the entire waveform to the detector.\" (Page 4)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"useful capacity can potentially be as low as zero bits for a binary real/fake detection [18], i.e., the watermark is present if a sample is detected as fake.\" (Page 2); \"The watermark detector model, WM, has a similar objective to D: assign a high score to codec-augmented \\hat{x}_{real} and a low score to codec-augmented and gradient-copying \\tilde{x}_{gen}\" (Page 3); \"Detection was conducted by feeding the entire waveform to the detector.\" (Page 4)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"All HiFi-GAN models operate at 22.05 kHz sample rate.\" (Page 3); \"For a watermark detector, we use AASIST [30]... The model operates at 16 kHz sample rate, and we use the differentiable re-sampling in TorchAudio [35] to convert from the base sample rate of 22.05 kHz.\" (Page 3); \"Detection was conducted by feeding the entire waveform to the detector.\" (Page 4). No sub-band restriction or psychoacoustic masking is applied during generation/embedding.",
+  "dim3_freq_range_reported": "Not reported (22.05 kHz sample rate; detector resampled to 16 kHz)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 3,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"HiFi-GAN Generator is a fully convolutional 1D-ResNet that uses progressive upsampling to map from mel-spectrograms to speech waveforms.\" (Page 3); \"Collaborator attempts to classify between real and generated samples, and the generator is actively trying to help the detector.\" (Page 2); \"Copying gradients is implemented with the straight-through estimator [33]... \\tilde{x} = \\hat{x} + x - \\lfloor x \\rceil\" (Page 2); \"For channel augmentation experiments we selected two commonly used audio codecs, MP3 [37] and Opus [38].\" (Page 3); \"For channel augmentation with a neural audio codec, we use the official pre-trained DAC [27] model at 22.05 kHz sample rate and 8 kbps bitrate.\" (Page 3) — 3 distinct codecs (MP3, Opus, DAC) used across training augmentation configurations (MP3/Opus combined in a pool, and DAC separately).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://github.com/ljuvela/collaborative-watermarking-with-codecs",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"1Code and demo samples for this paper are available at https://github.com/ljuvela/collaborative-watermarking-with-codecs\" (Page 1); \"We release our implementation of pseudo-differentiable codec augmentation as part of a new toolkit2... 2https://github.com/ljuvela/DAREA\" (Page 3); \"Equal error rates (EERs) are listed in Table I.\" (Page 4); Table I evaluates \"None\", \"DAC 8\", \"OGG-Opus\" (16, 32, 64, 128 kbps), \"MP3\" (16, 32, 64, 128 kbps), and unseen \"OGG-Vorbis\" (qscale=1, 2, 3) (Page 4); \"We conducted a mean opinion score (MOS) test to quantify the perceptual degradation... Listening was conducted on the Prolific3 crowd-sourcing platform... In total, the evaluation consisted of 20 listeners giving 2500 individual ratings.\" (Page 4)",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "In-generation AI",
+  "target_modality": "Speech",
+  "uid": "W00605"
+}

@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "\"we embed watermark information into the pre-trained speech generation model through a Watermark Low-Rank Adaptation (WM-LoRA) module.\" (Page 4); \"P2Mark-Vocoder operates on mel-spectrograms, whereas P2Mark-Codec uses acoustic tokens.\" (Page 12); \"The watermark decoder module is composed of a ResNet[61] and a linear classification layer, and its purpose is to extract features from the mel-spectrogram to obtain the watermark information.\" (Page 13)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token",
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"In both the training and testing phases, we embedded randomly generated n-bit binary sequences as watermarks\" (Page 18); \"The watermark decoder module is composed of a ResNet[61] and a linear classification layer, and its purpose is to extract features from the mel-spectrogram to obtain the watermark information.\" (Page 13); \"For a given binary watermark W = {w0, w1, . . . , wl}, the scaling matrix S is constructed as...\" (Page 11)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "\"We inject the modified LoRA adapter into the convolution layer in the pre-trained speech waveform decoder model.\" (Page 12); \"However, low-pass filtering causes catastrophic degradation of watermark detection, suggesting that the embedded watermark information likely resides in the high-frequency components of the generated audio.\" (Page 25)",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"we train a Plug-and-play WM-LoRA module. The watermark, after being encoded by the watermark encoder, results in a watermark embedding. This embedding is then combined with WM-LoRA to form an adapter for the pre-trained waveform decoder and is trained together with the watermark encoder module and the watermark decoder module.\" (Page 9); \"Remarkably, P2Mark still demonstrates excellent robustness without any simulated attacks during training.\" (Page 23)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "PESQ",
+    "STOI",
+    "LSD/MCD/FAD/Mel-dist",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"We use Bit-wise Accuracy (ACC) as a metric to assess decoding accuracy... We employed Perceptual Evaluation of Speech Quality (PESQ)[65], Short-Time Objective Intelligibility (STOI)[66], Mel distance (Mel Dis) and STFT distance (STFT Dis) as metrics to evaluate the quality of generated audio\" (Page 19); \"various robustness attacks: noise (pink noise, white noise), filtering (lowpass, bandpass, highpass), audio volume (boost audio, duck audio), compression (MP3, AAC), and other editing operations (resample, echo, crop).\" (Page 23); \"Crop: Keeps only the first half of waveform\" (Page 23, Table 3); \"evaluating its defense capability against white-box adversarial attacks remains an essential challenge.\" (Page 26)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "In-generation AI",
+  "target_modality": "Speech",
+  "uid": "W00764"
+}

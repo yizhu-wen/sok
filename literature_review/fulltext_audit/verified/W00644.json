@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"we propose a fast watermarking system for audio signals operating in the hybrid transform domain formed by the fractional Charlier transform (FrCT) and the dual-tree complex wavelet transform (DTCWT).\" (Page 1); \"Step 5: Generate A5 and D5, D4, D3, D2, D1 by applying 5-level DTCWT... Step 6: Apply FrCT on A5 produces vector named FrCM_alpha\" (Page 8).",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "Other"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"Without using a synchronization code strategy, we proposed in 19 a hybrid approach robust to attacks, including shifting attacks, based on the Dual Tree Complex Wavelet Transform (DTCWT) and the Fractional Charlier Transform (FrCT).\" (Page 2); \"the fractional orders in the transform can be used as additional secret keys to improve the security of the watermarking system.\" (Page 4); \"the modified Henon map is used to encrypt the watermark information before embedding it into the original host audio signal... These parameters [a, b, c, d, x0, y0] can be used as a secret key in an audio watermarking system.\" (Page 5); \"Step 2: Divide W1 into M-equal-length vectors Vk... Step 4: Decompose the sub-signal Sk into J frames, where J = N/M.\" (Page 8); \"A single bit of the watermark is embedded in the host signal every 486 samples, covering the whole host signal.\" (Page 9).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"we extract from each sub-signal the low-frequency coefficients that are less sensitive to the human auditory system by applying the 5-level DTCWT. Then, we apply the FrCT transform with the optimal fractional order\" (Page 3); \"Step 5: Generate A5 and D5, D4, D3, D2, D1 by applying 5-level DTCWT, where A5 = A5_a + j A5_b are the approximation coefficients of level 5... Step 6: Apply FrCT on A5\" (Page 8); \"Step 10: Get watermarked frame Fj by applying iDTCWT on A5_bar and D5, D4, D3, D2, D1.\" (Page 9).",
+  "dim3_freq_range_reported": "Not reported (level-5 DTCWT low-frequency approximation coefficients A5)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Step 7: Calculate the energy of FrCM_alpha produced value named E. Step 8: Embed the watermark bit in the vector FrCM_alpha by quantizing its energy E... E_bar = floor(E/Delta)*Delta + 3*Delta/4 if vk(j) = 1; floor(E/Delta)*Delta + Delta/4 if vk(j) = 0\" (Page 9). No neural network or training distortion layer is used.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"For measuring the imperceptibility of the watermarked audio signals, the signal-to-noise ratio (SNR) is adopted\" (Page 11); \"To evaluate the robustness of the watermark against different common signal processing manipulations, the Bit Error Rate (BER) is used as an objective criterion in this paper.\" (Page 11); Evaluates AWGN (30/20/18/15 dB), resampling (22050/11025/8000 Hz), requantization (16-8-16, 16-24-16 bits), low-pass (4 kHz, 500 Hz) & high-pass (200 Hz) filtering, echo addition (50 ms 5%, 300 ms 40%), MP3 compression (128/112/64/32 kbps), amplitude scaling (1.2/1.1/0.9/0.8/0.7), random cropping (10-40%), sample shifting (5-150 samples), and TSM (-5% to +5%) (Pages 13-17); \"Data availability: All data are available upon request from the first author\" (Page 19).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00644",
+  "_stage2_corrections": []
+}

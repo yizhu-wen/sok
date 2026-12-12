@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"First, the host audio is transformed using STFT to obtain the phase spectrogram P and the magnitude spectrogram M... reconstructed via inverse STFT.\" (Page 3)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"...the watermark sequence w ∈ {0, 1}^L... Diffusion(·) performs a repeat-based expansion along the time axis, where each watermark bit is replicated to align with the temporal dimension of the spectrogram.\" (Page 3); \"...with a fixed watermark payload of 100 bits.\" (Page 5); \"...consider implementing watermark localization to further enhance the practicality and security of the proposed framework.\" (Page 13)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "\"the magnitude spectrogram M is divided into two parts: low-frequency components M_l and high-frequency components M_h. The watermark information w is then embedded into the low-frequency components M_l using the dual-encoder U-Net.\" (Page 3); \"following Lin’s. [17] empirical approach, the magnitude spectrogram M is split into low-frequency (0–8 kHz, M_l) and high-frequency (> 8 kHz, M_h) parts.\" (Page 5)",
+  "dim3_freq_range_reported": "0-8 kHz",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": -1,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"a noise simulation layer is introduced between the encoder and decoder during training... We adopt the deep learning-based Re-recording Distortion Simulator (ReDS) proposed by Lin et al. [17] as the noise layer. ReDS consists of 12 one-dimensional convolutional layers... effectively modeling a wide range of audio distortions.\" (Page 4)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"We adopt ACC and SNR as evaluation metrics.\" (Page 5); \"Table 1... AWGN, AEN, AFD, AEC, ALP, ARS, AVC, ARQ, AMF, AMP\" (Page 6); \"Table 5 Comparison of ACC (%) under combined attacks on the GTZAN dataset... ALF+AWGN20dB, AMF+AWGN20dB, AFD+AWGN20dB, ALF+AMP, ALF+AEC, AFD+ALF+AWGN20dB\" (Page 12); \"we plotted the ROC curves for watermark lengths of 100, 200, 400, 600, and 800 bits and calculated the corresponding AUC (Area Under Curve) values, as shown in Fig. 8. The horizontal axis represents the False Positive Rate (FPR), while the vertical axis indicates the True Positive Rate (TPR).\" (Page 12)",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00427"
+}

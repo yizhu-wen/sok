@@ -28,6 +28,7 @@ def parse_args():
     parser.add_argument("--resample-sr", type=int, default=0)
     parser.add_argument("--rms-mix-rate", type=float, default=0.25)
     parser.add_argument("--protect", type=float, default=0.33)
+    parser.add_argument("--skip-existing", action="store_true", help="skip utterances whose output wav already exists (resume)")
     return parser.parse_args()
 
 
@@ -53,6 +54,7 @@ def load_rvc(repo, model_path, index_path):
     index_root = index_path.parent if index_path else model_path.parent
     os.environ["index_root"] = str(index_root)
     os.environ["outside_index_root"] = str(index_root)
+    os.environ.setdefault("rmvpe_root", str(repo / "assets" / "rmvpe"))  # normally set by RVC's .env
 
     os.chdir(repo)
     sys.path.insert(0, str(repo))
@@ -60,7 +62,13 @@ def load_rvc(repo, model_path, index_path):
     from configs.config import Config
     from infer.modules.vc.modules import VC
 
-    vc = VC(Config())
+    # RVC's Config() runs its own argparse over sys.argv and rejects this script's options.
+    argv, sys.argv = sys.argv, sys.argv[:1]
+    try:
+        config = Config()
+    finally:
+        sys.argv = argv
+    vc = VC(config)
     vc.get_vc(model_path.name)
     return vc, str(index_path) if index_path else ""
 
@@ -95,6 +103,8 @@ def main():
         vc, index_path = load_rvc(repo, args.model_path, args.index_path)
         for index, (filename, _text) in enumerate(entries, 1):
             source_file = source_dir / filename
+            if args.skip_existing and (out_dir / f"{index}.wav").exists():
+                continue
             if not source_file.exists():
                 raise FileNotFoundError(f"Missing source wav: {source_file}")
             info, result = vc.vc_single(

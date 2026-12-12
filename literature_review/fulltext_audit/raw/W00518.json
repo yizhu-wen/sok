@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "\"we apply the Short-Time Fourier Transform operation (STFT) on y to produce a magnitude spectrogram s. Then, to discretize s, we adopt a vector quantized variational autoencoder architecture (VQ-VAE)\" (Page 3); \"injects watermarks into the discrete intermediate representations of speech... changing the modular arithmetic relation of discrete IDs.\" (Page 1)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram",
+    "Generative Latent/Codec/Token"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"map clean speech into frame-level discrete latent space\" (Page 2); \"embed the watermark character '0' or '1' in the t-th frame\" (Page 3); \"A localizer D is designed to locate the watermarked frames and a restorer R is utilized to recover \\hat{z}.\" (Page 3); \"store 1 to 150 bits of information within one-second speech sampled at 24 kHz\" (Page 5)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Implicit neural / Localization",
+  "dim2_temporal_granularity": "Frame-level",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "\"apply the Short-Time Fourier Transform operation (STFT) on y to produce a magnitude spectrogram s\" (Page 3); \"24kHz sampling rate. For the Short-Time Fourier Transform operation (STFT), we adopt a filter length of 400, a hop length of 80\" (Page 5)",
+  "dim3_freq_range_reported": "Not reported (full 24 kHz magnitude spectrogram quantized into discrete tokens)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": -1,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"Our framework comprises a two-stage training process. In the first stage, we train an autoencoder to represent the speech into discrete tokens. Then, we construct a localizer model D... and design a restoration loss to ensure R can restore the parity... In the second stage, we train a probability-based manipulator model\" (Page 3); \"an attack simulator is employed in our framework... assists our model in acquiring adaptive robustness against various attacks Dist(·).\" (Page 4)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"adopt Signal-to-Noise Ratio (SNR) and Perceptual Evaluation of Speech Quality (PESQ)... use the bit error rate (BER) as the metric.\" (Page 5); \"Gaussian noise (GN); 3) amplitude scaling (AS); 4) re-sampling (RS); 5) MP3 compression (MP3); 6) median filter (MF); 7) low-pass filter (LP); 8) echo addition (EA)\" (Page 6); \"Quantization (QTZ)... Sample Suppression (SS)... Pink Noise (PN)\" (Page 11); \"evaluated the utterance-level reliability of DiscreteWM... with the Z-test... false positive rate is only 2.3 x 10^-5... true positive rate and false positive rate are 1.0 and 0.0\" (Page 7); \"Audio samples are available at https://DiscreteWM.github.io/discrete wm.\" (Page 1)",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00518"
+}

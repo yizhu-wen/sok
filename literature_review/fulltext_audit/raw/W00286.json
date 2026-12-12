@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The synchronization code and watermark bits are embedded in the discrete cosine transform coefficients by computing singularvalue decomposition of selected frames.\" (Page 1); \"Step 2 DCT : The DCT is computed by dividing each HELF frame in series of sub-frames... The l-point DCT of these sub-frames are computed to obtain l DCT coefficients... Step 3 SVD : The coefficient matrix [X^i_k](m×m) is decomposed into U^i_k, S^i_k and V^i_k matrices by applying SVD transform to embed the data bits\" (Page 4)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The countermeasures of scaling attack using normalization method along with error correcting code are proposed to reduce the BER.\" (Page 2); \"In the proposed technique, Barker code [27] is embedded before the watermark bits in each frame as shown in Fig. 1.\" (Page 3); \"The synchronization code is used to indicate the starting and ending of embedded watermark bits in selected HELF frames.\" (Page 2); \"The above steps are repeated for all HELF frames to generate the watermark audio.\" (Page 4). No payload scrambling or cryptographic key is used; extraction uses prestored orthogonal SVD matrices U^i_k_hat and V^i_k_hat (Page 4).",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The quantization index modulation scheme is used to embed the synchronization code and watermark bits in high energy low frequency frames of cover audio signal.\" (Page 1); \"HAS cannot recognize the small disturbance in high amplitude low frequency region of audio signal as the differential range of HAS is low [28,29]. Hence, the watermark bits and synchronization code are embedded in the HELF frames of audio signal. ... The audio signal is initially sampled at 8kHz and divided into frames of 10ms duration. The HELF frames are identified by computing the short time energy (STE) and zero crossing count (ZCC) for each frame.\" (Page 3); \"Δ^i_k = [σ^i_k]^{1/2} × 10^{α/20} where, α denotes the signal-to-masking ratio [17].\" (Page 4)",
+  "dim3_freq_range_reported": "Not reported (HELF frames selected via STE and ZCC; fs = 8 kHz)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"In this work, the binary data bits b_sw(kl) (synchronization bits + watermark bits), are embedded within [S^i_k] by modulating its energy σ^i_k... The binary bits can be embedded in the [S^i_k] using QIM rule [17,31]\" (Page 4); \"To maintain the singularity property, only non-diagonal elements of S^i_k(p, q) are embedded with the data bits.\" (Page 4)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Experimental results show that the proposed scheme is imperceptible and robust to common signal-processing attacks such as re-sampling, re-quantization, MP3 compression, additive white Gaussian noise and random cropping.\" (Page 1); \"Robustness of the proposed technique is quantified by computing bit error rate (BER) for various attack environments.\" (Page 2); \"Synchronizationcodeisusedtoresistagainsttimescaling attacks.\" (Page 2); \"Table 1 Comparison of SNR with different watermarking techniques\" (Page 5). Note: Paper text after Table 1 on Page 5 (Pages 5-9) was omitted by the input truncation marker '[... REFERENCES STRIPPED ...]'.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00286"
+}

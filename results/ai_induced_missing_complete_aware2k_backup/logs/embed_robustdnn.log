@@ -1,0 +1,71 @@
+TF 2.12.0 | GPUs: [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+WARNING:tensorflow:SavedModel saved prior to TF 2.5 detected when loading Keras model. Please ensure that you are saving the model with model.save() or tf.keras.models.save_model(), *NOT* tf.saved_model.save(). To confirm, there should be a file named "keras_metadata.pb" in the SavedModel directory.
+WARNING:tensorflow:No training configuration found in save file, so the model was *not* compiled. Compile it manually.
+WARNING:tensorflow:SavedModel saved prior to TF 2.5 detected when loading Keras model. Please ensure that you are saving the model with model.save() or tf.keras.models.save_model(), *NOT* tf.saved_model.save(). To confirm, there should be a file named "keras_metadata.pb" in the SavedModel directory.
+WARNING:tensorflow:No training configuration found in save file, so the model was *not* compiled. Compile it manually.
+  embedded 200 new (220/13100) in 31s
+  embedded 400 new (420/13100) in 59s
+  embedded 600 new (620/13100) in 87s
+  embedded 800 new (820/13100) in 113s
+  embedded 1000 new (1020/13100) in 141s
+  embedded 1200 new (1220/13100) in 170s
+  embedded 1400 new (1420/13100) in 201s
+  embedded 1600 new (1620/13100) in 230s
+  embedded 1800 new (1820/13100) in 260s
+  embedded 2000 new (2020/13100) in 289s
+  embedded 2200 new (2220/13100) in 318s
+  embedded 2400 new (2420/13100) in 349s
+  embedded 2600 new (2620/13100) in 378s
+  embedded 2800 new (2820/13100) in 407s
+  embedded 3000 new (3020/13100) in 434s
+  embedded 3200 new (3220/13100) in 461s
+  embedded 3400 new (3420/13100) in 489s
+  embedded 3600 new (3620/13100) in 516s
+  embedded 3800 new (3820/13100) in 545s
+  embedded 4000 new (4020/13100) in 573s
+  embedded 4200 new (4220/13100) in 607s
+  embedded 4400 new (4420/13100) in 642s
+  embedded 4600 new (4620/13100) in 679s
+  embedded 4800 new (4820/13100) in 714s
+  embedded 5000 new (5020/13100) in 751s
+  embedded 5200 new (5220/13100) in 786s
+  embedded 5400 new (5420/13100) in 819s
+  embedded 5600 new (5620/13100) in 855s
+  embedded 5800 new (5820/13100) in 892s
+  embedded 6000 new (6020/13100) in 929s
+  embedded 6200 new (6220/13100) in 965s
+  embedded 6400 new (6420/13100) in 999s
+  embedded 6600 new (6620/13100) in 1035s
+  embedded 6800 new (6820/13100) in 1068s
+  embedded 7000 new (7020/13100) in 1101s
+  embedded 7200 new (7220/13100) in 1136s
+  embedded 7400 new (7420/13100) in 1171s
+  embedded 7600 new (7620/13100) in 1203s
+  embedded 7800 new (7820/13100) in 1232s
+  embedded 8000 new (8020/13100) in 1260s
+  embedded 8200 new (8220/13100) in 1290s
+  embedded 8400 new (8420/13100) in 1316s
+  embedded 8600 new (8620/13100) in 1343s
+  embedded 8800 new (8820/13100) in 1371s
+  embedded 9000 new (9020/13100) in 1398s
+  embedded 9200 new (9220/13100) in 1425s
+  embedded 9400 new (9420/13100) in 1452s
+  embedded 9600 new (9620/13100) in 1480s
+  embedded 9800 new (9820/13100) in 1507s
+  embedded 10000 new (10020/13100) in 1536s
+  embedded 10200 new (10220/13100) in 1564s
+  embedded 10400 new (10420/13100) in 1596s
+  embedded 10600 new (10620/13100) in 1632s
+  embedded 10800 new (10820/13100) in 1678s
+  embedded 11000 new (11020/13100) in 1754s
+  embedded 11200 new (11220/13100) in 1827s
+  embedded 11400 new (11420/13100) in 1902s
+  embedded 11600 new (11620/13100) in 1965s
+  embedded 11800 new (11820/13100) in 2005s
+  embedded 12000 new (12020/13100) in 2047s
+  embedded 12200 new (12220/13100) in 2086s
+  embedded 12400 new (12420/13100) in 2121s
+  embedded 12600 new (12620/13100) in 2155s
+  embedded 12800 new (12820/13100) in 2198s
+  embedded 13000 new (13020/13100) in 2233s
+embed done: 13080 new files, 13100 in list

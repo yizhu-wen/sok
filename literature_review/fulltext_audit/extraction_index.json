@@ -1,0 +1,1546 @@
+{
+  "W00001": {
+    "uid": "W00001",
+    "txt_path": "fulltext_audit/texts/W00001.txt",
+    "pages": 5,
+    "raw_chars": 25495,
+    "clean_chars": 25495,
+    "stripped_ref": true
+  },
+  "W00004": {
+    "uid": "W00004",
+    "txt_path": "fulltext_audit/texts/W00004.txt",
+    "pages": 12,
+    "raw_chars": 49227,
+    "clean_chars": 49227,
+    "stripped_ref": true
+  },
+  "W00005": {
+    "uid": "W00005",
+    "txt_path": "fulltext_audit/texts/W00005.txt",
+    "pages": 8,
+    "raw_chars": 32560,
+    "clean_chars": 25427,
+    "stripped_ref": true
+  },
+  "W00007": {
+    "uid": "W00007",
+    "txt_path": "fulltext_audit/texts/W00007.txt",
+    "pages": 16,
+    "raw_chars": 31620,
+    "clean_chars": 31620,
+    "stripped_ref": true
+  },
+  "W00015": {
+    "uid": "W00015",
+    "txt_path": "fulltext_audit/texts/W00015.txt",
+    "pages": 7,
+    "raw_chars": 34332,
+    "clean_chars": 34332,
+    "stripped_ref": true
+  },
+  "W00017": {
+    "uid": "W00017",
+    "txt_path": "fulltext_audit/texts/W00017.txt",
+    "pages": 24,
+    "raw_chars": 76431,
+    "clean_chars": 76431,
+    "stripped_ref": true
+  },
+  "W00024": {
+    "uid": "W00024",
+    "txt_path": "fulltext_audit/texts/W00024.txt",
+    "pages": 32,
+    "raw_chars": 42496,
+    "clean_chars": 42496,
+    "stripped_ref": true
+  },
+  "W00031": {
+    "uid": "W00031",
+    "txt_path": "fulltext_audit/texts/W00031.txt",
+    "pages": 40,
+    "raw_chars": 132346,
+    "clean_chars": 132346,
+    "stripped_ref": false
+  },
+  "W00045": {
+    "uid": "W00045",
+    "txt_path": "fulltext_audit/texts/W00045.txt",
+    "pages": 29,
+    "raw_chars": 130185,
+    "clean_chars": 130185,
+    "stripped_ref": false
+  },
+  "W00047": {
+    "uid": "W00047",
+    "txt_path": "fulltext_audit/texts/W00047.txt",
+    "pages": 10,
+    "raw_chars": 42439,
+    "clean_chars": 42439,
+    "stripped_ref": true
+  },
+  "W00048": {
+    "uid": "W00048",
+    "txt_path": "fulltext_audit/texts/W00048.txt",
+    "pages": 14,
+    "raw_chars": 59176,
+    "clean_chars": 59176,
+    "stripped_ref": true
+  },
+  "W00051": {
+    "uid": "W00051",
+    "txt_path": "fulltext_audit/texts/W00051.txt",
+    "pages": 13,
+    "raw_chars": 30673,
+    "clean_chars": 30673,
+    "stripped_ref": true
+  },
+  "W00052": {
+    "uid": "W00052",
+    "txt_path": "fulltext_audit/texts/W00052.txt",
+    "pages": 12,
+    "raw_chars": 30456,
+    "clean_chars": 30456,
+    "stripped_ref": true
+  },
+  "W00053": {
+    "uid": "W00053",
+    "txt_path": "fulltext_audit/texts/W00053.txt",
+    "pages": 21,
+    "raw_chars": 54736,
+    "clean_chars": 54736,
+    "stripped_ref": true
+  },
+  "W00058": {
+    "uid": "W00058",
+    "txt_path": "fulltext_audit/texts/W00058.txt",
+    "pages": 6,
+    "raw_chars": 24413,
+    "clean_chars": 24413,
+    "stripped_ref": true
+  },
+  "W00060": {
+    "uid": "W00060",
+    "txt_path": "fulltext_audit/texts/W00060.txt",
+    "pages": 13,
+    "raw_chars": 77164,
+    "clean_chars": 67995,
+    "stripped_ref": true
+  },
+  "W00064": {
+    "uid": "W00064",
+    "txt_path": "fulltext_audit/texts/W00064.txt",
+    "pages": 10,
+    "raw_chars": 31568,
+    "clean_chars": 31568,
+    "stripped_ref": true
+  },
+  "W00065": {
+    "uid": "W00065",
+    "txt_path": "fulltext_audit/texts/W00065.txt",
+    "pages": 15,
+    "raw_chars": 61556,
+    "clean_chars": 61556,
+    "stripped_ref": true
+  },
+  "W00068": {
+    "uid": "W00068",
+    "txt_path": "fulltext_audit/texts/W00068.txt",
+    "pages": 12,
+    "raw_chars": 35840,
+    "clean_chars": 35840,
+    "stripped_ref": true
+  },
+  "W00072": {
+    "uid": "W00072",
+    "txt_path": "fulltext_audit/texts/W00072.txt",
+    "pages": 24,
+    "raw_chars": 46692,
+    "clean_chars": 46692,
+    "stripped_ref": true
+  },
+  "W00076": {
+    "uid": "W00076",
+    "txt_path": "fulltext_audit/texts/W00076.txt",
+    "pages": 9,
+    "raw_chars": 37055,
+    "clean_chars": 37055,
+    "stripped_ref": true
+  },
+  "W00082": {
+    "uid": "W00082",
+    "txt_path": "fulltext_audit/texts/W00082.txt",
+    "pages": 12,
+    "raw_chars": 62697,
+    "clean_chars": 55422,
+    "stripped_ref": true
+  },
+  "W00090": {
+    "uid": "W00090",
+    "txt_path": "fulltext_audit/texts/W00090.txt",
+    "pages": 17,
+    "raw_chars": 26524,
+    "clean_chars": 26524,
+    "stripped_ref": true
+  },
+  "W00092": {
+    "uid": "W00092",
+    "txt_path": "fulltext_audit/texts/W00092.txt",
+    "pages": 5,
+    "raw_chars": 21771,
+    "clean_chars": 21771,
+    "stripped_ref": true
+  },
+  "W00095": {
+    "uid": "W00095",
+    "txt_path": "fulltext_audit/texts/W00095.txt",
+    "pages": 23,
+    "raw_chars": 44276,
+    "clean_chars": 44276,
+    "stripped_ref": true
+  },
+  "W00098": {
+    "uid": "W00098",
+    "txt_path": "fulltext_audit/texts/W00098.txt",
+    "pages": 33,
+    "raw_chars": 68664,
+    "clean_chars": 68664,
+    "stripped_ref": true
+  },
+  "W00100": {
+    "uid": "W00100",
+    "txt_path": "fulltext_audit/texts/W00100.txt",
+    "pages": 12,
+    "raw_chars": 35827,
+    "clean_chars": 35827,
+    "stripped_ref": true
+  },
+  "W00102": {
+    "uid": "W00102",
+    "txt_path": "fulltext_audit/texts/W00102.txt",
+    "pages": 13,
+    "raw_chars": 57002,
+    "clean_chars": 57002,
+    "stripped_ref": true
+  },
+  "W00111": {
+    "uid": "W00111",
+    "txt_path": "fulltext_audit/texts/W00111.txt",
+    "pages": 13,
+    "raw_chars": 38389,
+    "clean_chars": 38389,
+    "stripped_ref": true
+  },
+  "W00115": {
+    "uid": "W00115",
+    "txt_path": "fulltext_audit/texts/W00115.txt",
+    "pages": 18,
+    "raw_chars": 38249,
+    "clean_chars": 38249,
+    "stripped_ref": true
+  },
+  "W00128": {
+    "uid": "W00128",
+    "txt_path": "fulltext_audit/texts/W00128.txt",
+    "pages": 13,
+    "raw_chars": 45928,
+    "clean_chars": 45928,
+    "stripped_ref": true
+  },
+  "W00134": {
+    "uid": "W00134",
+    "txt_path": "fulltext_audit/texts/W00134.txt",
+    "pages": 5,
+    "raw_chars": 21051,
+    "clean_chars": 21051,
+    "stripped_ref": true
+  },
+  "W00137": {
+    "uid": "W00137",
+    "txt_path": "fulltext_audit/texts/W00137.txt",
+    "pages": 16,
+    "raw_chars": 62458,
+    "clean_chars": 62458,
+    "stripped_ref": true
+  },
+  "W00138": {
+    "uid": "W00138",
+    "txt_path": "fulltext_audit/texts/W00138.txt",
+    "pages": 14,
+    "raw_chars": 66312,
+    "clean_chars": 50739,
+    "stripped_ref": true
+  },
+  "W00140": {
+    "uid": "W00140",
+    "txt_path": "fulltext_audit/texts/W00140.txt",
+    "pages": 5,
+    "raw_chars": 20180,
+    "clean_chars": 20180,
+    "stripped_ref": true
+  },
+  "W00141": {
+    "uid": "W00141",
+    "txt_path": "fulltext_audit/texts/W00141.txt",
+    "pages": 23,
+    "raw_chars": 62715,
+    "clean_chars": 62715,
+    "stripped_ref": true
+  },
+  "W00144": {
+    "uid": "W00144",
+    "txt_path": "fulltext_audit/texts/W00144.txt",
+    "pages": 21,
+    "raw_chars": 44512,
+    "clean_chars": 44512,
+    "stripped_ref": true
+  },
+  "W00145": {
+    "uid": "W00145",
+    "txt_path": "fulltext_audit/texts/W00145.txt",
+    "pages": 14,
+    "raw_chars": 53523,
+    "clean_chars": 53523,
+    "stripped_ref": true
+  },
+  "W00146": {
+    "uid": "W00146",
+    "txt_path": "fulltext_audit/texts/W00146.txt",
+    "pages": 23,
+    "raw_chars": 58192,
+    "clean_chars": 58192,
+    "stripped_ref": true
+  },
+  "W00147": {
+    "uid": "W00147",
+    "txt_path": "fulltext_audit/texts/W00147.txt",
+    "pages": 10,
+    "raw_chars": 48079,
+    "clean_chars": 48079,
+    "stripped_ref": true
+  },
+  "W00149": {
+    "uid": "W00149",
+    "txt_path": "fulltext_audit/texts/W00149.txt",
+    "pages": 12,
+    "raw_chars": 58599,
+    "clean_chars": 58599,
+    "stripped_ref": true
+  },
+  "W00153": {
+    "uid": "W00153",
+    "txt_path": "fulltext_audit/texts/W00153.txt",
+    "pages": 18,
+    "raw_chars": 45455,
+    "clean_chars": 45455,
+    "stripped_ref": true
+  },
+  "W00159": {
+    "uid": "W00159",
+    "txt_path": "fulltext_audit/texts/W00159.txt",
+    "pages": 14,
+    "raw_chars": 52682,
+    "clean_chars": 52682,
+    "stripped_ref": true
+  },
+  "W00161": {
+    "uid": "W00161",
+    "txt_path": "fulltext_audit/texts/W00161.txt",
+    "pages": 11,
+    "raw_chars": 46768,
+    "clean_chars": 46768,
+    "stripped_ref": true
+  },
+  "W00170": {
+    "uid": "W00170",
+    "txt_path": "fulltext_audit/texts/W00170.txt",
+    "pages": 19,
+    "raw_chars": 60634,
+    "clean_chars": 52121,
+    "stripped_ref": true
+  },
+  "W00171": {
+    "uid": "W00171",
+    "txt_path": "fulltext_audit/texts/W00171.txt",
+    "pages": 16,
+    "raw_chars": 54445,
+    "clean_chars": 54445,
+    "stripped_ref": true
+  },
+  "W00175": {
+    "uid": "W00175",
+    "txt_path": "fulltext_audit/texts/W00175.txt",
+    "pages": 17,
+    "raw_chars": 43806,
+    "clean_chars": 43806,
+    "stripped_ref": true
+  },
+  "W00177": {
+    "uid": "W00177",
+    "txt_path": "fulltext_audit/texts/W00177.txt",
+    "pages": 5,
+    "raw_chars": 22017,
+    "clean_chars": 22017,
+    "stripped_ref": true
+  },
+  "W00178": {
+    "uid": "W00178",
+    "txt_path": "fulltext_audit/texts/W00178.txt",
+    "pages": 14,
+    "raw_chars": 80735,
+    "clean_chars": 75794,
+    "stripped_ref": true
+  },
+  "W00192": {
+    "uid": "W00192",
+    "txt_path": "fulltext_audit/texts/W00192.txt",
+    "pages": 13,
+    "raw_chars": 72170,
+    "clean_chars": 61937,
+    "stripped_ref": true
+  },
+  "W00197": {
+    "uid": "W00197",
+    "txt_path": "fulltext_audit/texts/W00197.txt",
+    "pages": 13,
+    "raw_chars": 61087,
+    "clean_chars": 61087,
+    "stripped_ref": true
+  },
+  "W00203": {
+    "uid": "W00203",
+    "txt_path": "fulltext_audit/texts/W00203.txt",
+    "pages": 20,
+    "raw_chars": 44711,
+    "clean_chars": 44711,
+    "stripped_ref": true
+  },
+  "W00207": {
+    "uid": "W00207",
+    "txt_path": "fulltext_audit/texts/W00207.txt",
+    "pages": 25,
+    "raw_chars": 40643,
+    "clean_chars": 40643,
+    "stripped_ref": true
+  },
+  "W00208": {
+    "uid": "W00208",
+    "txt_path": "fulltext_audit/texts/W00208.txt",
+    "pages": 16,
+    "raw_chars": 59539,
+    "clean_chars": 59539,
+    "stripped_ref": true
+  },
+  "W00212": {
+    "uid": "W00212",
+    "txt_path": "fulltext_audit/texts/W00212.txt",
+    "pages": 28,
+    "raw_chars": 58603,
+    "clean_chars": 58603,
+    "stripped_ref": true
+  },
+  "W00213": {
+    "uid": "W00213",
+    "txt_path": "fulltext_audit/texts/W00213.txt",
+    "pages": 9,
+    "raw_chars": 38450,
+    "clean_chars": 38450,
+    "stripped_ref": true
+  },
+  "W00214": {
+    "uid": "W00214",
+    "txt_path": "fulltext_audit/texts/W00214.txt",
+    "pages": 15,
+    "raw_chars": 62954,
+    "clean_chars": 62954,
+    "stripped_ref": true
+  },
+  "W00216": {
+    "uid": "W00216",
+    "txt_path": "fulltext_audit/texts/W00216.txt",
+    "pages": 14,
+    "raw_chars": 33309,
+    "clean_chars": 33309,
+    "stripped_ref": true
+  },
+  "W00221": {
+    "uid": "W00221",
+    "txt_path": "fulltext_audit/texts/W00221.txt",
+    "pages": 13,
+    "raw_chars": 49360,
+    "clean_chars": 49360,
+    "stripped_ref": true
+  },
+  "W00222": {
+    "uid": "W00222",
+    "txt_path": "fulltext_audit/texts/W00222.txt",
+    "pages": 12,
+    "raw_chars": 43071,
+    "clean_chars": 43071,
+    "stripped_ref": true
+  },
+  "W00226": {
+    "uid": "W00226",
+    "txt_path": "fulltext_audit/texts/W00226.txt",
+    "pages": 10,
+    "raw_chars": 41098,
+    "clean_chars": 41098,
+    "stripped_ref": true
+  },
+  "W00228": {
+    "uid": "W00228",
+    "txt_path": "fulltext_audit/texts/W00228.txt",
+    "pages": 14,
+    "raw_chars": 59618,
+    "clean_chars": 51648,
+    "stripped_ref": true
+  },
+  "W00232": {
+    "uid": "W00232",
+    "txt_path": "fulltext_audit/texts/W00232.txt",
+    "pages": 14,
+    "raw_chars": 47843,
+    "clean_chars": 47843,
+    "stripped_ref": true
+  },
+  "W00233": {
+    "uid": "W00233",
+    "txt_path": "fulltext_audit/texts/W00233.txt",
+    "pages": 5,
+    "raw_chars": 20789,
+    "clean_chars": 20789,
+    "stripped_ref": true
+  },
+  "W00242": {
+    "uid": "W00242",
+    "txt_path": "fulltext_audit/texts/W00242.txt",
+    "pages": 17,
+    "raw_chars": 39788,
+    "clean_chars": 39788,
+    "stripped_ref": true
+  },
+  "W00243": {
+    "uid": "W00243",
+    "txt_path": "fulltext_audit/texts/W00243.txt",
+    "pages": 30,
+    "raw_chars": 71415,
+    "clean_chars": 71415,
+    "stripped_ref": true
+  },
+  "W00272": {
+    "uid": "W00272",
+    "txt_path": "fulltext_audit/texts/W00272.txt",
+    "pages": 16,
+    "raw_chars": 66958,
+    "clean_chars": 66958,
+    "stripped_ref": true
+  },
+  "W00273": {
+    "uid": "W00273",
+    "txt_path": "fulltext_audit/texts/W00273.txt",
+    "pages": 8,
+    "raw_chars": 39233,
+    "clean_chars": 39233,
+    "stripped_ref": true
+  },
+  "W00286": {
+    "uid": "W00286",
+    "txt_path": "fulltext_audit/texts/W00286.txt",
+    "pages": 9,
+    "raw_chars": 16737,
+    "clean_chars": 16737,
+    "stripped_ref": true
+  },
+  "W00287": {
+    "uid": "W00287",
+    "txt_path": "fulltext_audit/texts/W00287.txt",
+    "pages": 11,
+    "raw_chars": 37336,
+    "clean_chars": 37336,
+    "stripped_ref": true
+  },
+  "W00289": {
+    "uid": "W00289",
+    "txt_path": "fulltext_audit/texts/W00289.txt",
+    "pages": 21,
+    "raw_chars": 52698,
+    "clean_chars": 52698,
+    "stripped_ref": true
+  },
+  "W00290": {
+    "uid": "W00290",
+    "txt_path": "fulltext_audit/texts/W00290.txt",
+    "pages": 13,
+    "raw_chars": 45191,
+    "clean_chars": 45191,
+    "stripped_ref": true
+  },
+  "W00291": {
+    "uid": "W00291",
+    "txt_path": "fulltext_audit/texts/W00291.txt",
+    "pages": 26,
+    "raw_chars": 60308,
+    "clean_chars": 60308,
+    "stripped_ref": true
+  },
+  "W00298": {
+    "uid": "W00298",
+    "txt_path": "fulltext_audit/texts/W00298.txt",
+    "pages": 24,
+    "raw_chars": 47907,
+    "clean_chars": 47907,
+    "stripped_ref": true
+  },
+  "W00300": {
+    "uid": "W00300",
+    "txt_path": "fulltext_audit/texts/W00300.txt",
+    "pages": 18,
+    "raw_chars": 66963,
+    "clean_chars": 66963,
+    "stripped_ref": true
+  },
+  "W00306": {
+    "uid": "W00306",
+    "txt_path": "fulltext_audit/texts/W00306.txt",
+    "pages": 11,
+    "raw_chars": 32786,
+    "clean_chars": 32786,
+    "stripped_ref": true
+  },
+  "W00310": {
+    "uid": "W00310",
+    "txt_path": "fulltext_audit/texts/W00310.txt",
+    "pages": 47,
+    "raw_chars": 98372,
+    "clean_chars": 98372,
+    "stripped_ref": true
+  },
+  "W00315": {
+    "uid": "W00315",
+    "txt_path": "fulltext_audit/texts/W00315.txt",
+    "pages": 19,
+    "raw_chars": 33472,
+    "clean_chars": 33472,
+    "stripped_ref": true
+  },
+  "W00323": {
+    "uid": "W00323",
+    "txt_path": "fulltext_audit/texts/W00323.txt",
+    "pages": 21,
+    "raw_chars": 71415,
+    "clean_chars": 71415,
+    "stripped_ref": true
+  },
+  "W00329": {
+    "uid": "W00329",
+    "txt_path": "fulltext_audit/texts/W00329.txt",
+    "pages": 15,
+    "raw_chars": 63943,
+    "clean_chars": 63943,
+    "stripped_ref": true
+  },
+  "W00342": {
+    "uid": "W00342",
+    "txt_path": "fulltext_audit/texts/W00342.txt",
+    "pages": 20,
+    "raw_chars": 42955,
+    "clean_chars": 42955,
+    "stripped_ref": true
+  },
+  "W00347": {
+    "uid": "W00347",
+    "txt_path": "fulltext_audit/texts/W00347.txt",
+    "pages": 24,
+    "raw_chars": 48862,
+    "clean_chars": 48862,
+    "stripped_ref": true
+  },
+  "W00380": {
+    "uid": "W00380",
+    "txt_path": "fulltext_audit/texts/W00380.txt",
+    "pages": 26,
+    "raw_chars": 70407,
+    "clean_chars": 70407,
+    "stripped_ref": true
+  },
+  "W00387": {
+    "uid": "W00387",
+    "txt_path": "fulltext_audit/texts/W00387.txt",
+    "pages": 5,
+    "raw_chars": 21506,
+    "clean_chars": 21506,
+    "stripped_ref": true
+  },
+  "W00394": {
+    "uid": "W00394",
+    "txt_path": "fulltext_audit/texts/W00394.txt",
+    "pages": 13,
+    "raw_chars": 38349,
+    "clean_chars": 38349,
+    "stripped_ref": true
+  },
+  "W00396": {
+    "uid": "W00396",
+    "txt_path": "fulltext_audit/texts/W00396.txt",
+    "pages": 27,
+    "raw_chars": 42275,
+    "clean_chars": 42275,
+    "stripped_ref": true
+  },
+  "W00397": {
+    "uid": "W00397",
+    "txt_path": "fulltext_audit/texts/W00397.txt",
+    "pages": 11,
+    "raw_chars": 46694,
+    "clean_chars": 46694,
+    "stripped_ref": true
+  },
+  "W00421": {
+    "uid": "W00421",
+    "txt_path": "fulltext_audit/texts/W00421.txt",
+    "pages": 23,
+    "raw_chars": 49265,
+    "clean_chars": 49265,
+    "stripped_ref": true
+  },
+  "W00422": {
+    "uid": "W00422",
+    "txt_path": "fulltext_audit/texts/W00422.txt",
+    "pages": 9,
+    "raw_chars": 23011,
+    "clean_chars": 23011,
+    "stripped_ref": true
+  },
+  "W00427": {
+    "uid": "W00427",
+    "txt_path": "fulltext_audit/texts/W00427.txt",
+    "pages": 13,
+    "raw_chars": 47519,
+    "clean_chars": 47519,
+    "stripped_ref": true
+  },
+  "W00438": {
+    "uid": "W00438",
+    "txt_path": "fulltext_audit/texts/W00438.txt",
+    "pages": 16,
+    "raw_chars": 63301,
+    "clean_chars": 63301,
+    "stripped_ref": true
+  },
+  "W00439": {
+    "uid": "W00439",
+    "txt_path": "fulltext_audit/texts/W00439.txt",
+    "pages": 8,
+    "raw_chars": 21794,
+    "clean_chars": 21794,
+    "stripped_ref": true
+  },
+  "W00445": {
+    "uid": "W00445",
+    "txt_path": "fulltext_audit/texts/W00445.txt",
+    "pages": 13,
+    "raw_chars": 48001,
+    "clean_chars": 48001,
+    "stripped_ref": true
+  },
+  "W00448": {
+    "uid": "W00448",
+    "txt_path": "fulltext_audit/texts/W00448.txt",
+    "pages": 11,
+    "raw_chars": 57857,
+    "clean_chars": 57857,
+    "stripped_ref": true
+  },
+  "W00465": {
+    "uid": "W00465",
+    "txt_path": "fulltext_audit/texts/W00465.txt",
+    "pages": 22,
+    "raw_chars": 108173,
+    "clean_chars": 98305,
+    "stripped_ref": true
+  },
+  "W00518": {
+    "uid": "W00518",
+    "txt_path": "fulltext_audit/texts/W00518.txt",
+    "pages": 13,
+    "raw_chars": 58648,
+    "clean_chars": 58648,
+    "stripped_ref": true
+  },
+  "W00521": {
+    "uid": "W00521",
+    "txt_path": "fulltext_audit/texts/W00521.txt",
+    "pages": 15,
+    "raw_chars": 80145,
+    "clean_chars": 64524,
+    "stripped_ref": true
+  },
+  "W00522": {
+    "uid": "W00522",
+    "txt_path": "fulltext_audit/texts/W00522.txt",
+    "pages": 13,
+    "raw_chars": 27337,
+    "clean_chars": 27337,
+    "stripped_ref": true
+  },
+  "W00525": {
+    "uid": "W00525",
+    "txt_path": "fulltext_audit/texts/W00525.txt",
+    "pages": 20,
+    "raw_chars": 41603,
+    "clean_chars": 41603,
+    "stripped_ref": true
+  },
+  "W00536": {
+    "uid": "W00536",
+    "txt_path": "fulltext_audit/texts/W00536.txt",
+    "pages": 17,
+    "raw_chars": 63487,
+    "clean_chars": 63487,
+    "stripped_ref": true
+  },
+  "W00538": {
+    "uid": "W00538",
+    "txt_path": "fulltext_audit/texts/W00538.txt",
+    "pages": 16,
+    "raw_chars": 31323,
+    "clean_chars": 31323,
+    "stripped_ref": true
+  },
+  "W00543": {
+    "uid": "W00543",
+    "txt_path": "fulltext_audit/texts/W00543.txt",
+    "pages": 5,
+    "raw_chars": 22033,
+    "clean_chars": 22033,
+    "stripped_ref": true
+  },
+  "W00544": {
+    "uid": "W00544",
+    "txt_path": "fulltext_audit/texts/W00544.txt",
+    "pages": 15,
+    "raw_chars": 47852,
+    "clean_chars": 47852,
+    "stripped_ref": true
+  },
+  "W00545": {
+    "uid": "W00545",
+    "txt_path": "fulltext_audit/texts/W00545.txt",
+    "pages": 5,
+    "raw_chars": 20211,
+    "clean_chars": 20211,
+    "stripped_ref": true
+  },
+  "W00546": {
+    "uid": "W00546",
+    "txt_path": "fulltext_audit/texts/W00546.txt",
+    "pages": 22,
+    "raw_chars": 69397,
+    "clean_chars": 69397,
+    "stripped_ref": true
+  },
+  "W00547": {
+    "uid": "W00547",
+    "txt_path": "fulltext_audit/texts/W00547.txt",
+    "pages": 11,
+    "raw_chars": 27295,
+    "clean_chars": 27295,
+    "stripped_ref": true
+  },
+  "W00549": {
+    "uid": "W00549",
+    "txt_path": "fulltext_audit/texts/W00549.txt",
+    "pages": 11,
+    "raw_chars": 32699,
+    "clean_chars": 32699,
+    "stripped_ref": true
+  },
+  "W00551": {
+    "uid": "W00551",
+    "txt_path": "fulltext_audit/texts/W00551.txt",
+    "pages": 16,
+    "raw_chars": 35246,
+    "clean_chars": 35246,
+    "stripped_ref": true
+  },
+  "W00555": {
+    "uid": "W00555",
+    "txt_path": "fulltext_audit/texts/W00555.txt",
+    "pages": 5,
+    "raw_chars": 23606,
+    "clean_chars": 23606,
+    "stripped_ref": true
+  },
+  "W00556": {
+    "uid": "W00556",
+    "txt_path": "fulltext_audit/texts/W00556.txt",
+    "pages": 16,
+    "raw_chars": 60923,
+    "clean_chars": 60923,
+    "stripped_ref": true
+  },
+  "W00558": {
+    "uid": "W00558",
+    "txt_path": "fulltext_audit/texts/W00558.txt",
+    "pages": 14,
+    "raw_chars": 49759,
+    "clean_chars": 49759,
+    "stripped_ref": true
+  },
+  "W00562": {
+    "uid": "W00562",
+    "txt_path": "fulltext_audit/texts/W00562.txt",
+    "pages": 27,
+    "raw_chars": 33636,
+    "clean_chars": 33636,
+    "stripped_ref": true
+  },
+  "W00566": {
+    "uid": "W00566",
+    "txt_path": "fulltext_audit/texts/W00566.txt",
+    "pages": 5,
+    "raw_chars": 22843,
+    "clean_chars": 22843,
+    "stripped_ref": true
+  },
+  "W00569": {
+    "uid": "W00569",
+    "txt_path": "fulltext_audit/texts/W00569.txt",
+    "pages": 16,
+    "raw_chars": 38850,
+    "clean_chars": 38850,
+    "stripped_ref": true
+  },
+  "W00574": {
+    "uid": "W00574",
+    "txt_path": "fulltext_audit/texts/W00574.txt",
+    "pages": 10,
+    "raw_chars": 36218,
+    "clean_chars": 36218,
+    "stripped_ref": true
+  },
+  "W00575": {
+    "uid": "W00575",
+    "txt_path": "fulltext_audit/texts/W00575.txt",
+    "pages": 8,
+    "raw_chars": 21588,
+    "clean_chars": 21588,
+    "stripped_ref": true
+  },
+  "W00585": {
+    "uid": "W00585",
+    "txt_path": "fulltext_audit/texts/W00585.txt",
+    "pages": 17,
+    "raw_chars": 47438,
+    "clean_chars": 47438,
+    "stripped_ref": true
+  },
+  "W00586": {
+    "uid": "W00586",
+    "txt_path": "fulltext_audit/texts/W00586.txt",
+    "pages": 11,
+    "raw_chars": 50868,
+    "clean_chars": 50868,
+    "stripped_ref": true
+  },
+  "W00592": {
+    "uid": "W00592",
+    "txt_path": "fulltext_audit/texts/W00592.txt",
+    "pages": 16,
+    "raw_chars": 33173,
+    "clean_chars": 33173,
+    "stripped_ref": true
+  },
+  "W00595": {
+    "uid": "W00595",
+    "txt_path": "fulltext_audit/texts/W00595.txt",
+    "pages": 20,
+    "raw_chars": 49777,
+    "clean_chars": 49777,
+    "stripped_ref": true
+  },
+  "W00597": {
+    "uid": "W00597",
+    "txt_path": "fulltext_audit/texts/W00597.txt",
+    "pages": 18,
+    "raw_chars": 96812,
+    "clean_chars": 96812,
+    "stripped_ref": true
+  },
+  "W00598": {
+    "uid": "W00598",
+    "txt_path": "fulltext_audit/texts/W00598.txt",
+    "pages": 16,
+    "raw_chars": 45523,
+    "clean_chars": 45523,
+    "stripped_ref": true
+  },
+  "W00599": {
+    "uid": "W00599",
+    "txt_path": "fulltext_audit/texts/W00599.txt",
+    "pages": 14,
+    "raw_chars": 61335,
+    "clean_chars": 48675,
+    "stripped_ref": true
+  },
+  "W00600": {
+    "uid": "W00600",
+    "txt_path": "fulltext_audit/texts/W00600.txt",
+    "pages": 17,
+    "raw_chars": 66343,
+    "clean_chars": 66343,
+    "stripped_ref": true
+  },
+  "W00604": {
+    "uid": "W00604",
+    "txt_path": "fulltext_audit/texts/W00604.txt",
+    "pages": 13,
+    "raw_chars": 34877,
+    "clean_chars": 34877,
+    "stripped_ref": true
+  },
+  "W00605": {
+    "uid": "W00605",
+    "txt_path": "fulltext_audit/texts/W00605.txt",
+    "pages": 5,
+    "raw_chars": 23757,
+    "clean_chars": 23757,
+    "stripped_ref": true
+  },
+  "W00607": {
+    "uid": "W00607",
+    "txt_path": "fulltext_audit/texts/W00607.txt",
+    "pages": 5,
+    "raw_chars": 21477,
+    "clean_chars": 21477,
+    "stripped_ref": true
+  },
+  "W00609": {
+    "uid": "W00609",
+    "txt_path": "fulltext_audit/texts/W00609.txt",
+    "pages": 14,
+    "raw_chars": 38556,
+    "clean_chars": 38556,
+    "stripped_ref": true
+  },
+  "W00611": {
+    "uid": "W00611",
+    "txt_path": "fulltext_audit/texts/W00611.txt",
+    "pages": 10,
+    "raw_chars": 37352,
+    "clean_chars": 37352,
+    "stripped_ref": true
+  },
+  "W00612": {
+    "uid": "W00612",
+    "txt_path": "fulltext_audit/texts/W00612.txt",
+    "pages": 6,
+    "raw_chars": 24847,
+    "clean_chars": 24847,
+    "stripped_ref": true
+  },
+  "W00616": {
+    "uid": "W00616",
+    "txt_path": "fulltext_audit/texts/W00616.txt",
+    "pages": 14,
+    "raw_chars": 70515,
+    "clean_chars": 70515,
+    "stripped_ref": true
+  },
+  "W00617": {
+    "uid": "W00617",
+    "txt_path": "fulltext_audit/texts/W00617.txt",
+    "pages": 10,
+    "raw_chars": 46002,
+    "clean_chars": 46002,
+    "stripped_ref": true
+  },
+  "W00619": {
+    "uid": "W00619",
+    "txt_path": "fulltext_audit/texts/W00619.txt",
+    "pages": 5,
+    "raw_chars": 16684,
+    "clean_chars": 16684,
+    "stripped_ref": true
+  },
+  "W00620": {
+    "uid": "W00620",
+    "txt_path": "fulltext_audit/texts/W00620.txt",
+    "pages": 5,
+    "raw_chars": 20530,
+    "clean_chars": 20530,
+    "stripped_ref": true
+  },
+  "W00621": {
+    "uid": "W00621",
+    "txt_path": "fulltext_audit/texts/W00621.txt",
+    "pages": 9,
+    "raw_chars": 32161,
+    "clean_chars": 32161,
+    "stripped_ref": true
+  },
+  "W00628": {
+    "uid": "W00628",
+    "txt_path": "fulltext_audit/texts/W00628.txt",
+    "pages": 5,
+    "raw_chars": 17831,
+    "clean_chars": 17831,
+    "stripped_ref": true
+  },
+  "W00629": {
+    "uid": "W00629",
+    "txt_path": "fulltext_audit/texts/W00629.txt",
+    "pages": 5,
+    "raw_chars": 21448,
+    "clean_chars": 21448,
+    "stripped_ref": true
+  },
+  "W00636": {
+    "uid": "W00636",
+    "txt_path": "fulltext_audit/texts/W00636.txt",
+    "pages": 5,
+    "raw_chars": 21515,
+    "clean_chars": 21515,
+    "stripped_ref": true
+  },
+  "W00638": {
+    "uid": "W00638",
+    "txt_path": "fulltext_audit/texts/W00638.txt",
+    "pages": 13,
+    "raw_chars": 78135,
+    "clean_chars": 66463,
+    "stripped_ref": true
+  },
+  "W00640": {
+    "uid": "W00640",
+    "txt_path": "fulltext_audit/texts/W00640.txt",
+    "pages": 16,
+    "raw_chars": 31639,
+    "clean_chars": 31639,
+    "stripped_ref": true
+  },
+  "W00642": {
+    "uid": "W00642",
+    "txt_path": "fulltext_audit/texts/W00642.txt",
+    "pages": 18,
+    "raw_chars": 65745,
+    "clean_chars": 65745,
+    "stripped_ref": true
+  },
+  "W00644": {
+    "uid": "W00644",
+    "txt_path": "fulltext_audit/texts/W00644.txt",
+    "pages": 21,
+    "raw_chars": 63754,
+    "clean_chars": 63754,
+    "stripped_ref": true
+  },
+  "W00648": {
+    "uid": "W00648",
+    "txt_path": "fulltext_audit/texts/W00648.txt",
+    "pages": 17,
+    "raw_chars": 31465,
+    "clean_chars": 31465,
+    "stripped_ref": true
+  },
+  "W00655": {
+    "uid": "W00655",
+    "txt_path": "fulltext_audit/texts/W00655.txt",
+    "pages": 10,
+    "raw_chars": 44399,
+    "clean_chars": 44399,
+    "stripped_ref": true
+  },
+  "W00658": {
+    "uid": "W00658",
+    "txt_path": "fulltext_audit/texts/W00658.txt",
+    "pages": 5,
+    "raw_chars": 17776,
+    "clean_chars": 17776,
+    "stripped_ref": true
+  },
+  "W00660": {
+    "uid": "W00660",
+    "txt_path": "fulltext_audit/texts/W00660.txt",
+    "pages": 5,
+    "raw_chars": 23521,
+    "clean_chars": 23521,
+    "stripped_ref": true
+  },
+  "W00671": {
+    "uid": "W00671",
+    "txt_path": "fulltext_audit/texts/W00671.txt",
+    "pages": 25,
+    "raw_chars": 51725,
+    "clean_chars": 51725,
+    "stripped_ref": true
+  },
+  "W00685": {
+    "uid": "W00685",
+    "txt_path": "fulltext_audit/texts/W00685.txt",
+    "pages": 5,
+    "raw_chars": 25333,
+    "clean_chars": 25333,
+    "stripped_ref": true
+  },
+  "W00687": {
+    "uid": "W00687",
+    "txt_path": "fulltext_audit/texts/W00687.txt",
+    "pages": 5,
+    "raw_chars": 22713,
+    "clean_chars": 22713,
+    "stripped_ref": true
+  },
+  "W00688": {
+    "uid": "W00688",
+    "txt_path": "fulltext_audit/texts/W00688.txt",
+    "pages": 15,
+    "raw_chars": 27475,
+    "clean_chars": 27475,
+    "stripped_ref": true
+  },
+  "W00701": {
+    "uid": "W00701",
+    "txt_path": "fulltext_audit/texts/W00701.txt",
+    "pages": 30,
+    "raw_chars": 90752,
+    "clean_chars": 90752,
+    "stripped_ref": false
+  },
+  "W00702": {
+    "uid": "W00702",
+    "txt_path": "fulltext_audit/texts/W00702.txt",
+    "pages": 8,
+    "raw_chars": 37552,
+    "clean_chars": 33074,
+    "stripped_ref": true
+  },
+  "W00707": {
+    "uid": "W00707",
+    "txt_path": "fulltext_audit/texts/W00707.txt",
+    "pages": 10,
+    "raw_chars": 31888,
+    "clean_chars": 31888,
+    "stripped_ref": true
+  },
+  "W00708": {
+    "uid": "W00708",
+    "txt_path": "fulltext_audit/texts/W00708.txt",
+    "pages": 5,
+    "raw_chars": 21605,
+    "clean_chars": 21605,
+    "stripped_ref": true
+  },
+  "W00714": {
+    "uid": "W00714",
+    "txt_path": "fulltext_audit/texts/W00714.txt",
+    "pages": 5,
+    "raw_chars": 21618,
+    "clean_chars": 21618,
+    "stripped_ref": true
+  },
+  "W00743": {
+    "uid": "W00743",
+    "txt_path": "fulltext_audit/texts/W00743.txt",
+    "pages": 15,
+    "raw_chars": 73370,
+    "clean_chars": 73370,
+    "stripped_ref": true
+  },
+  "W00746": {
+    "uid": "W00746",
+    "txt_path": "fulltext_audit/texts/W00746.txt",
+    "pages": 9,
+    "raw_chars": 30476,
+    "clean_chars": 30476,
+    "stripped_ref": true
+  },
+  "W00750": {
+    "uid": "W00750",
+    "txt_path": "fulltext_audit/texts/W00750.txt",
+    "pages": 5,
+    "raw_chars": 19444,
+    "clean_chars": 19444,
+    "stripped_ref": true
+  },
+  "W00751": {
+    "uid": "W00751",
+    "txt_path": "fulltext_audit/texts/W00751.txt",
+    "pages": 17,
+    "raw_chars": 36944,
+    "clean_chars": 36944,
+    "stripped_ref": true
+  },
+  "W00752": {
+    "uid": "W00752",
+    "txt_path": "fulltext_audit/texts/W00752.txt",
+    "pages": 9,
+    "raw_chars": 30042,
+    "clean_chars": 30042,
+    "stripped_ref": true
+  },
+  "W00753": {
+    "uid": "W00753",
+    "txt_path": "fulltext_audit/texts/W00753.txt",
+    "pages": 5,
+    "raw_chars": 19451,
+    "clean_chars": 19451,
+    "stripped_ref": true
+  },
+  "W00757": {
+    "uid": "W00757",
+    "txt_path": "fulltext_audit/texts/W00757.txt",
+    "pages": 5,
+    "raw_chars": 20187,
+    "clean_chars": 20187,
+    "stripped_ref": true
+  },
+  "W00761": {
+    "uid": "W00761",
+    "txt_path": "fulltext_audit/texts/W00761.txt",
+    "pages": 13,
+    "raw_chars": 56049,
+    "clean_chars": 50348,
+    "stripped_ref": true
+  },
+  "W00763": {
+    "uid": "W00763",
+    "txt_path": "fulltext_audit/texts/W00763.txt",
+    "pages": 16,
+    "raw_chars": 31698,
+    "clean_chars": 31698,
+    "stripped_ref": true
+  },
+  "W00764": {
+    "uid": "W00764",
+    "txt_path": "fulltext_audit/texts/W00764.txt",
+    "pages": 34,
+    "raw_chars": 58090,
+    "clean_chars": 58090,
+    "stripped_ref": true
+  },
+  "W00784": {
+    "uid": "W00784",
+    "txt_path": "fulltext_audit/texts/W00784.txt",
+    "pages": 10,
+    "raw_chars": 44140,
+    "clean_chars": 44140,
+    "stripped_ref": true
+  },
+  "W00789": {
+    "uid": "W00789",
+    "txt_path": "fulltext_audit/texts/W00789.txt",
+    "pages": 24,
+    "raw_chars": 60738,
+    "clean_chars": 60738,
+    "stripped_ref": true
+  },
+  "W00792": {
+    "uid": "W00792",
+    "txt_path": "fulltext_audit/texts/W00792.txt",
+    "pages": 11,
+    "raw_chars": 39266,
+    "clean_chars": 39266,
+    "stripped_ref": true
+  },
+  "W00800": {
+    "uid": "W00800",
+    "txt_path": "fulltext_audit/texts/W00800.txt",
+    "pages": 20,
+    "raw_chars": 38496,
+    "clean_chars": 38496,
+    "stripped_ref": true
+  },
+  "W00802": {
+    "uid": "W00802",
+    "txt_path": "fulltext_audit/texts/W00802.txt",
+    "pages": 8,
+    "raw_chars": 25067,
+    "clean_chars": 25067,
+    "stripped_ref": true
+  },
+  "W00805": {
+    "uid": "W00805",
+    "txt_path": "fulltext_audit/texts/W00805.txt",
+    "pages": 5,
+    "raw_chars": 20530,
+    "clean_chars": 20530,
+    "stripped_ref": true
+  },
+  "W00808": {
+    "uid": "W00808",
+    "txt_path": "fulltext_audit/texts/W00808.txt",
+    "pages": 11,
+    "raw_chars": 44096,
+    "clean_chars": 44096,
+    "stripped_ref": true
+  },
+  "W00809": {
+    "uid": "W00809",
+    "txt_path": "fulltext_audit/texts/W00809.txt",
+    "pages": 5,
+    "raw_chars": 19135,
+    "clean_chars": 19135,
+    "stripped_ref": true
+  },
+  "W00812": {
+    "uid": "W00812",
+    "txt_path": "fulltext_audit/texts/W00812.txt",
+    "pages": 18,
+    "raw_chars": 80075,
+    "clean_chars": 80075,
+    "stripped_ref": true
+  },
+  "W00817": {
+    "uid": "W00817",
+    "txt_path": "fulltext_audit/texts/W00817.txt",
+    "pages": 20,
+    "raw_chars": 37171,
+    "clean_chars": 37171,
+    "stripped_ref": true
+  },
+  "W00819": {
+    "uid": "W00819",
+    "txt_path": "fulltext_audit/texts/W00819.txt",
+    "pages": 13,
+    "raw_chars": 26051,
+    "clean_chars": 26051,
+    "stripped_ref": true
+  },
+  "W00868": {
+    "uid": "W00868",
+    "txt_path": "fulltext_audit/texts/W00868.txt",
+    "pages": 11,
+    "raw_chars": 29345,
+    "clean_chars": 29345,
+    "stripped_ref": true
+  },
+  "W00874": {
+    "uid": "W00874",
+    "txt_path": "fulltext_audit/texts/W00874.txt",
+    "pages": 5,
+    "raw_chars": 21500,
+    "clean_chars": 21500,
+    "stripped_ref": true
+  },
+  "W00899": {
+    "uid": "W00899",
+    "txt_path": "fulltext_audit/texts/W00899.txt",
+    "pages": 5,
+    "raw_chars": 23622,
+    "clean_chars": 23622,
+    "stripped_ref": true
+  },
+  "W00955": {
+    "uid": "W00955",
+    "txt_path": "fulltext_audit/texts/W00955.txt",
+    "pages": 5,
+    "raw_chars": 25865,
+    "clean_chars": 25865,
+    "stripped_ref": true
+  },
+  "W00988": {
+    "uid": "W00988",
+    "txt_path": "fulltext_audit/texts/W00988.txt",
+    "pages": 5,
+    "raw_chars": 22787,
+    "clean_chars": 22787,
+    "stripped_ref": true
+  },
+  "W01011": {
+    "uid": "W01011",
+    "txt_path": "fulltext_audit/texts/W01011.txt",
+    "pages": 20,
+    "raw_chars": 51559,
+    "clean_chars": 51559,
+    "stripped_ref": true
+  },
+  "W01164": {
+    "uid": "W01164",
+    "txt_path": "fulltext_audit/texts/W01164.txt",
+    "pages": 13,
+    "raw_chars": 59674,
+    "clean_chars": 59674,
+    "stripped_ref": true
+  },
+  "W01167": {
+    "uid": "W01167",
+    "txt_path": "fulltext_audit/texts/W01167.txt",
+    "pages": 12,
+    "raw_chars": 62029,
+    "clean_chars": 55231,
+    "stripped_ref": true
+  },
+  "W01709": {
+    "uid": "W01709",
+    "txt_path": "fulltext_audit/texts/W01709.txt",
+    "pages": 5,
+    "raw_chars": 23751,
+    "clean_chars": 23751,
+    "stripped_ref": true
+  },
+  "W02908": {
+    "uid": "W02908",
+    "txt_path": "fulltext_audit/texts/W02908.txt",
+    "pages": 13,
+    "raw_chars": 46732,
+    "clean_chars": 46732,
+    "stripped_ref": true
+  },
+  "W02910": {
+    "uid": "W02910",
+    "txt_path": "fulltext_audit/texts/W02910.txt",
+    "pages": 14,
+    "raw_chars": 51942,
+    "clean_chars": 51942,
+    "stripped_ref": true
+  },
+  "W02911": {
+    "uid": "W02911",
+    "txt_path": "fulltext_audit/texts/W02911.txt",
+    "pages": 14,
+    "raw_chars": 56372,
+    "clean_chars": 56372,
+    "stripped_ref": true
+  },
+  "W02912": {
+    "uid": "W02912",
+    "txt_path": "fulltext_audit/texts/W02912.txt",
+    "pages": 15,
+    "raw_chars": 58836,
+    "clean_chars": 58836,
+    "stripped_ref": true
+  },
+  "W02914": {
+    "uid": "W02914",
+    "txt_path": "fulltext_audit/texts/W02914.txt",
+    "pages": 16,
+    "raw_chars": 65882,
+    "clean_chars": 65882,
+    "stripped_ref": true
+  },
+  "W02915": {
+    "uid": "W02915",
+    "txt_path": "fulltext_audit/texts/W02915.txt",
+    "pages": 5,
+    "raw_chars": 18151,
+    "clean_chars": 18151,
+    "stripped_ref": true
+  },
+  "W02968": {
+    "uid": "W02968",
+    "txt_path": "fulltext_audit/texts/W02968.txt",
+    "pages": 21,
+    "raw_chars": 76757,
+    "clean_chars": 76757,
+    "stripped_ref": true
+  },
+  "W02969": {
+    "uid": "W02969",
+    "txt_path": "fulltext_audit/texts/W02969.txt",
+    "pages": 21,
+    "raw_chars": 78125,
+    "clean_chars": 78125,
+    "stripped_ref": true
+  }
+}

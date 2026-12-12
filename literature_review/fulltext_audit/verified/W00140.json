@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"Initially, we perform Discrete Wavelet Transformation (DWT) on Ain to obtain low-frequency coefficients Aac and high-frequency coefficients Adc. where Aac and Adc each represent half of the original audio signal. The Aac is used by the encoder to embed the watermark information Min; Adc is used for reconstruction with Aac_En after the encoder. Subsequently, an Inverse Discrete Wavelet Transform (IDWT) is applied to Aac_En and Adc to obtain AM_in.\" (Page 2)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"In the encoder, the low-frequency coefficients Aac of length N/2 and the binary watermark information Min in {-1, 1}^L of length L are taken as inputs. Before embedding the watermark Min into the low-frequency coefficients, the watermark Min undergoes upsampling and reshaping to form an expanded watermark M', which matches the three-dimensional tensor of Aac\" (Page 2); \"All these audio samples were resampled to a 44.1 kHz sampling rate with 500 K sampling points.\" (Page 3); \"we set the embedding capacity to 100 bits\" (Page 3); \"both the proposed method and DeAR [22] exhibited reduced accuracy when confronted with time shifts, highlighting a potential area for future research focused on watermark localization.\" (Page 4)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "\"Our network takes single-channel audio with a sampling rate of 44.1 kHz as input, and Ain represents the audio of length N. Initially, we perform Discrete Wavelet Transformation (DWT) on Ain to obtain low-frequency coefficients Aac and high-frequency coefficients Adc. where Aac and Adc each represent half of the original audio signal. The Aac is used by the encoder to embed the watermark information Min; Adc is used for reconstruction with Aac_En after the encoder.\" (Page 2)",
+  "dim3_freq_range_reported": "Not specified (DWT low-frequency coefficients Aac at 44.1 kHz sampling rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 3,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"The Encoder E is a network trained to embed the watermark information Min into the low-frequency coefficients Aac... The encoder learns multi-layer shallow and deep features to integrate with the watermark, employing skip connections to link the initial layer's features in later layers\" (Page 2); \"a noise layer is introduced between the encoder and decoder during the training phase... The noise layer network comprises environmental reverberation, band-pass filtering, and Gaussian noise. These three noise layers are used in the iterative training\" (Page 3)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"There are two main evaluation metrics to assess our model. (1) Robustness: Measured by the recovery accuracy (ACC) of the decoded message. (2) Audio Quality: Measured by the signal-to-noise ratio (SNR)\" (Page 3); \"The specific types of manipulation attacks are as follows: AWGN (Add Gaussian White Noise)... AEN (Add Environmental Noise)... AFD (Add Fade)... AEC (Add Echo): makes the audio reverberate in space. ATS (Add Time Shift)... AVC (Add Volume Control)... ALP(Add Low-Pass Filtering): Signals below 4 kHz pass through... ARS(Add Resampling): Resample the audio signal from the original sampling rate to 0.9 and then back. AMF (Add Median Filtering)\" (Page 3-4); \"2) Robustness Against Combined Manipulation Attacks: ... we combined five manipulation attacks, including AWGN with SNR of 20 dB, AFD with linear shape and attenuation ratio of 0.5, AEC with delay of 2000, ATS with attenuation setting of 0.5, 3.2 k, AVC with coefficient of 0.1\" (Page 4; note: AEC is a single-delay echo DSP attack rather than a simulated RIR).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00140",
+  "_stage2_corrections": [
+    "dim5_eval_attacks_simulated_rir: changed true -> false because test-time AEC (Add Echo, 'AEC with delay of 2000', Page 4) is a single-delay echo DSP attack rather than a simulated RIR evaluation (environmental reverberation is only mentioned as a training noise layer on Page 3)."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"Perform 3-level DWT on EX to obtain the low-frequency approximate component EXA, the high-frequency detail component EXD1, the mid-frequency detail component EXD2, and the mid-low frequency detail component EXD3. EXD1 doesn’t participate in the watermarking process.\" (Page 3); \"The three watermarked components EXA′, EXD′3, and EXD′2 are transformed with EXD1 using a 3-level IDWT to obtain the watermarked speech WX.\" (Page 3)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Divide the carrier speech X of length l into non-overlapping frames to generate EX. The number of frames is ln, and the length of each frame lf = l/ln.\" (Page 2); \"Divide the binary matrix W of length wl into frames to generate EW, with the number of frames being ln and the frame length being wlf = wl/ln.\" (Page 3); \"this paper designs a additional mechanism based on repetition codes, which are relatively easy to implement.\" (Page 2); \"Generate a binary sequence of length li based on the chaotic sequence, then convert it into a 3×n×g check matrix CM... perform error correction on W′(i) using the group’s check matrix CM(i) based on Eq. (15)... ET I(i) = 1, if EW(i) >= 2; 0, if EW(i) <= 1\" (Pages 4-5); \"Step 3: Synchronization mechanism. For each dimension in SW(i), perform similarity measurements in CM′ using the normalized Hamming distance group by group... The element corresponding to the minimum value in P(k) represents the group number of watermarking information W′(i).\" (Page 5); \"this paper's multi-band watermarking divides the carrier speech into 100 frames, with each frame embedding 12 bits of information (4 bits per frequency band)... l = 160000, ln = 100, lf = 1600, wf = 1200, li = 400 bits.\" (Page 5)",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "Frame-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "\"Perform 3-level DWT on EX to obtain the low-frequency approximate component EXA, the high-frequency detail component EXD1, the mid-frequency detail component EXD2, and the mid-low frequency detail component EXD3. EXD1 doesn’t participate in the watermarking process.\" (Page 3); \"The auditory perception loss is defined as Eq. (4). La = ||WX - X||_2^2\" (Page 4); \"future work will focus on: imposing stronger constraints on the watermarking model from the perspective of human auditory perception to improve transparency\" (Page 9)",
+  "dim3_freq_range_reported": "Not explicitly reported (uses 3-level DWT bands EXA, EXD3, EXD2; excludes EXD1)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 4,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"The forward process of the INN is applied to watermarking embedding, while the backward process is used for watermarking extraction.\" (Page 2); \"The carrier inputs and the corresponding watermarking inputs are respectively fed into three different INN... φ, η, and ρ is the learnable function represented by the dense block used in [18], which is designed as a densely connected nl-layer 2-dimensional CNN in this INN\" (Page 3); \"This paper chooses N10, RS, LF4, and EA as the attacks for the second stage of training. The robustness loss in this paper is calculated as Eq. (7). Lr = ||W′_N10 − W||_2^2 + ||W′_RS − W||_2^2 + ||W′_LF4 − W||_2^2 + ||W′_EA − W||_2^2\" (Page 4)",
+  "dim4_uses_inn": true,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"Table 1 Comparison of transparency with existing methods ... SNR ... PESQ\" (Page 6); \"The evaluation of robustness is measured by the BER... The common CPOs used for robustness analysis in this paper mainly include: no Attack (Nan), RS, RQ, EA, LF6, LF4, N10, N20, N30, AS0.8, AS0.9, AS1.1, AS1.2 and MP364, MP3128.\" (Page 6); \"Table 3 Comparison of robustness against de-synchronization CPOs with existing methods: J1/10, J2/10, TS0.9, TS1.1\" (Page 7); \"Table 4 Error correction performance of S-EC mechanism... AVGBER, AVGBEREC, ECR\" (Page 7); \"Table 5 Synchronization performance of S-EC mechanism... achieves high locating accuracy\" (Page 8); \"Data Availability The datasets are available from the corresponding author on reasonable request.\" (Page 9)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00707",
+  "_stage2_corrections": [
+    "Changed dim2_temporal_granularity from \"None\" to \"Frame-level\" (and added framing quote to dim2_evidence): Sections 3.1.1-3.1.3 and 4.1 explicitly divide carrier speech into ln=100 non-overlapping frames of lf=1600 samples for per-frame 3-level DWT+INN embedding/extraction (12 bits/frame, 4 bits/band), and S-EC locates watermark groups across the audio."
+  ]
+}

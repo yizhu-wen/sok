@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"In our scenario, we repurpose the style encoder to extract the style from reference audio and apply it to the original audio... On the other track, the original audio is sent to Wave-U-Net [54]... 1D Conv... Downsampling Block... Upsampling Block\" (Page 7-8); \"we employ a style transfer model, DeepAFX-ST [53], which functions as a frequency equalizer... parametric frequency equalizers (PEQ), dynamic range compressors (DRC), infinite impulse response (IIR) filters, reverberation, echo cancellers\" (Page 9); \"We employ Mean Absolute Error (MAE) loss to restrict the changes in the waveform samples... L_wave = |x_hat - x|\" (Page 9).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "Harmless zero-bit dataset ownership watermark without embedded multi-bit payload, ECC, scrambling, or cryptographic keys: \"we embed watermarks into different original audios while not changing their original label. For ownership verification, we present any watermarked voice (e.g., Alice's) to the model\" (Page 5); \"the dataset owner randomly selects original audio and reference audio from random speakers to generate watermark audio\" (Page 10); \"we input both benign and watermarked data into the suspicious DNN and observe the probabilities assigned to the ground truth label... perform a pairwise T-test using the 100 pairs of Pb and Pw\" (Page 10-11).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"In our Style Wave-U-Net, style embeddings are injected at each frequency level of the DS blocks, ensuring the watermarked audio reflects the reference audio's style at all granularities\" (Page 8); Figure 6 plots spectrograms over \"0\" to \"8\" \"Frequency (kHz)\" (Page 11); \"we can find that the watermarked spectrogram has stronger energy informants, and has extra distortion that is distributed in the high-frequency range (>4kHz)\" (Page 20). No psychoacoustic masking model is used.",
+  "dim3_freq_range_reported": "0-8 kHz (plotted); extra distortion observed >4 kHz",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"we create a special audio watermark generator model named Style Wave-U-Net... a dual-channel input generative model that incorporate a reference audio to guide the style transfer\" (Page 8); \"Once the watermark generator is well-trained, the dataset protector will generate watermark samples and insert them into the dataset\" (Page 10); \"Bi-level Adversarial Optimization strategy... refine the watermark generative model... optimize the surrogate models\" (Page 10). No attack/channel distortion layer is inserted during training (\"even though we didn't do any design to adapt to physical distortions\", Page 21).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://audiowatermark.github.io/",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": true,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "LSD/MCD/FAD/Mel-dist"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "Detection Accuracy / F1 / Precision / Recall",
+    "Other"
+  ],
+  "dim5_evidence_eval": "Metrics: \"Benign Accuracy (BA)... Verification Success Rate (VSR)... Harmful Degree (H defined in Eq. 1)... Mel Cepstral Distortion (MCD)\" (Page 11); downstream SV \"Equal Error Rate (EER)\" (Page 15); attacker-defense \"AUROC\" and Neural Cleanse \"anomaly index\" (Page 14). Attacks: Model-level (\"model fine-tuning [36]; model pruning [62]; and Neural Cleanse [59]\", Page 14), Data-level (\"noise reduction approaches (Stationary and Adaptive)... STRIP [13], ShrinkPad [26], and Scale-Up [18]\", Page 14), Task Transfer (\"fine-tunes it on... Speaker Verification (SV)\", Page 15), Physical over-the-air (\"use a SADA D6 speaker [47] to play the watermarked audio and use a recorder... distance between the speaker and the recorder is 30cm... receive VSR=90%\", Page 21). Code/Artifact: \"The code and demo are available on https://audiowatermark.github.io/\" (Page 4) and \"The artifact is available on https://zenodo.org/records/14738544\" (Page 16).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W02969",
+  "_stage2_corrections": []
+}

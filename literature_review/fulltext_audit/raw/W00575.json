@@ -1,0 +1,44 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"In our proposed technique the watermark bits (logo) are embedded into the LSB of a speech signal which acts as a host or cover signal.\" (Page 2); \"Z(k) = s(k) + w(k; m, s(k)) where w(k) is a 64 x 64 bit logo. s(k) is a test recorded speech signal consisting of 4096 samples.\" (Page 3); \"The watermarked speech signal (watermark + host signal) is then modulated with FBMC modulation at transmitter and demodulated using FBMC receiver.\" (Page 5) (FBMC uses IFFT/FFT and a prototype filter bank for transmission, while embedding itself is time-domain LSB substitution).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"A 64 x 64 watermark logo consisting of 4096 bits are embedded into a speech signal of 4096 samples... As the proposed technique is not frame dependent, thus there is no need of frame synchronization and the capacity of the watermark bits is determined by the size of the host speech signal.\" (Page 5); no ECC, scrambling, or cryptographic key is described.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"In speech signals, the least significant bit is altered as it has very less effect to the appearance of the carrier message.\" (Page 2); embedding operates directly on all 4096 raw speech samples without sub-band restriction or psychoacoustic masking (BPF 300-3400 Hz in Table 2 is only for the baseline).",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"For insertion Least Significant Bit Algorithm is used, LSB being the most common and easy method for watermark embedding. The watermark bits are embedded into the least significant bits of the host speech signal\" (Page 5); purely analytical handcrafted method with no neural training or distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Table 1 BER analysis of the proposed technique: AWGN with 1 SNR (dB)... AWGN with 10 SNR (dB)\" reporting \"BER\" and \"BER%\" (Page 7); \"The technique has been implemented in MATLAB on a test recorded speech signal against various signal processing modifications (FBMC and Additive White Gaussian Noise).\" (Page 1); \"Figure 9 is the graphical representation of the original and watermarked speech signals.\" (Page 6) and \"From Fig. 12 it is clear the original speech signal and reconstructed speech signals are same. Also the audio quality of the reconstructed speech signal is much better and that has been verified by subjective tests of the speech signals.\" (Page 7) (no human listening test protocol, subjects, or scores are reported, and no quantitative imperceptibility metrics are given; Table 2 BPF/upsampling results are for baseline Nematollahi and Al-Haddad 2013; no code URL provided).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00575"
+}

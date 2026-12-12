@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "\"propose a plug-in watermarking technique that can simultaneously generate audio and an invisible watermark\" (Page 3); \"embedded in the random noise (i.e., starting point of the DDIM sampling process)\" (Page 5); \"We embed a barcode-shaped watermark in 1D FFT domain. A binary barcode is inserted into x_T in R^{H x W}\" (Page 5); \"even if we apply 1D FFT only to the horizontal axis, both axes will be transformed into the frequency domain\" (Page 6).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token",
+    "FFT/DFT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Since the vertical length of x_T is 16, it can contain at least 32 bits of information per audio\" (Page 6); \"In 4-QAM, the message is divided into 2 bits each... f(m, n) = beta((-1)^{m+1} + j(-1)^n) (m, n in Z_2)\" (Page 6); \"even if a portion of the audio is lost, the results of performing Fast Fourier transform (FFT) on it will not differ significantly\" (Page 5). No ECC, scrambling, secret key, temporal block repetition, or synchronization code is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"This watermarking is designed to focus on the low-frequency area because distorting low-frequency information is preferable to distorting high-frequency information... M = {(i, j) | |W/2 - i| <= l}\" (Page 6); \"horizontal axis represents long-term frequency, while the vertical axis represents short-term frequency\" (Page 6). No Hz/kHz range, numeric l value, or psychoacoustic masking is reported.",
+  "dim3_freq_range_reported": "Not reported (low-frequency region |W/2 - i| <= l in 1D FFT latent space)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Generative latent / token bias",
+  "dim4_evidence": "\"binary message is modulated and stored in a barcode-shaped watermark, which is then embedded in the random noise (i.e., starting point of the DDIM sampling process). We generate x'_0 from the watermarked latent x'_T by the DDIM sampling, and the decoder converts it to the watermarked audio y\" (Page 4-5); \"Additionally, our technique is training-free, allowing it to be easily and quickly applied to any diffusion-based audio generation model\" (Page 3).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "LSD/MCD/FAD/Mel-dist"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)",
+    "Detection Accuracy / F1 / Precision / Recall"
+  ],
+  "dim5_evidence_eval": "\"using BER (Bit Error Rate), the most significant metric for assessing the robustness of watermarking\" (Page 6); \"Table 3 ... Cut, Cut+BF, Cut+HF, Cut+LF, Cut+BA, Cut+DA, Cut+EC, Cut+PN, Cut+WN, Cut+SM, Cut+RS, Cut+AAC, Cut+MP3\" (Page 6); \"overall attacks, each including 'cut'\" (Page 6); \"Frèchet Audio Distance (FAD, [29])\" (Page 6); \"Table 5 Determining barcode presence results... Acc. AUC\" (Page 7); \"Data availability: The authors do not have permission to share data\" (Page 8).",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "In-generation AI",
+  "target_modality": "General Audio",
+  "uid": "W00702"
+}

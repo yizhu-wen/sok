@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "\"We generate a watermarked waveform swm = s + δ by solving a gradient-based optimization over the perturbation δ. The Detector determines the presence of the mark by computing a scalar score y based on the latent projection of a suspect signal s' onto a secret manifold vector vc ∈ Rd.\" (Page 3); \"Detection is a statistical verification process performed in the latent domain.\" (Page 4)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token",
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"we propose Latent-Mark, the first zero-bit audio watermarking framework (i.e., it encodes only presence rather than a payload) explicitly designed to withstand neural codec compression.\" (Page 2); \"We measure this alignment via the projection score ¯pc(s), defined as the temporal mean of the latent projections over the sequence length L: ¯pc(s) = 1/L Σ_{t=1}^L ⟨zc,t, vc⟩\" (Page 4); \"we derive vc by partitioning the codebook weights W ∈ RK×d into two primary groupings via K-means clustering (k = 2).\" (Page 4); \"Choice of Secret Key Direction... Latent-Cluster... Latent-PCA... and Latent-Random, which simply samples a uniformly random, unit-normalized vector within the latent dimension space.\" (Page 6) — no ECC, scrambling, cryptographic key/PRNG seed, or sync mechanism is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "\"we formulate the embedding as a constrained optimization problem. We solve for the perturbation δ that maximizes the alignment with the manifold vector vc subject to a small waveform distortion: min_δ Lwm(s + δ, vc) s.t. ||δ||∞ ≤ ϵ\" (Page 3); \"During each optimization step, the perturbation δ is maintained in a high-resolution workspace at rate fwork... In our implementation, we set fwork = 44.1 kHz\" (Page 5) — embeds via codec latent-space shift without frequency sub-band selection or psychoacoustic masking.",
+  "dim3_freq_range_reported": "N/A",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Per-sample adversarial optim.",
+  "dim4_evidence": "\"Rather than training a static encoder or altering generative models, we employ test-time Cross-Codec Optimization across surrogate codecs to induce a measurable directional shift in shared latent structures.\" (Page 3); \"We solve this via the Adam optimizer for 150 steps, applying a hard clip to δ at each iteration for imperceptibility.\" (Page 4) — test-time per-sample optimization with no neural encoder training or training-time distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://github.com/yenshan0530/Latent-Mark",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "UTMOS/DNSMOS/NISQA"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "Detection Accuracy / F1 / Precision / Recall",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"All source code and implementation details are available at: https://github.com/yenshan0530/Latent-Mark\" (Page 1); \"Alongside overall classification accuracy, we explicitly report the True Positive Rate (TPR) and the False Positive Rate (FPR). Survivability (Sur.) quantifies the robustness of the embedded signal against severe compression bottlenecks.\" (Page 5); \"Survivability (Sur.) reports the detection rate after neural codec compression with SNAC (24kHz).\" (Page 6); \"To test transferability, we use SNAC44, EnCodec48, and DAC24 for neural codec compression.\" (Page 7); \"we utilize two metrics: ∆SI-SNR (Scale-Invariant Signal-to-Noise Ratio change) [54]... and UTMOS (UTokyo-SaruLab MOS Prediction System) [55], a neural-based Mean Opinion Score (MOS) predictor\" (Page 7); \"Attacks: GAU = Gaussian noise (SNR=60), AMP = Amplitude scaling (0.5), LPF = Low-pass filtering (4kHz), and RSM = Resampling (16kHz).\" (Page 8).",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00147",
+  "_stage2_corrections": []
+}

@@ -1,0 +1,50 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "\"The waveform x is fed into the speech encoder ENCs, undergoing multiple layers of downsampling to generate high-dimensional carrier features zs ... Through the iterative Attention Imprint Unit (AIU), zw is embedded into zs, obtaining the combined feature z ... Afterward, z is compressed via the residual vector quantizer RVQ [6] and restored to z', which is then decoded by speech decoder DECs to reconstruct the watermarked speech xw.\" (Page 2)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"the m-digit base-b numerical information w is fed into the watermark encoder ENCw [16]. Specifically, each digit is mapped as embedding and uniformly concatenated. The entire watermark is then passed through two linear layers to obtain a single-frame feature zo, which is temporally broadcast to align with zs, forming the full-time watermark feature zw.\" (Page 2); \"We train a 4-digit base-16 model (4@16) and a 4-digit base-10 model (4@10), with available watermark capacities of 16 bps and 13.3 bps, respectively.\" (Page 4)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Frame-level",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "\"Through the iterative Attention Imprint Unit (AIU), zw is embedded into zs, obtaining the combined feature z ... Afterward, z is compressed via the residual vector quantizer RVQ [6] and restored to z', which is then decoded by speech decoder DECs to reconstruct the watermarked speech xw.\" (Page 2)",
+  "dim3_freq_range_reported": "None reported",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": -1,
+  "dim4_embedder_type": "Generative latent / token bias",
+  "dim4_evidence": "\"After the disturbance layer [16], during training, watermark decoder DECw processes the Mel-spectrogram of xw to extract the watermark w'.\" (Page 2); \"Disturbance Layer: During training, the disturbance layer simulates attacks on watermarked speech to ensure robustness under typical real-world operations. The simulation adopts an approach comparable to that of TraceableSpeech [16].\" (Page 3)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://github.com/zjzser/WMCodec",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "PESQ",
+    "STOI",
+    "ViSQOL",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"objective quality metrics such as PESQ [22], STOI [23], and VISQOL [24] are calculated between it and the reconstructed speech. For the subjective metric, we invited 7 skilled English users to rate the speech quality and reported the scores with a 95% confidence interval.\" (Page 4); \"For watermark extraction accuracy, both our method and the baseline are evaluated by counting the number of correctly recovered digits from the extracted watermark.\" (Page 4); \"Resample(RSP), Random Noise(Noise), Sample Dropout(SD), Amplitude Reduction(AR), Echo Addition(EA), and Low-pass Filter(LP) [16]. Resplicing denotes a time-editing attack, where one-third of the utterance is randomly removed and the remaining segments are reconnected.\" (Page 4); \"The code is available in WMCodec\" (Page 1, hyperlink to https://github.com/zjzser/WMCodec)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "In-generation AI",
+  "target_modality": "Speech",
+  "uid": "W00750",
+  "_stage2_corrections": [
+    "dim5_code_url: '' -> 'https://github.com/zjzser/WMCodec' (PDF Page 1 'The code is available in WMCodec' hyperlinks to the authors' official arXiv:2409.12121 repository https://github.com/zjzser/WMCodec)."
+  ]
+}

@@ -1,0 +1,3302 @@
+envs/tts_vc/lib/python3.11/site-packages/TTS/tts/models/base_tts.py:55: UserWarning: The `ap`, `tokenizer`, `speaker_manager` and `language_manager` arguments are deprecated and will be removed soon. You can safely leave them out.
+  warnings.warn(
+Dataset `` has no language specified.
+ > Training Environment:
+ | > Backend: Torch
+ | > Mixed precision: False
+ | > Precision: float32
+ | > Current device: 0
+ | > Num. of GPUs: 1
+ | > Num. of CPUs: 24
+ | > Num. of Torch Threads: 1
+ | > Torch seed: 54321
+ | > Torch CUDNN: True
+ | > Torch CUDNN deterministic: False
+ | > Torch CUDNN benchmark: False
+ | > Torch TF32 MatMul: False
+ > Start Tensorboard: tensorboard --logdir=experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091
+ > Restoring from model_file.pth ...
+ > Restoring Model...
+ > Model restored from step 278000
+
+ > Model has 28149714 parameters
+
+[4m[1m > EPOCH: 0/9[0m
+ --> experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091
+Prepared 12600 training utterances at experiments/robustdnn_tacotron2/dataset
+Copied from pretrained config ~/.local/share/tts/tts_models--en--ljspeech--tacotron2-DDC/config.json: use_phonemes, phoneme_language, text_cleaner, characters, add_blank, enable_eos_bos_chars, r, double_decoder_consistency, ddc_r, attention_type, attention_heads, attention_norm, attention_win, windowing, use_forward_attn, forward_attn_mask, transition_agent, location_attn, bidirectional_decoder, memory_size, prenet_type, prenet_dropout, prenet_dropout_at_inference, stopnet, separate_stopnet, stopnet_pos_weight, loss_masking, decoder_loss_alpha, postnet_loss_alpha, postnet_diff_spec_alpha, decoder_diff_spec_alpha, decoder_ssim_alpha, postnet_ssim_alpha, ga_alpha, grad_clip
+  0%|          | 0/12474 [00:00<?, ?it/s] 25%|██▍       | 3111/12474 [00:00<00:00, 31107.95it/s] 53%|█████▎    | 6549/12474 [00:00<00:00, 33026.77it/s] 80%|███████▉  | 9939/12474 [00:00<00:00, 33423.87it/s]100%|██████████| 12474/12474 [00:00<00:00, 33258.88it/s]
+
+[1m > TRAINING (2026-12-06 09:35:39) [0m
+
+[1m   --> TIME: 2026-12-06 09:35:42 -- STEP: 0/389 -- GLOBAL_STEP: 0[0m
+     | > current_lr: 1e-05  (1e-05)
+     | > decoder_loss: 0.3894677758216858  (0.3894677758216858)
+     | > postnet_loss: 0.3520222008228302  (0.3520222008228302)
+     | > stopnet_loss: 0.13013620674610138  (0.13013620674610138)
+     | > ga_loss: 0.003060672665014863  (0.003060672665014863)
+     | > loss: 0.8869295716285706  (0.8869295716285706)
+     | > align_error: 0.45921140909194946  (0.45921140909194946)
+     | > grad_norm: tensor(5.7982, device='cuda:0')  (tensor(5.7982, device='cuda:0'))
+     | > step_time: 0.9577  (0.9577245712280273)
+     | > loader_time: 1.6598  (1.659848928451538)
+
+
+[1m   --> TIME: 2026-12-06 09:35:55 -- STEP: 25/389 -- GLOBAL_STEP: 25[0m
+     | > current_lr: 1e-05  (1.0000000000000003e-05)
+     | > decoder_loss: 0.403927743434906  (0.40469379305839537)
+     | > postnet_loss: 0.3522482216358185  (0.3571022653579712)
+     | > stopnet_loss: 0.060622718185186386  (0.08467103764414788)
+     | > ga_loss: 0.0006773676141165197  (0.0011285760300233957)
+     | > loss: 0.8201855421066284  (0.8521099781990051)
+     | > align_error: 0.48385095596313477  (0.4754186451435089)
+     | > grad_norm: tensor(5.1488, device='cuda:0')  (tensor(6.0511, device='cuda:0'))
+     | > step_time: 0.5484  (0.46171796798706055)
+     | > loader_time: 0.0067  (0.005875844955444336)
+
+müller knew that any confession would ruin his chances of escape.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:36:10 -- STEP: 50/389 -- GLOBAL_STEP: 50[0m
+     | > current_lr: 1e-05  (1.0000000000000011e-05)
+     | > decoder_loss: 0.4012621343135834  (0.40244087994098665)
+     | > postnet_loss: 0.34470781683921814  (0.3518353521823883)
+     | > stopnet_loss: 0.04718003794550896  (0.07308923952281474)
+     | > ga_loss: 0.0005457847146317363  (0.0008748842671047896)
+     | > loss: 0.7958789467811584  (0.8317398953437806)
+     | > align_error: 0.4995221495628357  (0.46718247175216676)
+     | > grad_norm: tensor(2.8538, device='cuda:0')  (tensor(6.6453, device='cuda:0'))
+     | > step_time: 0.496  (0.5124904203414918)
+     | > loader_time: 0.015  (0.0068160915374755856)
+
+at müller's execution there was great competition for front seats,
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:36:28 -- STEP: 75/389 -- GLOBAL_STEP: 75[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.3872142434120178  (0.39857229431470237)
+     | > postnet_loss: 0.33176425099372864  (0.3465646787484487)
+     | > stopnet_loss: 0.04052848741412163  (0.06304892713824907)
+     | > ga_loss: 0.00042259556357748806  (0.00074717082354861)
+     | > loss: 0.7616199851036072  (0.8119217570622762)
+     | > align_error: 0.48653119802474976  (0.46484959284464517)
+     | > grad_norm: tensor(1.7686, device='cuda:0')  (tensor(5.3861, device='cuda:0'))
+     | > step_time: 0.6604  (0.5735184860229491)
+     | > loader_time: 0.0077  (0.007236960728963216)
+
+he had a nice taste in bric à brac, and was considered a good judge of pictures.
+Character 'à' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:36:46 -- STEP: 100/389 -- GLOBAL_STEP: 100[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.37305065989494324  (0.3937364280223846)
+     | > postnet_loss: 0.31857559084892273  (0.3407464247941972)
+     | > stopnet_loss: 0.0352184996008873  (0.05710001811385154)
+     | > ga_loss: 0.00041829593828879297  (0.0006712772202445194)
+     | > loss: 0.7289361953735352  (0.7949392580986024)
+     | > align_error: 0.4556731581687927  (0.46501038342714307)
+     | > grad_norm: tensor(1.5839, device='cuda:0')  (tensor(4.6958, device='cuda:0'))
+     | > step_time: 0.7638  (0.6131722664833069)
+     | > loader_time: 0.007  (0.00700991153717041)
+
+
+[1m   --> TIME: 2026-12-06 09:37:07 -- STEP: 125/389 -- GLOBAL_STEP: 125[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.36057618260383606  (0.38774631428718564)
+     | > postnet_loss: 0.3038412928581238  (0.3342445619106294)
+     | > stopnet_loss: 0.06666668504476547  (0.053249353468418116)
+     | > ga_loss: 0.00037486350629478693  (0.00061862050765194)
+     | > loss: 0.7329584956169128  (0.7783333358764649)
+     | > align_error: 0.4126148223876953  (0.46384964656829836)
+     | > grad_norm: tensor(1.7530, device='cuda:0')  (tensor(4.1807, device='cuda:0'))
+     | > step_time: 0.8698  (0.65432080078125)
+     | > loader_time: 0.0094  (0.007275321960449219)
+
+and the raison d'être of the penalty, which in principle so many opposed, would be gone.
+Character 'ê' not found in the vocabulary. Discarding it.
+while your bread is taking a three hours’ rise, you are free in body and mind for other things.
+Character '’' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:37:31 -- STEP: 150/389 -- GLOBAL_STEP: 150[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.3442007601261139  (0.38221097568670903)
+     | > postnet_loss: 0.2885647416114807  (0.32823359966278093)
+     | > stopnet_loss: 0.02870008908212185  (0.0502610601360599)
+     | > ga_loss: 0.00038212729850783944  (0.0005775250597313667)
+     | > loss: 0.6633762717247009  (0.7635932644208274)
+     | > align_error: 0.48614501953125  (0.46258921921253215)
+     | > grad_norm: tensor(1.4130, device='cuda:0')  (tensor(3.8200, device='cuda:0'))
+     | > step_time: 0.8913  (0.6994147332509361)
+     | > loader_time: 0.008  (0.007444421450297038)
+
+
+[1m   --> TIME: 2026-12-06 09:37:54 -- STEP: 175/389 -- GLOBAL_STEP: 175[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.338491827249527  (0.376947076831545)
+     | > postnet_loss: 0.28224053978919983  (0.3226763709953855)
+     | > stopnet_loss: 0.023948566988110542  (0.0469994281019483)
+     | > ga_loss: 0.0003322343109175563  (0.0005458903533872216)
+     | > loss: 0.6463420987129211  (0.7493523301397051)
+     | > align_error: 0.45146387815475464  (0.4620268804686411)
+     | > grad_norm: tensor(1.4205, device='cuda:0')  (tensor(3.5157, device='cuda:0'))
+     | > step_time: 0.935  (0.7308378451211113)
+     | > loader_time: 0.0087  (0.007798614501953125)
+
+
+[1m   --> TIME: 2026-12-06 09:38:20 -- STEP: 200/389 -- GLOBAL_STEP: 200[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.3365843594074249  (0.37206679388880715)
+     | > postnet_loss: 0.2778368592262268  (0.31748043894767786)
+     | > stopnet_loss: 0.022575052455067635  (0.044080401174724074)
+     | > ga_loss: 0.0003327859740238637  (0.0005200781564053614)
+     | > loss: 0.6386602520942688  (0.73622802734375)
+     | > align_error: 0.45853757858276367  (0.4619039061665536)
+     | > grad_norm: tensor(1.0706, device='cuda:0')  (tensor(3.3398, device='cuda:0'))
+     | > step_time: 1.1273  (0.7644311308860778)
+     | > loader_time: 0.008  (0.008198434114456173)
+
+the officers went on board the 'victoria' at once, müller was identified by mr. death, and the arrest was made.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:38:53 -- STEP: 225/389 -- GLOBAL_STEP: 225[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.32323572039604187  (0.36711777978473226)
+     | > postnet_loss: 0.26647183299064636  (0.3123221181498636)
+     | > stopnet_loss: 0.019336145371198654  (0.04146042632559933)
+     | > ga_loss: 0.00033501090365462005  (0.0004986609539224044)
+     | > loss: 0.6107187867164612  (0.7233936301867168)
+     | > align_error: 0.4180336594581604  (0.46236056910620804)
+     | > grad_norm: tensor(1.2494, device='cuda:0')  (tensor(3.1497, device='cuda:0'))
+     | > step_time: 2.3942  (0.8255712996588813)
+     | > loader_time: 0.0297  (0.009011683993869354)
+
+müller protested after sentence of death had been passed upon him that he had been convicted on a false statement of facts.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:39:37 -- STEP: 250/389 -- GLOBAL_STEP: 250[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.3152815103530884  (0.362326703429222)
+     | > postnet_loss: 0.2587912678718567  (0.30738372683525106)
+     | > stopnet_loss: 0.017398208379745483  (0.03974574263393877)
+     | > ga_loss: 0.0002931793569587171  (0.0004807512680999936)
+     | > loss: 0.5929368734359741  (0.7118599309921264)
+     | > align_error: 0.4365043044090271  (0.46262099599838263)
+     | > grad_norm: tensor(0.9260, device='cuda:0')  (tensor(2.9597, device='cuda:0'))
+     | > step_time: 1.7237  (0.9143134422302246)
+     | > loader_time: 0.0205  (0.010284708023071286)
+
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '“' not found in the vocabulary. Discarding it.
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '”' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '“' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:40:21 -- STEP: 275/389 -- GLOBAL_STEP: 275[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.3075198531150818  (0.35778459527275763)
+     | > postnet_loss: 0.2521893084049225  (0.30273366364565785)
+     | > stopnet_loss: 0.014243848621845245  (0.037588422020727916)
+     | > ga_loss: 0.00030258222250267863  (0.00046405633752742297)
+     | > loss: 0.5754659175872803  (0.7004269641095942)
+     | > align_error: 0.4487757682800293  (0.46173360196026897)
+     | > grad_norm: tensor(1.2219, device='cuda:0')  (tensor(2.8251, device='cuda:0'))
+     | > step_time: 1.504  (0.9850447359952059)
+     | > loader_time: 0.0228  (0.01174467173489657)
+
+he was summoned to the mansion house, where he repeated his request, crying, accordez moi cette grâce, with much urgency.
+Character 'â' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:41:07 -- STEP: 300/389 -- GLOBAL_STEP: 300[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.30864259600639343  (0.3536788033445676)
+     | > postnet_loss: 0.25239530205726624  (0.2985671285291514)
+     | > stopnet_loss: 0.01333583053201437  (0.03573652815384167)
+     | > ga_loss: 0.000276236969511956  (0.0004488473008192767)
+     | > loss: 0.5757548809051514  (0.6902266987164812)
+     | > align_error: 0.43669968843460083  (0.46118978917598735)
+     | > grad_norm: tensor(0.7290, device='cuda:0')  (tensor(2.8972, device='cuda:0'))
+     | > step_time: 2.0124  (1.0540376504262288)
+     | > loader_time: 0.0229  (0.012801299095153805)
+
+he, after failing once to cut the rope, made a second attempt more successfully, and the body of müller disappeared from view.
+Character 'ü' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'é' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'è' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:41:58 -- STEP: 325/389 -- GLOBAL_STEP: 325[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.30241161584854126  (0.3499311849704155)
+     | > postnet_loss: 0.24702787399291992  (0.2947401551558424)
+     | > stopnet_loss: 0.01294748391956091  (0.03398039328077663)
+     | > ga_loss: 0.0002557484258431941  (0.000435174792342318)
+     | > loss: 0.5636657476425171  (0.6808276095757115)
+     | > align_error: 0.5011091828346252  (0.4609465252436125)
+     | > grad_norm: tensor(0.7443, device='cuda:0')  (tensor(2.7355, device='cuda:0'))
+     | > step_time: 2.2184  (1.125827979307908)
+     | > loader_time: 0.0326  (0.013743727757380557)
+
+müller, müller, he's the man, till a diversion was created by the appearance of the gallows, which was received with continuous yells.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:42:49 -- STEP: 350/389 -- GLOBAL_STEP: 350[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.29676389694213867  (0.34633283708776735)
+     | > postnet_loss: 0.24164937436580658  (0.2911052368368423)
+     | > stopnet_loss: 0.00972399115562439  (0.032391102377857466)
+     | > ga_loss: 0.0002459714887663722  (0.0004225317710578177)
+     | > loss: 0.5493671894073486  (0.6719418370723721)
+     | > align_error: 0.44285744428634644  (0.4605084417547499)
+     | > grad_norm: tensor(0.6255, device='cuda:0')  (tensor(2.6031, device='cuda:0'))
+     | > step_time: 2.179  (1.188107219423566)
+     | > loader_time: 0.0211  (0.014620100430079866)
+
+
+[1m   --> TIME: 2026-12-06 09:43:50 -- STEP: 375/389 -- GLOBAL_STEP: 375[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2988215684890747  (0.34305485932032276)
+     | > postnet_loss: 0.2429393082857132  (0.2878055353562038)
+     | > stopnet_loss: 0.011423823423683643  (0.031229066843787824)
+     | > ga_loss: 0.0002492101339157671  (0.0004108471581712367)
+     | > loss: 0.5544307231903076  (0.6641436996459958)
+     | > align_error: 0.4868040084838867  (0.46029944849014287)
+     | > grad_norm: tensor(0.8057, device='cuda:0')  (tensor(2.4949, device='cuda:0'))
+     | > step_time: 1.5621  (1.266943863550822)
+     | > loader_time: 0.0161  (0.015354103088378904)
+
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '“' not found in the vocabulary. Discarding it.
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '”' not found in the vocabulary. Discarding it.
+warning: audio amplitude out of range, auto clipped.
+  0%|          | 0/126 [00:00<?, ?it/s]100%|██████████| 126/126 [00:00<00:00, 15551.37it/s]
+
+[1m > EVALUATION [0m
+
+[1m   --> STEP: 0[0m
+     | > decoder_loss: 0.2608147859573364  (0.2608147859573364)
+     | > postnet_loss: 0.2040528953075409  (0.2040528953075409)
+     | > stopnet_loss: 0.022415783256292343  (0.022415783256292343)
+     | > ga_loss: 0.0005816230550408363  (0.0005816230550408363)
+     | > loss: 0.49019157886505127  (0.49019157886505127)
+     | > align_error: 0.4726412296295166  (0.4726412296295166)
+
+[1m   --> STEP: 1[0m
+     | > decoder_loss: 0.26326802372932434  (0.26326802372932434)
+     | > postnet_loss: 0.20518110692501068  (0.20518110692501068)
+     | > stopnet_loss: 0.0182652547955513  (0.0182652547955513)
+     | > ga_loss: 0.0005885427235625684  (0.0005885427235625684)
+     | > loss: 0.48965707421302795  (0.48965707421302795)
+     | > align_error: 0.4895740747451782  (0.4895740747451782)
+
+[1m   --> STEP: 2[0m
+     | > decoder_loss: 0.26033255457878113  (0.26180028915405273)
+     | > postnet_loss: 0.19880923628807068  (0.20199517160654068)
+     | > stopnet_loss: 0.014146014116704464  (0.016205634456127882)
+     | > ga_loss: 0.000333290925482288  (0.0004609168245224282)
+     | > loss: 0.4749542474746704  (0.4823056608438492)
+     | > align_error: 0.42057979106903076  (0.4550769329071045)
+
+[1m   --> STEP: 3[0m
+     | > decoder_loss: 0.2647162973880768  (0.2627722918987274)
+     | > postnet_loss: 0.20266589522361755  (0.2022187461455663)
+     | > stopnet_loss: 0.014414588920772076  (0.015608619277675947)
+     | > ga_loss: 0.00035881035728380084  (0.00042688133544288576)
+     | > loss: 0.4835908114910126  (0.4827340443929036)
+     | > align_error: 0.3843710422515869  (0.43150830268859863)
+
+[1m   --> STEP: 4[0m
+     | > decoder_loss: 0.2636590301990509  (0.2629939764738083)
+     | > postnet_loss: 0.2006150782108307  (0.2018178291618824)
+     | > stopnet_loss: 0.010552729479968548  (0.014344646828249097)
+     | > ga_loss: 0.00026928866282105446  (0.00038748316728742793)
+     | > loss: 0.4761732816696167  (0.4810938537120819)
+     | > align_error: 0.3850252628326416  (0.4198875427246094)
+
+[1m   --> STEP: 5[0m
+     | > decoder_loss: 0.2691464126110077  (0.2642244637012482)
+     | > postnet_loss: 0.2045721709728241  (0.20236869752407075)
+     | > stopnet_loss: 0.010445023886859417  (0.01356472223997116)
+     | > ga_loss: 0.0002863590489141643  (0.0003672583436127752)
+     | > loss: 0.4855954051017761  (0.48199416399002076)
+     | > align_error: 0.43457746505737305  (0.4228255271911621)
+
+[1m   --> STEP: 6[0m
+     | > decoder_loss: 0.2638728618621826  (0.26416586339473724)
+     | > postnet_loss: 0.20209583640098572  (0.20232322067022324)
+     | > stopnet_loss: 0.00980119314044714  (0.012937467390050491)
+     | > ga_loss: 0.0002639526210259646  (0.0003500407231816401)
+     | > loss: 0.47708964347839355  (0.48117674390474957)
+     | > align_error: 0.44425320625305176  (0.42639680703481037)
+
+[1m   --> STEP: 7[0m
+     | > decoder_loss: 0.2689272463321686  (0.26484606095722746)
+     | > postnet_loss: 0.20324914157390594  (0.20245549508503505)
+     | > stopnet_loss: 0.009216741658747196  (0.012405935142721449)
+     | > ga_loss: 0.00024052297521848232  (0.0003343953306154747)
+     | > loss: 0.4825957417488098  (0.48137945788247244)
+     | > align_error: 0.4324162006378174  (0.4272567204066685)
+
+
+  [1m--> EVAL PERFORMANCE[0m
+     | > avg_loader_time: 0.00665698732648577 [0m(+0.0)
+     | > avg_decoder_loss: 0.26484606095722746 [0m(+0.0)
+     | > avg_postnet_loss: 0.20245549508503505 [0m(+0.0)
+     | > avg_stopnet_loss: 0.012405935142721449 [0m(+0.0)
+     | > avg_ga_loss: 0.0003343953306154747 [0m(+0.0)
+     | > avg_loss: 0.48137945788247244 [0m(+0.0)
+     | > avg_align_error: 0.4272567204066685 [0m(+0.0)
+
+ > BEST MODEL : experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091/best_model_390.pth
+
+[4m[1m > EPOCH: 1/9[0m
+ --> experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091
+
+[1m > TRAINING (2026-12-06 09:44:51) [0m
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+
+[1m   --> TIME: 2026-12-06 09:45:01 -- STEP: 10/389 -- GLOBAL_STEP: 400[0m
+     | > current_lr: 1e-05  (1e-05)
+     | > decoder_loss: 0.29998090863227844  (0.2881917804479599)
+     | > postnet_loss: 0.24906054139137268  (0.24241023063659667)
+     | > stopnet_loss: 0.04698098078370094  (0.04168535433709621)
+     | > ga_loss: 0.0011222981847822666  (0.0015842711320146919)
+     | > loss: 0.6016339063644409  (0.580208706855774)
+     | > align_error: 0.44147825241088867  (0.47875681817531585)
+     | > grad_norm: tensor(1.4666, device='cuda:0')  (tensor(1.7686, device='cuda:0'))
+     | > step_time: 0.6474  (0.6829272508621216)
+     | > loader_time: 0.0101  (0.01170654296875)
+
+
+[1m   --> TIME: 2026-12-06 09:45:19 -- STEP: 35/389 -- GLOBAL_STEP: 425[0m
+     | > current_lr: 1e-05  (1.000000000000001e-05)
+     | > decoder_loss: 0.29532817006111145  (0.2923251560756138)
+     | > postnet_loss: 0.2422655075788498  (0.24187849802630287)
+     | > stopnet_loss: 0.016492784023284912  (0.027332121399896485)
+     | > ga_loss: 0.0006306287832558155  (0.001001557004305401)
+     | > loss: 0.5572395920753479  (0.566543562071664)
+     | > align_error: 0.4543834328651428  (0.478720771414893)
+     | > grad_norm: tensor(0.9418, device='cuda:0')  (tensor(1.5781, device='cuda:0'))
+     | > step_time: 1.1357  (0.6842497485024589)
+     | > loader_time: 0.0322  (0.011949505124773298)
+
+müller knew that any confession would ruin his chances of escape.
+Character 'ü' not found in the vocabulary. Discarding it.
+at müller's execution there was great competition for front seats,
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:45:46 -- STEP: 60/389 -- GLOBAL_STEP: 450[0m
+     | > current_lr: 1e-05  (1.0000000000000014e-05)
+     | > decoder_loss: 0.2924087643623352  (0.29213993251323694)
+     | > postnet_loss: 0.23913359642028809  (0.24051983853181202)
+     | > stopnet_loss: 0.013956227339804173  (0.024403853559245667)
+     | > ga_loss: 0.00046769771142862737  (0.0008042514969323141)
+     | > loss: 0.5478370785713196  (0.5610848853985468)
+     | > align_error: 0.451068639755249  (0.47427453895409905)
+     | > grad_norm: tensor(1.2687, device='cuda:0')  (tensor(1.4370, device='cuda:0'))
+     | > step_time: 1.7084  (0.8414695382118226)
+     | > loader_time: 0.0209  (0.013316651185353598)
+
+
+[1m   --> TIME: 2026-12-06 09:46:12 -- STEP: 85/389 -- GLOBAL_STEP: 475[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.2952229380607605  (0.29302314099143517)
+     | > postnet_loss: 0.24087809026241302  (0.24038875786697164)
+     | > stopnet_loss: 0.014962936751544476  (0.021781768847037763)
+     | > ga_loss: 0.0004447316168807447  (0.0006968874758219018)
+     | > loss: 0.5532876253128052  (0.558678108103135)
+     | > align_error: 0.4745693802833557  (0.47112472828696755)
+     | > grad_norm: tensor(7.1854, device='cuda:0')  (tensor(1.8100, device='cuda:0'))
+     | > step_time: 0.8135  (0.8895500575794894)
+     | > loader_time: 0.024  (0.014395595999325023)
+
+he had a nice taste in bric à brac, and was considered a good judge of pictures.
+Character 'à' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:46:37 -- STEP: 110/389 -- GLOBAL_STEP: 500[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.295216828584671  (0.29204305437478145)
+     | > postnet_loss: 0.2399463951587677  (0.2390376096422022)
+     | > stopnet_loss: 0.010986593551933765  (0.0196478274312209)
+     | > ga_loss: 0.0003795353404711932  (0.0006248818046349862)
+     | > loss: 0.5480474829673767  (0.5538529033010654)
+     | > align_error: 0.47612762451171875  (0.47024604353037747)
+     | > grad_norm: tensor(0.6629, device='cuda:0')  (tensor(1.7398, device='cuda:0'))
+     | > step_time: 1.1977  (0.9110172965309836)
+     | > loader_time: 0.0184  (0.014567093415693804)
+
+and the raison d'être of the penalty, which in principle so many opposed, would be gone.
+Character 'ê' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:47:05 -- STEP: 135/389 -- GLOBAL_STEP: 525[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2843431234359741  (0.291256911445547)
+     | > postnet_loss: 0.23065191507339478  (0.23799513026520058)
+     | > stopnet_loss: 0.011816401965916157  (0.019029684854602373)
+     | > ga_loss: 0.0003200923092663288  (0.000575286066763241)
+     | > loss: 0.528411865234375  (0.5511581584259316)
+     | > align_error: 0.4328901171684265  (0.4670648632226167)
+     | > grad_norm: tensor(0.8524, device='cuda:0')  (tensor(1.6684, device='cuda:0'))
+     | > step_time: 1.0866  (0.9414386413715504)
+     | > loader_time: 0.019  (0.015081340295297127)
+
+while your bread is taking a three hours’ rise, you are free in body and mind for other things.
+Character '’' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:47:38 -- STEP: 160/389 -- GLOBAL_STEP: 550[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.27678054571151733  (0.29025774635374535)
+     | > postnet_loss: 0.22513741254806519  (0.2368411546573043)
+     | > stopnet_loss: 0.009821746498346329  (0.017783803434576844)
+     | > ga_loss: 0.0002928898320533335  (0.0005349959890736502)
+     | > loss: 0.5132041573524475  (0.5475576866418124)
+     | > align_error: 0.44444555044174194  (0.4647524733096361)
+     | > grad_norm: tensor(0.7587, device='cuda:0')  (tensor(1.6324, device='cuda:0'))
+     | > step_time: 1.772  (0.992911072075367)
+     | > loader_time: 0.0154  (0.015766049921512603)
+
+
+[1m   --> TIME: 2026-12-06 09:48:11 -- STEP: 185/389 -- GLOBAL_STEP: 575[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2902355194091797  (0.2900125682353972)
+     | > postnet_loss: 0.23461027443408966  (0.23635849880205617)
+     | > stopnet_loss: 0.008181137964129448  (0.016858435185575806)
+     | > ga_loss: 0.0002775038592517376  (0.0005034804646227813)
+     | > loss: 0.5344144701957703  (0.5457469060614303)
+     | > align_error: 0.4722136855125427  (0.4635975844151265)
+     | > grad_norm: tensor(0.6429, device='cuda:0')  (tensor(1.5362, device='cuda:0'))
+     | > step_time: 1.217  (1.033607016382991)
+     | > loader_time: 0.0125  (0.0161022289379223)
+
+
+[1m   --> TIME: 2026-12-06 09:48:57 -- STEP: 210/389 -- GLOBAL_STEP: 600[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2790493965148926  (0.2894767850637434)
+     | > postnet_loss: 0.22573113441467285  (0.2356867600054968)
+     | > stopnet_loss: 0.009127020835876465  (0.01589886493581746)
+     | > ga_loss: 0.00026947303558699787  (0.0004766315449073557)
+     | > loss: 0.5152549147605896  (0.5434455684253146)
+     | > align_error: 0.5009458661079407  (0.4626944485164824)
+     | > grad_norm: tensor(0.6822, device='cuda:0')  (tensor(1.4445, device='cuda:0'))
+     | > step_time: 2.3752  (1.123646345592681)
+     | > loader_time: 0.0332  (0.01721953210376558)
+
+the officers went on board the 'victoria' at once, müller was identified by mr. death, and the arrest was made.
+Character 'ü' not found in the vocabulary. Discarding it.
+müller protested after sentence of death had been passed upon him that he had been convicted on a false statement of facts.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:49:38 -- STEP: 235/389 -- GLOBAL_STEP: 625[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2799427807331085  (0.2887982376078341)
+     | > postnet_loss: 0.22671808302402496  (0.23495137818316195)
+     | > stopnet_loss: 0.008469602093100548  (0.015090532900091812)
+     | > ga_loss: 0.0002760134811978787  (0.0004553194155302296)
+     | > loss: 0.516510546207428  (0.5411167471966842)
+     | > align_error: 0.44356977939605713  (0.4621557827959669)
+     | > grad_norm: tensor(0.6048, device='cuda:0')  (tensor(1.4136, device='cuda:0'))
+     | > step_time: 1.1874  (1.17602946707543)
+     | > loader_time: 0.0167  (0.017894697189331055)
+
+
+[1m   --> TIME: 2026-12-06 09:50:25 -- STEP: 260/389 -- GLOBAL_STEP: 650[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.28132838010787964  (0.2882121423116096)
+     | > postnet_loss: 0.22679610550403595  (0.23429536492778705)
+     | > stopnet_loss: 0.008593273349106312  (0.01472305247488503)
+     | > ga_loss: 0.000259389984421432  (0.0004364284964909671)
+     | > loss: 0.518014669418335  (0.5394127022761562)
+     | > align_error: 0.43659043312072754  (0.4612555686097879)
+     | > grad_norm: tensor(0.6165, device='cuda:0')  (tensor(1.4205, device='cuda:0'))
+     | > step_time: 1.787  (1.2370606798392085)
+     | > loader_time: 0.0146  (0.01853178647848276)
+
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '“' not found in the vocabulary. Discarding it.
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '”' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '“' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:51:14 -- STEP: 285/389 -- GLOBAL_STEP: 675[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2821299433708191  (0.28746662003952145)
+     | > postnet_loss: 0.22850766777992249  (0.23356838472056807)
+     | > stopnet_loss: 0.007020537741482258  (0.014125006381226211)
+     | > ga_loss: 0.0002521461574360728  (0.00041982126708158804)
+     | > loss: 0.5189189314842224  (0.5372591171348302)
+     | > align_error: 0.46539807319641113  (0.45976375142733256)
+     | > grad_norm: tensor(0.5660, device='cuda:0')  (tensor(1.3595, device='cuda:0'))
+     | > step_time: 2.3367  (1.2946153640747078)
+     | > loader_time: 0.0213  (0.019520753726624606)
+
+he was summoned to the mansion house, where he repeated his request, crying, accordez moi cette grâce, with much urgency.
+Character 'â' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:52:04 -- STEP: 310/389 -- GLOBAL_STEP: 700[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.28221994638442993  (0.2870794854817851)
+     | > postnet_loss: 0.22742493450641632  (0.23311253608234467)
+     | > stopnet_loss: 0.007142666727304459  (0.013663305526959798)
+     | > ga_loss: 0.0002277459279866889  (0.0004051311222757513)
+     | > loss: 0.5179262757301331  (0.5358809826835509)
+     | > align_error: 0.4468936324119568  (0.45864068356252485)
+     | > grad_norm: tensor(0.6040, device='cuda:0')  (tensor(1.3671, device='cuda:0'))
+     | > step_time: 1.7845  (1.346813376488225)
+     | > loader_time: 0.0188  (0.020252648476631413)
+
+he, after failing once to cut the rope, made a second attempt more successfully, and the body of müller disappeared from view.
+Character 'ü' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'é' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'è' not found in the vocabulary. Discarding it.
+müller, müller, he's the man, till a diversion was created by the appearance of the gallows, which was received with continuous yells.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:52:49 -- STEP: 335/389 -- GLOBAL_STEP: 725[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.27893194556236267  (0.28663115768290254)
+     | > postnet_loss: 0.22481748461723328  (0.23261967830693545)
+     | > stopnet_loss: 0.006241930183023214  (0.013161475624221916)
+     | > ga_loss: 0.0002343199448660016  (0.0003920195802330359)
+     | > loss: 0.5111629366874695  (0.534372409422006)
+     | > align_error: 0.416959285736084  (0.4580160702342418)
+     | > grad_norm: tensor(0.5254, device='cuda:0')  (tensor(1.3472, device='cuda:0'))
+     | > step_time: 1.8159  (1.377830583657792)
+     | > loader_time: 0.0246  (0.020631534661819686)
+
+
+[1m   --> TIME: 2026-12-06 09:53:44 -- STEP: 360/389 -- GLOBAL_STEP: 750[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.27451181411743164  (0.2860374231305384)
+     | > postnet_loss: 0.22133488953113556  (0.2320243417388863)
+     | > stopnet_loss: 0.006600369233638048  (0.012715283977902595)
+     | > ga_loss: 0.0002086715103359893  (0.00038014356408287616)
+     | > loss: 0.5034904479980469  (0.5326777663495803)
+     | > align_error: 0.4444859027862549  (0.4570153357254134)
+     | > grad_norm: tensor(0.5773, device='cuda:0')  (tensor(1.3001, device='cuda:0'))
+     | > step_time: 2.5571  (1.4300412270757903)
+     | > loader_time: 0.031  (0.0208825429280599)
+
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '“' not found in the vocabulary. Discarding it.
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:54:41 -- STEP: 385/389 -- GLOBAL_STEP: 775[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.27319368720054626  (0.2855049930609664)
+     | > postnet_loss: 0.21954470872879028  (0.23149868795624026)
+     | > stopnet_loss: 0.006497655995190144  (0.012437438043197252)
+     | > ga_loss: 0.00021520497102756053  (0.0003692258665694964)
+     | > loss: 0.500312089920044  (0.5312872476391973)
+     | > align_error: 0.4638482332229614  (0.4565219919402878)
+     | > grad_norm: tensor(0.4568, device='cuda:0')  (tensor(1.2632, device='cuda:0'))
+     | > step_time: 2.6423  (1.481029521025622)
+     | > loader_time: 0.0655  (0.021390215762249844)
+
+
+[1m > EVALUATION [0m
+
+[1m   --> STEP: 0[0m
+     | > decoder_loss: 0.2449198067188263  (0.2449198067188263)
+     | > postnet_loss: 0.18799258768558502  (0.18799258768558502)
+     | > stopnet_loss: 0.015936825424432755  (0.015936825424432755)
+     | > ga_loss: 0.0005396635388024151  (0.0005396635388024151)
+     | > loss: 0.4515475630760193  (0.4515475630760193)
+     | > align_error: 0.46787309646606445  (0.46787309646606445)
+
+[1m   --> STEP: 1[0m
+     | > decoder_loss: 0.2492140829563141  (0.2492140829563141)
+     | > postnet_loss: 0.18886509537696838  (0.18886509537696838)
+     | > stopnet_loss: 0.014779658056795597  (0.014779658056795597)
+     | > ga_loss: 0.000552441633772105  (0.000552441633772105)
+     | > loss: 0.45562103390693665  (0.45562103390693665)
+     | > align_error: 0.4848322868347168  (0.4848322868347168)
+
+[1m   --> STEP: 2[0m
+     | > decoder_loss: 0.24304071068763733  (0.2461273968219757)
+     | > postnet_loss: 0.18194495141506195  (0.18540502339601517)
+     | > stopnet_loss: 0.011482873000204563  (0.01313126552850008)
+     | > ga_loss: 0.00030735196196474135  (0.00042989679786842316)
+     | > loss: 0.438005268573761  (0.4468131512403488)
+     | > align_error: 0.41518521308898926  (0.450008749961853)
+
+[1m   --> STEP: 3[0m
+     | > decoder_loss: 0.24991989135742188  (0.24739156166712442)
+     | > postnet_loss: 0.18712343275547028  (0.18597782651583353)
+     | > stopnet_loss: 0.008890651166439056  (0.011717727407813072)
+     | > ga_loss: 0.00032913489849306643  (0.00039630949807663757)
+     | > loss: 0.44757965207099915  (0.44706865151723224)
+     | > align_error: 0.37867939472198486  (0.4262322982152303)
+
+[1m   --> STEP: 4[0m
+     | > decoder_loss: 0.24866054952144623  (0.24770880863070488)
+     | > postnet_loss: 0.18562212586402893  (0.18588890135288239)
+     | > stopnet_loss: 0.006425649393349886  (0.010394707904197276)
+     | > ga_loss: 0.000246557843638584  (0.0003588715844671242)
+     | > loss: 0.44194111227989197  (0.4457867667078972)
+     | > align_error: 0.3797473907470703  (0.4146110713481903)
+
+[1m   --> STEP: 5[0m
+     | > decoder_loss: 0.2526085376739502  (0.24868875443935395)
+     | > postnet_loss: 0.18779151141643524  (0.18626942336559296)
+     | > stopnet_loss: 0.007175274658948183  (0.009750821255147457)
+     | > ga_loss: 0.00026075562345795333  (0.00033924839226529)
+     | > loss: 0.4488791227340698  (0.4464052379131317)
+     | > align_error: 0.4295480251312256  (0.41759846210479734)
+
+[1m   --> STEP: 6[0m
+     | > decoder_loss: 0.2497972697019577  (0.24887350698312125)
+     | > postnet_loss: 0.18767049908638  (0.18650293598572412)
+     | > stopnet_loss: 0.007208171300590038  (0.00932704626272122)
+     | > ga_loss: 0.00024049155763350427  (0.0003227889198266591)
+     | > loss: 0.44587838649749756  (0.4463174293438594)
+     | > align_error: 0.4386367201805115  (0.4211048384507497)
+
+[1m   --> STEP: 7[0m
+     | > decoder_loss: 0.2540785074234009  (0.24961707847458975)
+     | > postnet_loss: 0.18835993111133575  (0.18676822100366866)
+     | > stopnet_loss: 0.0056333113461732864  (0.008799369846071516)
+     | > ga_loss: 0.0002191888925153762  (0.0003079889159250472)
+     | > loss: 0.4491676986217499  (0.44672461066927227)
+     | > align_error: 0.42689085006713867  (0.42193141153880526)
+
+
+  [1m--> EVAL PERFORMANCE[0m
+     | > avg_loader_time:[92m 0.006116628646850586 [0m(-0.0005403586796351844)
+     | > avg_decoder_loss:[92m 0.24961707847458975 [0m(-0.01522898248263771)
+     | > avg_postnet_loss:[92m 0.18676822100366866 [0m(-0.015687274081366387)
+     | > avg_stopnet_loss:[92m 0.008799369846071516 [0m(-0.003606565296649933)
+     | > avg_ga_loss:[92m 0.0003079889159250472 [0m(-2.6406414690427482e-05)
+     | > avg_loss:[92m 0.44672461066927227 [0m(-0.03465484721320017)
+     | > avg_align_error:[92m 0.42193141153880526 [0m(-0.005325308867863254)
+
+ > BEST MODEL : experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091/best_model_780.pth
+
+[4m[1m > EPOCH: 2/9[0m
+ --> experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091
+
+[1m > TRAINING (2026-12-06 09:55:11) [0m
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+
+[1m   --> TIME: 2026-12-06 09:55:27 -- STEP: 20/389 -- GLOBAL_STEP: 800[0m
+     | > current_lr: 1e-05  (1e-05)
+     | > decoder_loss: 0.28438353538513184  (0.2752732113003731)
+     | > postnet_loss: 0.23105810582637787  (0.22618165165185927)
+     | > stopnet_loss: 0.012764515355229378  (0.024128104373812676)
+     | > ga_loss: 0.0006925999186933041  (0.0011749998026061802)
+     | > loss: 0.5316691398620605  (0.5314579755067825)
+     | > align_error: 0.5061031579971313  (0.4788160309195518)
+     | > grad_norm: tensor(2.4868, device='cuda:0')  (tensor(2.0350, device='cuda:0'))
+     | > step_time: 0.7424  (0.6908826351165771)
+     | > loader_time: 0.011  (0.011806130409240723)
+
+müller knew that any confession would ruin his chances of escape.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:55:47 -- STEP: 45/389 -- GLOBAL_STEP: 825[0m
+     | > current_lr: 1e-05  (1.0000000000000011e-05)
+     | > decoder_loss: 0.2815261781215668  (0.27618167797724413)
+     | > postnet_loss: 0.2276955395936966  (0.2256423638926612)
+     | > stopnet_loss: 0.009580101817846298  (0.019478998064166975)
+     | > ga_loss: 0.0004766990605276078  (0.00085429668542929)
+     | > loss: 0.5211852788925171  (0.5255745278464423)
+     | > align_error: 0.4311152696609497  (0.4712471220228407)
+     | > grad_norm: tensor(1.0170, device='cuda:0')  (tensor(1.5878, device='cuda:0'))
+     | > step_time: 1.0029  (0.7380972915225559)
+     | > loader_time: 0.0275  (0.014279937744140625)
+
+at müller's execution there was great competition for front seats,
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:56:12 -- STEP: 70/389 -- GLOBAL_STEP: 850[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.2803781032562256  (0.276772894178118)
+     | > postnet_loss: 0.22565242648124695  (0.22540062751088824)
+     | > stopnet_loss: 0.010129962116479874  (0.017247513575213293)
+     | > ga_loss: 0.0004435175796970725  (0.0007079538090952806)
+     | > loss: 0.5183781385421753  (0.5229608101504192)
+     | > align_error: 0.45182645320892334  (0.46829082667827604)
+     | > grad_norm: tensor(1.0960, device='cuda:0')  (tensor(1.5959, device='cuda:0'))
+     | > step_time: 1.0448  (0.8248245000839234)
+     | > loader_time: 0.0165  (0.015578709329877581)
+
+he had a nice taste in bric à brac, and was considered a good judge of pictures.
+Character 'à' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:56:43 -- STEP: 95/389 -- GLOBAL_STEP: 875[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.2785579264163971  (0.2774551915495018)
+     | > postnet_loss: 0.22478081285953522  (0.22543351901204964)
+     | > stopnet_loss: 0.008732442744076252  (0.015358575933465821)
+     | > ga_loss: 0.00033737928606569767  (0.0006240433832556991)
+     | > loss: 0.5137580633163452  (0.5213675075455717)
+     | > align_error: 0.47241759300231934  (0.4668818304413243)
+     | > grad_norm: tensor(0.7378, device='cuda:0')  (tensor(1.7434, device='cuda:0'))
+     | > step_time: 1.0907  (0.9168132054178338)
+     | > loader_time: 0.0279  (0.016977859798230625)
+
+
+[1m   --> TIME: 2026-12-06 09:57:11 -- STEP: 120/389 -- GLOBAL_STEP: 900[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2698686122894287  (0.2768534968296685)
+     | > postnet_loss: 0.21775981783866882  (0.22462836280465126)
+     | > stopnet_loss: 0.006464118137955666  (0.014007084626549225)
+     | > ga_loss: 0.00034395241527818143  (0.0005661853535760505)
+     | > loss: 0.495812326669693  (0.5183198750019078)
+     | > align_error: 0.43799519538879395  (0.4649351730942726)
+     | > grad_norm: tensor(0.7884, device='cuda:0')  (tensor(1.5425, device='cuda:0'))
+     | > step_time: 1.2524  (0.9592658499876658)
+     | > loader_time: 0.021  (0.016989054282506317)
+
+and the raison d'être of the penalty, which in principle so many opposed, would be gone.
+Character 'ê' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:57:45 -- STEP: 145/389 -- GLOBAL_STEP: 925[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2773323357105255  (0.2767721371404055)
+     | > postnet_loss: 0.2231130599975586  (0.22429652090730337)
+     | > stopnet_loss: 0.008184789679944515  (0.013665061472947222)
+     | > ga_loss: 0.0002904569555539638  (0.0005217276011786327)
+     | > loss: 0.5100824236869812  (0.5173423600607908)
+     | > align_error: 0.4605059027671814  (0.4614712715148926)
+     | > grad_norm: tensor(0.6423, device='cuda:0')  (tensor(1.4386, device='cuda:0'))
+     | > step_time: 1.1268  (1.0219456031404694)
+     | > loader_time: 0.0166  (0.017965425294021092)
+
+while your bread is taking a three hours’ rise, you are free in body and mind for other things.
+Character '’' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 09:58:24 -- STEP: 170/389 -- GLOBAL_STEP: 950[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2786233723163605  (0.27632989077007053)
+     | > postnet_loss: 0.22412212193012238  (0.22378289033384885)
+     | > stopnet_loss: 0.016879888251423836  (0.012922903221538834)
+     | > ga_loss: 0.00027471999055705965  (0.0004879497652462517)
+     | > loss: 0.520999014377594  (0.5154754352920197)
+     | > align_error: 0.46444183588027954  (0.4601648765451768)
+     | > grad_norm: tensor(0.9390, device='cuda:0')  (tensor(1.3473, device='cuda:0'))
+     | > step_time: 1.5925  (1.0915529994403617)
+     | > loader_time: 0.0237  (0.01870909578659957)
+
+
+[1m   --> TIME: 2026-12-06 09:59:05 -- STEP: 195/389 -- GLOBAL_STEP: 975[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2850179374217987  (0.2763816420848551)
+     | > postnet_loss: 0.2293928563594818  (0.2236216338017048)
+     | > stopnet_loss: 0.00854265596717596  (0.012265861244537888)
+     | > ga_loss: 0.0002860103559214622  (0.0004602951658083697)
+     | > loss: 0.5243834853172302  (0.5145706158417922)
+     | > align_error: 0.49056267738342285  (0.459050243634444)
+     | > grad_norm: tensor(1.0663, device='cuda:0')  (tensor(1.2724, device='cuda:0'))
+     | > step_time: 2.1526  (1.157355301196758)
+     | > loader_time: 0.0198  (0.019402132278833653)
+
+
+[1m   --> TIME: 2026-12-06 09:59:47 -- STEP: 220/389 -- GLOBAL_STEP: 1000[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2768566608428955  (0.27621161869981053)
+     | > postnet_loss: 0.22335505485534668  (0.2233214114199985)
+     | > stopnet_loss: 0.01068077515810728  (0.011637639747509221)
+     | > ga_loss: 0.00024118466535583138  (0.00043764807156879777)
+     | > loss: 0.5120984315872192  (0.5133589130910959)
+     | > align_error: 0.46952319145202637  (0.4576027447527105)
+     | > grad_norm: tensor(0.6821, device='cuda:0')  (tensor(1.2165, device='cuda:0'))
+     | > step_time: 1.6531  (1.2127974911169568)
+     | > loader_time: 0.0193  (0.02002835923975166)
+
+the officers went on board the 'victoria' at once, müller was identified by mr. death, and the arrest was made.
+Character 'ü' not found in the vocabulary. Discarding it.
+müller protested after sentence of death had been passed upon him that he had been convicted on a false statement of facts.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:00:32 -- STEP: 245/389 -- GLOBAL_STEP: 1025[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.27292853593826294  (0.2759147670804236)
+     | > postnet_loss: 0.21971730887889862  (0.22295164490232663)
+     | > stopnet_loss: 0.013296009041368961  (0.01116419938792075)
+     | > ga_loss: 0.00023805875389371067  (0.00041892738081514817)
+     | > loss: 0.5071321725845337  (0.5121252505146726)
+     | > align_error: 0.47192758321762085  (0.45747878892081123)
+     | > grad_norm: tensor(0.9317, device='cuda:0')  (tensor(1.1816, device='cuda:0'))
+     | > step_time: 1.6729  (1.264599293105456)
+     | > loader_time: 0.0224  (0.020665014033414895)
+
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '“' not found in the vocabulary. Discarding it.
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '”' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '“' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:01:18 -- STEP: 270/389 -- GLOBAL_STEP: 1050[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.26568034291267395  (0.27555142177475805)
+     | > postnet_loss: 0.2136770784854889  (0.22254446021936558)
+     | > stopnet_loss: 0.006183060351759195  (0.010872445479725244)
+     | > ga_loss: 0.00022732037177775055  (0.0004020626184043335)
+     | > loss: 0.4866770803928375  (0.5109786425475721)
+     | > align_error: 0.4329395890235901  (0.45607528774826617)
+     | > grad_norm: tensor(1.7574, device='cuda:0')  (tensor(1.1441, device='cuda:0'))
+     | > step_time: 2.1386  (1.312956043525978)
+     | > loader_time: 0.0271  (0.02140450654206454)
+
+he was summoned to the mansion house, where he repeated his request, crying, accordez moi cette grâce, with much urgency.
+Character 'â' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:02:04 -- STEP: 295/389 -- GLOBAL_STEP: 1075[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.27314984798431396  (0.27530808529611345)
+     | > postnet_loss: 0.21911589801311493  (0.22226638324179893)
+     | > stopnet_loss: 0.01420976035296917  (0.01057306247589699)
+     | > ga_loss: 0.00022565748076885939  (0.0003875307634204498)
+     | > loss: 0.5076038241386414  (0.5100851867158532)
+     | > align_error: 0.4476250410079956  (0.4547531002658909)
+     | > grad_norm: tensor(0.8314, device='cuda:0')  (tensor(1.1104, device='cuda:0'))
+     | > step_time: 1.5978  (1.35443651635768)
+     | > loader_time: 0.0226  (0.021784274860964)
+
+he, after failing once to cut the rope, made a second attempt more successfully, and the body of müller disappeared from view.
+Character 'ü' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'é' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'è' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:02:49 -- STEP: 320/389 -- GLOBAL_STEP: 1100[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.27155131101608276  (0.27518107304349526)
+     | > postnet_loss: 0.217909574508667  (0.22206059233285486)
+     | > stopnet_loss: 0.0042873891070485115  (0.01020684331015218)
+     | > ga_loss: 0.00022411254758480936  (0.0003745856852674477)
+     | > loss: 0.49486884474754333  (0.5093214388936758)
+     | > align_error: 0.45505571365356445  (0.4539415853098035)
+     | > grad_norm: tensor(0.6669, device='cuda:0')  (tensor(1.0674, device='cuda:0'))
+     | > step_time: 1.6204  (1.3851967997848977)
+     | > loader_time: 0.0327  (0.0220594957470894)
+
+müller, müller, he's the man, till a diversion was created by the appearance of the gallows, which was received with continuous yells.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:03:40 -- STEP: 345/389 -- GLOBAL_STEP: 1125[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.266877681016922  (0.2749361133229903)
+     | > postnet_loss: 0.21424418687820435  (0.22177012964435247)
+     | > stopnet_loss: 0.005547981709241867  (0.009843754069204775)
+     | > ga_loss: 0.00020592250803019851  (0.00036316474252616617)
+     | > loss: 0.4876994490623474  (0.5083658224430638)
+     | > align_error: 0.45281440019607544  (0.4534255432045978)
+     | > grad_norm: tensor(0.5084, device='cuda:0')  (tensor(1.0368, device='cuda:0'))
+     | > step_time: 1.8813  (1.4293906930564093)
+     | > loader_time: 0.0421  (0.022537408358808887)
+
+
+[1m   --> TIME: 2026-12-06 10:04:28 -- STEP: 370/389 -- GLOBAL_STEP: 1150[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.27747243642807007  (0.2746728516108279)
+     | > postnet_loss: 0.22277621924877167  (0.22149071202084825)
+     | > stopnet_loss: 0.01382086705416441  (0.009586603798576294)
+     | > ga_loss: 0.00020488181326072663  (0.00035276676168684155)
+     | > loss: 0.515093982219696  (0.5075140030802907)
+     | > align_error: 0.4541319012641907  (0.45270886421203616)
+     | > grad_norm: tensor(0.8934, device='cuda:0')  (tensor(1.0089, device='cuda:0'))
+     | > step_time: 1.8447  (1.460193663030056)
+     | > loader_time: 0.0126  (0.022214314099904656)
+
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '“' not found in the vocabulary. Discarding it.
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m > EVALUATION [0m
+
+[1m   --> STEP: 0[0m
+     | > decoder_loss: 0.23872657120227814  (0.23872657120227814)
+     | > postnet_loss: 0.1803332418203354  (0.1803332418203354)
+     | > stopnet_loss: 0.014231140725314617  (0.014231140725314617)
+     | > ga_loss: 0.0005260083125904202  (0.0005260083125904202)
+     | > loss: 0.4359210133552551  (0.4359210133552551)
+     | > align_error: 0.4680173993110657  (0.4680173993110657)
+
+[1m   --> STEP: 1[0m
+     | > decoder_loss: 0.2431739866733551  (0.2431739866733551)
+     | > postnet_loss: 0.18327707052230835  (0.18327707052230835)
+     | > stopnet_loss: 0.013982514850795269  (0.013982514850795269)
+     | > ga_loss: 0.0005365695105865598  (0.0005365695105865598)
+     | > loss: 0.4431163966655731  (0.4431163966655731)
+     | > align_error: 0.4843674302101135  (0.4843674302101135)
+
+[1m   --> STEP: 2[0m
+     | > decoder_loss: 0.239360511302948  (0.24126724898815155)
+     | > postnet_loss: 0.176498681306839  (0.17988787591457367)
+     | > stopnet_loss: 0.009973541833460331  (0.0119780283421278)
+     | > ga_loss: 0.0003008729836437851  (0.00041872124711517245)
+     | > loss: 0.427337110042572  (0.43522675335407257)
+     | > align_error: 0.41532254219055176  (0.44984498620033264)
+
+[1m   --> STEP: 3[0m
+     | > decoder_loss: 0.24438147246837616  (0.24230532348155975)
+     | > postnet_loss: 0.18171493709087372  (0.18049689630667368)
+     | > stopnet_loss: 0.007334836758673191  (0.010430297814309597)
+     | > ga_loss: 0.00032145986915566027  (0.00038630078779533505)
+     | > loss: 0.4350385367870331  (0.43516401449839276)
+     | > align_error: 0.3780672550201416  (0.4259190758069356)
+
+[1m   --> STEP: 4[0m
+     | > decoder_loss: 0.24282598495483398  (0.2424354888498783)
+     | > postnet_loss: 0.17884139716625214  (0.1800830215215683)
+     | > stopnet_loss: 0.005476284306496382  (0.009191794437356293)
+     | > ga_loss: 0.00024058482085820287  (0.000349871796061052)
+     | > loss: 0.4283466041088104  (0.43345966190099716)
+     | > align_error: 0.3790079355239868  (0.4141912907361984)
+
+[1m   --> STEP: 5[0m
+     | > decoder_loss: 0.24701258540153503  (0.24335090816020966)
+     | > postnet_loss: 0.18176786601543427  (0.1804199904203415)
+     | > stopnet_loss: 0.005492302123457193  (0.008451895974576473)
+     | > ga_loss: 0.0002528951154090464  (0.00033047645993065087)
+     | > loss: 0.4355372190475464  (0.433875173330307)
+     | > align_error: 0.42654210329055786  (0.4166614532470703)
+
+[1m   --> STEP: 6[0m
+     | > decoder_loss: 0.24486413598060608  (0.24360311279694238)
+     | > postnet_loss: 0.18205653131008148  (0.18069274723529816)
+     | > stopnet_loss: 0.005968231242150068  (0.008037951852505406)
+     | > ga_loss: 0.00023215044348035008  (0.0003140887905222674)
+     | > loss: 0.4340496361255646  (0.4339042504628499)
+     | > align_error: 0.4368079900741577  (0.4200192093849182)
+
+[1m   --> STEP: 7[0m
+     | > decoder_loss: 0.24792596697807312  (0.24422066339424678)
+     | > postnet_loss: 0.18173274397850037  (0.18084131819861277)
+     | > stopnet_loss: 0.004330648574978113  (0.007508337098572936)
+     | > ga_loss: 0.00021227334218565375  (0.00029954372647417974)
+     | > loss: 0.43505072593688965  (0.43406803267342703)
+     | > align_error: 0.42496830224990845  (0.4207262226513454)
+
+
+  [1m--> EVAL PERFORMANCE[0m
+     | > avg_loader_time:[92m 0.004741736820765904 [0m(-0.001374891826084682)
+     | > avg_decoder_loss:[92m 0.24422066339424678 [0m(-0.00539641508034297)
+     | > avg_postnet_loss:[92m 0.18084131819861277 [0m(-0.005926902805055895)
+     | > avg_stopnet_loss:[92m 0.007508337098572936 [0m(-0.0012910327474985805)
+     | > avg_ga_loss:[92m 0.00029954372647417974 [0m(-8.445189450867474e-06)
+     | > avg_loss:[92m 0.43406803267342703 [0m(-0.012656577995845242)
+     | > avg_align_error:[92m 0.4207262226513454 [0m(-0.0012051888874598515)
+
+ > BEST MODEL : experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091/best_model_1170.pth
+
+[4m[1m > EPOCH: 3/9[0m
+ --> experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091
+
+[1m > TRAINING (2026-12-06 10:05:21) [0m
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+
+[1m   --> TIME: 2026-12-06 10:05:25 -- STEP: 5/389 -- GLOBAL_STEP: 1175[0m
+     | > current_lr: 1e-05  (1e-05)
+     | > decoder_loss: 0.2499910444021225  (0.26232286393642423)
+     | > postnet_loss: 0.2069963961839676  (0.21693160831928254)
+     | > stopnet_loss: 0.027096791192889214  (0.028398043662309646)
+     | > ga_loss: 0.0013409743551164865  (0.0018703129841014742)
+     | > loss: 0.4907890856266022  (0.5170040786266327)
+     | > align_error: 0.5398364365100861  (0.4898554265499115)
+     | > grad_norm: tensor(1.3633, device='cuda:0')  (tensor(2.2001, device='cuda:0'))
+     | > step_time: 0.5579  (0.4051551818847656)
+     | > loader_time: 0.0074  (0.011728286743164062)
+
+
+[1m   --> TIME: 2026-12-06 10:05:42 -- STEP: 30/389 -- GLOBAL_STEP: 1200[0m
+     | > current_lr: 1e-05  (1.0000000000000006e-05)
+     | > decoder_loss: 0.26854851841926575  (0.2684788530071576)
+     | > postnet_loss: 0.21808025240898132  (0.2188149392604828)
+     | > stopnet_loss: 0.009562580846250057  (0.018407506588846444)
+     | > ga_loss: 0.0006157254101708531  (0.0009753945128371321)
+     | > loss: 0.4992699921131134  (0.5105782747268678)
+     | > align_error: 0.4386674761772156  (0.47374411125977833)
+     | > grad_norm: tensor(1.1364, device='cuda:0')  (tensor(2.1164, device='cuda:0'))
+     | > step_time: 0.7955  (0.6217724641164144)
+     | > loader_time: 0.0079  (0.0076097806294759115)
+
+müller knew that any confession would ruin his chances of escape.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:06:04 -- STEP: 55/389 -- GLOBAL_STEP: 1225[0m
+     | > current_lr: 1e-05  (1.0000000000000013e-05)
+     | > decoder_loss: 0.2713657319545746  (0.2686070358211344)
+     | > postnet_loss: 0.21860945224761963  (0.2181217369708148)
+     | > stopnet_loss: 0.008845943957567215  (0.01603402764621106)
+     | > ga_loss: 0.0004747527127619833  (0.0007613471820315518)
+     | > loss: 0.5011948943138123  (0.5065695388750595)
+     | > align_error: 0.4934866428375244  (0.4697519074786793)
+     | > grad_norm: tensor(0.8693, device='cuda:0')  (tensor(1.6357, device='cuda:0'))
+     | > step_time: 0.844  (0.7251904184168035)
+     | > loader_time: 0.0064  (0.008655439723621719)
+
+at müller's execution there was great competition for front seats,
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:06:30 -- STEP: 80/389 -- GLOBAL_STEP: 1250[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.27833807468414307  (0.2703164121136069)
+     | > postnet_loss: 0.2232409566640854  (0.21890327725559472)
+     | > stopnet_loss: 0.018588174134492874  (0.014525596261955797)
+     | > ga_loss: 0.00038924533873796463  (0.000648014580292511)
+     | > loss: 0.5221134424209595  (0.5069853588938709)
+     | > align_error: 0.4254421591758728  (0.4646661452949047)
+     | > grad_norm: tensor(0.8476, device='cuda:0')  (tensor(1.5100, device='cuda:0'))
+     | > step_time: 1.3452  (0.8216498583555222)
+     | > loader_time: 0.0092  (0.009801751375198366)
+
+he had a nice taste in bric à brac, and was considered a good judge of pictures.
+Character 'à' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:06:58 -- STEP: 105/389 -- GLOBAL_STEP: 1275[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.26528647541999817  (0.27033617908046337)
+     | > postnet_loss: 0.2127232402563095  (0.21853804971490587)
+     | > stopnet_loss: 0.0073297638446092606  (0.013159392756365594)
+     | > ga_loss: 0.0003390728961676359  (0.0005773873550684329)
+     | > loss: 0.4870348274707794  (0.5049205581347141)
+     | > align_error: 0.46105748414993286  (0.46398203231039503)
+     | > grad_norm: tensor(0.5594, device='cuda:0')  (tensor(1.3758, device='cuda:0'))
+     | > step_time: 1.1046  (0.8836837427956717)
+     | > loader_time: 0.0127  (0.010382597787039621)
+
+
+[1m   --> TIME: 2026-12-06 10:07:28 -- STEP: 130/389 -- GLOBAL_STEP: 1300[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.26831895112991333  (0.2700748339295386)
+     | > postnet_loss: 0.21544277667999268  (0.218088233929414)
+     | > stopnet_loss: 0.009729358367621899  (0.01257481650234415)
+     | > ga_loss: 0.000314066099235788  (0.000528521956249069)
+     | > loss: 0.4950614273548126  (0.5033804946220833)
+     | > align_error: 0.4486958980560303  (0.4610874015551347)
+     | > grad_norm: tensor(0.8203, device='cuda:0')  (tensor(1.2958, device='cuda:0'))
+     | > step_time: 1.0735  (0.9400545890514668)
+     | > loader_time: 0.013  (0.010569284512446478)
+
+and the raison d'être of the penalty, which in principle so many opposed, would be gone.
+Character 'ê' not found in the vocabulary. Discarding it.
+while your bread is taking a three hours’ rise, you are free in body and mind for other things.
+Character '’' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:07:57 -- STEP: 155/389 -- GLOBAL_STEP: 1325[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2678494453430176  (0.2699254557971031)
+     | > postnet_loss: 0.21495120227336884  (0.21777674267368927)
+     | > stopnet_loss: 0.006958441808819771  (0.011811026654416513)
+     | > ga_loss: 0.0002670965623110533  (0.0004899445312818697)
+     | > loss: 0.49109458923339844  (0.5019629482300048)
+     | > align_error: 0.43668949604034424  (0.45918351719456335)
+     | > grad_norm: tensor(0.7042, device='cuda:0')  (tensor(3.2037, device='cuda:0'))
+     | > step_time: 1.127  (0.9744258480687296)
+     | > loader_time: 0.0099  (0.010598605678927512)
+
+
+[1m   --> TIME: 2026-12-06 10:08:29 -- STEP: 180/389 -- GLOBAL_STEP: 1350[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2693374454975128  (0.2699611667957571)
+     | > postnet_loss: 0.21544983983039856  (0.21764065606726538)
+     | > stopnet_loss: 0.007590530905872583  (0.011370019754394884)
+     | > ga_loss: 0.00027985835913568735  (0.0004600452506565493)
+     | > loss: 0.4937770962715149  (0.5012720697455932)
+     | > align_error: 0.4594385623931885  (0.4581133359008365)
+     | > grad_norm: tensor(0.6758, device='cuda:0')  (tensor(2.8548, device='cuda:0'))
+     | > step_time: 1.5564  (1.008612596988678)
+     | > loader_time: 0.0179  (0.010903016726175944)
+
+
+[1m   --> TIME: 2026-12-06 10:09:22 -- STEP: 205/389 -- GLOBAL_STEP: 1375[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.266755610704422  (0.2700459238232638)
+     | > postnet_loss: 0.21341754496097565  (0.21755675847937417)
+     | > stopnet_loss: 0.00602165749296546  (0.010722992328427182)
+     | > ga_loss: 0.0002429425367154181  (0.00043481445158604655)
+     | > loss: 0.4874095320701599  (0.5004997483113912)
+     | > align_error: 0.43458646535873413  (0.45669141426319027)
+     | > grad_norm: tensor(0.5580, device='cuda:0')  (tensor(2.6056, device='cuda:0'))
+     | > step_time: 2.0988  (1.1357916971532305)
+     | > loader_time: 0.0173  (0.013382555798786442)
+
+the officers went on board the 'victoria' at once, müller was identified by mr. death, and the arrest was made.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:10:30 -- STEP: 230/389 -- GLOBAL_STEP: 1400[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.265359103679657  (0.26992617657651097)
+     | > postnet_loss: 0.21261508762836456  (0.21734625217707257)
+     | > stopnet_loss: 0.006074169650673866  (0.010187066210757776)
+     | > ga_loss: 0.0002388029679423198  (0.0004145012344056541)
+     | > loss: 0.4852423369884491  (0.49953200221061655)
+     | > align_error: 0.44515931606292725  (0.4565193456152211)
+     | > grad_norm: tensor(0.6289, device='cuda:0')  (tensor(2.3960, device='cuda:0'))
+     | > step_time: 2.1948  (1.3030595934909315)
+     | > loader_time: 0.0259  (0.016142895947331967)
+
+müller protested after sentence of death had been passed upon him that he had been convicted on a false statement of facts.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:11:26 -- STEP: 255/389 -- GLOBAL_STEP: 1425[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.27295297384262085  (0.26980262720117404)
+     | > postnet_loss: 0.21832150220870972  (0.2171374883137497)
+     | > stopnet_loss: 0.007081020623445511  (0.00989313446642721)
+     | > ga_loss: 0.0002346733381273225  (0.0003971766664500479)
+     | > loss: 0.4995288848876953  (0.4988191341652585)
+     | > align_error: 0.43528544902801514  (0.45565051331239587)
+     | > grad_norm: tensor(0.7655, device='cuda:0')  (tensor(2.2305, device='cuda:0'))
+     | > step_time: 2.167  (1.3877129059211875)
+     | > loader_time: 0.0274  (0.017575610852709003)
+
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '“' not found in the vocabulary. Discarding it.
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '”' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '“' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:12:28 -- STEP: 280/389 -- GLOBAL_STEP: 1450[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.26437151432037354  (0.2694954109511208)
+     | > postnet_loss: 0.21306854486465454  (0.21681701551590646)
+     | > stopnet_loss: 0.007706053089350462  (0.009524219459854063)
+     | > ga_loss: 0.0002079849800793454  (0.0003816523250861793)
+     | > loss: 0.48618602752685547  (0.49774490839668645)
+     | > align_error: 0.40876126289367676  (0.4539913243481091)
+     | > grad_norm: tensor(0.5546, device='cuda:0')  (tensor(2.0816, device='cuda:0'))
+     | > step_time: 2.2103  (1.4778340637683862)
+     | > loader_time: 0.0312  (0.01951964667865208)
+
+he was summoned to the mansion house, where he repeated his request, crying, accordez moi cette grâce, with much urgency.
+Character 'â' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:13:34 -- STEP: 305/389 -- GLOBAL_STEP: 1475[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.27125677466392517  (0.2694590627658565)
+     | > postnet_loss: 0.21701624989509583  (0.216710754447296)
+     | > stopnet_loss: 0.00460294634103775  (0.009278308445221334)
+     | > ga_loss: 0.0002112282090820372  (0.0003683338321069807)
+     | > loss: 0.4939320981502533  (0.49728979566058135)
+     | > align_error: 0.4610193371772766  (0.45302230881862954)
+     | > grad_norm: tensor(0.4768, device='cuda:0')  (tensor(1.9650, device='cuda:0'))
+     | > step_time: 2.2571  (1.5656370968115132)
+     | > loader_time: 0.0275  (0.021068656639974627)
+
+he, after failing once to cut the rope, made a second attempt more successfully, and the body of müller disappeared from view.
+Character 'ü' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'é' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'è' not found in the vocabulary. Discarding it.
+müller, müller, he's the man, till a diversion was created by the appearance of the gallows, which was received with continuous yells.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:14:38 -- STEP: 330/389 -- GLOBAL_STEP: 1500[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2644938826560974  (0.2694366272200241)
+     | > postnet_loss: 0.2117387056350708  (0.21660774025050075)
+     | > stopnet_loss: 0.004134191200137138  (0.008976409324642387)
+     | > ga_loss: 0.0002192041283706203  (0.0003568295723666919)
+     | > loss: 0.4814627766609192  (0.4968049252575091)
+     | > align_error: 0.4404115676879883  (0.4523403955228401)
+     | > grad_norm: tensor(0.5208, device='cuda:0')  (tensor(1.8637, device='cuda:0'))
+     | > step_time: 3.2438  (1.6354898221565013)
+     | > loader_time: 0.0597  (0.022605578104654953)
+
+
+[1m   --> TIME: 2026-12-06 10:15:47 -- STEP: 355/389 -- GLOBAL_STEP: 1525[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.267522394657135  (0.2692211116283715)
+     | > postnet_loss: 0.2139919400215149  (0.21636846556629932)
+     | > stopnet_loss: 0.005152897909283638  (0.008686032054394902)
+     | > ga_loss: 0.00020646315533667803  (0.00034607482605128443)
+     | > loss: 0.48769956827163696  (0.496005984259323)
+     | > align_error: 0.45094388723373413  (0.4516886204061374)
+     | > grad_norm: tensor(0.5063, device='cuda:0')  (tensor(1.7735, device='cuda:0'))
+     | > step_time: 3.0446  (1.7076035197352017)
+     | > loader_time: 0.0366  (0.02388815611181125)
+
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '“' not found in the vocabulary. Discarding it.
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:17:00 -- STEP: 380/389 -- GLOBAL_STEP: 1550[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.26482582092285156  (0.2690598521969823)
+     | > postnet_loss: 0.2121991366147995  (0.21618369296193124)
+     | > stopnet_loss: 0.004673625808209181  (0.008518313977401703)
+     | > ga_loss: 0.0001998993830056861  (0.00033659255105272974)
+     | > loss: 0.48269811272621155  (0.4954448230172456)
+     | > align_error: 0.4642243981361389  (0.45111522988269204)
+     | > grad_norm: tensor(0.5019, device='cuda:0')  (tensor(1.6967, device='cuda:0'))
+     | > step_time: 3.6662  (1.7795557059739762)
+     | > loader_time: 0.0367  (0.024720184426558645)
+
+
+[1m > EVALUATION [0m
+
+[1m   --> STEP: 0[0m
+     | > decoder_loss: 0.235308438539505  (0.235308438539505)
+     | > postnet_loss: 0.17603105306625366  (0.17603105306625366)
+     | > stopnet_loss: 0.012447170913219452  (0.012447170913219452)
+     | > ga_loss: 0.0005190779338590801  (0.0005190779338590801)
+     | > loss: 0.42638206481933594  (0.42638206481933594)
+     | > align_error: 0.4677528142929077  (0.4677528142929077)
+
+[1m   --> STEP: 1[0m
+     | > decoder_loss: 0.23968687653541565  (0.23968687653541565)
+     | > postnet_loss: 0.1784420609474182  (0.1784420609474182)
+     | > stopnet_loss: 0.012026045471429825  (0.012026045471429825)
+     | > ga_loss: 0.0005342359654605389  (0.0005342359654605389)
+     | > loss: 0.4328261613845825  (0.4328261613845825)
+     | > align_error: 0.4840199947357178  (0.4840199947357178)
+
+[1m   --> STEP: 2[0m
+     | > decoder_loss: 0.23621922731399536  (0.2379530519247055)
+     | > postnet_loss: 0.17353636026382446  (0.17598921060562134)
+     | > stopnet_loss: 0.0085944514721632  (0.010310248471796513)
+     | > ga_loss: 0.000296023121336475  (0.00041512954339850694)
+     | > loss: 0.4198301434516907  (0.4263281524181366)
+     | > align_error: 0.41506528854370117  (0.4495426416397095)
+
+[1m   --> STEP: 3[0m
+     | > decoder_loss: 0.2419201135635376  (0.2392754058043162)
+     | > postnet_loss: 0.1776023805141449  (0.17652693390846252)
+     | > stopnet_loss: 0.00683865649625659  (0.009153051146616539)
+     | > ga_loss: 0.0003142370260320604  (0.00038149870427635807)
+     | > loss: 0.4279323220252991  (0.4268628756205241)
+     | > align_error: 0.3770713806152344  (0.4253855546315511)
+
+[1m   --> STEP: 4[0m
+     | > decoder_loss: 0.2390153408050537  (0.23921038955450058)
+     | > postnet_loss: 0.17476429045200348  (0.17608627304434776)
+     | > stopnet_loss: 0.005435376428067684  (0.008223632466979325)
+     | > ga_loss: 0.0002362644299864769  (0.0003451901357038878)
+     | > loss: 0.4203963279724121  (0.4252462387084961)
+     | > align_error: 0.37631022930145264  (0.4131167232990265)
+
+[1m   --> STEP: 5[0m
+     | > decoder_loss: 0.2429579794406891  (0.2399599075317383)
+     | > postnet_loss: 0.17754654586315155  (0.1763783276081085)
+     | > stopnet_loss: 0.00401412695646286  (0.007381731364876032)
+     | > ga_loss: 0.00024975906126201153  (0.00032610392081551255)
+     | > loss: 0.4257674515247345  (0.4253504812717438)
+     | > align_error: 0.42653578519821167  (0.41580053567886355)
+
+[1m   --> STEP: 6[0m
+     | > decoder_loss: 0.2397049218416214  (0.2399174099167188)
+     | > postnet_loss: 0.17687323689460754  (0.17646081248919168)
+     | > stopnet_loss: 0.005616239737719297  (0.00708748276034991)
+     | > ga_loss: 0.0002275112783536315  (0.00030967181373853236)
+     | > loss: 0.42333197593688965  (0.42501406371593475)
+     | > align_error: 0.4343540668487549  (0.4188927908738454)
+
+[1m   --> STEP: 7[0m
+     | > decoder_loss: 0.2433532327413559  (0.24040824174880981)
+     | > postnet_loss: 0.17692852020263672  (0.1765276278768267)
+     | > stopnet_loss: 0.0039013242349028587  (0.006632317256714616)
+     | > ga_loss: 0.0002083805447909981  (0.00029520163246031316)
+     | > loss: 0.42522498965263367  (0.425044195992606)
+     | > align_error: 0.4233478307723999  (0.41952922514506746)
+
+
+  [1m--> EVAL PERFORMANCE[0m
+     | > avg_loader_time:[91m 0.006952966962541852 [0m(+0.0022112301417759484)
+     | > avg_decoder_loss:[92m 0.24040824174880981 [0m(-0.003812421645436964)
+     | > avg_postnet_loss:[92m 0.1765276278768267 [0m(-0.004313690321786079)
+     | > avg_stopnet_loss:[92m 0.006632317256714616 [0m(-0.0008760198418583196)
+     | > avg_ga_loss:[92m 0.00029520163246031316 [0m(-4.342094013866577e-06)
+     | > avg_loss:[92m 0.425044195992606 [0m(-0.009023836680821018)
+     | > avg_align_error:[92m 0.41952922514506746 [0m(-0.0011969975062779414)
+
+ > BEST MODEL : experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091/best_model_1560.pth
+
+[4m[1m > EPOCH: 4/9[0m
+ --> experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091
+
+[1m > TRAINING (2026-12-06 10:17:59) [0m
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+
+[1m   --> TIME: 2026-12-06 10:18:11 -- STEP: 15/389 -- GLOBAL_STEP: 1575[0m
+     | > current_lr: 1e-05  (1e-05)
+     | > decoder_loss: 0.2729044556617737  (0.2615677297115326)
+     | > postnet_loss: 0.22007331252098083  (0.21377402544021606)
+     | > stopnet_loss: 0.01238409522920847  (0.021599403830866018)
+     | > ga_loss: 0.000865380628965795  (0.0012777294148690998)
+     | > loss: 0.5096887350082397  (0.5033298015594483)
+     | > align_error: 0.47984397411346436  (0.47783999840418495)
+     | > grad_norm: tensor(0.8394, device='cuda:0')  (tensor(1.2833, device='cuda:0'))
+     | > step_time: 0.518  (0.5916537602742513)
+     | > loader_time: 0.0084  (0.010994466145833333)
+
+müller knew that any confession would ruin his chances of escape.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:18:33 -- STEP: 40/389 -- GLOBAL_STEP: 1600[0m
+     | > current_lr: 1e-05  (1.000000000000001e-05)
+     | > decoder_loss: 0.27361243963241577  (0.2644790045917035)
+     | > postnet_loss: 0.22085483372211456  (0.214730154722929)
+     | > stopnet_loss: 0.016858048737049103  (0.015734117827378217)
+     | > ga_loss: 0.0004952556919306517  (0.0008621320550446399)
+     | > loss: 0.5138015747070312  (0.4992539353668691)
+     | > align_error: 0.4526614546775818  (0.47022360041737554)
+     | > grad_norm: tensor(1.1641, device='cuda:0')  (tensor(1.2534, device='cuda:0'))
+     | > step_time: 1.707  (0.7395275950431823)
+     | > loader_time: 0.0143  (0.013775604963302612)
+
+at müller's execution there was great competition for front seats,
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:19:04 -- STEP: 65/389 -- GLOBAL_STEP: 1625[0m
+     | > current_lr: 1e-05  (1.0000000000000014e-05)
+     | > decoder_loss: 0.2742549479007721  (0.26475176352720997)
+     | > postnet_loss: 0.21979478001594543  (0.21427318705962253)
+     | > stopnet_loss: 0.00979049876332283  (0.013655960072691627)
+     | > ga_loss: 0.0003707585565280169  (0.0006972212201127639)
+     | > loss: 0.5056939721107483  (0.49616701694635246)
+     | > align_error: 0.4656127095222473  (0.46580245815790616)
+     | > grad_norm: tensor(0.9577, device='cuda:0')  (tensor(1.1226, device='cuda:0'))
+     | > step_time: 0.9739  (0.9154640234433687)
+     | > loader_time: 0.0136  (0.01592966593228853)
+
+
+[1m   --> TIME: 2026-12-06 10:19:37 -- STEP: 90/389 -- GLOBAL_STEP: 1650[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.2676449716091156  (0.2663165840837691)
+     | > postnet_loss: 0.2143261730670929  (0.21491194052828683)
+     | > stopnet_loss: 0.009052891284227371  (0.012839507932464285)
+     | > ga_loss: 0.0003098082379437983  (0.0006059059025978462)
+     | > loss: 0.492573082447052  (0.49709756341245437)
+     | > align_error: 0.46836745738983154  (0.46364255878660415)
+     | > grad_norm: tensor(0.6297, device='cuda:0')  (tensor(1.0526, device='cuda:0'))
+     | > step_time: 1.0173  (1.0249788655175103)
+     | > loader_time: 0.0144  (0.01689553790622287)
+
+he had a nice taste in bric à brac, and was considered a good judge of pictures.
+Character 'à' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:20:19 -- STEP: 115/389 -- GLOBAL_STEP: 1675[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2658313810825348  (0.2662569724995158)
+     | > postnet_loss: 0.2124112844467163  (0.2145706779283026)
+     | > stopnet_loss: 0.006523668300360441  (0.011686098778053473)
+     | > ga_loss: 0.0003516650467645377  (0.0005456227389083285)
+     | > loss: 0.48652467131614685  (0.495241865126983)
+     | > align_error: 0.4387857913970947  (0.46163312196731565)
+     | > grad_norm: tensor(0.7263, device='cuda:0')  (tensor(1.0125, device='cuda:0'))
+     | > step_time: 1.5162  (1.1522996943929922)
+     | > loader_time: 0.0134  (0.018825688569442074)
+
+and the raison d'être of the penalty, which in principle so many opposed, would be gone.
+Character 'ê' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:21:00 -- STEP: 140/389 -- GLOBAL_STEP: 1700[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.26130661368370056  (0.2661846833569664)
+     | > postnet_loss: 0.20978909730911255  (0.2143083098743643)
+     | > stopnet_loss: 0.007744649425148964  (0.011282318966862348)
+     | > ga_loss: 0.00025786165497265756  (0.0005023868561173523)
+     | > loss: 0.4801296591758728  (0.4942872479557991)
+     | > align_error: 0.4246863126754761  (0.4583176208393914)
+     | > grad_norm: tensor(0.6780, device='cuda:0')  (tensor(1.0083, device='cuda:0'))
+     | > step_time: 2.1932  (1.232375190939222)
+     | > loader_time: 0.0348  (0.020117844854082367)
+
+while your bread is taking a three hours’ rise, you are free in body and mind for other things.
+Character '’' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:21:47 -- STEP: 165/389 -- GLOBAL_STEP: 1725[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.26998665928840637  (0.26595183845722337)
+     | > postnet_loss: 0.2168995887041092  (0.21398593629851487)
+     | > stopnet_loss: 0.00907021202147007  (0.010593230666762052)
+     | > ga_loss: 0.00025219115195795894  (0.0004684280008818447)
+     | > loss: 0.49721744656562805  (0.49287314740094273)
+     | > align_error: 0.4391825199127197  (0.45632095192417954)
+     | > grad_norm: tensor(0.7093, device='cuda:0')  (tensor(1.0313, device='cuda:0'))
+     | > step_time: 1.4003  (1.3216473536057907)
+     | > loader_time: 0.0296  (0.02138824029402298)
+
+
+[1m   --> TIME: 2026-12-06 10:22:38 -- STEP: 190/389 -- GLOBAL_STEP: 1750[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.26735737919807434  (0.26627002719201565)
+     | > postnet_loss: 0.21411044895648956  (0.21406102682414807)
+     | > stopnet_loss: 0.005794530268758535  (0.010179260262827346)
+     | > ga_loss: 0.00023246416822075844  (0.0004411961304293456)
+     | > loss: 0.488424688577652  (0.49271629625245145)
+     | > align_error: 0.4267517924308777  (0.4557812185663926)
+     | > grad_norm: tensor(0.5850, device='cuda:0')  (tensor(0.9898, device='cuda:0'))
+     | > step_time: 2.432  (1.4091209838264867)
+     | > loader_time: 0.0634  (0.0218288735339516)
+
+
+[1m   --> TIME: 2026-12-06 10:23:27 -- STEP: 215/389 -- GLOBAL_STEP: 1775[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2694375514984131  (0.2663361970768421)
+     | > postnet_loss: 0.21582309901714325  (0.21397982343684796)
+     | > stopnet_loss: 0.004506277851760387  (0.009613902671912386)
+     | > ga_loss: 0.0002231056714663282  (0.0004181675537121158)
+     | > loss: 0.4908824861049652  (0.49202076265978256)
+     | > align_error: 0.4217846393585205  (0.4540105689403623)
+     | > grad_norm: tensor(0.6373, device='cuda:0')  (tensor(0.9466, device='cuda:0'))
+     | > step_time: 2.0195  (1.4639498588650726)
+     | > loader_time: 0.0318  (0.022572291174600283)
+
+the officers went on board the 'victoria' at once, müller was identified by mr. death, and the arrest was made.
+Character 'ü' not found in the vocabulary. Discarding it.
+müller protested after sentence of death had been passed upon him that he had been convicted on a false statement of facts.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:24:21 -- STEP: 240/389 -- GLOBAL_STEP: 1800[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2640261650085449  (0.26620864185194193)
+     | > postnet_loss: 0.21180863678455353  (0.21378871543953817)
+     | > stopnet_loss: 0.00642658956348896  (0.009182001116763183)
+     | > ga_loss: 0.00023608136689290404  (0.00039915537745400804)
+     | > loss: 0.4834417998790741  (0.49117513683935005)
+     | > align_error: 0.4776395559310913  (0.4538679795960585)
+     | > grad_norm: tensor(0.5642, device='cuda:0')  (tensor(0.9181, device='cuda:0'))
+     | > step_time: 1.8111  (1.5302956809600194)
+     | > loader_time: 0.0312  (0.023230805993080132)
+
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '“' not found in the vocabulary. Discarding it.
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:25:15 -- STEP: 265/389 -- GLOBAL_STEP: 1825[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.26670554280281067  (0.2660716745088687)
+     | > postnet_loss: 0.21345095336437225  (0.21359158540671727)
+     | > stopnet_loss: 0.004686527419835329  (0.008980718731247594)
+     | > ga_loss: 0.00020778478938154876  (0.0003823302426476489)
+     | > loss: 0.4858819544315338  (0.4905556312147176)
+     | > align_error: 0.4268059730529785  (0.4527655144907394)
+     | > grad_norm: tensor(0.5003, device='cuda:0')  (tensor(0.9045, device='cuda:0'))
+     | > step_time: 2.2204  (1.5852141857147217)
+     | > loader_time: 0.0263  (0.023513495247319053)
+
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '“' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:26:15 -- STEP: 290/389 -- GLOBAL_STEP: 1850[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2680477201938629  (0.26590605830324116)
+     | > postnet_loss: 0.2145237922668457  (0.21341449423082945)
+     | > stopnet_loss: 0.006077988538891077  (0.008679825873595889)
+     | > ga_loss: 0.00021604084759019315  (0.00036752756749247687)
+     | > loss: 0.48972970247268677  (0.48983801788297193)
+     | > align_error: 0.4218612313270569  (0.45111631545527237)
+     | > grad_norm: tensor(0.5407, device='cuda:0')  (tensor(0.8841, device='cuda:0'))
+     | > step_time: 1.348  (1.6507070664701788)
+     | > loader_time: 0.0165  (0.024322959472393154)
+
+he was summoned to the mansion house, where he repeated his request, crying, accordez moi cette grâce, with much urgency.
+Character 'â' not found in the vocabulary. Discarding it.
+he, after failing once to cut the rope, made a second attempt more successfully, and the body of müller disappeared from view.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:27:16 -- STEP: 315/389 -- GLOBAL_STEP: 1875[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.267333060503006  (0.26595687128248674)
+     | > postnet_loss: 0.2137608826160431  (0.2133639290219262)
+     | > stopnet_loss: 0.0037914642598479986  (0.00843337180004234)
+     | > ga_loss: 0.00020981923444196582  (0.00035449271575392524)
+     | > loss: 0.4859344959259033  (0.48952663692217024)
+     | > align_error: 0.4601234197616577  (0.4500384663778639)
+     | > grad_norm: tensor(0.6134, device='cuda:0')  (tensor(0.8846, device='cuda:0'))
+     | > step_time: 3.7894  (1.7061538567618721)
+     | > loader_time: 0.0487  (0.025200949017963704)
+
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'é' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'è' not found in the vocabulary. Discarding it.
+müller, müller, he's the man, till a diversion was created by the appearance of the gallows, which was received with continuous yells.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:28:28 -- STEP: 340/389 -- GLOBAL_STEP: 1900[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.26113009452819824  (0.2659124369130415)
+     | > postnet_loss: 0.20882080495357513  (0.21326343837906336)
+     | > stopnet_loss: 0.004006959963589907  (0.008153488764347624)
+     | > ga_loss: 0.00020309425599407405  (0.00034350104123244396)
+     | > loss: 0.4749733507633209  (0.48904687043498546)
+     | > align_error: 0.4299170970916748  (0.44951738408383207)
+     | > grad_norm: tensor(1.2844, device='cuda:0')  (tensor(0.8703, device='cuda:0'))
+     | > step_time: 2.5035  (1.7858862533288846)
+     | > loader_time: 0.0168  (0.02595824353835161)
+
+
+[1m   --> TIME: 2026-12-06 10:29:38 -- STEP: 365/389 -- GLOBAL_STEP: 1925[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.26058024168014526  (0.2657258194603332)
+     | > postnet_loss: 0.20902951061725616  (0.2130623187512568)
+     | > stopnet_loss: 0.00443929573521018  (0.00788419702319965)
+     | > ga_loss: 0.0002021771651925519  (0.00033318607889319945)
+     | > loss: 0.4750599265098572  (0.48833826649678896)
+     | > align_error: 0.4164513945579529  (0.4485480737196257)
+     | > grad_norm: tensor(0.4285, device='cuda:0')  (tensor(0.9286, device='cuda:0'))
+     | > step_time: 1.8209  (1.8504995150108863)
+     | > loader_time: 0.0171  (0.026484752027955763)
+
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '“' not found in the vocabulary. Discarding it.
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m > EVALUATION [0m
+
+[1m   --> STEP: 0[0m
+     | > decoder_loss: 0.23368388414382935  (0.23368388414382935)
+     | > postnet_loss: 0.17318275570869446  (0.17318275570869446)
+     | > stopnet_loss: 0.012173226103186607  (0.012173226103186607)
+     | > ga_loss: 0.00049896992277354  (0.00049896992277354)
+     | > loss: 0.4215347170829773  (0.4215347170829773)
+     | > align_error: 0.46685725450515747  (0.46685725450515747)
+
+[1m   --> STEP: 1[0m
+     | > decoder_loss: 0.23850460350513458  (0.23850460350513458)
+     | > postnet_loss: 0.17590416967868805  (0.17590416967868805)
+     | > stopnet_loss: 0.01204401534050703  (0.01204401534050703)
+     | > ga_loss: 0.0005149567732587457  (0.0005149567732587457)
+     | > loss: 0.4290275573730469  (0.4290275573730469)
+     | > align_error: 0.48125505447387695  (0.48125505447387695)
+
+[1m   --> STEP: 2[0m
+     | > decoder_loss: 0.23319825530052185  (0.23585142940282822)
+     | > postnet_loss: 0.1695619821548462  (0.17273307591676712)
+     | > stopnet_loss: 0.007146570831537247  (0.009595293086022139)
+     | > ga_loss: 0.0002839157241396606  (0.00039943624869920313)
+     | > loss: 0.4113263785839081  (0.4201769679784775)
+     | > align_error: 0.41239112615585327  (0.4468230903148651)
+
+[1m   --> STEP: 3[0m
+     | > decoder_loss: 0.2376600205898285  (0.2364542931318283)
+     | > postnet_loss: 0.17384706437587738  (0.1731044054031372)
+     | > stopnet_loss: 0.0059665353037416935  (0.008385707158595324)
+     | > ga_loss: 0.00029905870906077325  (0.0003659770688197265)
+     | > loss: 0.41896891593933105  (0.41977428396542865)
+     | > align_error: 0.37368083000183105  (0.4224423368771871)
+
+[1m   --> STEP: 4[0m
+     | > decoder_loss: 0.236751526594162  (0.23652860149741173)
+     | > postnet_loss: 0.1712048351764679  (0.17262951284646988)
+     | > stopnet_loss: 0.00480373902246356  (0.007490215124562383)
+     | > ga_loss: 0.00022398089640773833  (0.00033047802571672946)
+     | > loss: 0.41388002038002014  (0.41830071806907654)
+     | > align_error: 0.3749532699584961  (0.41057007014751434)
+
+[1m   --> STEP: 5[0m
+     | > decoder_loss: 0.24009642004966736  (0.23724216520786284)
+     | > postnet_loss: 0.17416200041770935  (0.17293601036071776)
+     | > stopnet_loss: 0.004612777382135391  (0.006914727576076985)
+     | > ga_loss: 0.00023555329244118184  (0.0003114930790616199)
+     | > loss: 0.42004895210266113  (0.41865036487579343)
+     | > align_error: 0.42239904403686523  (0.41293586492538453)
+
+[1m   --> STEP: 6[0m
+     | > decoder_loss: 0.2393476366996765  (0.23759307712316513)
+     | > postnet_loss: 0.17492437362670898  (0.17326740423838297)
+     | > stopnet_loss: 0.005304581951349974  (0.006646369971955816)
+     | > ga_loss: 0.0002142387384083122  (0.00029528402228606865)
+     | > loss: 0.4206477701663971  (0.41898326575756073)
+     | > align_error: 0.4323998689651489  (0.4161798655986786)
+
+[1m   --> STEP: 7[0m
+     | > decoder_loss: 0.24057073891162872  (0.23801845737865993)
+     | > postnet_loss: 0.17370417714118958  (0.17332980036735535)
+     | > stopnet_loss: 0.0035223294980823994  (0.006200078475688185)
+     | > ga_loss: 0.00019817386055365205  (0.00028141114203858057)
+     | > loss: 0.4187881350517273  (0.4189553899424417)
+     | > align_error: 0.41952621936798096  (0.41665791613715036)
+
+
+  [1m--> EVAL PERFORMANCE[0m
+     | > avg_loader_time:[91m 0.011542490550449916 [0m(+0.004589523587908063)
+     | > avg_decoder_loss:[92m 0.23801845737865993 [0m(-0.002389784370149889)
+     | > avg_postnet_loss:[92m 0.17332980036735535 [0m(-0.0031978275094713404)
+     | > avg_stopnet_loss:[92m 0.006200078475688185 [0m(-0.00043223878102643075)
+     | > avg_ga_loss:[92m 0.00028141114203858057 [0m(-1.379049042173259e-05)
+     | > avg_loss:[92m 0.4189553899424417 [0m(-0.006088806050164319)
+     | > avg_align_error:[92m 0.41665791613715036 [0m(-0.0028713090079171)
+
+ > BEST MODEL : experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091/best_model_1950.pth
+
+[4m[1m > EPOCH: 5/9[0m
+ --> experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091
+
+[1m > TRAINING (2026-12-06 10:30:54) [0m
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+
+[1m   --> TIME: 2026-12-06 10:30:57 -- STEP: 0/389 -- GLOBAL_STEP: 1950[0m
+     | > current_lr: 1e-05  (1e-05)
+     | > decoder_loss: 0.2478826344013214  (0.2478826344013214)
+     | > postnet_loss: 0.20838887989521027  (0.20838887989521027)
+     | > stopnet_loss: 0.025296000763773918  (0.025296000763773918)
+     | > ga_loss: 0.0029705537017434835  (0.0029705537017434835)
+     | > loss: 0.496420294046402  (0.496420294046402)
+     | > align_error: 0.4592248797416687  (0.4592248797416687)
+     | > grad_norm: tensor(1.2364, device='cuda:0')  (tensor(1.2364, device='cuda:0'))
+     | > step_time: 1.3616  (1.3616259098052979)
+     | > loader_time: 1.1269  (1.126878261566162)
+
+
+[1m   --> TIME: 2026-12-06 10:31:19 -- STEP: 25/389 -- GLOBAL_STEP: 1975[0m
+     | > current_lr: 1e-05  (1.0000000000000003e-05)
+     | > decoder_loss: 0.26505663990974426  (0.2615141630172729)
+     | > postnet_loss: 0.21246567368507385  (0.21231744527816773)
+     | > stopnet_loss: 0.011666282080113888  (0.016327226012945176)
+     | > ga_loss: 0.0005832071765325963  (0.0010060555557720363)
+     | > loss: 0.4921046197414398  (0.49518911361694334)
+     | > align_error: 0.4845101237297058  (0.4765317010879517)
+     | > grad_norm: tensor(0.9483, device='cuda:0')  (tensor(1.2956, device='cuda:0'))
+     | > step_time: 0.9668  (0.86046462059021)
+     | > loader_time: 0.0165  (0.01451512336730957)
+
+müller knew that any confession would ruin his chances of escape.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:31:45 -- STEP: 50/389 -- GLOBAL_STEP: 2000[0m
+     | > current_lr: 1e-05  (1.0000000000000011e-05)
+     | > decoder_loss: 0.2660887837409973  (0.26231312394142153)
+     | > postnet_loss: 0.21334896981716156  (0.21217288136482237)
+     | > stopnet_loss: 0.008297646418213844  (0.014015444498509168)
+     | > ga_loss: 0.00044647426693700254  (0.0007580440398305654)
+     | > loss: 0.48996779322624207  (0.49229167222976683)
+     | > align_error: 0.4960569143295288  (0.466690901517868)
+     | > grad_norm: tensor(0.8448, device='cuda:0')  (tensor(1.1386, device='cuda:0'))
+     | > step_time: 1.1681  (0.9334939527511597)
+     | > loader_time: 0.027  (0.01556776523590088)
+
+at müller's execution there was great competition for front seats,
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:32:15 -- STEP: 75/389 -- GLOBAL_STEP: 2025[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.2691517174243927  (0.26338915030161547)
+     | > postnet_loss: 0.21530552208423615  (0.21242897927761076)
+     | > stopnet_loss: 0.005905952304601669  (0.012625957199682791)
+     | > ga_loss: 0.000319742743158713  (0.0006331446316714088)
+     | > loss: 0.49196192622184753  (0.4916098113854726)
+     | > align_error: 0.4797106981277466  (0.4625999848047892)
+     | > grad_norm: tensor(0.6203, device='cuda:0')  (tensor(1.0619, device='cuda:0'))
+     | > step_time: 0.997  (1.0090354665120442)
+     | > loader_time: 0.0143  (0.016884148915608722)
+
+he had a nice taste in bric à brac, and was considered a good judge of pictures.
+Character 'à' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:32:55 -- STEP: 100/389 -- GLOBAL_STEP: 2050[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.2666766047477722  (0.26400227785110486)
+     | > postnet_loss: 0.2142220437526703  (0.21253044739365579)
+     | > stopnet_loss: 0.007830110378563404  (0.01146914838347584)
+     | > ga_loss: 0.00031596989720128477  (0.0005582684453111138)
+     | > loss: 0.49030861258506775  (0.49079321563243866)
+     | > align_error: 0.4469078779220581  (0.46114775866270064)
+     | > grad_norm: tensor(0.7313, device='cuda:0')  (tensor(1.1052, device='cuda:0'))
+     | > step_time: 2.229  (1.1436699962615966)
+     | > loader_time: 0.0275  (0.020620532035827647)
+
+
+[1m   --> TIME: 2026-12-06 10:33:34 -- STEP: 125/389 -- GLOBAL_STEP: 2075[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.26696228981018066  (0.26370437860488904)
+     | > postnet_loss: 0.2137569785118103  (0.21208447301387787)
+     | > stopnet_loss: 0.007035647984594107  (0.010625014297664166)
+     | > ga_loss: 0.0002775314205791801  (0.0005065991070587188)
+     | > loss: 0.4891425669193268  (0.4889468605518341)
+     | > align_error: 0.39854419231414795  (0.45826969885826113)
+     | > grad_norm: tensor(0.6686, device='cuda:0')  (tensor(1.0471, device='cuda:0'))
+     | > step_time: 1.2608  (1.2175270175933839)
+     | > loader_time: 0.02  (0.02178238487243653)
+
+and the raison d'être of the penalty, which in principle so many opposed, would be gone.
+Character 'ê' not found in the vocabulary. Discarding it.
+while your bread is taking a three hours’ rise, you are free in body and mind for other things.
+Character '’' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:34:20 -- STEP: 150/389 -- GLOBAL_STEP: 2100[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2595609724521637  (0.2635937557617824)
+     | > postnet_loss: 0.20747129619121552  (0.21180515011151638)
+     | > stopnet_loss: 0.005182300228625536  (0.010265350391467412)
+     | > ga_loss: 0.00027756107738241553  (0.00046808055417689806)
+     | > loss: 0.4736023545265198  (0.48800465802351634)
+     | > align_error: 0.47104835510253906  (0.4557055745522181)
+     | > grad_norm: tensor(0.6014, device='cuda:0')  (tensor(1.0105, device='cuda:0'))
+     | > step_time: 1.7416  (1.3112316083908082)
+     | > loader_time: 0.0349  (0.02345002333323161)
+
+
+[1m   --> TIME: 2026-12-06 10:35:05 -- STEP: 175/389 -- GLOBAL_STEP: 2125[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2592468559741974  (0.2636078132901876)
+     | > postnet_loss: 0.20670218765735626  (0.21168385318347394)
+     | > stopnet_loss: 0.005298444535583258  (0.009937031689499106)
+     | > ga_loss: 0.00023988228349480778  (0.00043812638564434437)
+     | > loss: 0.47244691848754883  (0.4874193298816681)
+     | > align_error: 0.43510544300079346  (0.45389747296060834)
+     | > grad_norm: tensor(1.7156, device='cuda:0')  (tensor(0.9760, device='cuda:0'))
+     | > step_time: 2.0201  (1.368779317310878)
+     | > loader_time: 0.0341  (0.02412675585065569)
+
+
+[1m   --> TIME: 2026-12-06 10:36:02 -- STEP: 200/389 -- GLOBAL_STEP: 2150[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.26821014285087585  (0.26388350129127525)
+     | > postnet_loss: 0.21322354674339294  (0.21175417631864554)
+     | > stopnet_loss: 0.005370189901441336  (0.009351111948490138)
+     | > ga_loss: 0.00023468675499316305  (0.00041306429004180247)
+     | > loss: 0.4879773259162903  (0.48705411061644555)
+     | > align_error: 0.4396839141845703  (0.4526005993783474)
+     | > grad_norm: tensor(1.0282, device='cuda:0')  (tensor(0.9697, device='cuda:0'))
+     | > step_time: 2.9572  (1.4740440964698789)
+     | > loader_time: 0.0408  (0.025381174087524414)
+
+the officers went on board the 'victoria' at once, müller was identified by mr. death, and the arrest was made.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:36:55 -- STEP: 225/389 -- GLOBAL_STEP: 2175[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.26299458742141724  (0.2638410925865174)
+     | > postnet_loss: 0.20960208773612976  (0.21160987450016877)
+     | > stopnet_loss: 0.006724745035171509  (0.008870140568663674)
+     | > ga_loss: 0.00022936754976399243  (0.00039251864059931704)
+     | > loss: 0.4804682433605194  (0.4862837000687917)
+     | > align_error: 0.39593827724456787  (0.4519748090373145)
+     | > grad_norm: tensor(0.5479, device='cuda:0')  (tensor(0.9408, device='cuda:0'))
+     | > step_time: 2.0354  (1.5405339516533743)
+     | > loader_time: 0.0386  (0.025987441804673935)
+
+müller protested after sentence of death had been passed upon him that he had been convicted on a false statement of facts.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:37:45 -- STEP: 250/389 -- GLOBAL_STEP: 2200[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.26014164090156555  (0.26374042403697956)
+     | > postnet_loss: 0.20714634656906128  (0.2114410691261292)
+     | > stopnet_loss: 0.005215018521994352  (0.008576844526454803)
+     | > ga_loss: 0.00019580991647671908  (0.0003752503201831132)
+     | > loss: 0.47348204255104065  (0.48563458812236787)
+     | > align_error: 0.41192054748535156  (0.4511891745328903)
+     | > grad_norm: tensor(2.7572, device='cuda:0')  (tensor(0.9203, device='cuda:0'))
+     | > step_time: 1.2301  (1.5813535566329955)
+     | > loader_time: 0.0171  (0.026314870834350586)
+
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '“' not found in the vocabulary. Discarding it.
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '”' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '“' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:38:48 -- STEP: 275/389 -- GLOBAL_STEP: 2225[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2594233751296997  (0.2635938096046447)
+     | > postnet_loss: 0.20759156346321106  (0.211246923533353)
+     | > stopnet_loss: 0.004121372941881418  (0.008281965103339062)
+     | > ga_loss: 0.0002157494891434908  (0.0003598846475043419)
+     | > loss: 0.47221505641937256  (0.4849221206795086)
+     | > align_error: 0.43026769161224365  (0.4495262617414647)
+     | > grad_norm: tensor(0.6919, device='cuda:0')  (tensor(0.9064, device='cuda:0'))
+     | > step_time: 1.984  (1.6602740617231888)
+     | > loader_time: 0.0307  (0.027030398628928448)
+
+he was summoned to the mansion house, where he repeated his request, crying, accordez moi cette grâce, with much urgency.
+Character 'â' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:39:41 -- STEP: 300/389 -- GLOBAL_STEP: 2250[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2661563754081726  (0.26362224121888467)
+     | > postnet_loss: 0.21261747181415558  (0.21121623734633135)
+     | > stopnet_loss: 0.003815638367086649  (0.008106386618067818)
+     | > ga_loss: 0.00020404330280143768  (0.0003468443206414425)
+     | > loss: 0.48360970616340637  (0.48467908610900245)
+     | > align_error: 0.4194357395172119  (0.4484191611409186)
+     | > grad_norm: tensor(0.4213, device='cuda:0')  (tensor(0.9520, device='cuda:0'))
+     | > step_time: 1.9254  (1.6913017821311946)
+     | > loader_time: 0.031  (0.027461844285329193)
+
+he, after failing once to cut the rope, made a second attempt more successfully, and the body of müller disappeared from view.
+Character 'ü' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'é' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'è' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:40:39 -- STEP: 325/389 -- GLOBAL_STEP: 2275[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2634153962135315  (0.26363825091948856)
+     | > postnet_loss: 0.2103920429944992  (0.21114916154971494)
+     | > stopnet_loss: 0.0036707264371216297  (0.007819243274772394)
+     | > ga_loss: 0.00019165858975611627  (0.0003358108955972755)
+     | > loss: 0.4784364700317383  (0.48428570930774395)
+     | > align_error: 0.4866507649421692  (0.4478318882905519)
+     | > grad_norm: tensor(0.6968, device='cuda:0')  (tensor(0.9229, device='cuda:0'))
+     | > step_time: 1.6172  (1.7351657691368687)
+     | > loader_time: 0.0182  (0.02792761435875527)
+
+müller, müller, he's the man, till a diversion was created by the appearance of the gallows, which was received with continuous yells.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:41:44 -- STEP: 350/389 -- GLOBAL_STEP: 2300[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.26333126425743103  (0.2635444774797981)
+     | > postnet_loss: 0.2104158252477646  (0.2110131223712649)
+     | > stopnet_loss: 0.0034333192743360996  (0.007550855123970123)
+     | > ga_loss: 0.0001863148936536163  (0.0003257309759750827)
+     | > loss: 0.47811195254325867  (0.48373710896287647)
+     | > align_error: 0.4246457815170288  (0.44705586603709624)
+     | > grad_norm: tensor(1.2409, device='cuda:0')  (tensor(0.9049, device='cuda:0'))
+     | > step_time: 1.6121  (1.7912178775242393)
+     | > loader_time: 0.0324  (0.02863323075430735)
+
+
+[1m   --> TIME: 2026-12-06 10:42:50 -- STEP: 375/389 -- GLOBAL_STEP: 2325[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2616414725780487  (0.2634407662550605)
+     | > postnet_loss: 0.20842960476875305  (0.21088187678654993)
+     | > stopnet_loss: 0.004010675475001335  (0.007376440777753788)
+     | > ga_loss: 0.00018581392941996455  (0.0003163333901514606)
+     | > loss: 0.47501081228256226  (0.48328075019518535)
+     | > align_error: 0.4694145917892456  (0.446535184542338)
+     | > grad_norm: tensor(0.5937, device='cuda:0')  (tensor(0.8948, device='cuda:0'))
+     | > step_time: 3.0132  (1.8421806437174477)
+     | > loader_time: 0.0562  (0.029183115005493174)
+
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '“' not found in the vocabulary. Discarding it.
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m > EVALUATION [0m
+
+[1m   --> STEP: 0[0m
+     | > decoder_loss: 0.23248516023159027  (0.23248516023159027)
+     | > postnet_loss: 0.17227894067764282  (0.17227894067764282)
+     | > stopnet_loss: 0.012884854339063168  (0.012884854339063168)
+     | > ga_loss: 0.0004977731150574982  (0.0004977731150574982)
+     | > loss: 0.42013782262802124  (0.42013782262802124)
+     | > align_error: 0.46302205324172974  (0.46302205324172974)
+
+[1m   --> STEP: 1[0m
+     | > decoder_loss: 0.23680409789085388  (0.23680409789085388)
+     | > postnet_loss: 0.17362642288208008  (0.17362642288208008)
+     | > stopnet_loss: 0.01057774294167757  (0.01057774294167757)
+     | > ga_loss: 0.0005139742861501873  (0.0005139742861501873)
+     | > loss: 0.423578143119812  (0.423578143119812)
+     | > align_error: 0.48042404651641846  (0.48042404651641846)
+
+[1m   --> STEP: 2[0m
+     | > decoder_loss: 0.2325165569782257  (0.2346603274345398)
+     | > postnet_loss: 0.16791081428527832  (0.1707686185836792)
+     | > stopnet_loss: 0.008060176856815815  (0.009318959899246693)
+     | > ga_loss: 0.0002809347352012992  (0.0003974545106757432)
+     | > loss: 0.4098922312259674  (0.4167351871728897)
+     | > align_error: 0.41060858964920044  (0.44551631808280945)
+
+[1m   --> STEP: 3[0m
+     | > decoder_loss: 0.23650823533535004  (0.23527629673480988)
+     | > postnet_loss: 0.17166230082511902  (0.17106651266415915)
+     | > stopnet_loss: 0.005922699347138405  (0.00818687304854393)
+     | > ga_loss: 0.0002978545962832868  (0.00036425453921159107)
+     | > loss: 0.4155825078487396  (0.41635096073150635)
+     | > align_error: 0.3715195059776306  (0.4208507140477498)
+
+[1m   --> STEP: 4[0m
+     | > decoder_loss: 0.23631538450717926  (0.23553606867790222)
+     | > postnet_loss: 0.16963735222816467  (0.17070922255516052)
+     | > stopnet_loss: 0.004189484287053347  (0.007187525858171284)
+     | > ga_loss: 0.00022276685922406614  (0.00032888261921470985)
+     | > loss: 0.4112560749053955  (0.41507723927497864)
+     | > align_error: 0.3734091520309448  (0.4089903235435486)
+
+[1m   --> STEP: 5[0m
+     | > decoder_loss: 0.24081683158874512  (0.2365922212600708)
+     | > postnet_loss: 0.17325657606124878  (0.17121869325637817)
+     | > stopnet_loss: 0.0052659884095191956  (0.006803218368440866)
+     | > ga_loss: 0.00023243477335199714  (0.0003095930500421673)
+     | > loss: 0.42050155997276306  (0.4161621034145355)
+     | > align_error: 0.4210968613624573  (0.4114116311073303)
+
+[1m   --> STEP: 6[0m
+     | > decoder_loss: 0.23913390934467316  (0.23701583594083786)
+     | > postnet_loss: 0.1736060380935669  (0.1716165840625763)
+     | > stopnet_loss: 0.004502682015299797  (0.006419795642917355)
+     | > ga_loss: 0.0002123509912053123  (0.0002933860402360248)
+     | > loss: 0.4183043837547302  (0.4165191501379013)
+     | > align_error: 0.42983829975128174  (0.4144827425479889)
+
+[1m   --> STEP: 7[0m
+     | > decoder_loss: 0.24007080495357513  (0.23745226008551462)
+     | > postnet_loss: 0.1715550571680069  (0.17160779450620925)
+     | > stopnet_loss: 0.00337524083442986  (0.005984859241704855)
+     | > ga_loss: 0.0001957847853191197  (0.0002794430038193241)
+     | > loss: 0.4159800112247467  (0.41644213029316496)
+     | > align_error: 0.4187695384025574  (0.4150951419557844)
+
+
+  [1m--> EVAL PERFORMANCE[0m
+     | > avg_loader_time:[92m 0.010347672871180944 [0m(-0.0011948176792689717)
+     | > avg_decoder_loss:[92m 0.23745226008551462 [0m(-0.0005661972931453041)
+     | > avg_postnet_loss:[92m 0.17160779450620925 [0m(-0.0017220058611460975)
+     | > avg_stopnet_loss:[92m 0.005984859241704855 [0m(-0.0002152192339833301)
+     | > avg_ga_loss:[92m 0.0002794430038193241 [0m(-1.968138219256494e-06)
+     | > avg_loss:[92m 0.41644213029316496 [0m(-0.0025132596492767334)
+     | > avg_align_error:[92m 0.4150951419557844 [0m(-0.0015627741813659668)
+
+ > BEST MODEL : experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091/best_model_2340.pth
+
+[4m[1m > EPOCH: 6/9[0m
+ --> experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091
+
+[1m > TRAINING (2026-12-06 10:44:00) [0m
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+
+[1m   --> TIME: 2026-12-06 10:44:09 -- STEP: 10/389 -- GLOBAL_STEP: 2350[0m
+     | > current_lr: 1e-05  (1e-05)
+     | > decoder_loss: 0.2626781463623047  (0.25327709019184114)
+     | > postnet_loss: 0.21346507966518402  (0.20738982260227204)
+     | > stopnet_loss: 0.040213506668806076  (0.020924557466059923)
+     | > ga_loss: 0.0009783109417185187  (0.0014270904706791044)
+     | > loss: 0.5212483406066895  (0.4887269169092178)
+     | > align_error: 0.4329785108566284  (0.47152864933013916)
+     | > grad_norm: tensor(1.3150, device='cuda:0')  (tensor(2.0916, device='cuda:0'))
+     | > step_time: 0.982  (0.6584880590438843)
+     | > loader_time: 0.0098  (0.011089015007019042)
+
+
+[1m   --> TIME: 2026-12-06 10:44:40 -- STEP: 35/389 -- GLOBAL_STEP: 2375[0m
+     | > current_lr: 1e-05  (1.000000000000001e-05)
+     | > decoder_loss: 0.2611045837402344  (0.2592452632529395)
+     | > postnet_loss: 0.21068190038204193  (0.20987528690270016)
+     | > stopnet_loss: 0.008657436817884445  (0.014308389529053655)
+     | > ga_loss: 0.0005295249284245074  (0.0008775871579668352)
+     | > loss: 0.4830915629863739  (0.4878168787275042)
+     | > align_error: 0.44131481647491455  (0.4698821382863181)
+     | > grad_norm: tensor(0.8885, device='cuda:0')  (tensor(1.4460, device='cuda:0'))
+     | > step_time: 1.2563  (1.0212798254830497)
+     | > loader_time: 0.0434  (0.022397579465593603)
+
+müller knew that any confession would ruin his chances of escape.
+Character 'ü' not found in the vocabulary. Discarding it.
+at müller's execution there was great competition for front seats,
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:45:13 -- STEP: 60/389 -- GLOBAL_STEP: 2400[0m
+     | > current_lr: 1e-05  (1.0000000000000014e-05)
+     | > decoder_loss: 0.2627184987068176  (0.25987750763694456)
+     | > postnet_loss: 0.21130642294883728  (0.20971006949742635)
+     | > stopnet_loss: 0.005285744089633226  (0.012313780972423654)
+     | > ga_loss: 0.00038459108327515423  (0.0006941566539656681)
+     | > loss: 0.4812336266040802  (0.4853721434871356)
+     | > align_error: 0.43752437829971313  (0.46404847006003064)
+     | > grad_norm: tensor(0.7279, device='cuda:0')  (tensor(1.2537, device='cuda:0'))
+     | > step_time: 2.9654  (1.122948773701986)
+     | > loader_time: 0.013  (0.02475843826929728)
+
+
+[1m   --> TIME: 2026-12-06 10:45:49 -- STEP: 85/389 -- GLOBAL_STEP: 2425[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.26476752758026123  (0.26167323501671075)
+     | > postnet_loss: 0.21280770003795624  (0.2106144310796962)
+     | > stopnet_loss: 0.0076838284730911255  (0.011490519596811601)
+     | > ga_loss: 0.00037034862907603383  (0.0005953383957282367)
+     | > loss: 0.48711079359054565  (0.4867548802319695)
+     | > align_error: 0.4625021815299988  (0.4600647326777963)
+     | > grad_norm: tensor(0.7126, device='cuda:0')  (tensor(1.1991, device='cuda:0'))
+     | > step_time: 1.4892  (1.2042240956250367)
+     | > loader_time: 0.0251  (0.02547487651600557)
+
+he had a nice taste in bric à brac, and was considered a good judge of pictures.
+Character 'à' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:46:23 -- STEP: 110/389 -- GLOBAL_STEP: 2450[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.26824602484703064  (0.2616670785979791)
+     | > postnet_loss: 0.21472878754138947  (0.21028796407309444)
+     | > stopnet_loss: 0.004904387518763542  (0.01041375363076275)
+     | > ga_loss: 0.0003097474982496351  (0.000529799767007882)
+     | > loss: 0.48942795395851135  (0.4850177976218137)
+     | > align_error: 0.46361732482910156  (0.4589598067782142)
+     | > grad_norm: tensor(0.6496, device='cuda:0')  (tensor(1.0989, device='cuda:0'))
+     | > step_time: 1.8853  (1.226636622168802)
+     | > loader_time: 0.0305  (0.024904613061384716)
+
+and the raison d'être of the penalty, which in principle so many opposed, would be gone.
+Character 'ê' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:46:52 -- STEP: 135/389 -- GLOBAL_STEP: 2475[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2583330571651459  (0.26160147046601323)
+     | > postnet_loss: 0.20662790536880493  (0.2100492709212833)
+     | > stopnet_loss: 0.007007895037531853  (0.009982079922876976)
+     | > ga_loss: 0.0002566588227637112  (0.00048482919206704786)
+     | > loss: 0.47325214743614197  (0.4840569694836934)
+     | > align_error: 0.42129242420196533  (0.45531958584432247)
+     | > grad_norm: tensor(0.7430, device='cuda:0')  (tensor(1.0445, device='cuda:0'))
+     | > step_time: 1.2225  (1.2084690747437663)
+     | > loader_time: 0.0163  (0.023642388096562137)
+
+while your bread is taking a three hours’ rise, you are free in body and mind for other things.
+Character '’' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:47:32 -- STEP: 160/389 -- GLOBAL_STEP: 2500[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2536931335926056  (0.2613705995492636)
+     | > postnet_loss: 0.20329664647579193  (0.20971620930358767)
+     | > stopnet_loss: 0.006753176916390657  (0.00940280754584819)
+     | > ga_loss: 0.00023951144248712808  (0.0004493037438805912)
+     | > loss: 0.46494048833847046  (0.48273613676428795)
+     | > align_error: 0.4326047897338867  (0.4529586324468255)
+     | > grad_norm: tensor(0.6239, device='cuda:0')  (tensor(0.9888, device='cuda:0'))
+     | > step_time: 2.0611  (1.2593167155981067)
+     | > loader_time: 0.0191  (0.023313567042350766)
+
+
+[1m   --> TIME: 2026-12-06 10:48:23 -- STEP: 185/389 -- GLOBAL_STEP: 2525[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.26270779967308044  (0.26171117159160406)
+     | > postnet_loss: 0.20930765569210052  (0.2098189130022719)
+     | > stopnet_loss: 0.005262577906250954  (0.009112968124650626)
+     | > ga_loss: 0.00022344448370859027  (0.0004212127141874735)
+     | > loss: 0.4783952534198761  (0.4827491162596522)
+     | > align_error: 0.4591357707977295  (0.45168483273403065)
+     | > grad_norm: tensor(0.6454, device='cuda:0')  (tensor(0.9452, device='cuda:0'))
+     | > step_time: 1.9387  (1.3592894631463128)
+     | > loader_time: 0.0227  (0.024222969364475554)
+
+
+[1m   --> TIME: 2026-12-06 10:49:10 -- STEP: 210/389 -- GLOBAL_STEP: 2550[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.25859758257865906  (0.2618251145595595)
+     | > postnet_loss: 0.20650000870227814  (0.20978531759409677)
+     | > stopnet_loss: 0.005370487924665213  (0.00859395702081245)
+     | > ga_loss: 0.00021504281903617084  (0.00039751255195975913)
+     | > loss: 0.4715433120727539  (0.4821919517857688)
+     | > align_error: 0.49023497104644775  (0.45073050076053256)
+     | > grad_norm: tensor(0.5048, device='cuda:0')  (tensor(0.9024, device='cuda:0'))
+     | > step_time: 1.9046  (1.4134260166259038)
+     | > loader_time: 0.0334  (0.024727476210821237)
+
+the officers went on board the 'victoria' at once, müller was identified by mr. death, and the arrest was made.
+Character 'ü' not found in the vocabulary. Discarding it.
+müller protested after sentence of death had been passed upon him that he had been convicted on a false statement of facts.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:50:08 -- STEP: 235/389 -- GLOBAL_STEP: 2575[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2576361894607544  (0.2617743669038123)
+     | > postnet_loss: 0.20578838884830475  (0.20965801591568806)
+     | > stopnet_loss: 0.006482455879449844  (0.008198512156315632)
+     | > ga_loss: 0.00021913992532063276  (0.0003788976716447343)
+     | > loss: 0.4710027277469635  (0.48152538309706017)
+     | > align_error: 0.430810809135437  (0.45010613088912155)
+     | > grad_norm: tensor(0.6021, device='cuda:0')  (tensor(0.8714, device='cuda:0'))
+     | > step_time: 3.014  (1.5030862250226609)
+     | > loader_time: 0.0272  (0.025683608968207174)
+
+
+[1m   --> TIME: 2026-12-06 10:51:02 -- STEP: 260/389 -- GLOBAL_STEP: 2600[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2604233920574188  (0.26171997000391667)
+     | > postnet_loss: 0.20730909705162048  (0.20952976397596873)
+     | > stopnet_loss: 0.004821484908461571  (0.0080290537649909)
+     | > ga_loss: 0.0002082028950098902  (0.00036263720030547107)
+     | > loss: 0.47359499335289  (0.4810919736440365)
+     | > align_error: 0.42483681440353394  (0.4492820830299304)
+     | > grad_norm: tensor(0.5260, device='cuda:0')  (tensor(0.8497, device='cuda:0'))
+     | > step_time: 2.9859  (1.5576146932748647)
+     | > loader_time: 0.0323  (0.026486066671518177)
+
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '“' not found in the vocabulary. Discarding it.
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '”' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '“' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:51:48 -- STEP: 285/389 -- GLOBAL_STEP: 2625[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2618592083454132  (0.2615655359991809)
+     | > postnet_loss: 0.21014367043972015  (0.20935656328996022)
+     | > stopnet_loss: 0.003913379739969969  (0.007751169523812448)
+     | > ga_loss: 0.00019994520698674023  (0.0003483075234965469)
+     | > loss: 0.47691595554351807  (0.4804148060187959)
+     | > align_error: 0.45373547077178955  (0.4478544330387783)
+     | > grad_norm: tensor(0.6262, device='cuda:0')  (tensor(0.8569, device='cuda:0'))
+     | > step_time: 1.4726  (1.5792714428483394)
+     | > loader_time: 0.029  (0.027087869978787604)
+
+he was summoned to the mansion house, where he repeated his request, crying, accordez moi cette grâce, with much urgency.
+Character 'â' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:52:39 -- STEP: 310/389 -- GLOBAL_STEP: 2650[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2627711594104767  (0.26169518102561273)
+     | > postnet_loss: 0.20923221111297607  (0.20937912560278368)
+     | > stopnet_loss: 0.003484494984149933  (0.007591664204524178)
+     | > ga_loss: 0.00019072477880399674  (0.00033575574254369225)
+     | > loss: 0.47644147276878357  (0.4803447494583745)
+     | > align_error: 0.43549644947052  (0.44672815059461884)
+     | > grad_norm: tensor(0.4799, device='cuda:0')  (tensor(0.8326, device='cuda:0'))
+     | > step_time: 1.6247  (1.6120130039030511)
+     | > loader_time: 0.0207  (0.027037041418014027)
+
+he, after failing once to cut the rope, made a second attempt more successfully, and the body of müller disappeared from view.
+Character 'ü' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'é' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'è' not found in the vocabulary. Discarding it.
+müller, müller, he's the man, till a diversion was created by the appearance of the gallows, which was received with continuous yells.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:53:36 -- STEP: 335/389 -- GLOBAL_STEP: 2675[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.26068398356437683  (0.2617257970927366)
+     | > postnet_loss: 0.2079099714756012  (0.2093395045444147)
+     | > stopnet_loss: 0.003024141304194927  (0.007331769505460101)
+     | > ga_loss: 0.00018887176702264696  (0.00032498027074651136)
+     | > loss: 0.47256243228912354  (0.48002197262066515)
+     | > align_error: 0.4057377576828003  (0.44620641389889487)
+     | > grad_norm: tensor(0.4458, device='cuda:0')  (tensor(0.8215, device='cuda:0'))
+     | > step_time: 3.1796  (1.656760266289783)
+     | > loader_time: 0.052  (0.027524867698327814)
+
+
+[1m   --> TIME: 2026-12-06 10:54:43 -- STEP: 360/389 -- GLOBAL_STEP: 2700[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.25591593980789185  (0.26158780807422255)
+     | > postnet_loss: 0.20408202707767487  (0.20918192942109373)
+     | > stopnet_loss: 0.0033711378928273916  (0.0071083788617721105)
+     | > ga_loss: 0.0001742259628372267  (0.0003149833417410262)
+     | > loss: 0.4642402231693268  (0.4794530331260628)
+     | > align_error: 0.43509382009506226  (0.4452646425200832)
+     | > grad_norm: tensor(0.5694, device='cuda:0')  (tensor(0.8167, device='cuda:0'))
+     | > step_time: 3.0582  (1.7200500971741153)
+     | > loader_time: 0.036  (0.028308396869235565)
+
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '“' not found in the vocabulary. Discarding it.
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:55:57 -- STEP: 385/389 -- GLOBAL_STEP: 2725[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2583165466785431  (0.26153310843102323)
+     | > postnet_loss: 0.20577603578567505  (0.20909295573637082)
+     | > stopnet_loss: 0.0036383585538715124  (0.00695304041607427)
+     | > ga_loss: 0.00018226107931695879  (0.0003060234569212687)
+     | > loss: 0.4686422348022461  (0.47910922169685366)
+     | > align_error: 0.4559999704360962  (0.4448972828202432)
+     | > grad_norm: tensor(0.5133, device='cuda:0')  (tensor(0.7998, device='cuda:0'))
+     | > step_time: 2.7272  (1.7975692092598266)
+     | > loader_time: 0.0378  (0.028642939282702156)
+
+
+[1m > EVALUATION [0m
+
+[1m   --> STEP: 0[0m
+     | > decoder_loss: 0.23376215994358063  (0.23376215994358063)
+     | > postnet_loss: 0.17103718221187592  (0.17103718221187592)
+     | > stopnet_loss: 0.011824388056993484  (0.011824388056993484)
+     | > ga_loss: 0.0004821211623493582  (0.0004821211623493582)
+     | > loss: 0.41903436183929443  (0.41903436183929443)
+     | > align_error: 0.46391987800598145  (0.46391987800598145)
+
+[1m   --> STEP: 1[0m
+     | > decoder_loss: 0.23686830699443817  (0.23686830699443817)
+     | > postnet_loss: 0.1722899228334427  (0.1722899228334427)
+     | > stopnet_loss: 0.010085550136864185  (0.010085550136864185)
+     | > ga_loss: 0.000496852386277169  (0.000496852386277169)
+     | > loss: 0.4217280447483063  (0.4217280447483063)
+     | > align_error: 0.4808923006057739  (0.4808923006057739)
+
+[1m   --> STEP: 2[0m
+     | > decoder_loss: 0.23013953864574432  (0.23350392282009125)
+     | > postnet_loss: 0.16516821086406708  (0.16872906684875488)
+     | > stopnet_loss: 0.0064955782145261765  (0.008290564175695181)
+     | > ga_loss: 0.0002684717474039644  (0.0003826620668405667)
+     | > loss: 0.4031456708908081  (0.4124368578195572)
+     | > align_error: 0.41066718101501465  (0.4457797408103943)
+
+[1m   --> STEP: 3[0m
+     | > decoder_loss: 0.23588334023952484  (0.23429706195990244)
+     | > postnet_loss: 0.16988155245780945  (0.16911322871843973)
+     | > stopnet_loss: 0.006802218034863472  (0.007794448795417945)
+     | > ga_loss: 0.00028414526605047286  (0.00034982313324386877)
+     | > loss: 0.4139878451824188  (0.41295385360717773)
+     | > align_error: 0.37141573429107666  (0.4209917386372884)
+
+[1m   --> STEP: 4[0m
+     | > decoder_loss: 0.23544888198375702  (0.2345850169658661)
+     | > postnet_loss: 0.16753682494163513  (0.1687191277742386)
+     | > stopnet_loss: 0.00392495933920145  (0.006827076431363821)
+     | > ga_loss: 0.00021122385805938393  (0.00031517331444774754)
+     | > loss: 0.4079667627811432  (0.4117070809006691)
+     | > align_error: 0.372025728225708  (0.4087502360343933)
+
+[1m   --> STEP: 5[0m
+     | > decoder_loss: 0.23757320642471313  (0.2351826548576355)
+     | > postnet_loss: 0.1699238121509552  (0.1689600646495819)
+     | > stopnet_loss: 0.003950759768486023  (0.006251813098788262)
+     | > ga_loss: 0.00022031625849194825  (0.0002962019032565877)
+     | > loss: 0.41254934668540955  (0.4118755340576172)
+     | > align_error: 0.419628381729126  (0.41092586517333984)
+
+[1m   --> STEP: 6[0m
+     | > decoder_loss: 0.2371588498353958  (0.2355120206872622)
+     | > postnet_loss: 0.17073827981948853  (0.16925643384456635)
+     | > stopnet_loss: 0.004722813609987497  (0.0059969798506548004)
+     | > ga_loss: 0.0002006808208534494  (0.0002802817228560646)
+     | > loss: 0.4136233329772949  (0.4121668338775635)
+     | > align_error: 0.42946135997772217  (0.41401511430740356)
+
+[1m   --> STEP: 7[0m
+     | > decoder_loss: 0.23937736451625824  (0.2360642126628331)
+     | > postnet_loss: 0.1697504073381424  (0.16932700148650578)
+     | > stopnet_loss: 0.003433716483414173  (0.005630799369620425)
+     | > ga_loss: 0.00018666137475520372  (0.0002669073874130845)
+     | > loss: 0.4134947955608368  (0.41235654268945965)
+     | > align_error: 0.4182555675506592  (0.41462089334215435)
+
+
+  [1m--> EVAL PERFORMANCE[0m
+     | > avg_loader_time:[92m 0.008233070373535156 [0m(-0.0021146024976457876)
+     | > avg_decoder_loss:[92m 0.2360642126628331 [0m(-0.001388047422681532)
+     | > avg_postnet_loss:[92m 0.16932700148650578 [0m(-0.0022807930197034643)
+     | > avg_stopnet_loss:[92m 0.005630799369620425 [0m(-0.00035405987208443016)
+     | > avg_ga_loss:[92m 0.0002669073874130845 [0m(-1.253561640623957e-05)
+     | > avg_loss:[92m 0.41235654268945965 [0m(-0.00408558760370531)
+     | > avg_align_error:[92m 0.41462089334215435 [0m(-0.0004742486136300461)
+
+ > BEST MODEL : experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091/best_model_2730.pth
+
+[4m[1m > EPOCH: 7/9[0m
+ --> experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091
+
+[1m > TRAINING (2026-12-06 10:56:31) [0m
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+
+[1m   --> TIME: 2026-12-06 10:56:55 -- STEP: 20/389 -- GLOBAL_STEP: 2750[0m
+     | > current_lr: 1e-05  (1e-05)
+     | > decoder_loss: 0.26339155435562134  (0.25598729178309443)
+     | > postnet_loss: 0.21194878220558167  (0.20766575634479523)
+     | > stopnet_loss: 0.009574445895850658  (0.015966874547302723)
+     | > ga_loss: 0.0005937188398092985  (0.001069653473678045)
+     | > loss: 0.4878833591938019  (0.48496818989515306)
+     | > align_error: 0.49860715866088867  (0.4739261016249657)
+     | > grad_norm: tensor(0.9670, device='cuda:0')  (tensor(1.4207, device='cuda:0'))
+     | > step_time: 1.3322  (0.9944769978523255)
+     | > loader_time: 0.0509  (0.017466819286346434)
+
+müller knew that any confession would ruin his chances of escape.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:57:30 -- STEP: 45/389 -- GLOBAL_STEP: 2775[0m
+     | > current_lr: 1e-05  (1.0000000000000011e-05)
+     | > decoder_loss: 0.26125863194465637  (0.2579785413212247)
+     | > postnet_loss: 0.20897477865219116  (0.20832958651913536)
+     | > stopnet_loss: 0.007264926563948393  (0.013052495693167049)
+     | > ga_loss: 0.00040960137266665697  (0.0007611623628892832)
+     | > loss: 0.47954633831977844  (0.4831664356920454)
+     | > align_error: 0.42515552043914795  (0.4649382452170054)
+     | > grad_norm: tensor(0.8602, device='cuda:0')  (tensor(1.2329, device='cuda:0'))
+     | > step_time: 1.4515  (1.1912639247046586)
+     | > loader_time: 0.0484  (0.01946036550733778)
+
+at müller's execution there was great competition for front seats,
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:58:01 -- STEP: 70/389 -- GLOBAL_STEP: 2800[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.262577623128891  (0.2588965464915549)
+     | > postnet_loss: 0.20978543162345886  (0.20851910944495883)
+     | > stopnet_loss: 0.007319147232919931  (0.012114201086972441)
+     | > ga_loss: 0.0003813554358202964  (0.0006234069092897699)
+     | > loss: 0.4815889894962311  (0.48264689232621877)
+     | > align_error: 0.44369369745254517  (0.4613784010921206)
+     | > grad_norm: tensor(0.6347, device='cuda:0')  (tensor(1.1121, device='cuda:0'))
+     | > step_time: 0.6437  (1.1971272979463856)
+     | > loader_time: 0.0077  (0.020047995022365026)
+
+he had a nice taste in bric à brac, and was considered a good judge of pictures.
+Character 'à' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 10:58:37 -- STEP: 95/389 -- GLOBAL_STEP: 2825[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.26002395153045654  (0.25983001072155815)
+     | > postnet_loss: 0.2081444263458252  (0.2088005661964416)
+     | > stopnet_loss: 0.007185522001236677  (0.010868485786608964)
+     | > ga_loss: 0.00027435203082859516  (0.0005435737870069907)
+     | > loss: 0.47672566771507263  (0.48221693227165624)
+     | > align_error: 0.4620826244354248  (0.4592255595483278)
+     | > grad_norm: tensor(0.6898, device='cuda:0')  (tensor(1.0779, device='cuda:0'))
+     | > step_time: 0.7113  (1.2449417365224753)
+     | > loader_time: 0.0255  (0.02104937904759457)
+
+
+[1m   --> TIME: 2026-12-06 10:59:20 -- STEP: 120/389 -- GLOBAL_STEP: 2850[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2560804486274719  (0.25966246587534747)
+     | > postnet_loss: 0.2047395259141922  (0.20843281981845693)
+     | > stopnet_loss: 0.00444449670612812  (0.009946704791703575)
+     | > ga_loss: 0.0002665311039891094  (0.000488486843338857)
+     | > loss: 0.46659713983535767  (0.4804844247798125)
+     | > align_error: 0.4279283285140991  (0.4566751825312773)
+     | > grad_norm: tensor(1.1758, device='cuda:0')  (tensor(1.0208, device='cuda:0'))
+     | > step_time: 0.7522  (1.3341043492158267)
+     | > loader_time: 0.0238  (0.022961827119191487)
+
+and the raison d'être of the penalty, which in principle so many opposed, would be gone.
+Character 'ê' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:00:05 -- STEP: 145/389 -- GLOBAL_STEP: 2875[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2618720829486847  (0.25995470830078793)
+     | > postnet_loss: 0.20875078439712524  (0.20846085949190735)
+     | > stopnet_loss: 0.007064887322485447  (0.009641487138538527)
+     | > ga_loss: 0.00024091926752589643  (0.00044820715978356263)
+     | > loss: 0.47889235615730286  (0.4802980922419449)
+     | > align_error: 0.4521065354347229  (0.45300531284562473)
+     | > grad_norm: tensor(0.6608, device='cuda:0')  (tensor(0.9949, device='cuda:0'))
+     | > step_time: 1.5566  (1.4046410346853333)
+     | > loader_time: 0.0266  (0.02307036991777091)
+
+while your bread is taking a three hours’ rise, you are free in body and mind for other things.
+Character '’' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:00:55 -- STEP: 170/389 -- GLOBAL_STEP: 2900[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.262335866689682  (0.25988142762114014)
+     | > postnet_loss: 0.20913490653038025  (0.2082835889037918)
+     | > stopnet_loss: 0.018467437475919724  (0.009186459694276837)
+     | > ga_loss: 0.0002298176841577515  (0.00041813440766418346)
+     | > loss: 0.49108728766441345  (0.4794421490500955)
+     | > align_error: 0.4568272829055786  (0.4518066983012592)
+     | > grad_norm: tensor(0.8752, device='cuda:0')  (tensor(0.9511, device='cuda:0'))
+     | > step_time: 1.7188  (1.4852010600707117)
+     | > loader_time: 0.0164  (0.023905682563781727)
+
+
+[1m   --> TIME: 2026-12-06 11:01:50 -- STEP: 195/389 -- GLOBAL_STEP: 2925[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2703374922275543  (0.2602189064790041)
+     | > postnet_loss: 0.21582333743572235  (0.20838929445315635)
+     | > stopnet_loss: 0.0045287287794053555  (0.008776909958284639)
+     | > ga_loss: 0.00023402842634823173  (0.00039337767140330886)
+     | > loss: 0.49185967445373535  (0.47935199982080706)
+     | > align_error: 0.4822046756744385  (0.4506349149422768)
+     | > grad_norm: tensor(0.6798, device='cuda:0')  (tensor(0.9123, device='cuda:0'))
+     | > step_time: 1.3629  (1.5697883728222974)
+     | > loader_time: 0.0252  (0.02434110519213553)
+
+
+[1m   --> TIME: 2026-12-06 11:02:49 -- STEP: 220/389 -- GLOBAL_STEP: 2950[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2627498209476471  (0.2602723526006395)
+     | > postnet_loss: 0.20977608859539032  (0.2083141349256039)
+     | > stopnet_loss: 0.007967078126966953  (0.008302361290605574)
+     | > ga_loss: 0.00019957995391450822  (0.0003729616918214808)
+     | > loss: 0.4814908802509308  (0.47875365790995683)
+     | > align_error: 0.45898473262786865  (0.448966194960204)
+     | > grad_norm: tensor(0.5749, device='cuda:0')  (tensor(0.8768, device='cuda:0'))
+     | > step_time: 1.5114  (1.6497064666314565)
+     | > loader_time: 0.0181  (0.025528686696832822)
+
+the officers went on board the 'victoria' at once, müller was identified by mr. death, and the arrest was made.
+Character 'ü' not found in the vocabulary. Discarding it.
+müller protested after sentence of death had been passed upon him that he had been convicted on a false statement of facts.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:03:57 -- STEP: 245/389 -- GLOBAL_STEP: 2975[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.26071247458457947  (0.26020886612181765)
+     | > postnet_loss: 0.2079324573278427  (0.20819063594146653)
+     | > stopnet_loss: 0.006725631188601255  (0.007943870532041302)
+     | > ga_loss: 0.00020028799190185964  (0.00035628691079256554)
+     | > loss: 0.47637200355529785  (0.478124807683789)
+     | > align_error: 0.46279311180114746  (0.44870359435373425)
+     | > grad_norm: tensor(0.5796, device='cuda:0')  (tensor(0.8619, device='cuda:0'))
+     | > step_time: 4.163  (1.7497787894034877)
+     | > loader_time: 0.0342  (0.026761513340229883)
+
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '“' not found in the vocabulary. Discarding it.
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '”' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '“' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:05:08 -- STEP: 270/389 -- GLOBAL_STEP: 3000[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.25487276911735535  (0.2601229562251656)
+     | > postnet_loss: 0.20312979817390442  (0.2080518549791089)
+     | > stopnet_loss: 0.004246078431606293  (0.0077493883807350054)
+     | > ga_loss: 0.0001853534922702238  (0.00034142401634232577)
+     | > loss: 0.4631754159927368  (0.47763131989373103)
+     | > align_error: 0.423500657081604  (0.447271943975378)
+     | > grad_norm: tensor(0.5445, device='cuda:0')  (tensor(0.8489, device='cuda:0'))
+     | > step_time: 2.8217  (1.846420236870095)
+     | > loader_time: 0.0321  (0.027819423322324392)
+
+he was summoned to the mansion house, where he repeated his request, crying, accordez moi cette grâce, with much urgency.
+Character 'â' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:06:06 -- STEP: 295/389 -- GLOBAL_STEP: 3025[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.25958123803138733  (0.2601192548618479)
+     | > postnet_loss: 0.20617757737636566  (0.20800322627617138)
+     | > stopnet_loss: 0.014093907549977303  (0.007606374687846684)
+     | > ga_loss: 0.0001842272176872939  (0.00032870651038276747)
+     | > loss: 0.48077383637428284  (0.4773723882133678)
+     | > align_error: 0.4357384443283081  (0.4458844477847473)
+     | > grad_norm: tensor(0.7984, device='cuda:0')  (tensor(0.8336, device='cuda:0'))
+     | > step_time: 1.8739  (1.8779576576362227)
+     | > loader_time: 0.0125  (0.02825869786537299)
+
+he, after failing once to cut the rope, made a second attempt more successfully, and the body of müller disappeared from view.
+Character 'ü' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'é' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'è' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:07:18 -- STEP: 320/389 -- GLOBAL_STEP: 3050[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.26082876324653625  (0.2602176449727268)
+     | > postnet_loss: 0.20724354684352875  (0.2079990572296083)
+     | > stopnet_loss: 0.0022060824558138847  (0.007336442636005811)
+     | > ga_loss: 0.0001940954680321738  (0.0003176071825237158)
+     | > loss: 0.4712488651275635  (0.4771411806344986)
+     | > align_error: 0.4475811719894409  (0.44502614624798315)
+     | > grad_norm: tensor(0.7381, device='cuda:0')  (tensor(0.8201, device='cuda:0'))
+     | > step_time: 1.6953  (1.9523475550115112)
+     | > loader_time: 0.0265  (0.02893314659595489)
+
+müller, müller, he's the man, till a diversion was created by the appearance of the gallows, which was received with continuous yells.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:08:32 -- STEP: 345/389 -- GLOBAL_STEP: 3075[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.25666365027427673  (0.26019909351632237)
+     | > postnet_loss: 0.20430676639080048  (0.20792439934136211)
+     | > stopnet_loss: 0.003446097020059824  (0.007072947685863226)
+     | > ga_loss: 0.00017631365335546434  (0.0003080507428672137)
+     | > loss: 0.4652980864048004  (0.4767366939696713)
+     | > align_error: 0.4445343613624573  (0.44456527146740255)
+     | > grad_norm: tensor(0.5519, device='cuda:0')  (tensor(0.8014, device='cuda:0'))
+     | > step_time: 3.9468  (2.0204633208288665)
+     | > loader_time: 0.0298  (0.029238858430281924)
+
+
+[1m   --> TIME: 2026-12-06 11:09:51 -- STEP: 370/389 -- GLOBAL_STEP: 3100[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.26420778036117554  (0.2601300060346322)
+     | > postnet_loss: 0.2101154625415802  (0.20783145282719587)
+     | > stopnet_loss: 0.007754193618893623  (0.006869015960350026)
+     | > ga_loss: 0.00017075552023015916  (0.00029930365617965906)
+     | > loss: 0.4829312264919281  (0.47632699278560847)
+     | > align_error: 0.44527673721313477  (0.4438875868513779)
+     | > grad_norm: tensor(0.8352, device='cuda:0')  (tensor(0.8018, device='cuda:0'))
+     | > step_time: 3.2942  (2.0917267444971457)
+     | > loader_time: 0.0258  (0.029756829545304578)
+
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '“' not found in the vocabulary. Discarding it.
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m > EVALUATION [0m
+
+[1m   --> STEP: 0[0m
+     | > decoder_loss: 0.23208066821098328  (0.23208066821098328)
+     | > postnet_loss: 0.16903729736804962  (0.16903729736804962)
+     | > stopnet_loss: 0.009842384606599808  (0.009842384606599808)
+     | > ga_loss: 0.0004729627107735723  (0.0004729627107735723)
+     | > loss: 0.4133251905441284  (0.4133251905441284)
+     | > align_error: 0.46403688192367554  (0.46403688192367554)
+
+[1m   --> STEP: 1[0m
+     | > decoder_loss: 0.23371954262256622  (0.23371954262256622)
+     | > postnet_loss: 0.1690916121006012  (0.1690916121006012)
+     | > stopnet_loss: 0.010092660784721375  (0.010092660784721375)
+     | > ga_loss: 0.0004912310978397727  (0.0004912310978397727)
+     | > loss: 0.4153600037097931  (0.4153600037097931)
+     | > align_error: 0.4797682762145996  (0.4797682762145996)
+
+[1m   --> STEP: 2[0m
+     | > decoder_loss: 0.22842222452163696  (0.2310708835721016)
+     | > postnet_loss: 0.16366660594940186  (0.16637910902500153)
+     | > stopnet_loss: 0.007033759728074074  (0.008563210256397724)
+     | > ga_loss: 0.00026737354346551  (0.00037930232065264136)
+     | > loss: 0.4004594683647156  (0.40790973603725433)
+     | > align_error: 0.41123461723327637  (0.445501446723938)
+
+[1m   --> STEP: 3[0m
+     | > decoder_loss: 0.23467813432216644  (0.23227330048878989)
+     | > postnet_loss: 0.16765423119068146  (0.16680414974689484)
+     | > stopnet_loss: 0.0057583702728152275  (0.007628263595203559)
+     | > ga_loss: 0.0002802622620947659  (0.0003462889678000162)
+     | > loss: 0.40949204564094543  (0.40843717257181805)
+     | > align_error: 0.37035632133483887  (0.4204530715942383)
+
+[1m   --> STEP: 4[0m
+     | > decoder_loss: 0.23373642563819885  (0.23263908177614212)
+     | > postnet_loss: 0.1655084639787674  (0.16648022830486298)
+     | > stopnet_loss: 0.0038389372639358044  (0.00668093201238662)
+     | > ga_loss: 0.00020948887686245143  (0.000312088945065625)
+     | > loss: 0.4041312634944916  (0.4073606953024864)
+     | > align_error: 0.37221938371658325  (0.4083946496248245)
+
+[1m   --> STEP: 5[0m
+     | > decoder_loss: 0.23791493475437164  (0.23369425237178804)
+     | > postnet_loss: 0.16908901929855347  (0.16700198650360107)
+     | > stopnet_loss: 0.0036734086461365223  (0.006079427339136601)
+     | > ga_loss: 0.000219013963942416  (0.0002934739488409832)
+     | > loss: 0.41177240014076233  (0.4082430362701416)
+     | > align_error: 0.42068421840667725  (0.4108525633811951)
+
+[1m   --> STEP: 6[0m
+     | > decoder_loss: 0.23649980127811432  (0.23416184385617575)
+     | > postnet_loss: 0.16881011426448822  (0.1673033411304156)
+     | > stopnet_loss: 0.0040499926544725895  (0.005741188225025932)
+     | > ga_loss: 0.0001965525298146531  (0.0002773203790032615)
+     | > loss: 0.41034266352653503  (0.40859297414620716)
+     | > align_error: 0.42949581146240234  (0.4139597713947296)
+
+[1m   --> STEP: 7[0m
+     | > decoder_loss: 0.2379622459411621  (0.23470475843974523)
+     | > postnet_loss: 0.16798527538776398  (0.16740076031003678)
+     | > stopnet_loss: 0.003935192711651325  (0.005483188865972417)
+     | > ga_loss: 0.0001840808108681813  (0.00026400044069825005)
+     | > loss: 0.4108031094074249  (0.4089087077549526)
+     | > align_error: 0.41767364740371704  (0.41449032511029926)
+
+
+  [1m--> EVAL PERFORMANCE[0m
+     | > avg_loader_time:[92m 0.007860830851963587 [0m(-0.0003722395215715688)
+     | > avg_decoder_loss:[92m 0.23470475843974523 [0m(-0.0013594542230878637)
+     | > avg_postnet_loss:[92m 0.16740076031003678 [0m(-0.0019262411764690013)
+     | > avg_stopnet_loss:[92m 0.005483188865972417 [0m(-0.00014761050364800812)
+     | > avg_ga_loss:[92m 0.00026400044069825005 [0m(-2.9069467148344586e-06)
+     | > avg_loss:[92m 0.4089087077549526 [0m(-0.003447834934507066)
+     | > avg_align_error:[92m 0.41449032511029926 [0m(-0.00013056823185508826)
+
+ > BEST MODEL : experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091/best_model_3120.pth
+
+[4m[1m > EPOCH: 8/9[0m
+ --> experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091
+
+[1m > TRAINING (2026-12-06 11:11:15) [0m
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+
+[1m   --> TIME: 2026-12-06 11:11:19 -- STEP: 5/389 -- GLOBAL_STEP: 3125[0m
+     | > current_lr: 1e-05  (1e-05)
+     | > decoder_loss: 0.23865799605846405  (0.248613178730011)
+     | > postnet_loss: 0.1951691210269928  (0.20388812124729155)
+     | > stopnet_loss: 0.01931472308933735  (0.019472305662930012)
+     | > ga_loss: 0.0012610099511221051  (0.001751019386574626)
+     | > loss: 0.45944687724113464  (0.4807287037372589)
+     | > align_error: 0.5367931127548218  (0.4856907963752747)
+     | > grad_norm: tensor(1.3165, device='cuda:0')  (tensor(1.2342, device='cuda:0'))
+     | > step_time: 0.3178  (0.41879734992980955)
+     | > loader_time: 0.0041  (0.015916204452514647)
+
+
+[1m   --> TIME: 2026-12-06 11:11:42 -- STEP: 30/389 -- GLOBAL_STEP: 3150[0m
+     | > current_lr: 1e-05  (1.0000000000000006e-05)
+     | > decoder_loss: 0.25595855712890625  (0.2559330364068349)
+     | > postnet_loss: 0.20601321756839752  (0.20684108485778172)
+     | > stopnet_loss: 0.008173681795597076  (0.014263508096337316)
+     | > ga_loss: 0.0005556383403018117  (0.0008938636747188866)
+     | > loss: 0.4729236364364624  (0.48150694370269775)
+     | > align_error: 0.4311363697052002  (0.4690931707620621)
+     | > grad_norm: tensor(0.8352, device='cuda:0')  (tensor(1.9591, device='cuda:0'))
+     | > step_time: 1.2495  (0.8205470005671184)
+     | > loader_time: 0.0188  (0.019009510676066082)
+
+müller knew that any confession would ruin his chances of escape.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:12:08 -- STEP: 55/389 -- GLOBAL_STEP: 3175[0m
+     | > current_lr: 1e-05  (1.0000000000000013e-05)
+     | > decoder_loss: 0.2606732249259949  (0.2567532859065317)
+     | > postnet_loss: 0.20792731642723083  (0.2068484146486629)
+     | > stopnet_loss: 0.0073286909610033035  (0.011988594865595753)
+     | > ga_loss: 0.00041999027598649263  (0.0006884728732984513)
+     | > loss: 0.47802919149398804  (0.479032657363198)
+     | > align_error: 0.48703694343566895  (0.4638558078895916)
+     | > grad_norm: tensor(1.4198, device='cuda:0')  (tensor(1.4960, device='cuda:0'))
+     | > step_time: 1.4848  (0.9032817623832009)
+     | > loader_time: 0.0199  (0.01861371560530229)
+
+at müller's execution there was great competition for front seats,
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:12:44 -- STEP: 80/389 -- GLOBAL_STEP: 3200[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.2669640779495239  (0.2584701064974069)
+     | > postnet_loss: 0.21226322650909424  (0.2076926900073886)
+     | > stopnet_loss: 0.015222548507153988  (0.011278580967336891)
+     | > ga_loss: 0.0003235497570130974  (0.0005784300330560655)
+     | > loss: 0.496067613363266  (0.4803335275501013)
+     | > align_error: 0.41718316078186035  (0.45804537646472454)
+     | > grad_norm: tensor(1.0173, device='cuda:0')  (tensor(1.2930, device='cuda:0'))
+     | > step_time: 1.452  (1.058752191066742)
+     | > loader_time: 0.0163  (0.020615166425704948)
+
+he had a nice taste in bric à brac, and was considered a good judge of pictures.
+Character 'à' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:13:27 -- STEP: 105/389 -- GLOBAL_STEP: 3225[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.25387823581695557  (0.25873351494471236)
+     | > postnet_loss: 0.20269331336021423  (0.20758968733605884)
+     | > stopnet_loss: 0.007653582841157913  (0.01017332624732738)
+     | > ga_loss: 0.0002902418782468885  (0.0005127392842301304)
+     | > loss: 0.46567636728286743  (0.47906022582735336)
+     | > align_error: 0.45356637239456177  (0.45720402825446355)
+     | > grad_norm: tensor(0.7920, device='cuda:0')  (tensor(1.1674, device='cuda:0'))
+     | > step_time: 2.1837  (1.1952781359354647)
+     | > loader_time: 0.0426  (0.022908646719796307)
+
+
+[1m   --> TIME: 2026-12-06 11:14:08 -- STEP: 130/389 -- GLOBAL_STEP: 3250[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2583003044128418  (0.2586431560608057)
+     | > postnet_loss: 0.20601895451545715  (0.20734036335578332)
+     | > stopnet_loss: 0.009037181735038757  (0.009648076133229409)
+     | > ga_loss: 0.00027367082657292485  (0.00046764883703032844)
+     | > loss: 0.47472476959228516  (0.47796984016895294)
+     | > align_error: 0.43934059143066406  (0.45406043689984543)
+     | > grad_norm: tensor(0.8827, device='cuda:0')  (tensor(1.1094, device='cuda:0'))
+     | > step_time: 1.0129  (1.271364936461815)
+     | > loader_time: 0.0378  (0.024267521271338823)
+
+and the raison d'être of the penalty, which in principle so many opposed, would be gone.
+Character 'ê' not found in the vocabulary. Discarding it.
+while your bread is taking a three hours’ rise, you are free in body and mind for other things.
+Character '’' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:14:42 -- STEP: 155/389 -- GLOBAL_STEP: 3275[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2543566823005676  (0.25861052851523114)
+     | > postnet_loss: 0.20323584973812103  (0.20715714587319278)
+     | > stopnet_loss: 0.004664932377636433  (0.00911934910522353)
+     | > ga_loss: 0.00022984777751844376  (0.0004327072758197548)
+     | > loss: 0.4634067118167877  (0.47705055994372214)
+     | > align_error: 0.42916154861450195  (0.45196551411382613)
+     | > grad_norm: tensor(0.8587, device='cuda:0')  (tensor(1.0661, device='cuda:0'))
+     | > step_time: 1.0674  (1.2773556847726142)
+     | > loader_time: 0.0191  (0.02354779704924552)
+
+
+[1m   --> TIME: 2026-12-06 11:15:31 -- STEP: 180/389 -- GLOBAL_STEP: 3300[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.25810128450393677  (0.2587940876682598)
+     | > postnet_loss: 0.20476944744586945  (0.2071564809315734)
+     | > stopnet_loss: 0.00496029993519187  (0.008872467406197551)
+     | > ga_loss: 0.0002490701444912702  (0.0004064665095938838)
+     | > loss: 0.46907636523246765  (0.4768553687466515)
+     | > align_error: 0.4532480835914612  (0.4509263573421372)
+     | > grad_norm: tensor(0.5836, device='cuda:0')  (tensor(1.0161, device='cuda:0'))
+     | > step_time: 0.932  (1.3650807764795092)
+     | > loader_time: 0.0112  (0.024672023455301912)
+
+
+[1m   --> TIME: 2026-12-06 11:16:11 -- STEP: 205/389 -- GLOBAL_STEP: 3325[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2561536133289337  (0.2590946530423512)
+     | > postnet_loss: 0.20330891013145447  (0.20725602434902654)
+     | > stopnet_loss: 0.0037371297366917133  (0.008363426398349603)
+     | > ga_loss: 0.00021200021728873253  (0.00038391673403633106)
+     | > loss: 0.46425965428352356  (0.47663368815329016)
+     | > align_error: 0.4253009557723999  (0.44941956895153695)
+     | > grad_norm: tensor(0.4773, device='cuda:0')  (tensor(0.9749, device='cuda:0'))
+     | > step_time: 1.6671  (1.3899361331288405)
+     | > loader_time: 0.024  (0.024878384427326473)
+
+the officers went on board the 'victoria' at once, müller was identified by mr. death, and the arrest was made.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:17:03 -- STEP: 230/389 -- GLOBAL_STEP: 3350[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2546893060207367  (0.2591017447088074)
+     | > postnet_loss: 0.2029828429222107  (0.2071762210001116)
+     | > stopnet_loss: 0.004542906302958727  (0.007953199665264582)
+     | > ga_loss: 0.0002066222223220393  (0.0003657804033972082)
+     | > loss: 0.4632481634616852  (0.4760600678298784)
+     | > align_error: 0.43865299224853516  (0.44916779230470244)
+     | > grad_norm: tensor(0.5885, device='cuda:0')  (tensor(0.9391, device='cuda:0'))
+     | > step_time: 1.8588  (1.4566688205884848)
+     | > loader_time: 0.0245  (0.024877080710037885)
+
+müller protested after sentence of death had been passed upon him that he had been convicted on a false statement of facts.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:17:55 -- STEP: 255/389 -- GLOBAL_STEP: 3375[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2621822953224182  (0.25906085149914587)
+     | > postnet_loss: 0.20823834836483002  (0.20706177038304943)
+     | > stopnet_loss: 0.006571335252374411  (0.00770576318415502)
+     | > ga_loss: 0.00020259163284208626  (0.00035019421809599484)
+     | > loss: 0.47800493240356445  (0.47557935656285755)
+     | > align_error: 0.4273671507835388  (0.4482370020127764)
+     | > grad_norm: tensor(0.5678, device='cuda:0')  (tensor(0.9066, device='cuda:0'))
+     | > step_time: 1.7205  (1.5105374289493934)
+     | > loader_time: 0.0182  (0.025999787274528945)
+
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '“' not found in the vocabulary. Discarding it.
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '”' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '“' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:19:01 -- STEP: 280/389 -- GLOBAL_STEP: 3400[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2567159831523895  (0.25889344119599866)
+     | > postnet_loss: 0.20541375875473022  (0.20688113570213312)
+     | > stopnet_loss: 0.0038998310919851065  (0.007414336253090622)
+     | > ga_loss: 0.00017506186850368977  (0.0003361011654695698)
+     | > loss: 0.4669049084186554  (0.47486941910215785)
+     | > align_error: 0.39970505237579346  (0.44651751763054304)
+     | > grad_norm: tensor(0.6827, device='cuda:0')  (tensor(0.8880, device='cuda:0'))
+     | > step_time: 2.239  (1.604152355875288)
+     | > loader_time: 0.014  (0.026998063496180936)
+
+he was summoned to the mansion house, where he repeated his request, crying, accordez moi cette grâce, with much urgency.
+Character 'â' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:20:03 -- STEP: 305/389 -- GLOBAL_STEP: 3425[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.25998610258102417  (0.2589525834458772)
+     | > postnet_loss: 0.20695577561855316  (0.20687592703787996)
+     | > stopnet_loss: 0.0038486432749778032  (0.007236656450406932)
+     | > ga_loss: 0.0001801645412342623  (0.0003237759534147433)
+     | > loss: 0.471691370010376  (0.47468404730812447)
+     | > align_error: 0.45331716537475586  (0.4454786299682054)
+     | > grad_norm: tensor(0.4455, device='cuda:0')  (tensor(0.9027, device='cuda:0'))
+     | > step_time: 2.4296  (1.6726052213887697)
+     | > loader_time: 0.0292  (0.0274501519125016)
+
+he, after failing once to cut the rope, made a second attempt more successfully, and the body of müller disappeared from view.
+Character 'ü' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'é' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'è' not found in the vocabulary. Discarding it.
+müller, müller, he's the man, till a diversion was created by the appearance of the gallows, which was received with continuous yells.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:21:12 -- STEP: 330/389 -- GLOBAL_STEP: 3450[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2567911744117737  (0.2590440631815881)
+     | > postnet_loss: 0.20424507558345795  (0.20688005965767475)
+     | > stopnet_loss: 0.0028902692720294  (0.006993156089447433)
+     | > ga_loss: 0.00018882306176237762  (0.00031327313486006927)
+     | > loss: 0.4648706316947937  (0.47448364505262086)
+     | > align_error: 0.43371760845184326  (0.44481078937198176)
+     | > grad_norm: tensor(0.5154, device='cuda:0')  (tensor(0.8859, device='cuda:0'))
+     | > step_time: 2.6777  (1.747424418998487)
+     | > loader_time: 0.0181  (0.027762598702401827)
+
+
+[1m   --> TIME: 2026-12-06 11:22:10 -- STEP: 355/389 -- GLOBAL_STEP: 3475[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2583465874195099  (0.25898559034710195)
+     | > postnet_loss: 0.20555676519870758  (0.20678067555729765)
+     | > stopnet_loss: 0.003259276505559683  (0.0067703350952131175)
+     | > ga_loss: 0.0001755994017003104  (0.0003036389950889125)
+     | > loss: 0.4680406451225281  (0.47405479659496896)
+     | > align_error: 0.44379281997680664  (0.44427697180022657)
+     | > grad_norm: tensor(0.4682, device='cuda:0')  (tensor(0.8620, device='cuda:0'))
+     | > step_time: 1.3215  (1.7829315554927772)
+     | > loader_time: 0.0156  (0.028031734009863626)
+
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '“' not found in the vocabulary. Discarding it.
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:23:29 -- STEP: 380/389 -- GLOBAL_STEP: 3500[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.25601550936698914  (0.2589513993576953)
+     | > postnet_loss: 0.20402801036834717  (0.20671700725429928)
+     | > stopnet_loss: 0.004761428106576204  (0.006629723541463083)
+     | > ga_loss: 0.00017171767831314355  (0.00029492908433894645)
+     | > loss: 0.46566352248191833  (0.4737727761268616)
+     | > align_error: 0.45711177587509155  (0.4437031977270779)
+     | > grad_norm: tensor(0.4677, device='cuda:0')  (tensor(0.8421, device='cuda:0'))
+     | > step_time: 2.2889  (1.8675741208227057)
+     | > loader_time: 0.0159  (0.028565060464959397)
+
+
+[1m > EVALUATION [0m
+
+[1m   --> STEP: 0[0m
+     | > decoder_loss: 0.22953437268733978  (0.22953437268733978)
+     | > postnet_loss: 0.16639895737171173  (0.16639895737171173)
+     | > stopnet_loss: 0.008929510600864887  (0.008929510600864887)
+     | > ga_loss: 0.00046945054782554507  (0.00046945054782554507)
+     | > loss: 0.407210111618042  (0.407210111618042)
+     | > align_error: 0.4638063907623291  (0.4638063907623291)
+
+[1m   --> STEP: 1[0m
+     | > decoder_loss: 0.23402556777000427  (0.23402556777000427)
+     | > postnet_loss: 0.16784653067588806  (0.16784653067588806)
+     | > stopnet_loss: 0.009488542564213276  (0.009488542564213276)
+     | > ga_loss: 0.0004865463706664741  (0.0004865463706664741)
+     | > loss: 0.4137933850288391  (0.4137933850288391)
+     | > align_error: 0.47963041067123413  (0.47963041067123413)
+
+[1m   --> STEP: 2[0m
+     | > decoder_loss: 0.22953206300735474  (0.2317788153886795)
+     | > postnet_loss: 0.16284377872943878  (0.16534515470266342)
+     | > stopnet_loss: 0.005821560509502888  (0.007655051536858082)
+     | > ga_loss: 0.00026272947434335947  (0.0003746379225049168)
+     | > loss: 0.39951103925704956  (0.40665221214294434)
+     | > align_error: 0.40894615650177  (0.4442882835865021)
+
+[1m   --> STEP: 3[0m
+     | > decoder_loss: 0.23521383106708527  (0.23292382061481476)
+     | > postnet_loss: 0.16673991084098816  (0.16581007341543832)
+     | > stopnet_loss: 0.004997131414711475  (0.006769078162809213)
+     | > ga_loss: 0.00027591572143137455  (0.0003417305221470694)
+     | > loss: 0.4083304703235626  (0.40721163153648376)
+     | > align_error: 0.3700096011161804  (0.4195287227630615)
+
+[1m   --> STEP: 4[0m
+     | > decoder_loss: 0.23187685012817383  (0.23266207799315453)
+     | > postnet_loss: 0.16318078339099884  (0.16515275090932846)
+     | > stopnet_loss: 0.0034064347855746746  (0.005928417318500578)
+     | > ga_loss: 0.00020488890004344285  (0.00030752011662116274)
+     | > loss: 0.39948850870132446  (0.40528085082769394)
+     | > align_error: 0.37102019786834717  (0.40740159153938293)
+
+[1m   --> STEP: 5[0m
+     | > decoder_loss: 0.23671747744083405  (0.23347315788269044)
+     | > postnet_loss: 0.16725817322731018  (0.1655738353729248)
+     | > stopnet_loss: 0.0035374746657907963  (0.005450228787958622)
+     | > ga_loss: 0.000212464714422822  (0.0002885090361814946)
+     | > loss: 0.40857547521591187  (0.4059397757053375)
+     | > align_error: 0.41927433013916016  (0.40977613925933837)
+
+[1m   --> STEP: 6[0m
+     | > decoder_loss: 0.2335219830274582  (0.2334812954068184)
+     | > postnet_loss: 0.16638053953647614  (0.16570828606685004)
+     | > stopnet_loss: 0.003972074016928673  (0.0052038696594536304)
+     | > ga_loss: 0.0001915765751618892  (0.0002723536260115604)
+     | > loss: 0.40483248233795166  (0.4057552268107732)
+     | > align_error: 0.42833447456359863  (0.4128691951433818)
+
+[1m   --> STEP: 7[0m
+     | > decoder_loss: 0.23897109925746918  (0.23426555309976851)
+     | > postnet_loss: 0.1672707349061966  (0.16593149304389954)
+     | > stopnet_loss: 0.0028576399199664593  (0.004868693982384035)
+     | > ga_loss: 0.0001798776793293655  (0.0002591427764855325)
+     | > loss: 0.4099988341331482  (0.40636145642825533)
+     | > align_error: 0.4163997769355774  (0.4133735639708383)
+
+
+  [1m--> EVAL PERFORMANCE[0m
+     | > avg_loader_time:[91m 0.015989576067243303 [0m(+0.008128745215279716)
+     | > avg_decoder_loss:[92m 0.23426555309976851 [0m(-0.0004392053399767115)
+     | > avg_postnet_loss:[92m 0.16593149304389954 [0m(-0.0014692672661372475)
+     | > avg_stopnet_loss:[92m 0.004868693982384035 [0m(-0.0006144948835883823)
+     | > avg_ga_loss:[92m 0.0002591427764855325 [0m(-4.857664212717526e-06)
+     | > avg_loss:[92m 0.40636145642825533 [0m(-0.002547251326697253)
+     | > avg_align_error:[92m 0.4133735639708383 [0m(-0.0011167611394609644)
+
+ > BEST MODEL : experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091/best_model_3510.pth
+
+[4m[1m > EPOCH: 9/9[0m
+ --> experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091
+
+[1m > TRAINING (2026-12-06 11:24:37) [0m
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+
+[1m   --> TIME: 2026-12-06 11:24:44 -- STEP: 15/389 -- GLOBAL_STEP: 3525[0m
+     | > current_lr: 1e-05  (1e-05)
+     | > decoder_loss: 0.25933560729026794  (0.2513376275698344)
+     | > postnet_loss: 0.20836475491523743  (0.2043582151333491)
+     | > stopnet_loss: 0.014102616347372532  (0.016171400124828022)
+     | > ga_loss: 0.0007829023525118828  (0.0011862431885674596)
+     | > loss: 0.4857174754142761  (0.4777984539667765)
+     | > align_error: 0.4753808379173279  (0.47381535172462463)
+     | > grad_norm: tensor(1.0611, device='cuda:0')  (tensor(6.2996, device='cuda:0'))
+     | > step_time: 0.3828  (0.3622390429178874)
+     | > loader_time: 0.007  (0.007897154490152995)
+
+müller knew that any confession would ruin his chances of escape.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:25:09 -- STEP: 40/389 -- GLOBAL_STEP: 3550[0m
+     | > current_lr: 1e-05  (1.000000000000001e-05)
+     | > decoder_loss: 0.2622990310192108  (0.2548381142318248)
+     | > postnet_loss: 0.2104090005159378  (0.20578376427292824)
+     | > stopnet_loss: 0.011406494304537773  (0.012561768037267027)
+     | > ga_loss: 0.0004416345327626914  (0.000786353616422275)
+     | > loss: 0.48632270097732544  (0.4771154157817364)
+     | > align_error: 0.4453836679458618  (0.4656156457960606)
+     | > grad_norm: tensor(1.0514, device='cuda:0')  (tensor(3.3756, device='cuda:0'))
+     | > step_time: 0.5187  (0.7288094997406006)
+     | > loader_time: 0.0088  (0.01730009913444519)
+
+at müller's execution there was great competition for front seats,
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:25:31 -- STEP: 65/389 -- GLOBAL_STEP: 3575[0m
+     | > current_lr: 1e-05  (1.0000000000000014e-05)
+     | > decoder_loss: 0.26497793197631836  (0.25555461232478793)
+     | > postnet_loss: 0.21094860136508942  (0.20579365033369798)
+     | > stopnet_loss: 0.009336207062005997  (0.010981771493187315)
+     | > ga_loss: 0.0003222323430236429  (0.0006312192001272566)
+     | > loss: 0.48687389492988586  (0.47548613043931814)
+     | > align_error: 0.46116888523101807  (0.4608179243711325)
+     | > grad_norm: tensor(0.7134, device='cuda:0')  (tensor(2.4624, device='cuda:0'))
+     | > step_time: 1.3192  (0.7769682297339806)
+     | > loader_time: 0.0924  (0.017288813224205606)
+
+
+[1m   --> TIME: 2026-12-06 11:26:02 -- STEP: 90/389 -- GLOBAL_STEP: 3600[0m
+     | > current_lr: 1e-05  (1.0000000000000018e-05)
+     | > decoder_loss: 0.2589671015739441  (0.25709917346636463)
+     | > postnet_loss: 0.20614606142044067  (0.2064543647898568)
+     | > stopnet_loss: 0.00601389491930604  (0.010434884650425778)
+     | > ga_loss: 0.0002629661757964641  (0.0005447753857070991)
+     | > loss: 0.4724418818950653  (0.476712300380071)
+     | > align_error: 0.4625575542449951  (0.4582450850142373)
+     | > grad_norm: tensor(0.8799, device='cuda:0')  (tensor(2.0484, device='cuda:0'))
+     | > step_time: 2.4585  (0.8999885850482516)
+     | > loader_time: 0.0267  (0.01796352333492703)
+
+he had a nice taste in bric à brac, and was considered a good judge of pictures.
+Character 'à' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:26:51 -- STEP: 115/389 -- GLOBAL_STEP: 3625[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.25785982608795166  (0.2571225403443626)
+     | > postnet_loss: 0.20501716434955597  (0.20623713900213655)
+     | > stopnet_loss: 0.006243754178285599  (0.009420561470577248)
+     | > ga_loss: 0.00030377687653526664  (0.00048720841498478556)
+     | > loss: 0.4706396162509918  (0.4752162840055383)
+     | > align_error: 0.4296479821205139  (0.455891178742699)
+     | > grad_norm: tensor(0.7078, device='cuda:0')  (tensor(1.7554, device='cuda:0'))
+     | > step_time: 2.4241  (1.1117810746897827)
+     | > loader_time: 0.046  (0.021526778262594463)
+
+and the raison d'être of the penalty, which in principle so many opposed, would be gone.
+Character 'ê' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:27:35 -- STEP: 140/389 -- GLOBAL_STEP: 3650[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2526436746120453  (0.25730915463396486)
+     | > postnet_loss: 0.2012421190738678  (0.2061816003705774)
+     | > stopnet_loss: 0.006739966105669737  (0.009071430593862064)
+     | > ga_loss: 0.00021850166376680136  (0.0004460465410375033)
+     | > loss: 0.46171826124191284  (0.4747924193739891)
+     | > align_error: 0.41588252782821655  (0.45220560282468797)
+     | > grad_norm: tensor(0.6426, device='cuda:0')  (tensor(1.5813, device='cuda:0'))
+     | > step_time: 2.2115  (1.2210334454263965)
+     | > loader_time: 0.0475  (0.0226877178464617)
+
+while your bread is taking a three hours’ rise, you are free in body and mind for other things.
+Character '’' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:28:14 -- STEP: 165/389 -- GLOBAL_STEP: 3675[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2619151473045349  (0.2572153319012036)
+     | > postnet_loss: 0.2089015245437622  (0.20598041324904462)
+     | > stopnet_loss: 0.009521166794002056  (0.008621771625158457)
+     | > ga_loss: 0.00022729934426024556  (0.00041502519602407525)
+     | > loss: 0.4814743399620056  (0.47389264359618677)
+     | > align_error: 0.4359259605407715  (0.45021564364433286)
+     | > grad_norm: tensor(1.0174, device='cuda:0')  (tensor(1.4658, device='cuda:0'))
+     | > step_time: 1.4518  (1.2628804828181417)
+     | > loader_time: 0.0615  (0.02324283484256628)
+
+
+[1m   --> TIME: 2026-12-06 11:29:11 -- STEP: 190/389 -- GLOBAL_STEP: 3700[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2611348032951355  (0.25761246508673624)
+     | > postnet_loss: 0.20788435637950897  (0.2061178038779057)
+     | > stopnet_loss: 0.0046714311465620995  (0.008347298403417587)
+     | > ga_loss: 0.0001988551375688985  (0.0003905142726388904)
+     | > loss: 0.47468486428260803  (0.4740301394148877)
+     | > align_error: 0.41925883293151855  (0.44979576327298815)
+     | > grad_norm: tensor(0.5280, device='cuda:0')  (tensor(1.3694, device='cuda:0'))
+     | > step_time: 2.9395  (1.3914064457542024)
+     | > loader_time: 0.0287  (0.02430080489108436)
+
+
+[1m   --> TIME: 2026-12-06 11:30:09 -- STEP: 215/389 -- GLOBAL_STEP: 3725[0m
+     | > current_lr: 1e-05  (1.000000000000002e-05)
+     | > decoder_loss: 0.2615417242050171  (0.2577896188857944)
+     | > postnet_loss: 0.2089492827653885  (0.20613840090674015)
+     | > stopnet_loss: 0.0035494547337293625  (0.007881450276215405)
+     | > ga_loss: 0.00019239613902755082  (0.0003699633841088775)
+     | > loss: 0.4750024378299713  (0.4736592879129011)
+     | > align_error: 0.4171125888824463  (0.44810003056082615)
+     | > grad_norm: tensor(0.4812, device='cuda:0')  (tensor(1.2798, device='cuda:0'))
+     | > step_time: 2.0172  (1.4903311851412757)
+     | > loader_time: 0.0553  (0.02553058225055073)
+
+the officers went on board the 'victoria' at once, müller was identified by mr. death, and the arrest was made.
+Character 'ü' not found in the vocabulary. Discarding it.
+müller protested after sentence of death had been passed upon him that he had been convicted on a false statement of facts.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:31:08 -- STEP: 240/389 -- GLOBAL_STEP: 3750[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2571757733821869  (0.2577436347802482)
+     | > postnet_loss: 0.2049819678068161  (0.20603082384914154)
+     | > stopnet_loss: 0.0053520421497523785  (0.0075570208398858035)
+     | > ga_loss: 0.00020233012037351727  (0.0003527229194636066)
+     | > loss: 0.4685214161872864  (0.47309509478509426)
+     | > align_error: 0.47148072719573975  (0.4479514010250568)
+     | > grad_norm: tensor(0.5511, device='cuda:0')  (tensor(1.2116, device='cuda:0'))
+     | > step_time: 1.9762  (1.5712937941153848)
+     | > loader_time: 0.0214  (0.026373178760210666)
+
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '“' not found in the vocabulary. Discarding it.
+the phosphates which the process of “bolting” removes to a large extent from white flour, go directly to the manufacture of bone,
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:32:12 -- STEP: 265/389 -- GLOBAL_STEP: 3775[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.26072946190834045  (0.2577220691824861)
+     | > postnet_loss: 0.20795273780822754  (0.20593698137211344)
+     | > stopnet_loss: 0.004222232848405838  (0.007342895413836777)
+     | > ga_loss: 0.0001806653308449313  (0.0003376603419760697)
+     | > loss: 0.47380778193473816  (0.4726902483769183)
+     | > align_error: 0.4197584390640259  (0.44680887685631804)
+     | > grad_norm: tensor(0.4835, device='cuda:0')  (tensor(1.1514, device='cuda:0'))
+     | > step_time: 3.377  (1.6575727831642586)
+     | > loader_time: 0.0493  (0.027184884953048986)
+
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '“' not found in the vocabulary. Discarding it.
+into the “crater” dug out in the middle, pour the sponge, warm water, the molasses, and soda dissolved in hot water.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:33:09 -- STEP: 290/389 -- GLOBAL_STEP: 3800[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.26073017716407776  (0.25765137096931207)
+     | > postnet_loss: 0.20804455876350403  (0.20585292680510156)
+     | > stopnet_loss: 0.004669512156397104  (0.007107145928552948)
+     | > ga_loss: 0.00018781778635457158  (0.00032443855914231055)
+     | > loss: 0.4743833541870117  (0.47223363693418174)
+     | > align_error: 0.41725587844848633  (0.4452357623083838)
+     | > grad_norm: tensor(0.5680, device='cuda:0')  (tensor(1.1089, device='cuda:0'))
+     | > step_time: 2.5545  (1.7068368796644535)
+     | > loader_time: 0.0177  (0.027445110781439415)
+
+he was summoned to the mansion house, where he repeated his request, crying, accordez moi cette grâce, with much urgency.
+Character 'â' not found in the vocabulary. Discarding it.
+he, after failing once to cut the rope, made a second attempt more successfully, and the body of müller disappeared from view.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:34:06 -- STEP: 315/389 -- GLOBAL_STEP: 3825[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.2600969076156616  (0.2577832399852692)
+     | > postnet_loss: 0.20702308416366577  (0.20587090040956216)
+     | > stopnet_loss: 0.002878836588934064  (0.006956630265192376)
+     | > ga_loss: 0.0001830958208302036  (0.00031279702250483536)
+     | > loss: 0.4709143042564392  (0.4721747562998817)
+     | > align_error: 0.4547015428543091  (0.44421199238489545)
+     | > grad_norm: tensor(1.7632, device='cuda:0')  (tensor(1.0716, device='cuda:0'))
+     | > step_time: 2.1351  (1.7479525581238755)
+     | > loader_time: 0.0269  (0.02797217671833341)
+
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'é' not found in the vocabulary. Discarding it.
+the greatest causes célèbre, however, of recent times were the turf frauds by which the comtesse de goncourt was swindled
+Character 'è' not found in the vocabulary. Discarding it.
+müller, müller, he's the man, till a diversion was created by the appearance of the gallows, which was received with continuous yells.
+Character 'ü' not found in the vocabulary. Discarding it.
+
+[1m   --> TIME: 2026-12-06 11:34:58 -- STEP: 340/389 -- GLOBAL_STEP: 3850[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.25203344225883484  (0.25785288539002926)
+     | > postnet_loss: 0.20096538960933685  (0.2058618386878686)
+     | > stopnet_loss: 0.002889850875362754  (0.006726902274086191)
+     | > ga_loss: 0.00017038732767105103  (0.0003029841629647894)
+     | > loss: 0.4567405879497528  (0.47195654739351833)
+     | > align_error: 0.4219090938568115  (0.44368243427837595)
+     | > grad_norm: tensor(0.5649, device='cuda:0')  (tensor(1.1664, device='cuda:0'))
+     | > step_time: 1.325  (1.7657713406226208)
+     | > loader_time: 0.0158  (0.02778234551934635)
+
+
+[1m   --> TIME: 2026-12-06 11:36:01 -- STEP: 365/389 -- GLOBAL_STEP: 3875[0m
+     | > current_lr: 1e-05  (1.0000000000000021e-05)
+     | > decoder_loss: 0.25484779477119446  (0.2577579182304747)
+     | > postnet_loss: 0.20372939109802246  (0.20574666196352806)
+     | > stopnet_loss: 0.004628309980034828  (0.006527735884237572)
+     | > ga_loss: 0.00017529680917505175  (0.00029378731460757024)
+     | > loss: 0.4640819728374481  (0.4715012529941454)
+     | > align_error: 0.41037702560424805  (0.4426983407098953)
+     | > grad_norm: tensor(0.5216, device='cuda:0')  (tensor(1.1243, device='cuda:0'))
+     | > step_time: 2.0192  (1.8126519229314093)
+     | > loader_time: 0.0237  (0.02821097765883354)
+
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '“' not found in the vocabulary. Discarding it.
+bread raised with what is known to bakers as a “sponge,” requires more time and a trifle more work than the simpler form for which i have just already given directions.
+Character '”' not found in the vocabulary. Discarding it.
+
+[1m > EVALUATION [0m
+
+[1m   --> STEP: 0[0m
+     | > decoder_loss: 0.23233996331691742  (0.23233996331691742)
+     | > postnet_loss: 0.16640213131904602  (0.16640213131904602)
+     | > stopnet_loss: 0.009333612397313118  (0.009333612397313118)
+     | > ga_loss: 0.00045858832891099155  (0.00045858832891099155)
+     | > loss: 0.4103686213493347  (0.4103686213493347)
+     | > align_error: 0.46187734603881836  (0.46187734603881836)
+
+[1m   --> STEP: 1[0m
+     | > decoder_loss: 0.23460233211517334  (0.23460233211517334)
+     | > postnet_loss: 0.16810989379882812  (0.16810989379882812)
+     | > stopnet_loss: 0.011297890916466713  (0.011297890916466713)
+     | > ga_loss: 0.0004728439380414784  (0.0004728439380414784)
+     | > loss: 0.4163743257522583  (0.4163743257522583)
+     | > align_error: 0.47868025302886963  (0.47868025302886963)
+
+[1m   --> STEP: 2[0m
+     | > decoder_loss: 0.22847819328308105  (0.2315402626991272)
+     | > postnet_loss: 0.16095373034477234  (0.16453181207180023)
+     | > stopnet_loss: 0.006118069868534803  (0.008707980392500758)
+     | > ga_loss: 0.00025523954536765814  (0.00036404174170456827)
+     | > loss: 0.3968261778354645  (0.4066002517938614)
+     | > align_error: 0.406893253326416  (0.4427867531776428)
+
+[1m   --> STEP: 3[0m
+     | > decoder_loss: 0.23303134739398956  (0.23203729093074799)
+     | > postnet_loss: 0.16426612436771393  (0.16444324950377145)
+     | > stopnet_loss: 0.006791234482079744  (0.008069065089027086)
+     | > ga_loss: 0.0002673198177944869  (0.0003318011004012078)
+     | > loss: 0.4054253101348877  (0.4062086045742035)
+     | > align_error: 0.3687034845352173  (0.4180923302968343)
+
+[1m   --> STEP: 4[0m
+     | > decoder_loss: 0.2334960252046585  (0.23240197449922562)
+     | > postnet_loss: 0.1633535474538803  (0.16417082399129868)
+     | > stopnet_loss: 0.003984998445957899  (0.00704804842825979)
+     | > ga_loss: 0.00019703363068401814  (0.0002981092329719104)
+     | > loss: 0.40181973576545715  (0.4051113873720169)
+     | > align_error: 0.3685612082481384  (0.40570954978466034)
+
+[1m   --> STEP: 5[0m
+     | > decoder_loss: 0.23657387495040894  (0.2332363545894623)
+     | > postnet_loss: 0.1663685292005539  (0.1646103650331497)
+     | > stopnet_loss: 0.003015417605638504  (0.006241522263735533)
+     | > ga_loss: 0.0002058989484794438  (0.00027966717607341707)
+     | > loss: 0.40698733925819397  (0.40548657774925234)
+     | > align_error: 0.41686636209487915  (0.4079409122467041)
+
+[1m   --> STEP: 6[0m
+     | > decoder_loss: 0.23552794754505157  (0.23361828674872717)
+     | > postnet_loss: 0.1665721982717514  (0.16493733723958334)
+     | > stopnet_loss: 0.003923535812646151  (0.005855191188553969)
+     | > ga_loss: 0.0001838996831793338  (0.0002637059272577365)
+     | > loss: 0.4069431722164154  (0.4057293434937795)
+     | > align_error: 0.42582881450653076  (0.41092222929000854)
+
+[1m   --> STEP: 7[0m
+     | > decoder_loss: 0.23746412992477417  (0.23416769291673387)
+     | > postnet_loss: 0.16557982563972473  (0.16502912129674638)
+     | > stopnet_loss: 0.0030439712572842836  (0.005453588341229728)
+     | > ga_loss: 0.00017298034799750894  (0.00025074513022056114)
+     | > loss: 0.406952828168869  (0.4059041270187923)
+     | > align_error: 0.41450202465057373  (0.41143362862723215)
+
+
+  [1m--> EVAL PERFORMANCE[0m
+     | > avg_loader_time:[91m 0.07587524822780065 [0m(+0.059885672160557346)
+     | > avg_decoder_loss:[92m 0.23416769291673387 [0m(-9.786018303464816e-05)
+     | > avg_postnet_loss:[92m 0.16502912129674638 [0m(-0.0009023717471531578)
+     | > avg_stopnet_loss:[91m 0.005453588341229728 [0m(+0.0005848943588456935)
+     | > avg_ga_loss:[92m 0.00025074513022056114 [0m(-8.397646264971382e-06)
+     | > avg_loss:[92m 0.4059041270187923 [0m(-0.00045732940946302536)
+     | > avg_align_error:[92m 0.41143362862723215 [0m(-0.0019399353436061473)
+
+ > BEST MODEL : experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091/best_model_3900.pth
+
+ > CHECKPOINT : experiments/robustdnn_tacotron2/coqui/tacotron2_robustdnn_tacotron2-December-06-2026_09+35AM-36d7091/checkpoint_3900.pth
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.
+warning: audio amplitude out of range, auto clipped.

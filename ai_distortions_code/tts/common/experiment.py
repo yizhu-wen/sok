@@ -100,6 +100,48 @@ def prepare_ljspeech_dataset(audio_dir, filelist_path, dataset_dir, copy_mode="s
     }
 
 
+def apply_pretrained_config(config, pretrained_config_path, fields):
+    """Copy checkpoint-defining fields from a released Coqui config.json into `config`.
+
+    `--restore-path` only restores layers whose names and shapes match, so the fine-tuning
+    config has to describe the same text front-end / architecture as the checkpoint. Fields
+    that are missing (or None) in the released config keep the recipe value.
+    """
+    import copy
+
+    from TTS.config import load_config
+
+    pretrained = load_config(str(pretrained_config_path))
+    copied = []
+    for field in fields:
+        value = getattr(pretrained, field, None)
+        if value is None or not hasattr(config, field):
+            continue
+        setattr(config, field, copy.deepcopy(value))
+        copied.append(field)
+    print(f"Copied from pretrained config {pretrained_config_path}: {', '.join(copied)}")
+    return pretrained
+
+
+def init_audio_processor(audio_processor_cls, config):
+    """Build the AudioProcessor across Coqui releases (the constructor signature changed)."""
+    if hasattr(audio_processor_cls, "init_from_config"):
+        return audio_processor_cls.init_from_config(config)
+    try:
+        return audio_processor_cls(config.audio)  # coqui-tts >= 0.27 takes the audio config object
+    except TypeError:
+        return audio_processor_cls(**config.audio.to_dict())
+
+
+def load_train_eval_samples(load_tts_samples, dataset_config, config):
+    """Call Coqui's `load_tts_samples` across releases (>= 0.28 wants the full config)."""
+    kwargs = dict(eval_split=True, eval_split_max_size=config.eval_split_max_size, eval_split_size=config.eval_split_size)
+    try:
+        return load_tts_samples(dataset_config, **kwargs)
+    except TypeError:
+        return load_tts_samples(config, **kwargs)
+
+
 def run_command(command, cwd=None):
     printable = " ".join(str(part) for part in command)
     print(f"\n$ {printable}\n")
@@ -150,12 +192,47 @@ def load_tts_model(args):
         vocoder_config_ref = args.vocoder_config_path or (vocoder_ref if vocoder_ref.is_dir() else vocoder_ref.parent)
         init_kwargs["vocoder_path"] = str(find_best_checkpoint(vocoder_ref))
         init_kwargs["vocoder_config_path"] = str(find_config(vocoder_config_ref))
+    elif args.vocoder_name and args.model_path:
+        # TTS(model_path=..., vocoder_name=...) silently ignores `vocoder_name` (it is only honoured
+        # together with `model_name`) and falls back to Griffin-Lim. Resolve the released vocoder
+        # to its checkpoint so a fine-tuned acoustic model really is paired with it.
+        from TTS.utils.manage import ModelManager
+
+        vocoder_path, vocoder_config_path, _ = ModelManager(progress_bar=False).download_model(args.vocoder_name)
+        init_kwargs["vocoder_path"] = str(vocoder_path)
+        init_kwargs["vocoder_config_path"] = str(vocoder_config_path)
     elif args.vocoder_name:
         init_kwargs["vocoder_name"] = args.vocoder_name
 
     device = torch.device("cuda:0" if torch.cuda.is_available() and not args.cpu else "cpu")
     with contextlib.redirect_stdout(None):
-        return TTS(**init_kwargs).to(device)
+        tts = TTS(**init_kwargs).to(device)
+    wants_vocoder = bool(args.vocoder_path or args.vocoder_name)
+    has_vocoder = getattr(tts.synthesizer, "vocoder_model", None) is not None
+    if wants_vocoder and not has_vocoder:
+        raise SystemExit("A neural vocoder was requested but Coqui loaded none (would fall back to Griffin-Lim).")
+    print(f"vocoder: {type(tts.synthesizer.vocoder_model).__name__ if has_vocoder else 'Griffin-Lim'}"
+          f" ({init_kwargs.get('vocoder_path', 'none')})", file=sys.stderr)
+    return tts
+
+
+def _drop_unspeakable_sentences(tts):
+    """pySBD splits a closing quote after a full stop (`... akin."`) into its own "sentence".
+
+    Such a fragment has no speakable character; a character-based Tacotron2 then receives an empty
+    token sequence and crashes in the encoder convolution. Drop fragments without any letter/digit.
+    """
+    synthesizer = getattr(tts, "synthesizer", None)
+    if synthesizer is None or not hasattr(synthesizer, "split_into_sentences"):
+        return
+    original = synthesizer.split_into_sentences
+
+    def split_into_sentences(text, *a, **kw):
+        sentences = original(text, *a, **kw)
+        kept = [sentence for sentence in sentences if any(ch.isalnum() for ch in sentence)]
+        return kept or sentences
+
+    synthesizer.split_into_sentences = split_into_sentences
 
 
 def synthesize_filelist(args):
@@ -164,6 +241,7 @@ def synthesize_filelist(args):
     out_dir.mkdir(parents=True, exist_ok=True)
 
     tts = load_tts_model(args)
+    _drop_unspeakable_sentences(tts)
     print("TTS model loaded")
 
     try:
@@ -174,6 +252,8 @@ def synthesize_filelist(args):
     for index in tqdm.trange(len(entries), unit=" files"):
         filename, text = entries[index]
         output_file = out_dir / f"{index + 1}.wav"
+        if getattr(args, "skip_existing", False) and output_file.exists():
+            continue
 
         if args.voice_convert:
             if not args.target:
@@ -201,4 +281,5 @@ def add_generation_args(parser, default_model_name=None):
     parser.add_argument("--voice-convert", action="store_true", help="synthesize with this backbone, then convert to --target speaker wav")
     parser.add_argument("--limit", type=int, help="limit number of test utterances")
     parser.add_argument("--cpu", action="store_true", help="force CPU inference")
+    parser.add_argument("--skip-existing", action="store_true", help="skip utterances whose wav exists (resume)")
     return parser

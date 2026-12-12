@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"this study uses MIDI data to replicate the conditions that would be obtained after successful sound-source separation, onset detection, and pitch estimation\" (Page 5); \"convert the note numbers generated from the MIDI sound source into pitch names. This conversion enables the calculation of the frequency distribution of the 12 pitch classes from C to B\" (Page 6); \"embedding watermarks into MIDI data by transforming performance chords based on the requirements of the watermark\" (Page 8).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Other"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Performance chords are extracted in time order from a MIDI track.\" (Page 10); \"Next, performance chords are estimated from each track of the stego data in chronological order... This process continues until the end of the stego data.\" (Page 13); \"Although the current implementation is limited to embedding one bit per chord\" (Page 21); \"In addition, to enhance security against unauthorized extraction, we plan to introduce a secret-key-based embedding process. By utilizing a pseudorandom sequence generated from a secret key, the target chord positions and the mapping rules between binary bits and chord variations can be dynamically shuffled.\" (Page 24, future work only).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Unclear",
+  "dim3_band_selection": "Unclear",
+  "dim3_evidence": "\"In a MIDI sound source, note numbers range from 0 to 127\" (Page 6); \"focuses on diatonic chords, specifically triads, sixth chords, and seventh chords\" (Page 5); \"Because this experiment uses MIDI, robustness against signal-processing attacks cannot be evaluated\" (Page 20) — operates on symbolic MIDI pitch/chord representations rather than acoustic frequency sub-bands, and does not use psychoacoustic masking thresholds (contrasted with Category 3 psychoacoustic masking in Related Work, Page 4).",
+  "dim3_freq_range_reported": "Not reported (operates on symbolic MIDI note numbers 0-127)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"an irreversible digital watermarking method that achieves data hiding through controlled chord modifications executed by an algorithm based on functional music theory.\" (Page 4); \"The rule-based mapping function... is explicitly defined in Table 2. Specifically, for a given estimated chord... the function maps to a seventh chord variation when embedding bit 0, and to a triad or sixth chord variation when embedding bit 1\" (Page 9); \"watermark embedding is performed through note insertion, deletion, or replacement.\" (Page 10).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": false,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"this paper focuses on subjective sound-quality evaluation rather than objective metrics.\" (Page 16); \"A subjective sound-quality evaluation was conducted with 23 participants using the mean opinion score (MOS).\" (Page 16); \"we defined and conducted a musical MOS evaluation... The participants consisted of 16 men and women\" (Pages 17-18); \"Because this experiment uses MIDI, robustness against signal-processing attacks cannot be evaluated in the same way as in conventional methods... the bit error rate (BER) was calculated... The BER evaluation confirmed that watermarks were successfully embedded and accurately extracted from all stego data.\" (Pages 20-21); \"further empirical verification is required. Future studies should evaluate the method using waveform audio\" (Page 24); \"Code availability: Reasonable requests for the implementation code for academic and non-commercial research purposes may be considered upon direct contact with the corresponding author.\" (Page 24).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "Music",
+  "uid": "W00380",
+  "_stage2_corrections": []
+}

@@ -1,0 +1,43 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The speech signal is transformed into a 2-D matrix using the col2im function in Matlab (B matrix). 2. The B matrix is decomposed using the SVD function.\" (Page 5); \"Block-based SVD watermarking depends on dividing the speech signal into non-overlapping blocks, and then embedding encrypted watermarks in the SVs (S matrix) of each block after the transformation of the block into a small 2-D matrix.\" (Page 5)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"Chaotic Baker map encryption depends on the re-arrangement of image pixel positions randomly based on a secret key... Skey = [n1, n2, n3] = [2, 4, 2].\" (Page 2); \"The DES is a block cipher algorithm... depending on a symmetric key (K)... effective DES key size composed of 56 bits.\" (Pages 2-3); \"In the block-based SVD watermarking method, we use a small watermark of dimensions 16 × 16 in all segments of the speech signal. The length of each segment is 256 samples... Watermark extraction is performed after dividing the possibly corrupted watermarked speech signal into blocks.\" (Page 5); \"Watermark extraction is performed given Uw, S, Vw matrices, and the possibly distorted speech signal.\" (Page 5)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"1. The speech signal is transformed into a 2-D matrix using the col2im function in Matlab (B matrix). 2. The B matrix is decomposed using the SVD function. 3. The encrypted watermark (W matrix) is added to the SVs of the original matrix. D = S + kW where k is the watermark weight required to keep the speech signal undistorted.\" (Page 5) — embeds directly into singular values of the reshaped time-domain speech matrix without frequency sub-band restriction or psychoacoustic masking.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The encrypted watermark (W matrix) is added to the SVs of the original matrix. D = S + kW... 4. The new modified matrix (D matrix) is also decomposed using SVD. D = Uw Sw Vw^T 5. Using the modified matrix of SVs (Sw matrix), the watermarked signal in 2-D format (Bw matrix) is obtained. Bw = U Sw V^T 6. The 2-D Bw matrix is transformed into a 1-D speech signal using the im2col function in Matlab.\" (Page 5)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [],
+  "dim5_eval_robustness_metrics": [
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"Different types of attacks have been considered in the simulation experiments; Additive White Gaussian Noise (AWGN) attack with SNR = 10 dB, filtering attack with BW = 8000 Hz, cropping attack and compression attack with threshold level = 0.8 of the maximum for wavelet details. The values of the correlation coefficient between the original watermark image and the extracted decrypted image are calculated. The higher the value of Cr, the better the extraction of the watermark image.\" (Page 5); \"Table 1 gives a comparison between the values of the correlation coefficients between the encrypted watermark and original watermark... The table gives also the processing times\" (Page 5); \"Figure 19 shows the watermarked speech signals and their spectrograms in the absence and presence of attacks.\" (Page 11). No quantitative speech imperceptibility metrics (e.g., SNR/PESQ/MOS), subjective listening tests, or FPR-calibrated detection evaluations are reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00522",
+  "_stage2_corrections": []
+}

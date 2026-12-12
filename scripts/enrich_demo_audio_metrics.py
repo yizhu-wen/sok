@@ -25,11 +25,11 @@ import numpy as np
 
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_EXPERIMENT_ROOT = Path("/home/yizhu/Desktop/Production/PycharmProjects/sok_experiment")
-DEFAULT_DATASET_ROOT = Path("/home/yizhu/Storage/sok_experiment/dataset")
-DEFAULT_LJS_ROOT = Path("/media/yizhu/Data/LJSpeech-1.1/wavs")
-DEFAULT_LJS_ALT_ROOT = Path("/media/yizhu/Storage/sok_experiment/dataset__/speech/LJSpeech-1.1")
-DEFAULT_SECS_PYTHON = Path("/home/yizhu/Production/anaconda3/envs/timbrewatermark/bin/python")
+DEFAULT_EXPERIMENT_ROOT = Path(os.environ.get("SOK_EXPERIMENT_ROOT", "sok_experiment"))
+DEFAULT_DATASET_ROOT = Path(os.environ.get("SOK_DATASET_DIR", "data"))
+DEFAULT_LJS_ROOT = Path(os.environ.get("SOK_LJS_DIR", "data/LJSpeech-1.1")) / "wavs"
+DEFAULT_LJS_ALT_ROOT = Path(os.environ.get("SOK_DATASET_DIR", "data")) / "speech" / "LJSpeech-1.1"
+DEFAULT_SECS_PYTHON = Path(os.environ.get("SOK_SECS_PYTHON", "python"))
 
 MANIFEST_PATH = PROJECT_DIR / "demo_audio_clips" / "manifest.json"
 BIT_PATH = PROJECT_DIR / "demo_audio_clips" / "bit_accuracy.json"
@@ -230,8 +230,8 @@ def digital_reference(row: dict, dataset_root: Path) -> Path | None:
     filename = Path(row["selected_file"])
     candidates = [
         dataset_root / domain / dataset / filename,
-        Path("/media/yizhu/Storage/sok_experiment/dataset") / domain / dataset / filename,
-        Path("/media/yizhu/Storage/sok_experiment/dataset__") / domain / dataset / filename,
+        DEFAULT_DATASET_ROOT / domain / dataset / filename,
+        DEFAULT_DATASET_ROOT / domain / dataset / filename,
     ]
     if dataset == "LJSpeech-1.1":
         candidates.extend([

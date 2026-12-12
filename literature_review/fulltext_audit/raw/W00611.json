@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The modified discrete cosine transform (MDCT) [34] domain was used as transform domain.\" (Page 5); \"Convert ith frame signals into transform domain ... Select watermarking frequency band ... Perform SVD decomposition using (7)\" (Page 4); \"Let xL and xR be a sequence of the left and right audio channels, respectively. We concatenate two vectors to form a matrix A = [xL xR].\" (Page 3).",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"A single random binary message was embedded in a single frame.\" (Page 5); \"1: for i = 1 : numFrames do ... 5: Embed ith message on σ1 using (14) ... 7: return message bitstream\" (Page 4). No ECC, payload scrambling, secret key, sync header, or temporal repetition is used in the proposed algorithm.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Since most key information in an audio signal is concentrated in the low-frequency range, messages were embedded in the 0 Hz to 9 kHz range to compactly utilize the information of the host signal.\" (Page 5); \"the matrix size of the proposed method in 1024 MDCT points was (1024 ∗9000/48000 = 192) × 2\" (Page 7).",
+  "dim3_freq_range_reported": "0 Hz to 9 kHz",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"the ratio between the two singular values is used to embed the messages: ˆσ1 = σ2Q(σ1/σ2; m, Δ)\" and \"ˆA = [sLsR] = ˆσ1u1vT1 + σ2u2vT2\" (Page 4); \"The following quantizer set was used for the message-embedding process: Q(x; m, Δ) = Δ · floor(x/Δ + 1/2) + (2m - 1)/4 Δ\" (Page 5). Purely analytical DSP/QIM method with no neural training.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"The experiments were performed on 20 stereo audio sequences in the uniﬁed speech and audio (USAC) database, which sampled at 48 kHz with 16-bit quantization [33]\" (Page 5); \"In the imperceptibility test, the objective difference grade (ODG) was measured. The ODG is one of the output values obtained from the perceptual evaluation of audio quality (PEAQ) measurement technique\" (Page 6); \"In the robustness test, the bit error rate (BER) was measured for various attack scenarios... 1) MP3 compression: MPEG-1 audio layer 3 compression at a bit rate of 128 kbps and 64 kbps... 2) Resampling: Sample rates of 24 kHz and 16 kHz were applied and the attacked signal was resampled back into the 48 kHz sampling rate. 3) AWGN: A 20 dB signal-to-noise ratio (SNR) was added... 4) Low-pass ﬁltering: A 5th order Butterworth low-pass ﬁlter (LPF) with a 12 kHz cutoff frequency... 5) Valumetric scaling: Scaling at a factor of 0.7\" (Page 6). No human listening test, FPR calibration, desync, RIR/physical, AI, composite attacks, or code URL reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00611"
+}

@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"firstly we divide both channels into segments separately and apply DCT on each segment to get the corresponding DCT coefficients. Secondly, SVD is performed on the selected DCT coefficients in each segment to obtain the singular values for extracting the SSVS and SSVD features.\" (Page 2); \"we apply DCT on xl,i and xr,i to get the corresponding frequency coefficients... Then we decompose ¯Xl,i and ¯Xr,i via SVD\" (Page 3).",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"w with length Lw as the watermark sequence that takes values from {0, 1}. To extract the SSVS feature and SSVD feature from x, firstly we divide xl and xr into Lw segments with equal length... i = 1, 2, . . . , Lw.\" (Page 3); \"To embed the i-th watermark bit, the SSVD of the i-th segment F2(i) will be modified\" (Page 4); \"firstly we divide each channel of x˜ into Lw segments and extract the SSVS and SSVD for the i-th segment of x˜\" (Page 5); \"the uniformly distributed binary sequences which consist of “0” and “1” are served as watermark sequences.\" (Page 6). No ECC, scrambling, cryptographic key, or sync code/header is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"in our proposed method, we select the low and mid frequency bands for watermark embedding... Let us denote [fl, fh] as the selected frequencies, where fl and fh are the lower bound and higher bound of the selected frequencies, respectively.\" (Page 3); \"In the experiments, we empirically set α0 = 0.02, fl = 1 Hz, fh = 5000 Hz\" (Page 6).",
+  "dim3_freq_range_reported": "1 Hz - 5000 Hz (fl = 1 Hz, fh = 5000 Hz)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"the SSVD F2 will be modified to embed the watermark.\" (Page 4); \"Update λ′l,i and λ′r,i by (16)... (17)... (18)... (19)\" (Page 4-5); \"MATLAB 2018b is adopted to simulate the proposed method\" (Page 6). Purely analytical handcrafted SVD modification on DCT coefficients with no neural training or distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"measured via three metrics, which are the SNR, the objective difference grade (ODG) [49], and the subjective difference grade (SDG) [50].\" (Page 7); \"We invite 5 participants to conduct the subjective listening test under an embedding rate of 70 bps. The averaged SDG value returned by the participants is 4.453\" (Pages 7-8); \"demonstrate the robustness of our proposed method against both common signal processing attacks and desynchronization attacks via bit error rate (BER)\" (Page 10); \"CL attack... RS attack... Echo addition attack... RQ attack... LPF attack... AWGN addition attack... AS attack... MP3 attack... AAC attack\" (Page 10); \"Jittering attack... TS attack... PS attack\" (Page 11).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W02911",
+  "_stage2_corrections": []
+}

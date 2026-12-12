@@ -1,0 +1,50 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The cover audio is decomposed using DWT followed by singular value decomposition (SVD), and the DCT coefficients of the speech signal are embedded in the singular matrix of the cover audio.\" (Page 1); \"then second-level DWT is performed on each cover audio frame.\" (Page 6); \"SVD operation is performed on the coefficient matrix [c_k^i]_{m x m} and decompose it into [U_k^i], [S_k^i], and [V_k^i] matrices to embed the data in the singular matrix.\" (Page 6)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "SVD/QR/Schur/Matrix",
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"The chaotic map is used to select the cover audio frames randomly instead of performing sequential embedding.\" (Page 1); \"loc = unique(sort(y'_i)), where loc contains the random integers. These are used as frame indices of the cover audio in which the secret data is to be embedded.\" (Page 5); \"initial conditions of y0 and r. These values serve as a key at the extraction side for logistic chaotic map.\" (Page 6); \"This embedding process is repeated for all the chaotically selected frames and then merged to get the watermarked audio.\" (Page 6)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"second-level DWT is performed on each cover audio frame. The approximate coefficients of the corresponding cover audio frame are further divided into 'l' segments.\" (Page 6); \"Watermarking in the approximate coefficients of a signal are found to be robust against signal processing attacks [25].\" (Page 5); \"The reason is that the watermarking is performed in 2nd-level approximate coefficients of cover audio signal.\" (Page 11)",
+  "dim3_freq_range_reported": "Not reported (2nd-level DWT approximate coefficients)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The watermark is embedded into the singular matrix [S_k^i] such that [\\\\hat{S}_k^i] = [S_k^i]+\\\\alpha[W], where \\\\alpha is a scaling parameter that ranges in between zero and one. ... In this paper, '\\\\alpha' is chosen empirically and is set to 0.08.\" (Page 6); \"The SVD operation is again performed on [S_k^i] matrix to obtain [\\\\hat{U}_k^i] and [\\\\hat{V}_k^i] matrices which are used during extraction phase.\" (Page 6)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "PESQ",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "NC / NCC / Correlation",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"The imperceptibility of watermarked audio is quantified by measuring SNR as per Eq. (19) ... In addition to SNR, objective difference grade (ODG) score is measured by using perceptual evaluation of audio quality (PEAQ) measurement technique [32] specified by ... (ITU-R) BS.1387 standard [33].\" (Page 8); \"The average SNR of all 150 watermarked audios is 46 dB±0.7242 and ODG score is −1.07 ± 0.0070.\" (Page 9); \"Various signal processing attacks that are considered in this paper are mentioned below: 1. Amplitude scaling (AS) ... 2. Additive white Gaussian noise (AWGN) ... 3. Low-pass filtering (LPF) ... 4. Requantization (RQ) ... 5. MP3 compression ... 6. Resampling (RS) ...\" (Page 9); \"To evaluate the robustness of watermarking algorithm, NCC, SNR and PESQ score are measured in this paper. ... In addition to these parameters, the number of erroneous words present in the text extracted from reconstructed secret speech is also determined.\" (Page 9); \"False positive test: To ensure that the watermark cannot be extracted from the U and V matrices of other watermarked audio signals ... From Fig. 11, it is evident that the extraction of secret speech is not possible with incorrect U and V matrices.\" (Page 20)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00546"
+}

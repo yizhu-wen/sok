@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The scheme considered to embed the watermark is presented in [24]. In this method, we embed the watermark in DCT and DWT domain and employ sub-sampling technique.\" (Page 4); \"We build a hybridization of three approaches: Chaotic logistic and tent maps ... an integrated watermark image within the encrypted signal ... and the third approach is using an Arnold scrambling key (cat map) to spread signal samples\" (Page 1)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"the user inputs a key (key1) to embed the watermark securely within the original speech signal\" (Page 4); \"The preliminary value x0 and the parameter r are considered as the secret key.\" (Page 3); \"the encryption process employs that key on each matrix to scramble its elements with Arnold transform.\" (Page 5); \"All the initial values (a0 and r) from logistic map, (b0 and u) from tent map and K from Arnold scrambling are a keys\" (Page 10); \"The KxK matrix W is altered into W′ by Arnold transformation to decrease the autocorrelation coefficient of the image and subsequently the confidentiality of watermark is strengthened [14].\" (Page 4). No ECC or synchronization code is described, and watermark temporal repetition details are delegated to [24] without specification.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Unclear",
+  "dim3_band_coverage": "Unclear",
+  "dim3_band_selection": "Unclear",
+  "dim3_evidence": "\"The scheme considered to embed the watermark is presented in [24]. In this method, we embed the watermark in DCT and DWT domain and employ sub-sampling technique. This method offers the embedding control from side transparency and robustness of the watermark with a shifting value (Δ).\" (Page 4). Specific frequency bands or psychoacoustic masking are not reported in the paper.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"In this method, we embed the watermark in DCT and DWT domain and employ sub-sampling technique. This method offers the embedding control from side transparency and robustness of the watermark with a shifting value (Δ).\" (Page 4); \"Using the formulas below, the three signals Lg_S, Tn_S and Wtr_Sp are mixed to produce a new signal named Mx_Sg\" (Page 5). Purely analytical/traditional scheme with no neural training or training-time distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"All experiments are made using 20 speech files including male and female voices with different periods... taken from the famous voices database TIMIT\" (Page 9); \"Numerical results of the Signal to Noise Ratio (SNR) and Correlation Coefficient (CC) between the original and the decrypted signals\" (Page 12, Table 5); \"Table 3 shows the values of correlation coefficient, NSCR and UACI\" (Page 10); \"Table 6 provides results when the speech signal is attacked by some AWGN additive white Gaussian noises\" at 70 dB and 60 dB reporting \"BER\" (Pages 14, 16). No subjective listening test, no FPR/ROC/EER watermark detection evaluation, and no public code URL reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00817",
+  "_stage2_corrections": []
+}

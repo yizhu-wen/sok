@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"In the MPEG-4 SLS coding mode, the input pulse coding modulation (PCM) is converted losslessly to the frequency domain by the IntMDCT transform.\" (Page 5); \"after the residual mapping of the IntMDCT coefficients, we use the BPGC and CBAC features to embed the watermark into the residual coefficients.\" (Page 7); \"Proposed | IntMDCT | Design the audio watermarking method for MPEG-4 SLS coding format based on the combination with the encoding and decoding process.\" (Page 17)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"In the proposed method, we construct a pseudo-random number as the watermark data.\" (Page 9); \"we modulo each index by M to select the final watermark embedding position, M is a random integer ranging from one to five.\" (Page 15); \"the proposed watermarking method no longer needs the original audio to extract the watermark except the Bit-plane coding probability distributions that saved before embedding.\" (Page 12); \"we apply the lowest embedding capacity (bit per second) for each method... under the premise that the test watermark data can be embedded.\" (Page 16). No ECC, payload scrambling, cryptographic key, temporal payload repetition, or temporal synchronization mechanism is described.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The watermark embedding should not affect the quality of the original audio, so we use the masking effect to control the embedding strength. The masking threshold, which is decided by the psychoacoustic model, reflects the masking effect of the audio [27, 42].\" (Page 7); \"SMR is the signal-to-masking ratio, which is obtained from the psychoacoustic model [19].\" (Page 8); \"We combine the significant state (SS) of continuous SFB to construct the combination SS vectors, whose states decide the embedding positions.\" (Page 8); \"suppose the watermark embedding target SFB selected in the previous section is compared with its adjacent SFB (Sk−1 and Sk+1), the SFB with minimum energy value is decided as the final embedding target.\" (Page 11). No Hz frequency range is reported.",
+  "dim3_freq_range_reported": "Not reported",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"for the SFB that selected as embedding position, the IntMDCT coefficients are scaled under the control of the embedding strength α.\" (Page 11); \"all elements in the original coefficient vector Ck−1 are enlarged by (1+α) times for embedding watermark data ‘1’. On the other side, all elements in the original coefficient vector Ck−1 are decreased by (1 −α) times for embedding watermark data ‘0’.\" (Page 14). Purely analytical coefficient scaling without neural networks or training distortion layers.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"The objective evaluation adopts SNR (Signal to Noise Ratio, defined in (25)) as the index to test the noise level caused by the watermark embedding.\" (Page 16); \"The subjective evaluation is tested by subject difference grade (SDG) scales [21]. We invite twenty listeners to participate in the experiment (ten men and ten women, aged between eighteen to thirty).\" (Page 16); \"We apply bit error rate (BER) [11] to evaluate the watermark robustness.\" (Page 19); Attacks evaluated: \"Frame clipping... Frame swapping... Frame averaging\" (Page 19, Table 4), \"time scaling modification (TSM) and pitch change... Bow-curve... Distortion-bass... Mid-level-exposition... Groove-dist\" (Page 21, Table 5), \"Amplitude scaling... Low-pass, Median-pass and High-pass filtering... Echo addition... Gaussian noise addition... Re-sampling... Re-quantization\" (Page 21, Table 6), and \"Mp3 compression... AAC compression... SLS compression\" (Page 22, Table 7). No FPR/AUC/EER evaluation, AI/neural attacks, physical playback, simulated RIR, composite attacks, or open-source code URL are reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "Music",
+  "uid": "W00671",
+  "_stage2_corrections": []
+}

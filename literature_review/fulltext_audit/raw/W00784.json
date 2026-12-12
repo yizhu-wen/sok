@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"In the visual-audio fusion encoder enc, both the audio and visual channels follow a UNet-like structure, but an MLP-based Mixer is inserted between the downsampling and upsampling stages for feature fusion.\" (Page 4); \"Finally, the output feature map is concatenated with the original audio spectrogram and visual frame, and convolution operations are applied to complete the watermark embedding.\" (Page 4)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"In parallel, a diffusion module is used to inject redundant information into the watermark message M_o, which is then embedded into each resolution during the upsampling process.\" (Page 4); \"the average duration of the audio clips is 7.8 seconds, corresponding to message lengths of 128... During the watermark encoding and decoding process, we add and extract watermarks from individual image frames and the corresponding audio slices.\" (Page 6). No ECC, scrambling, cryptographic key, or synchronization mechanism is described.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"Finally, the output feature map is concatenated with the original audio spectrogram and visual frame, and convolution operations are applied to complete the watermark embedding.\" (Page 4). No sub-band restriction, frequency range, or psychoacoustic masking is used.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": -1,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"In the visual-audio fusion encoder enc, both the audio and visual channels follow a UNet-like structure, but an MLP-based Mixer is inserted between the downsampling and upsampling stages for feature fusion.\" (Page 4); \"Forward Noise Pool. Incorporating specific types of noise during training can enhance the robustness of the watermark against such noise... Notably, in each mini-batch, the forward noise pool randomly selects one common distortion and one malicious distortion mode for both the visual and audio channels.\" (Page 4-5) (exact count of distortion types in the training noise pool is not enumerated).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Table 2: Audio quality of the encoded content A_enc... SNR↑ PESQ↑\" (Page 6); \"We evaluate the Bit Error Rate (BER) of embedded watermarks under various common distortions\" (Page 7); \"Table 4: Robustness test for the common distorted audio A_dc... MP3, Resampling, Cropping, Jittering, Pitch Scaling, Gaussian Noise\" (Page 7); \"For the audio modality, we employ SV2TTS [13] to perform voice forgery\" (Page 6); \"Table 5: Robustness test for the malicious distorted visual-audio content (I_dm, A_dm)... SV2TTS, SimSwap & SV2TTS, GANimation & SV2TTS, StarGAN & SV2TTS\" (Page 8). No subjective listening test, FPR/ROC/AUC/EER evaluation, physical playback, simulated RIR, or public code URL is reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00784"
+}

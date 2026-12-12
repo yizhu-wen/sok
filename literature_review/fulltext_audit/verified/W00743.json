@@ -1,0 +1,53 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"Existing neural watermarking methods broadly fall into two paradigms: signal-level approaches, which embed perturbations directly into the waveform (e.g., WavMark, AudioSeal, WaveVerify)...\" (Page 1); \"a FiLM-based generator that embeds dual watermarks (source-attribution and integrity-verification bits) into audio through frequency-partitioned multi-band modulation across hierarchical encoder layers, leveraging a SEANet-based encoder-decoder architecture [44] for hierarchical multi-scale feature extraction\" (Page 4); \"L_wave = |x - \\hat{x}|_1 represents direct waveform matching between original (x) and watermarked (\\hat{x}) audio\" (Page 7); \"Quantitative comparisons focus on signal-level methods providing sample-wise localization (AudioAuth, WaveVerify, AudioSeal, WavMark)\" (Page 9); \"AudioAuth contributes a signal-level foundation for audio provenance verification\" (Page 13).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The 32-bit watermark is split into two channels: (1) source-attribution bits (first 16 bits), following a fixed alternating pattern [0, 1, ..., 0, 1] for source attribution, and (2) integrity-verification bits (last 16 bits) for content-integrity verification.\" (Page 5); \"Each system was evaluated by assigning unique 16-bit model identifiers to eight distinct TTS systems\" (Page 12); \"a two-stage architecture decouples localization and message recovery using a lightweight locator for sample-level boundary detection and a robust detector for confidence-guided bit extraction\" (Page 2); \"the Locator's streamlined 2-layer architecture enables real-time sample-level precision (±2 samples at 16 kHz) with minimal overhead (0.13M parameters).\" (Page 7); \"A decoupled locator-detector architecture trained with adversarial distortions enables reliable watermark embedding, localization, and detection without reliance on fragile synchronization mechanisms.\" (Page 13).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Implicit neural / Localization",
+  "dim2_temporal_granularity": "Sample-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "\"distributes watermark information across multiple frequency bands (typically B = 4) to balance frequency resolution and computational efficiency, as this partition count provides sufficient granularity to exploit the complementary 70/30 weighting scheme across even and odd bands\" (Page 4); \"source-attribution bits receive 70% strength in even frequency bands (0, 2) and 30% in odd bands (1, 3), while integrity-verification bits invert this allocation. This 70/30 weighting was validated as optimal through an ablation across four allocation strategies—100/0, 70/30, 50/50, and 30/70\" (Page 5); \"All audio samples were resampled to 16 kHz.\" (Page 8); \"AudioAuth's dual-channel encoding distributes watermark energy across both even and odd frequency bands\" (Page 9); \"the complementary band weighting distributes watermark energy thinly across all four frequency bands rather than concentrating it in any single region\" (Page 13).",
+  "dim3_freq_range_reported": "B = 4 frequency bands (16 kHz sampling rate; exact Hz cutoffs not reported in main text)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": -1,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"leveraging a SEANet-based encoder-decoder architecture [44] for hierarchical multi-scale feature extraction\" (Page 4); \"To enhance watermark robustness against a wide range of potential modifications, we employ a two-level augmentation strategy during the training stage... our augmentation pipeline applies a diverse set of individual audio effects, including high-pass, low-pass, and band-pass filtering; resampling; speed modification; random noise; audio boost and ducking; echo; pink noise; white Gaussian noise; smoothing; AAC and MP3 compression; and EnCodec compression... The Dynamic Effect Scheduler (Algorithm 1) governs both individual effect selection and chain composition\" (Page 6); \"Importantly, all augmentations are applied on-the-fly during training to each batch of audio samples\" (Page 7); \"Stage 2: Robustness Training with Adaptive Augmentations. ... Six audio effects with adaptive parameters are enabled: white noise (15-30 dB), pink noise (20-35 dB), low-pass filtering (3-6 kHz), high-pass filtering (0.5-2 kHz), bandpass filtering (seven telephony-wideband bands), and volume scaling (0.5-1.1), in addition to identity mapping. Temporal augmentations include segment-level edits, where 20% of 0.1 s segments are replaced with silence or alternate content, as well as sequence-level operations such as reversal, rotation, and segment shuffling.\" (Page 8).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://github.com/vcbsl/AudioAuth",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ",
+    "ViSQOL",
+    "STOI"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)",
+    "Detection Accuracy / F1 / Precision / Recall",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"Code and models are publicly available at: https://github.com/vcbsl/AudioAuth\" (Page 2); \"We evaluate watermark performance using Bit Error Rate (BER) for message recovery accuracy and Mean Intersection over Union (MIoU) for localization precision [13], [14], [21]. Watermark detection reliability is measured via True Positive Rate (TPR), False Positive Rate (FPR), and False Negative Rate (FNR). Perceptual quality is assessed using Perceptual Evaluation of Speech Quality (PESQ) [54], Short-Time Objective Intelligibility (STOI) [55], Signal-to-Interference Ratio (SISNR), and ViSQOL [56]. For source attribution experiments, we report classification accuracy...\" (Page 8-9); \"AudioAuth achieves the highest ViSQOL (4.76), competitive PESQ (4.42), strong STOI (0.96), and robust SISNR (29.26 dB).\" (Page 9); \"To evaluate resilience under realistic conditions, we tested seven combined audio effect scenarios (e.g., codec+noise, filtering+speed change). AudioAuth achieves 0.995 average detection rate and 0.957 MIoU across all combinations...\" (Page 11); \"Following the AudioMarkBench framework [20], we evaluate representative black-box attacks (HopSkipJump, Square Attack) and gradient-based white-box optimization as a worst-case baseline. Under spectrogram-domain HSJA, AudioAuth attains an FNR of 8.7%...\" (Page 12); \"evaluation on the ReplayDF dataset [61], comprising 4,000 physically replayed deepfake recordings across 109 loudspeaker-microphone configurations and four unseen TTS systems, demonstrates that AudioAuth reliably embeds and detects watermarks on replay-degraded synthetic audio.\" (Page 12); \"maintaining 97.1% accuracy even under high-pass filtering at 1500 Hz.\" (Page 13); \"maintaining high localization accuracy under temporal desynchronization. Experiments on physically replayed deepfakes spanning 109 loudspeaker-microphone configurations show that watermarking remains effective when applied to synthetic audio already degraded by acoustic replay.\" (Page 13); \"Future work will extend AudioAuth to more challenging over-the-air re-recording conditions, including explicit evaluation of watermark survival when watermarked audio is physically replayed through loudspeaker-microphone channels.\" (Page 14).",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00743",
+  "_stage2_corrections": [
+    "dim5_eval_composite_attacks: false -> true (Section V-C on Page 11 explicitly evaluates seven combined audio effect scenarios such as codec+noise and filtering+speed change, reporting 0.995 average detection rate and 0.957 MIoU across all combinations, with per-scenario results in Supplementary Table VI). Also added this Page 11 quote to dim5_evidence_eval."
+  ]
+}

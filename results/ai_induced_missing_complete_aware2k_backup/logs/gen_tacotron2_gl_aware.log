@@ -1,0 +1,7 @@
+vocoder: Griffin-Lim (none)
+
+Generating synthesized audios...
+TTS model loaded
+  0%|          | 0/500 [00:00<?, ? files/s]100%|██████████| 500/500 [00:00<00:00, 309451.38 files/s]
+
+

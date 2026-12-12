@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"exploiting the Spread Spectrum (SS) and the psychoacoustic modelingbased Discrete Wavelet Packet Transform (DWPT)\" (Page 1); \"the reference frame is applied to the psychoacoustic model-1 based DWPT to evaluate the minimal masking threshold (MMT)\" (Page 10); \"The watermarking domain... is created by obtaining the fast Fourier transform (FFT) of neighboring audio frames with 50% overlapping... segmented into nonuniform subbands Nsubband according to the Gammatone Filterbank (GTF)\" (Page 10). FFT is the embedding domain while DWPT runs in parallel for the psychoacoustic model (not cascaded with FFT), so dim1_multi_transform is false.",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "FFT/DFT",
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"while the robustness of the watermarking process is guaranteed by repeatedly embedding the watermarking bits\" (Page 9); \"each bit is embedded 30 times\" (Page 15); \"The watermark is divided into sub-watermark Bsub. Each block is employed to insert one sub-watermark: w0 = {Bsub(m)}, m = 1, ..., Nblock\" (Page 10) and \"combining the watermark bits detected from the entire blocks\" (Page 11); \"A synchronization bit Bsynch = 1 is also frequently inserted for synchronization reasons... The block synchronization step is to find out the starting frame of each block\" (Pages 10-11); \"distributed in the slots according to key1 which is confidential information... values of XP are evaluated by one secret key2... Both key1 and key2 are generated using the logistic chaotic map\" (Page 10).",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"the DWPT decomposes each frame into 25 sub-bands that approach the auditory crucial sections... incorporates simultaneous and temporal auditory masking\" (Pages 5-6); \"Over the frequency-axis, the block is segmented into nonuniform subbands Nsubband according to the Gammatone Filterbank (GTF)... For inserting each bit, the NB slots are chosen at random from the overall number of slots in each block\" (Page 10); \"the number of subbands equal 25\" at \"44.1 kHz\" (Page 13). No restricted frequency range is specified; embedding spans all 25 critical subbands with amplitude shaped by the DWPT psychoacoustic model-1.",
+  "dim3_freq_range_reported": "Not specified (25 critical subbands at 44.1 kHz)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The watermark bits are implanted in the watermarking domain by amplitude modulation of the tiles, according to the theory. In the frequency domain, the amplitude, phase, and sign of the signal spectrum for each host frame are employed to form an invisible watermark signal. As a result, it is added to the host frame after being inversely converted to the time domain. The amplitude spectrum of the watermark signal is evaluated using Psychoacoustic Model-1 based DWPT.\" (Page 10). Purely analytical DSP/spread-spectrum embedding with no neural training or distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "ODG/PEAQ",
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Objective evaluation of sound quality by the PEAQ algorithm [60]\" for ODG (Page 11); \"DR(%) = 100 - BER(%)\" and \"PSNR\" (Page 12, Table 7 on Page 20 for LPC compression fidelity). Tables 3-4 (Page 16) evaluate \"GN (30dB/20dB/10dB)\", \"LPF (16 KHz/8 KHz)\", \"Echo (decay rate 20%/30%)\", \"Resampling (48,000 KHz/96,000 KHz)\", and \"Cropping (136 ms/200 ms/500 ms)\". Table 5 (Page 17) evaluates \"Re-quantization (8 bit)\", \"Noise (20 dB)\", \"Amplitude (1.2/1.8)\", \"MP3 (128 kbps)\", \"HPF (50Hz/100Hz)\", and \"LPF (50 Hz/100 Hz)\". No human listening test, no FPR/ROC/EER evaluation (\"designing a method for checking whether the audio file is watermarked or not is one of our thoughts for future work\", Page 21), no composite attacks, and no public code URL reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00347"
+}

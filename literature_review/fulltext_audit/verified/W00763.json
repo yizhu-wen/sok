@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "(Page 1) \"In-generation watermarks for autoregressive models are a one-fits-all solution due to their integration at the token sampling level.\" (Page 4) \"The techniques in the following subsections are applied to each RVQ channel separately, due to codebook independence... We simply modify this to encompass the clustering information, by shuffling and splitting the cluster vocabulary, and subsequently biasing all tokens that belong to clusters in Gi.\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "(Page 2) \"We adopt the KGW watermarking scheme of Kirchenbauer et al. (2023). At each step, a hash of the preceding h tokens partitions the vocabulary into a green set Gi (with fixed ratio γ) and a red set... Detection tracks the total count of green tokens, Gsum... We detect the watermark using the statistic z = (Gsum - γN) / sqrt(γ(1-γ)N).\" (Page 3) \"A logit bias is pseudorandomly applied to a specific subset of tokens... Therefore, for an h-gram context key, there should exist some threshold Kmin...\" (Page 4) \"shuffling and splitting the cluster vocabulary, and subsequently biasing all tokens that belong to clusters in Gi.\" (Page 7) \"all token-based methods are reasonably robust to modifications that do not cause temporal misalignment. Such modifications, like cropping or speed changes, can inherently break token-level watermarks.\"",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "(Page 4) \"The techniques in the following subsections are applied to each RVQ channel separately, due to codebook independence... shuffling and splitting the cluster vocabulary, and subsequently biasing all tokens that belong to clusters in Gi.\" No frequency-axis sub-band selection or psychoacoustic masking is used.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Generative latent / token bias",
+  "dim4_evidence": "(Page 1) \"In this work, we propose a lightweight alternative that preserves the gradient-free paradigm.\" (Page 3) \"A logit bias is pseudorandomly applied to a specific subset of tokens, encouraging their selection\" (Page 4) \"we implement the clustering discussed in Section 3.4 via a data-driven but black-box and gradient-free method... shuffling and splitting the cluster vocabulary, and subsequently biasing all tokens that belong to clusters in Gi.\"",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://g-milis.github.io/projects/nograd-audio-wm.html",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "UTMOS/DNSMOS/NISQA",
+    "LSD/MCD/FAD/Mel-dist",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)",
+    "Other"
+  ],
+  "dim5_evidence_eval": "(Page 1) \"We release some audio samples and the code used for our experiments on our project page: https://g-milis.github.io/projects/nograd-audio-wm.html.\" (Page 6) \"We evaluate detectability by showing the true positive rate (TPR) by thresholding the p-values at a desired false positive rate (FPR).\" (Page 6) \"we rely on non-intrusive (reference-free) methods for quality evaluation. We use the statistical Fréchet Audio Distance (FAD)... namely the convolutional VGGish... and the transformer-based CLAP... We also report the predicted mean opinion score (MOS) from the NISQA and DNSMOSPro models.\" (Page 7-8) \"we also include automatic speech recognition (ASR) errors using the Whisper model\" (Table 3: WER, CER). (Page 8) \"we apply a diverse suite of transformations, including signal processing modifications (smoothing, lowpass filtering, highpass filtering, noise addition), diverse audio codecs (MP3, DAC, EnCodec, SpeechTokenizer, and FaCodec), and temporal modifications (cropping, shift, speedup)... We report the average -log p-value for each setting, as well as the reduction (Loss) relative to the identity... We emphasize that the 1% FPR threshold corresponds to -log p = 2.\"",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "In-generation AI",
+  "target_modality": "General Audio",
+  "uid": "W00763",
+  "_stage2_corrections": []
+}

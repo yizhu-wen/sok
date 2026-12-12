@@ -1,0 +1,49 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"we first perform discrete wavelet transform (DWT), graph-based transform (GBT), and singular value decomposition (SVD) on the host audio signal to produce transform coefficients.\" (Page 1); \"1) Perform the three-level DWT on Ai to obtain the approximate coefficients Di. 2) Perform GBT and project Di onto the orthogonal matrix ET to generate the sparse coefficients Gi = Di * ET. 3) Perform SVD on Gi to achieve the transform coefficients Ci by Gi = U * Ci * VT\" (Page 4).",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "SVD/QR/Schur/Matrix",
+    "Other"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"we adopt a piece-wise non-linear chaotic map [37] to scramble the pending binary watermark image: W = B \\oplus O\" (Page 3); \"we combine m-sequences with the encrypted watermark to generate the watermarking key\" (Page 1); \"each watermark segment Wi... embedded into Ci... Splice all the n segments \\hat{A}i to form the whole watermarked audio signal \\hat{A}\" (Page 4); \"we abandoned the synchronization mechanism and developed an effective sliding window (SW) strategy to extract the residual watermark information\" (Page 2); \"we successively slide an SW S of the same length with Ai from the beginning of to the end of the attacked \\hat{A}\" (Page 4).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"1) Perform the three-level DWT on Ai to obtain the approximate coefficients Di.\" (Page 4); \"The format of the signal is WAV with the sample rate of 44.1 kHz at 16 bits resolution.\" (Page 7); \"utilize DWT to decompose the audio signal on multiple scales and resolutions, which can better fit the characteristics of the human auditory system\" (Page 8).",
+  "dim3_freq_range_reported": "Not reported (3-level DWT approximation)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"each Wi is embedded into Ci as below. \\hat{C}i = Ci + \\lambda * Wi (1) where \\lambda \\in [0, 1] is the scaling factor\" (Page 2); \"4) Embed Wi into Ci according to (1) and attain \\hat{C}i.\" (Page 4); \"As for m-SW-LSC, the parameters are empirically set as below after a series of experiments: L = 13, G(x) = x13 + x4 + x3 + x + 1, \\lambda = 0.5\" (Page 7).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"To measure the imperceptibility, we adopted SNR and objective difference grade (ODG) [40]\" (Page 7); \"As for robustness, besides Corr and BER, we first used various common signal processing and desynchronization operations in Table II to attack the audio signal... computed the mean Corr (MCorr) and the mean BER (MBER)\" (Page 7); \"considered two actually more challenging desynchronization attacks: the pitch scaling and time-scale modification [41].\" (Page 10); \"comprehensively examined their robustness against cropping attacks with cropping ratios from 10% to 90%\" (Page 11); \"The codes of all the compared methods were written in Matlab.\" (Page 7); \"the robustness of our m-SW-LSC against various compression and recapturing attacks will also be examined.\" (Page 13).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00232",
+  "_stage2_corrections": []
+}

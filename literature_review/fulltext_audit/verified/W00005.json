@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 2) \"In our experiments several variants of the Fourier transform are used (Discrete Fourier Transform, a Fractional Fourier Transform as well as a Quaternion Discrete Fourier Transform). For each transform, both variants of our watermarking scheme are applied\"; (Page 4) \"1. The original audio is ﬁrst transformed into the FFT domain.\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "FFT/DFT",
+    "Other"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 4) \"The proposed approach is a combination of matrix coding and LSB correspondence (LSBM)... The Watermark to be inserted is a sequence of 0 and 1; these data are substituted for the LSB of the coefﬁcients values depending on the variant used.\"; (Page 5) \"The watermark used in our experiments is a random sequence of 4500 bits. In the ﬁrst experiment, a DFT is applied to the audio ﬁle which generates an average of 13,503 embeddable coefﬁcients.\"",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 2) \"The parity of the obtained coefﬁcients will then be combined in order to hide the watermark in the mid-frequency band.\"; (Page 4) \"Therefore, the medium-frequency band is the most suitable for watermark integration [32]... 2. The real part of the high-frequency components are selected\"; (Page 7) \"the watermark was integrated using the mid-band coefﬁcients (mixed time and frequency components of the signal)\"",
+  "dim3_freq_range_reported": "Not reported (qualitatively mid-frequency band)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 4-5) \"The proposed data hiding schemes are based on coefﬁcients values difference... these data are substituted for the LSB of the coefﬁcients values depending on the variant used... In the ﬁrst variant, three coefﬁcients are used to conceal two bits of the watermark; the parity of three successive coefﬁcients is calculated and then compared to the bits to be concealed... For the second proposed variant, two coefﬁcients are used to conceal one bit of the watermark\"",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "(Page 5) \"In order to measure and test the performance of the proposed approaches, SNR measure is used... we also calculated the mean squared error (MSE), the correlation coefﬁcient (CORR), the variance (VAR) and the standard deviation (STD).\"; (Page 6) \"To evaluate the robustness of the proposed schemes (for each transform), several attacks were executed on the watermarked samples... The normalized correlation (NC) is applied to evaluate the robustness of the watermark scheme... we can recover the embedded watermark even after the LSB bit distortion.\"; (Page 7) \"guaranteed imperceptibility while being robust to compression attacks and ﬁltering... gives us reasonable SNR results (more than 36 dB).\" (Note: Tables 3, 4, and 5 were not included in the provided stripped text, so only attacks explicitly named in the body text—compression, filtering, and LSB bit distortion—are confirmed.)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00005",
+  "_stage2_corrections": []
+}

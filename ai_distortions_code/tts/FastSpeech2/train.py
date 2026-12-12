@@ -6,7 +6,13 @@ from pathlib import Path
 TTS_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TTS_DIR))
 
-from common.experiment import DEFAULT_FILELIST, prepare_ljspeech_dataset, run_command  # noqa: E402
+from common.experiment import DEFAULT_FILELIST, apply_pretrained_config, init_audio_processor, load_train_eval_samples, prepare_ljspeech_dataset, run_command  # noqa: E402
+
+# Text front-end fields that must match the checkpoint passed to --restore-path.
+PRETRAINED_FIELDS = [
+    "use_phonemes", "phonemizer", "phoneme_language", "text_cleaner", "characters", "add_blank",
+    "enable_eos_bos_chars",
+]
 
 
 def import_coqui_training():
@@ -58,6 +64,10 @@ def parse_args():
     parser.add_argument("--attention-config-path", help="config.json for --attention-model-path")
     parser.add_argument("--attention-batch-size", type=int, default=16)
     parser.add_argument("--use-cuda-for-attention", action="store_true")
+    parser.add_argument("--pretrained-config", help="config.json released with the --restore-path checkpoint (e.g. Coqui LJSpeech FastPitch, the same ForwardTTS backbone); its text front-end and model_args are reused, the FastSpeech-2 energy branch is kept and trained from scratch")
+    parser.add_argument("--save-step", type=int, default=10000)
+    parser.add_argument("--lr-scheduler", choices=["recipe", "none"], default="recipe", help="'recipe' keeps the Coqui recipe scheduler (NoamLR, stepped once per epoch by the trainer, i.e. the LR drops to ~lr/2000 after the first epoch); 'none' fine-tunes at a constant --lr")
+    parser.add_argument("--target-loss", help="eval loss used to pick best_model.pth (e.g. loss_spec = validation mel loss); default: the trainer's total loss")
     return parser.parse_args()
 
 
@@ -163,19 +173,25 @@ def main():
         output_path=str(coqui_dir),
         lr=args.lr,
         datasets=[dataset_config],
+        save_step=args.save_step,
     )
+    if args.lr_scheduler == "none":
+        config.lr_scheduler = None
+    if args.target_loss:
+        config.target_loss = args.target_loss
+    if args.pretrained_config:
+        pretrained = apply_pretrained_config(config, args.pretrained_config, PRETRAINED_FIELDS)
+        for key, value in pretrained.model_args.to_dict().items():
+            # keep the FastSpeech-2 energy predictor even when the checkpoint is FastPitch
+            if key != "use_energy" and hasattr(config.model_args, key) and value is not None:
+                setattr(config.model_args, key, value)
 
     if hasattr(config.model_args, "use_aligner"):
         config.model_args.use_aligner = not args.compute_attention_masks
 
-    audio_processor = coqui["AudioProcessor"].init_from_config(config)
+    audio_processor = init_audio_processor(coqui["AudioProcessor"], config)
     tokenizer, config = coqui["TTSTokenizer"].init_from_config(config)
-    train_samples, eval_samples = coqui["load_tts_samples"](
-        dataset_config,
-        eval_split=True,
-        eval_split_max_size=config.eval_split_max_size,
-        eval_split_size=config.eval_split_size,
-    )
+    train_samples, eval_samples = load_train_eval_samples(coqui["load_tts_samples"], dataset_config, config)
     model = coqui["ForwardTTS"](config, audio_processor, tokenizer, speaker_manager=None)
 
     trainer_args = coqui["TrainerArgs"]()
@@ -191,6 +207,7 @@ def main():
         eval_samples=eval_samples,
     )
     trainer.fit()
+    trainer.save_checkpoint()  # keep the fully fine-tuned final weights, not only best-eval epochs
 
 
 if __name__ == "__main__":

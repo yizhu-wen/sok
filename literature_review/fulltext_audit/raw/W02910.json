@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"In the proposed method, the discrete cosine transform (DCT) is performed on two consecutive segments of the host audio signal and SVD is applied to the DCT coefficients of the mid frequency band of each segment to extract the FSVC.\" (Page 1); \"Perform DCT on x_{i,1} and x_{i,2} to obtain their frequency counterparts... Perform SVD on \\bar{X}_{i,j}\" (Page 3)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"To enhance the confidentiality of the proposed watermarking method, w is encrypted before watermark embedding. Define a logistic chaotic sequence d as d(i) = \\delta \\times d(i - 1)[1 - d(i - 1)]... d(1), \\delta, and D are served as secret keys to guarantee that the proposed method is secure. Finally, the encrypted watermark sequence \\bar{w} can be obtained by \\bar{w}(i) = E(i) \\oplus w(i)\" (Page 3); \"we first divide x into N frames with equal length... Finally, one watermark bit is embedded into a corresponding frame by modifying the value of the FSVC.\" (Page 2); \"Similar to the procedures in Section II-B, we can extract the singular value pair for the i-th frame of \\hat{x}\" (Page 4-5)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Therefore, in the proposed method we only select the DCT coefficients in the mid frequency band for watermark embedding to guarantee the imperceptibility of the watermark... In this paper, we select the DCT coefficients between 3 kHz and 4 kHz to embed the watermark. Therefore, we can calculate \\gamma_1 = 0.136 and \\gamma_2 = 0.181 with a sample rate of 44.1 kHz.\" (Page 3)",
+  "dim3_freq_range_reported": "3-4 kHz (gamma1=0.136, gamma2=0.181 at 44.1 kHz)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"In the proposed method, the i-th encrypted watermark bit \\bar{w}(i) is embedded into the i-th frame by modifying the i-th FSVC F(i).\" (Page 4); \"the watermark embedding procedure is optimized to minimize the perceptual quality degradation and an error buffer is created to enhance the robustness.\" (Page 1); \"Then the i-th encrypted watermarked bit can be extracted using the following rule: \\hat{w}(i) = 0, if \\hat{F}(i) < 1; 1, otherwise\" (Page 5)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"In this paper, we adopt two metrics to evaluate the perceptual quality of the watermarked signals, which are the document-to-watermark ratio (DWR) [21] and the objective difference grade (ODG) [37], respectively.\" (Page 6); \"the ODG values are obtained using OPERA V3.8, PEAQ Basic.\" (Page 6); \"the robustness against each attack is measured by the average BER value of all audio files in the data set.\" (Page 10); \"The following common signal processing attacks are used to evaluate the robustness... Re-sampling attack... Echo addition attack... Re-quantization attack... Low-pass filtering attack... AWGN addition attack... Amplitude scaling attack... MP3 attack... AAC attack\" (Page 10-11); \"The following desynchronization attacks are used... Jittering attack... Time scaling attack... Pitch scaling attack\" (Page 11); \"all of the Stirmark attacks are conducted using Stirmark for Audio v0.2 [42].\" (Page 11)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W02910"
+}

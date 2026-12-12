@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"Firstly, the speech signal is converted into frames, and discrete wavelet transform is applied to each frame, and it is preferable to embed the watermark in detail coefficients... The approximation and the modified detail coefficients are used to generate the watermarked speech by inverse discrete wavelet transform.\" (Page 1); \"decomposition of speech frames into N/2 approximation and detail coefficients... The modified detail coefficients and approximation coefficients are inverses transformed in wavelet domain to get the watermarked signal.\" (Page 2). No second analytical transform is used in the watermarking embedder.",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"conversion of speech signal into L non-overlapping frames with N samples in each frame, decomposition of speech frames into N/2 approximation and detail coefficients, conversion of detail coefficients into binary, binarization of watermark speech, selection of segments for embedding and embedding of watermark bits in a detail factors.\" (Page 2); \"L frames of N/2 detail coefficients are segmented into blocks of size MXM each and energy is computed for each subframe. Speech watermark is also converted into M frames with M samples in each frame and subsequently turned into binary values. In this way, binary speech/image watermark is created... Embedding of the watermark speech is incorporated in the selected blocks of detail coefficients.\" (Page 9). No ECC, scrambling, cryptographic key, temporal repetition, or synchronization mechanism is described, and transmission is over an \"ideal channel\" (Page 4).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"discrete wavelet transform is applied to each frame, and it is preferable to embed the watermark in detail coefficients. The segment for embedding the watermark is appropriately chosen based on the energy calculations.\" (Page 1); \"Table 1 indicates the energy computation of the blocks of detail coefficients for ten speakers and segments are selected for embedding based on the arrangement of blocks in the ascending order.\" (Page 3). Exact frequency range in Hz is not reported, and no psychoacoustic masking model is used for embedding.",
+  "dim3_freq_range_reported": "Not specified (DWT detail coefficients)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"conversion of detail coefficients into binary, binarization of watermark speech, selection of segments for embedding and embedding of watermark bits in a detail factors. The modified detail coefficients and approximation coefficients are inverses transformed in wavelet domain to get the watermarked signal.\" (Page 2); \"watermarked signal is transmitted through the ideal channel.\" (Page 4). Purely analytical DWT coefficient modification with no neural training or distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": false,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"The performance the work is evaluated by using the metrics such as Peak signal to noise ratio (PSNR) between original watermark and extracted watermark, PSNR between original speech and watermarked speech and Bit error rate (BER) and Perceptual evaluation speech quality (PESQ).\" (Page 1); \"watermarked signal is transmitted through the ideal channel.\" (Page 4); \"Table 5 indicates the performance... by using metrics such as PSNR and BER.\" (Page 6, Table 5 & 6 on Page 10); \"Objective analysis is also done between the original set and watermarked set of utterances by using PESQ as a qualitative metric and perceptual quality is found to be good since the PESQ values are between 4.4 and 4.5.\" (Page 11). Although Page 11 mentions \"Subjective analysis is also done on the original and watermarked speech\" and \"Subjective and perceptual analysis is done on the original and extracted watermark\", no formal human listening test (MOS/MUSHRA/ABX/SDG, listeners, or protocol) is reported (only waveform/spectrogram plots in Figs. 5-8). No watermark attacks, no watermark-detection FPR/ROC/AUC/EER evaluation, and no open-source code URL are reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00549",
+  "_stage2_corrections": []
+}

@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"Step 1: For the input speech signal, X(n) is decomposed into two segments with sub-sampling... Step 2: applying 1-level DWT with 'db1' of each segment produces: For seg1: cAseg1, cDseg1; For seg2: cAseg2, cDseg2... Step 3: Applying DCT on cAseg1 and cAseg2 produces two vectors D1 and D2 respectively\" (Page 7).",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"Step 4: Insert the watermark image Wnxm and restructure into one dimension vector; Wi={wi (j),1<= j<=J}, where J=nxm; Step 5: - Include a key in order to random the insertion of the watermark image; - Generate a vector numerated from 1 to (length of D2)/4... - Random with the introduced Key and generate an additional vector named: rD\" (Page 7); \"only one segment\" (Page 10); Table 11 shows capacity 204.8 b/s for 5s SP1 with 32x32=1024 bits embedded once across the signal (Page 19).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Low frequency part focuses the majority of the energy of speech signal... cA presents approximate part\" (Page 6); \"Step 3: Applying DCT on cAseg1 and cAseg2... Step 5: Generate a vector numerated from 1 to (length of D2)/4, (for the component with higher energy)\" (Page 7).",
+  "dim3_freq_range_reported": "Not reported (1-level db1 DWT low-frequency cA, first 1/4 DCT coefficients)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Step 6: D1 and D2 are modified as follows: For j=1 to length of watermark (J)... If Wi(j)=1 ... Else ... End\" (Page 7); \"the values that will change (after watermarking) are 4 samples from D1 and 4 samples from D2 selected using the first 4 values of vector rD\" (Page 8).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"6.1 Imperceptibility ... All of the SNRs are above 20 db\" (Pages 9-10, Tables 3-5; note: Section 4.C.2 on Page 6 describes subjective SG/ODG methodology, but no listening test or ODG results are reported in Sections 6-8); \"6.2 Robustness: many attacks were applied including: additive noise (AWGN), re-quantization, cropping, amplification and adding Echo\" (Page 11, evaluated via BER and NC in Tables 6-10); \"6.2.3 Cropping attack: We set number (Nbr) of samples of the watermarked speech signal to zero randomly\" (Page 13, sample zeroing without index shift/desynchronization).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00562",
+  "_stage2_corrections": []
+}

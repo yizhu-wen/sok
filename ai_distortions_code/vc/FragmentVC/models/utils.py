@@ -11,8 +11,17 @@ from fairseq.models.wav2vec import Wav2Vec2Model
 
 def load_pretrained_wav2vec(ckpt_path):
     """Load pretrained Wav2Vec model."""
-    ckpt = torch.load(ckpt_path)
-    model = Wav2Vec2Model.build_model(ckpt["args"], task=None)
+    # weights_only=False: the fairseq checkpoint pickles an argparse.Namespace (torch>=2.6 default is True)
+    ckpt = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    try:
+        model = Wav2Vec2Model.build_model(ckpt["args"], task=None)
+    except AttributeError:
+        # fairseq>=0.12 expects a dataclass config; upgrade the legacy Namespace the same way
+        # fairseq.checkpoint_utils does when it loads old checkpoints.
+        from fairseq.dataclass.utils import convert_namespace_to_omegaconf
+
+        cfg = convert_namespace_to_omegaconf(ckpt["args"])
+        model = Wav2Vec2Model.build_model(cfg.model, task=None)
     model.load_state_dict(ckpt["model"])
     model.remove_pretraining_modules()
     model.eval()

@@ -23,7 +23,7 @@ import soundfile as sf
 
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_EXPERIMENT_ROOT = Path("/home/yizhu/Desktop/Production/PycharmProjects/sok_experiment")
+DEFAULT_EXPERIMENT_ROOT = Path(os.environ.get("SOK_EXPERIMENT_ROOT", "sok_experiment"))
 OUT_PATH = PROJECT_DIR / "demo_audio_clips" / "bit_accuracy.json"
 
 LABEL_TO_ALGO = {

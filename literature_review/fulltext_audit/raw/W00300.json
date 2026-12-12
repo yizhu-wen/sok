@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 3) \"we propose a watermarking method based on Complementary Ensemble Empirical Modal Decomposition (CEEMD) and differential relationships of the Average of Absolute Amplitudes (AOAAs) [13] of the last IMF.\" (Page 6) \"First, the original audio is segmented into nonoverlapping frames. For each frame, CEEMD is performed to obtain the last IMF. The differential relations of the average absolute amplitudes of three frames from the last IMF are adjusted according to the embedded bits.\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "EMD/IMF"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "(Page 4) \"The scrambling method used in this paper is the Arnold transformation... and the number of times of execution is used as an encryption key.\" (Page 5) \"Then, we choose a secret key k(n), which is a binary random sequence with the same length as the sequence WAT 1D, and XORing is applied on k(n) and WAT1D to obtain the encrypted watermark sequence WAT X.\" (Page 5) \"In this study, we chose to encode a 64-bit data section into a 127-bit codeword, and the number of correctable errors was 10... BCH (127,64) is applied\" (Page 5) \"A binary random sequence, Syn1, is used as a synchronization code before the watermark sequence WAT X-BCH, while its reverse sequence, Syn2, is used as a synchronization code after the watermark sequence WAT X-BCH... WAT X-BCH-Syn is repeated and embedded P times, which makes the final data sequence Wemb ready for embedding.\" (Page 9) \"By voting for every bit, we get the final W' AT X-BCH.\" (Page 11) \"the embedding repetition numbers P = 14, 7, 4, and 2 are tested.\"",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 1) \"Placing a watermark on low-frequency components, the last IMF, which is perceptually significant, therefore makes the watermark difficult to be removed.\" (Page 6) \"The last IMF is a low-frequency component and therefore perceptually significant... we embed the watermark in the last IMF, which is a low-frequency mode and is more robust against attacks... After all the bits are embedded into the last IMF, all other IMFs are combined with the last IMF to obtain the watermarked audio.\" (Page 8) \"A simple sine function is used at the beginning and ending 10% of frames to accomplish this.\" (No psychoacoustic masking model is computed in the proposed embedder.)",
+  "dim3_freq_range_reported": "Not reported (last IMF, low-frequency mode)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 7) \"Three frames of the last IMF of CEEMD become a group, and the relations of the difference of the AOAAs in a group are used to embed one bit.\" (Page 8) \"By using the relationship between D1 and D2, we can embed Wemb... To adjust the value of Amax, Amid and Amin of the last IMF, we can multiply the last IMF I(x) by a scaling factor ω... we need a scaling function ω(x), which gradually changes from 1 to ω and from ω to 1 at the beginning and ending of a frame\" (Purely analytical embedding; no neural network or training distortion layer.)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "(Page 10) \"two objective measures are used, including SNR and Objective Difference Grade (ODG) [49,50].\" (Page 10, Table 2) Digital DSP and desync attacks: \"1 Noise corruption (20 dB)\", \"2 Amplitude scaling (150%, 50%)\", \"3 Echo addition\", \"4 Resampling\", \"5 Re-quantization\", \"6 Lowpass filtering (11,025 Hz)\", \"7 MP3 compression (64 kbps, 32 kbps)\", \"8 DA/AD conversion: During playback and recording, the line-out is linked to the line-in by an audio cable\", \"9 Cropping: Delete continuous 10%\", \"10 Time shift (1 sample, 3 samples)\", \"11 Zero thresholding\", \"12 Jittering\", \"13 Combined attacks: 13-1 Series attacks: Attack 1 + Attack 2-1 + Attack 2-2; 13-2 Series attacks: Attack 1 + Attack 2-1 + Attack 2-2 + Attack 3-1\". (Page 11) \"we use Bit Error Rate (BER) and Normalized Cross-correlation (NC) between the recovered and original watermarks.\" (Sec 5.5 only plots theoretical sync-code FPE/FNE vs N1 to select N1=32; no empirical FPR/ROC/AUC eval on negative audio.) (Page 12-13) \"the formal comparison mean opinion score (CMOS) prescribed in Annex E of the ITU-T Recommendation P.800 [51] is used as the subjective measure... Seventy-nine listeners were recruited for the common test... Ten listeners aged between 19–35 attended the [professional] evaluation.\" (Page 15) \"though it still needs testing in the real world.\" (No open-source code URL provided for the proposed method.)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00300"
+}

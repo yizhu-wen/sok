@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"convert a single-channel raw audio signal X into the time-frequency domain acoustic feature Xac as below, Xac = STFT(X)\" (Page 3); \"Xw = ISTFT(Xw_ac)\" (Page 4); \"The acoustic features can be extracted by Short-Time Fourier Transformation (STFT) or other transformations, such as a discrete wavelet transform (DWT).\" (Page 2); \"we also applied acoustic features with discrete wavelet transform (DWT) as the input of the framework.\" (Page 11).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram",
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The first is the commonly used binary sequences, which are randomly generated for each clip... we use MNIST [38] as the second watermark dataset\" (Page 6); \"During the pre-processing, we split the speech into half-second clips. The image watermark is encoded into the clips in the shape of 32 x 32, thus the embedding rate is 2 x 32 x 32 = 2048 bps.\" (Page 9); \"After STFT, we split the obtained acoustic features into non-overlapped blocks in size of 2 x 128 x 128... For the end block shorter than 128, we pad zeros to align the shape.\" (Page 6); \"Among the considered attacks, time scaling poses the strongest threat to the watermark, as stretching and compressing along the time domain disrupt the alignment between the speech and the watermark... The fixed-size input may fail to capture the full watermark image stretched along with the speech signal\" (Page 10). No ECC, scrambling, cryptographic key, or synchronization mechanism is used in the proposed method.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"we use the STFT with the window size (n_fft) of 256 and the distance between neighbouring sliding window frames (hop_length) is 128. After STFT, we split the obtained acoustic features into non-overlapped blocks in size of 2 x 128 x 128. Each block has two channels with 128 frequency bands in length of 128.\" (Page 6); \"LibriSpeech... 16kHz sampling rate... TEDLIUM has around 118 hours of speech with a 16kHz sampling rate.\" (Page 6); \"we use a generator G to encode the watermark into human-imperceptible perturbations S, and add the perturbations to the acoustic feature Xac_en\" (Page 4). No explicit sub-band restriction, Hz range, or psychoacoustic masking is applied.",
+  "dim3_freq_range_reported": "Not reported",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"we use an audio encoder Enac and a watermark encoder Enwm with downsampling layers to extract the features\" (Page 3); \"we use a generator G to encode the watermark into human-imperceptible perturbations S, and add the perturbations to the acoustic feature Xac_en\" (Page 4); \"For the audio encoder Enac, we use the multi-scale transformer block as the backbone... For perturbation generator G, STFT Projector, and watermark decoder De, we adopted a similar transformer backbone\" (Page 4-5); \"The perturbation allows for the control of noise introduced to the acoustic feature while simulating potential attacks on the watermarked audio. Thus, we skip the commonly used attack simulation layers in the framework.\" (Page 4).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "Imperceptibility: \"The document-to-watermark ratio (DTW) and Perceptual Evaluation of Speech Quality (PESQ) [42] are commonly used to measure the quality of speech. DTW evaluates the watermarked speech signal based on Signal-to-noise Ratio (SNR) [43] measurement.\" (Page 7); \"We also use Perceptual Evaluation of Speech Quality (PESQ) to simulate subjective measurement of speech quality.\" (Page 7). Robustness metrics: \"compare the original and recovered watermark with bit error rate (BER)... For the image watermark, we use the mean square error (MSE)\" (Page 7). Attacks: \"Amplitude: Scale up or down... 80% and 90% and... 110% and 120%\", \"Additive white Gaussian noise (AWGN)... 5 dB, 15 dB and 20 dB\", \"Echo addition: Scale up amplitude of the speech by 20%, and attach 0.5s delay\", \"MP3 compression... 128 kbps and 64 kbps\", \"AAC compression... 128 kbps\", \"Re-sampling: Downsample the speech to 8 kHz and upsample back to 16 kHz\", \"Re-quantization... from 16 bits to 8 bits\", \"Sample suppression: Randomly change a set of 100, 1000, and 10000 input speech samples into zero\", and \"time scaling attack speeds up and slows down the speech by 10% and 20%\" (Page 7). No human listening test, FPR/ROC/AUC/EER evaluation, composite attacks, AI/neural attacks, simulated RIR, real physical playback, or public code URL for the proposed method. (Footnote 1 on Page 6 links only to traditional baselines).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00556",
+  "_stage2_corrections": []
+}

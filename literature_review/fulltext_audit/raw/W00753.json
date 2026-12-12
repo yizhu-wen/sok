@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "(Page 1) \"This letter presents a training-free latent audio watermarking method for diffusion-generated audio that embeds source information during generation rather than after waveform synthesis. The method perturbs the initial latent variables through a tailored rearrangement strategy, thereby preserving perceptual quality while maintaining the generative process of the frozen model.\" (Page 2) \"We demonstrate that embedding watermark information directly into the latent space of AudioLDM 2 provides robust defense against iterative regeneration attacks...\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "(Page 2) \"the binary bitstream, which carries the informative payload designated for embedding, and the cryptographic secret key, which acts as a pseudo-random seed strictly restricted to manipulating global layout permutations for secure transmission.\" (Page 3) \"with a redundancy factor η = ⌊r/(2k)⌋ used to construct the sequence zl... Guided by a secret key s, a global positional shuffle is performed to ensure cryptographic security while preserving the i.i.d. Gaussian prior... Redundancy decoding and majority voting across substreams produce the final watermark m'.\"",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "(Page 2-3) \"we sample an initial tensor X ∈ R^{1×c×h×w} from a standard Gaussian distribution and flatten it into X = {x1, ..., xr}.\" (Page 3) \"Latent dimensions are 1 × 8 × 512 × 16, with the temporal 512 fixed by a 5.12 s duration at 16 kHz.\" No frequency-axis sub-band selection or psychoacoustic masking is performed.",
+  "dim3_freq_range_reported": "None reported (16 kHz sampling rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Generative latent / token bias",
+  "dim4_evidence": "(Page 1) \"training-free latent audio watermarking method... perturbs the initial latent variables through a tailored rearrangement strategy... maintaining the generative process of the frozen model.\" (Page 3) \"Watermark bits bi ∈ m guide the selection (bi = 0 -> N1, bi = 1 -> P1)... Using zwt as the initial latent for the diffusion model, the subsequent iterative denoising and VAE reconstruction yield a high-fidelity, traceable audio signal A. To mitigate inversion errors from audio distortions (e.g., resampling, compression), we fine-tune the latent encoder E without altering the frozen diffusion model. Given distorted audio A', the encoder is optimized to align ẑ0 = Eθ(A') with the original latent z0...\" (No neural embedder is trained, so no distortion layer is inserted during embedder training; only the extractor's encoder E is fine-tuned on distorted audio A'.)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://github.com/Solar1222/LAW-Watermark",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "STOI",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "(Page 1) \"Our code and the complete self-collected text prompt dataset are available at https://github.com/Solar1222/LAW-Watermark.\" (Page 3) \"For regeneration attacks, each watermarked audio is re-synthesized using its original prompt and a newly initialized, random seed... Audio quality is assessed via FAD, CLAP, MOSL, and STOI; extraction performance is measured by bit accuracy... Specifically, cropping utilizes a boundary-cropping strategy (αcrop = 0.1) with zero-padding. Echo simulates multipath propagation via a 1D convolution with an attenuation factor v = 0.3 and a delay d = 0.3 s (4,800 samples at 16 kHz). LAW consistently outperforms baselines, especially against cropping, echo, and multi-round regeneration (2, 5, and 10 rounds).\" (Page 4) \"yielding an unattacked bit accuracy of 1.0000 and 0.9844 under 10 dB noise.\" (Note: Tables I-IV contents were not present in the extracted text.)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "In-generation AI",
+  "target_modality": "General Audio",
+  "uid": "W00753"
+}

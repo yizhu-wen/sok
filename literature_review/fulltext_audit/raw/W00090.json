@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The original audio signal is first divided into non-overlapping M × N frames Fi, and then b level DWT is performed on each frame to obtain the approximation components Ci(j)\" (Page 4); \"the norm ratio is calculated and modulated to embed the watermarks\" (Page 1).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"a tent map that contains the chaotic characteristics is used to encrypt the binary watermark image... u(i) = s(i) ⊕ z(i)... Here, y(0) and β are used as secret key K.\" (Page 4); \"where p is a positive real number and taken as a key.\" (Page 4); \"Since the proposed watermark embedding and detection processes depend on the secret key (y(0), β, p) and the quantization parameters\" (Page 7); \"The original audio signal is first divided into non-overlapping M × N frames Fi\" (Page 4) with a 32 × 32 binary image (Page 6) embedded once sequentially across frames without ECC or repetition; \"It should be noticed that the synchronization has not been considered in the proposed watermarking scheme\" (Page 14).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"b level DWT is performed on each frame to obtain the approximation components Ci(j)\" (Page 4); \"The approximation coefficients Ci,1(j) and Ci,2(j) are scaling by α1 and α2 respectively... In order to have the best audio quality, the SNR must be maximized\" (Page 5). No psychoacoustic masking model is used and no explicit Hz frequency range is reported (b = 2 at 44.1 kHz, Page 6).",
+  "dim3_freq_range_reported": "Not reported (2-level DWT approximation subband at 44.1 kHz)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The ratio ρi = σi,1/σi,2 is computed, and then the watermark is embedded by using odd-even quantization method [8]\" (Page 4); \"The approximation coefficients Ci,1(j) and Ci,2(j) are scaling by α1 and α2 respectively... Using the derivation process, the minimum will exist if the derivative equals zero... which leads to the optimal scaling values α1 and α2\" (Page 5-6). Purely analytical method with no neural training or distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"Eight listeners were involved for an informal subjective listening test and were asked to classify the differences between them, using a five point subjective difference grade (SDG)\" (Page 7); \"Objective test was conducted using the objective difference grade (ODG) which is one of the output values obtained from the perceptual evaluation of audio quality (PEAQ)... Objective evaluation was also done by calculating the SNR\" (Page 7); \"The BER (Bit Error Rate) is used to measure the robustness... NC (Normalized correlation) is used to compare the similarities... (1) Noise addition: Additive white Gaussian noise (AWGN) was added... with 18db SNR. (2) Resampling: ... 44.1 kHz was resampled at 11.025 kHz and then restored... (3) Re-quantization: 16 bit ... down to 8 bits/sample and again re-quantized back to 16 bits/sample. (4) Low-pass filtering: ... cut-off frequency of 8 kHz. (5) Mp3 compression: ... 128 kbps or 64 kbps. (6) Amplitude scaling: ... scaling by 0.8.\" (Page 8). Section 4.3 computes analytical binomial Pfa/Pfr bounds using observed BER < 0.05 rather than empirical FPR evaluation on unwatermarked audio (Page 11-12). No desynchronization, AI/neural, physical playback, simulated RIR, or composite attacks, and no source code URL reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00090"
+}

@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"We then compute the DCT of each frame as \\hat{x}(t) = F x(t)\" (Page 1); \"We define the spreading sequence in the frequency domain by s = F^T \\hat{s}\" (Page 2).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"A watermark codec is the simplest form of communication, providing a binary message of presence or absence.\" (Page 1); \"k(t) \\in {-1, +1} is a key sequence (an arbitrary sequence of +1/-1 values that must be known by a detector)\" (Page 2); \"A sequence of raw scores are computed over a sliding window that has the same length of the statistic. The CFAR score is computed by averaging the raw score over a short window and then normalizing it by the standard deviation of the score computed in a trailing window.\" (Page 2).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The watermark band is defined by the range [f_L, f_H]—in our case f_L = 3 kHz and f_H = 4 kHz.\" (Page 1); \"we turn to the theory of psychoacoustic masking. We use a formula to compute a spectral mask from the host audio's spectrum. We then ensure that each watermark frame's amplitude is below the spectral mask so that it is inaudible.\" (Page 3).",
+  "dim3_freq_range_reported": "3-4 kHz",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"each watermarked audio frame is given by y(t) = P_s^\\perp x(t) + a(t)k(t)s, where P_s^\\perp = I - ss^T/||s||^2 is the projection orthogonal to s\" (Page 2); \"the desired power level of the spreading code in this frame is given (in dB) by a_dB(t) = min_{i_L <= i <= i_H} m_i(t).\" (Page 3).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": false,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": true,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"Thirteen participants in the listening tests were each given five examples to attempt to detect the watermark. For each example, the participants first listened to a clean example of the host audio. Then they listened to two other audio clips, one identical to the clean audio, the other watermarked, and were asked to choose which (if any) were different from the original\" (Page 3); \"we computed receiver operating characteristics (ROC) curves for the detector described in Section 2.2... The audio clips are reverberated with room impulse responses (RIRs) output by a generative model that produces RIRs with a desired reverberation time... with ROC curves shown for RIRs with 60 dB reverberation time (RT60) of 1000, 2000, and 3000 ms.\" (Page 3); \"The x-axis shows the probability of false alarm (P_F)... the y-axis shows the probability of detection (P_D).\" (Page 4).",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W02915",
+  "_stage2_corrections": []
+}

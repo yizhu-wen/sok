@@ -3,3 +3,12 @@ __pycache__/
 .idea/
 envs/
 third_party/
+.DS_Store
+.venv/
+# large intermediate audio produced by the AI-induced pipeline
+watermarked_audio/
+ai_distorted/
+# copyrighted papers are not redistributed (see literature_review/README.md)
+literature_review/pdfs/
+literature_review/user_pdfs/
+literature_review/fulltext_audit/texts/

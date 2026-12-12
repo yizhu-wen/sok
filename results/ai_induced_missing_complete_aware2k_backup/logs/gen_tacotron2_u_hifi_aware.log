@@ -1,0 +1,7 @@
+vocoder: GAN (~/.local/share/tts/vocoder_models--en--ljspeech--hifigan_v2/model_file.pth)
+
+Generating synthesized audios...
+TTS model loaded
+  0%|          | 0/500 [00:00<?, ? files/s]100%|██████████| 500/500 [00:00<00:00, 309588.43 files/s]
+
+

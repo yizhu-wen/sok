@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"...basing on sub-sampling, discrete cosine transform (DCT) and adaptive watermark embedding.\" (Page 1); \"Step 1: sub-sampling: the algorithm divides the vector (V) which includes the values of the speech signal into two vectors V1 and V2, where V1 becomes including the odd index V values. V2 becomes including the even index values.\" (Page 3); \"Step 2: applying DCT on each of the vectors V1 and V2 produces two vectors D1 and D2.\" (Page 3)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"Step 5: Inserting a key (for the security purpose), which can make randomly a rearrangement of the biometric watermark. The key gives a new arrangement of the vectors values.\" (Page 3); \"In addition, the watermark is embedded securely with a secret key.\" (Page 3); \"In this Algorithm, we extract the watermark knowing previously its length and the used security key.\" (Page 5)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Step 4: Choosing the ﬁrst quarter parts of D1 and D2 to embed the watermark bits, where this part contains the highest energy values which can help to make the embedding of bits in imperceptible mode. As results of this step, FqD1, FqD2 are produced.\" (Page 3); \"As we know, whenever the samples values are large, the less sensitive is the ear to changes occurring on them.\" (Page 2)",
+  "dim3_freq_range_reported": "Not specified in Hz (first quarter of DCT coefficients)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Step 6: Modifying the values of FqD1, FqD2, depending on the new arrangement, is proposed by the key and the corresponding bit watermark. The modiﬁcations are applied by employing the adaptive embedding (Algorithm 1).\" (Page 3); \"Note that every embedded bit changes two values (OV1,i from FqD1 and OV2,i from FqD2).\" (Page 3)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"Five listeners participated in the practical test and asked to classify the difference between the original and the watermarked speech in terms of 5-points Mean Opinion Score\" (Page 6); \"The imperceptibility is evaluated in two aspects: the ﬁrst is the objective evaluation test: SNR [22]; and the second aspect is a subjective evaluation test: MOS [23].\" (Page 9); \"The applied attack is represented by an additive white Gaussian noise (AWGN).\" (Page 6); \"Table 5 Checking the robustness of watermarked speech against AWGN attacks with NC\" (Page 14)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00648"
+}

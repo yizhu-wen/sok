@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"an Lm-bit binary watermark message m \\in {0,1}^{Lm} is embedded into a fixed-length audio chunk x in the STFT domain via the first stage INN, then the second stage INN embeds a binary locating code c \\in {0,1}^{Lc} into the audio containing m from the former step. The final watermarked audio is reconstructed through Inverse Short-Time Fourier Transform (ISTFT).\" (Page 3); \"STFT and ISTFT operations with parameters of {n_fft = 1000, hop_length = 250, win_length = 1000} perform the interdomain transformation.\" (Page 6)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Redundancy is required for embedding digital watermarks to enhance applicability. The same watermark is repeatedly embedded at various locations within an audio segment.\" (Page 2); \"embed watermark message and synchronization code (referred to as locating code in this paper) separately, as illustrated in Fig. 1(c). During extraction, we first extract the less computational cost locating code. Upon successful matching, the extraction of the message which has more computational cost is conducted.\" (Page 2); \"All the audio is resampled to 16,000 Hz and split into 1-second segments during training.\" (Page 6); \"In each batch, the locating code and watermark message are randomly generated\" (Page 6)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"the audio and bit sequences are transformed into the time-frequency domain via STFT at first, respectively.\" (Page 4); \"All the audio is resampled to 16,000 Hz and split into 1-second segments during training. STFT and ISTFT operations with parameters of {n_fft = 1000, hop_length = 250, win_length = 1000} perform the interdomain transformation.\" (Page 6); \"the design of the model as well as its training strategy does not consider the carrier's energy.\" (Page 9)",
+  "dim3_freq_range_reported": "Not specified (full 0-8 kHz STFT spectrum at 16 kHz sampling rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 8,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"IDEAW, which uses a dual-stage invertible neural network with a dual-embedding strategy to embed watermark message and synchronization code\" (Page 2); \"an attack layer is incorporated into the watermarking model and trained alongside the embedding and extraction networks.\" (Page 5); \"These attacks include Gaussian additive noise, lower-pass filter, MP3 compression, quantization, resampling, random dropout, amplitude modification and time stretch.\" (Page 5); \"The configuration of the attack layer is shown in Section A.2 of appendix.\" (Page 6, Table 5 lists 8 attacks on Page 12)",
+  "dim4_uses_inn": true,
+  "dim5_code_url": "https://github.com/PecholaL/IDEAW",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"The code is available at https://github.com/PecholaL/IDEAW.\" (Page 1); \"Signal-to-noise ratio (SNR) measures the impact of the watermarking... Accuracy (ACC) measures the differences between the extracted message and the ground-truth message.\" (Page 6); \"Eight common attacks including Gaussian additive noise (GN), lower-pass filter (LF), MP3 compression (CP), quantization (QZ), random dropout (RD), resampling (RS), amplitude modification (AM) and time stretch (TS) are taken into consideration.\" (Page 6-7, Table 2); \"we embed the watermark (10-bit locating code or synchronization code and 46-bit message) at different locations and use different methods for locating... with a step size of 10% of the chunk size.\" (Page 7)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00068",
+  "_stage2_corrections": []
+}

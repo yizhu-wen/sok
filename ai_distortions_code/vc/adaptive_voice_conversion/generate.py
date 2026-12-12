@@ -31,7 +31,10 @@ parser.add_argument("--attr", default="attr.pkl", help="normalization attr.pkl")
 parser.add_argument("--config", default="config.yaml", help="AdaIn-VC config")
 parser.add_argument("--model", default="vctk_model.ckpt", help="AdaIn-VC checkpoint; pass fine-tuned checkpoint for adaptive")
 parser.add_argument("--sample-rate", type=int, default=24000)
+parser.add_argument("--skip-existing", action="store_true", help="skip utterances whose converted wav exists (resume)")
+parser.add_argument("--shard", default="0/1", help="i/n: only convert utterances with index %% n == i (parallel workers)")
 args = parser.parse_args()
+shard_index, shard_count = (int(part) for part in args.shard.split("/"))
 
 from inference import Inferencer  # noqa: E402
 
@@ -60,6 +63,10 @@ for i in tqdm.trange(len(pairs), unit="file"):
     inferencer.args.source = str(source_file)
     inferencer.args.target = str(target_file)
     inferencer.args.output = os.path.join(OUT_DIR, f"{i + 1}.wav")
+    if i % shard_count != shard_index:
+        continue
+    if args.skip_existing and os.path.exists(inferencer.args.output):
+        continue
 
     inferencer.inference_from_path()
 

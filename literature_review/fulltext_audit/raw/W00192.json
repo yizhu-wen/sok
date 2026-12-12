@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"The input audio is first processed through a one-dimensional convolutional neural network (1D-CNN) that extracts hierarchical feature representations of the carrier signal.\" (Page 4); \"where x ∈ R^{1×T} denotes the input audio waveform of length T... w_u = G_wm(z_w), w_u ∈ R^{1×T}, f_x = E_aud(x), f_x ∈ R^{C×T}\" (Page 5); \"The extraction network consists of four 1D convolutional layers with increasing depth, each followed by batch normalization and ReLU activation, then an adaptive pooling layer, and finally a fully connected decoder.\" (Page 6)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"the binary watermark vector of length L = 36 bits is transformed into a high-dimensional latent representation through a fully connected encoder.\" (Page 4); \"Each audio utterance was segmented into fixed-length clips of 1 second (16,000 samples)\" (Page 6); \"A fixed-length 36-bit binary watermark was embedded into each segment.\" (Page 7); \"Each evaluated audio segment contains one independently generated 36-bit watermark sequence.\" (Page 11); \"Adaptive average pooling reduces the feature map to a fixed temporal resolution, making the network invariant to time–scale distortions.\" (Page 6)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Implicit neural / Localization",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"a lightweight CNN-based mask predictor is incorporated to identify perceptually insensitive regions in the audio feature space and adaptively modulate embedding strength without relying on handcrafted psychoacoustic models.\" (Page 3); \"Given the carrier audio A ∈ R^{B×1×T}, it outputs a soft mask M ∈ R^{B×1×T} with values in [0, 1], which modulates the watermark signal.\" (Page 5); \"All audio signals were converted to single-channel waveforms and resampled to 16 kHz\" (Page 6); \"both spectrograms exhibit nearly identical time-frequency patterns across the full frequency range\" (Page 9)",
+  "dim3_freq_range_reported": "Not reported (16 kHz full-band waveform)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 10,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"The framework consists of six major components: (1) Watermark Encoder... (2) Watermark Upscaling Network... (3) Audio Feature Extractor... (4) Embedding Network... (5) Carrier Decoder... and (6) Watermark Extractor...\" (Page 4); \"Importantly, the GA does not replace gradient-based learning... After this initialization stage, network parameters are optimized using standard backpropagation and gradient descent.\" (Page 5); \"we incorporate two complementary attack modules into the training pipeline: (1) a pre-training guided attack module and (2) an in-training random attack module... After embedding, the second module applies randomized attacks to the watermarked audio during training.\" (Page 5-6); \"Both stages utilize an identical suite of common audio distortions, as detailed in Table 3, ensuring consistency in attack conditions across training and validation.\" (Page 8; Table 3 lists 10 attacks: Low-pass filtering, High-pass filtering, Band-pass filtering, White-noise addition, Echo effect, MP3 compression, Temporal shifting, Amplitude normalization, Quantization, Cropping)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"Performance was quantified using the following objective metrics. • Bit Error Rate (BER)... • Peak Signal-to-Noise Ratio (PSNR)... • Normalized Correlation Coefficient (NCC)... Future work may incorporate perceptual evaluation metrics such as PESQ or subjective listening tests\" (Page 7); \"Subjective perceptual evaluation is considered an important direction for future work.\" (Page 8); \"Table 3 Audio after attacks with intensities and corresponding final BER performance: Low-pass filtering, High-pass filtering, Band-pass filtering, White-noise addition, Echo effect, MP3 compression, Temporal shifting, Amplitude normalization, Quantization, Cropping\" (Page 8); \"In Table 6, we compare the signal-level similarity of watermark reconstruction using NCC together with bit-level extraction performance... Bit Accuracy (%)\" (Page 10); \"Data availability: Data will be made available on request.\" (Page 12)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00192"
+}

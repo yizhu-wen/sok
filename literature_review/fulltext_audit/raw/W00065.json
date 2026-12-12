@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The watermark is embedded in ﬁfth level detailed coeﬃcients of wavelet transform.\" (Page 7); \"This decomposition is repeated further to obtain Y high_5, ﬁfth level detailed coeﬃcients. This vector is then converted into a square matrix. The columns of the matrix are then processed using Gram–Schmidt orthogonalization.\" (Page 7)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"an audio signal is divided into number of frames equal to number of watermarking bits such that one bit can be embedded in one frame\" (Page 7); \"payload is also evaluated at the receiver end when watermarked signal is received. This means that, number of watermarking bits should be known at the receiver end.\" (Page 8). No ECC, scrambling, cryptographic key, or sync header is described.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The watermark is embedded in ﬁfth level detailed coeﬃcients of wavelet transform.\" (Page 7); \"Using the high frequency band of ﬁfth level decomposition where human auditory system is not very much sensitive to changes\" (Page 7; abstract mentions \"third level detailed coeﬃcient\", Page 1). No frequency range in Hz or analytical psychoacoustic masking threshold calculation is used.",
+  "dim3_freq_range_reported": "Not reported (5th-level DWT detailed coefficients)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"a_n.e''_n = a_n.e_n + 2Y - \\alpha - ({a_n.e_n} mod ), if wat_img_i = 1; a_n.e_n + 2Y - \\beta - ({a_n.e_n} mod ), if wat_img_i = 0\" (Page 7); \"W_k = 1, if {a_n.e_n} mod > Y; 0, if {a_n.e_n} mod <= Y\" (Page 8). Purely analytical quantization embedding without neural networks or training distortion layers.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"Signal to Noise Ratio (SNR)\" (Page 8); \"Subjective Listening Test... played against a set of 10 users out of which 4 are golden ears. These users give a rating to all the watermarked signals as given in Table 4.\" (Page 8); \"Normalized Correlation Coeﬃcient (NCC)\" (Page 8); \"Bit Error Rate (BER)\" (Page 9); \"1. Mp3 Compression... 2. Additive white Gaussian Noise (AWGN)... 3. Resampling... 4. Low pass ﬁltering... 5. Re-quantization\" (Page 10). No desync, AI/neural, RIR, physical, composite attacks, FPR/AUC/EER, or code URL reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00065"
+}

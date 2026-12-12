@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "\"Our method embeds watermarks into the convolutional layers of the generative model, allowing the synthesis of watermarked audio without compromising quality.\" (Page 1); \"The trained encoder E(·) transforms the input watermark W into an encoded vector E(W), matching the dimensionality of the kernel weights [22]... K' = K · MK + E(W) · (1 − MK)\" (Page 3); \"Using the updated kernel K'', the model generates watermarked audio from the input Mel-spectrogram C: A' = GenerateAudio(C, K'')\" (Page 3).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"with 16-bit watermarks on RTX 3090 GPU.\" (Page 3); \"moderate 16-32 b lengths balance capacity and fidelity without compromising extraction accuracy.\" (Page 4); \"The extracted watermark W' is given by: W' = D(A')\" (Page 3). No ECC, payload scrambling, cryptographic key, temporal payload repetition, or explicit synchronization mechanism is described.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "Embedding modulates generative model Conv1D kernel weights rather than frequency sub-bands: \"K' = K · MK + E(W) · (1 − MK)\" (Page 3), \"A trainable binary mask selectively modulates kernel weights, ensuring precise and efficient embedding.\" (Page 1). No frequency-axis sub-band selection or psychoacoustic masking is used.",
+  "dim3_freq_range_reported": "N/A",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"The framework incorporates a dedicated encoder-decoder architecture for accurate watermark embedding and extraction.\" (Page 1); \"An Encoder encodes a learnable watermark into the generative model's convolutional kernels with a Trainable Mask... A Decoder extracts the watermark from the generated watermarked audio.\" (Page 2); \"W' = D(A')\" (Page 3). Loss combines LMSE, LSTFT, and LBCE (Page 3) with no distortion/attack layer inserted during training.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": true,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "STOI",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Objective evaluation metrics include Short-Time Objective Intelligibility (STOI) [27], the Mean Opinion Score of Listening Quality Objective (MOSL), and Mean Opinion Score (MOS). Additionally, the Structural Similarity Index Measure (SSIM) [28] is used to evaluate structural consistency. Bit Accuracy (ACC) is employed to assess the precision of watermark extraction.\" (Page 3); \"(Audio samples are available at https://gmwm.github.io/demo/).\" (Page 3); \"Gaussian Noise: Simulates random noise interference at different levels (G_5dB, G_10dB, G_20dB). Cropping: Removes 50% of the audio either at the beginning (Crop_f) or the end (Crop_b), disrupting synchronization. Applies band-pass (Bp) filtering to retain frequencies between 300-8000 Hz, or low-pass (Lp) filtering with a cutoff at 3000 Hz... Time-Scaling: Compresses (TS_0.5x) or stretches (TS_2x) the audio... Echo: Simulates reverberation by adding delayed and attenuated copies of the audio signal.\" (Page 3); \"Table III shows DiffWave-WM watermarking schemes against combined attacks on the LJSpeech datase.\" (Page 3).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "In-generation AI",
+  "target_modality": "Speech",
+  "uid": "W00658"
+}

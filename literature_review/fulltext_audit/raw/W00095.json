@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"In this method, after framing the host audio signal, a discrete wavelet transform (DWT) is performed on each frame, and then the obtained DWT coefficients are divided into two segments using a sub-sampling operation, and the SVD is performed on these two segments\" (Page 1); \"each frame is transformed by three-layer DWT to obtain the corresponding DWT coefficient. Second, the DWT coefficients of each frame are sub-sampled to obtain two equal-length coefficient vectors, and the average of the two singular values is calculated after the corresponding singular values are obtained by performing SVD operations on the two vectors.\" (Page 4); \"a 3-level DWT transform is applied to generate the approximation coefficients (CA3_i(j))... Performing SVD on Xi,1 and Xi,2\" (Page 7).",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"we use Logistic chaotic mapping to encrypt the watermarking image... In this paper, y0, mu and T are used as keys to ensure the security of the proposed method.\" (Page 5-6); \"w(i) is encrypted with z(i) to obtain the encrypted watermark by the following formula: w_bar(i) = w(i) XOR z(i)\" (Page 6); \"use formula (2) and formula (3), and the secret keys y0, mu, T to generate the binary sequence z(i).\" (Page 8); \"w_bar(i)(1 <= i <= N) represents the i-th scrambled watermark bit\" (Page 7); \"The duration of the original audio used in the proposed scheme is 10s, and the embedded watermark image size is 32 x 32 = 1024 bit, so the watermark payload of the proposed scheme is 102.4bps\" (Page 10); \"although the proposed algorithm has good performance against conventional signal processing attacks, it cannot resist de-synchronization attacks and some novel attacks such as recapturing attacks.\" (Page 21). No ECC is described anywhere in Section 3.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"after n-order wavelet decomposition of audio with sampling frequency fs, the frequency range of wavelet approximation coefficient is [0 - fs/2^n][23]... For an audio signal with a sampling frequency of 44.1kHz, the approximation coefficient will contain the most audio energy when a 3-layer wavelet transform is applied... we use the 'haar' wavelet and choose n=3 for the experiment.\" (Page 4-5); \"we choose the high-energy approximation coefficient CA3_i(j) for the watermark embedding\" (Page 7); \"when the signal with a sampling frequency of 16k is used, the number of decomposition layers in the proposed method becomes 2.\" (Page 17). Adaptive quantization uses SNR0 and frame singular values (Eq. 21, Page 10) rather than psychoacoustic masking.",
+  "dim3_freq_range_reported": "[0 - fs/2^n] (DWT approximation band CA3 at n=3 for 44.1 kHz, CA2 at n=2 for 16 kHz)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"the singular values lambda_i,1, lambda_i,2 of each frame sub-vector are embedded in the watermark using the differential embedding technique [24]. Then two modified singular values lambda'_i,1, lambda'_i,2 are obtained and the embedding rules are shown below: When w_bar(i) = 1... lambda'_i,1 = 1/2(lambda_i,1 + lambda_i,2) + delta_i, lambda'_i,2 = 1/2(lambda_i,1 + lambda_i,2) - delta_i\" (Page 7); \"In the embedding process, the specific adaptive formula is as follows: delta_i = sqrt(10^(-SNR0/10) * (lambda^2_i,1 + lambda^2_i,2))\" (Page 10). No neural network or training distortion layer is used.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"Subjective Difference Grade (SDG) is a common subjective evaluation metric in which the tester is provided with both the original and watermarked audio for listening, and the testers are asked to rate the degree of difference between the two... Signal to Noise Ratio (SNR)... The Objective Difference Grade (ODG) is obtained through the Perceptual Evaluation of Audio Quality (PEAQ)\" (Page 10-11, Table 2 reports SNR, ODG, SDG); \"Bit Error Rate (BER)... Normalized Cross-Correlation (NC)\" (Page 13, Tables 3-10); \"AWGN: White Gaussian noise with a signal-to-noise ratio of 30dB... Re-sampling... Re-quantization... Amplitude scaling: +-10% and +-20%... Echo addition: Add the echo signal of the host signal to the watermark signal with an amplitude of 20% and a delay of 0.5s... MP3 compression... 128kbps and 64kbps [and 32kbps in Table 10]... AAC attack... 128 kbps... Cropping: The number of samples in the watermarked audio is randomly set to zero.\" (Page 13-14, 20); \"it cannot resist de-synchronization attacks and some novel attacks such as recapturing attacks.\" (Page 21); \"Data Availibility Statement Data can be provided if the request is reasonable.\" (Page 21).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00095"
+}

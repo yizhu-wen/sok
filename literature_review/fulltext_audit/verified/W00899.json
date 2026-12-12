@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"Given a single-channel raw speech audio signal x, Short-Time Fourier Transform (STFT) is used to obtain its spectrogram X and phase. The magnitude spectrogram X is then passed as an input carrier... Finally, the watermark-embedded speech audio x' is reconstructed by applying the Inverse Short-Time Fourier Transform (iSTFT) on X' and the original phase.\" (Page 2); \"where X'_{DLi} is the magnitude spectrogram of x'_{DLi} and G denotes the U-Net generator taking the distorted spectrogram as input\" (Page 2).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Meanwhile, the n-bit watermark w is fed into the Watermark Encoder module ENCw, producing the encoded watermark features, then repeated along the time domain to match the size of XENC, resulting in WENC: WENC = Repeat(ENCw(w), T)\" (Page 2); \"Once the watermark-informative spectrogram X'_{REi} is reconstructed, it is processed by the Watermark Extractor module EX to obtain the watermark embedding W'_{EX}, which is then averaged along the time axis and fed into the final fully connected layer FC to decode the watermark bits: w' = FC(Average(W'_{EX}))\" (Page 2); \"The default watermark length n is set to 10 bits.\" (Page 3). No ECC, scrambling, cryptographic key, or sync mechanism is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Frame-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"The magnitude spectrogram X is then passed as an input carrier to the Carrier Encoder module ENCc... X+ = Concatenate(WENC, X, XENC)... producing the watermark-embedded spectrogram X'.\" (Page 2); \"In the U-Net generator G, all convolutions are 4x4 spatial filters applied with stride 2... The number of downsampling layers is increased to 9 to fit spectrogram inputs.\" (Page 3). No frequency sub-band restriction or psychoacoustic masking is applied in embedding or reconstruction.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 4,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"We build upon the Timbre Watermarking architecture [12], which adopts an Encoder-Distortion Layer-Decoder structure, with modifications to the distortion layer and the decoding pipeline. Specifically, we introduce a U-Net generator G before the original decoder network... The watermark encoder and decoder are pre-trained models from [12], and only the newly plugged-in watermark reconstruction model needs to be trained.\" (Page 2); \"our pipeline incorporates a modified distortion layer to simulate different kinds of vocoder distortions: x'_{DLi} = Vocoder_i(Mel(x'))\" (Page 2); \"Meanwhile, in the general (mixed) version, all four vocoders are used as seen distortions.\" (Page 3, referring to WaveRNN, WaveFlow, HiFiGAN, and DiffWave; specialized autoregressive/non-autoregressive variants use 2 vocoders each).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://github.com/dabaobi/Self-Vocoding-Defender",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "UTMOS/DNSMOS/NISQA",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"First, we use DNSMOS [23], a non-intrusive perceptual objective speech quality metric... Second, for speaker similarity, we utilize Resemblyzer [24] to extract 256-dimensional speaker embeddings and calculate speaker embedding cosine similarity (SECS). For assessing the effectiveness of watermark extraction, we measure the bit recovery accuracy (ACC).\" (Page 3); \"The code and audio samples can be found on our github repository^3.\" with footnote \"3https://github.com/dabaobi/Self-Vocoding-Defender\" (Page 3); Table 1 evaluates MP3 8kbps compression and 2000Hz low-pass filtering alongside 6 neural vocoders (WaveRNN, WaveFlow, CARGAN, HiFiGAN, DiffWave, iSTFTNet) on the pre-trained baseline, and Table 2 evaluates the proposed reconstruction model against the 6 neural vocoders (Page 3, Page 4). No human listening test, FPR/ROC/AUC/EER evaluation, desync, RIR, physical playback, or composite attacks are reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00899",
+  "_stage2_corrections": []
+}

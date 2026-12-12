@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The proposed SS-based audio watermarking mechanism is implemented in the discrete cosine transform (DCT) domain.\" (Page 4); \"As the first step, DCT coefficients Xa(k) are calculated by applying DCT to the host audio signal x(n).\" (Page 9)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"only an identification PN-sequence is embedded into an audio file. The PN-sequence and corresponding copyright information are stored in a PN-sequence-lookup table (PSLT) stored in the IPFS.\" (Page 8-9); \"Np number of integers corresponding to the i-th entity (or i-th layer) are selected based on a secret index-lookup-table (ILT)\" (Page 10); \"the entire audio signal is used in the generation of DCT coefficients.\" (Page 10); \"All of these clips have a duration of 1 minute... All of the samples are used in DCT.\" (Page 15)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"we do not embed PN-sequences into these coefficients to make the proposed mechanism robust to the compression and filtering attacks. The Lm number of DCT coefficients Xm(k) corresponding to the middle frequency range [fl, fh] are selected from Xa(k).\" (Page 9); \"Our parameters were Lp = 185000 samples, fl = 100 Hz, fh = 8 kHz, and α = 0.03, unless mentioned otherwise.\" (Page 15)",
+  "dim3_freq_range_reported": "100 Hz - 8 kHz",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"the PN-sequence is added to X(k) as follows: Y(k) = X(k) + α(pi(n) − p'i(n)), where α ∈ [0, 1] is an empirically chosen parameter\" (Page 11); \"Once Y(k) is generated, the modified DCT coefficients are rearranged. Then, using the inverse DCT, the PN-sequence embedded audio signal y(n) is generated.\" (Page 11)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "Detection Accuracy / F1 / Precision / Recall",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"To objectively measure the perceptual quality of the proposed watermarking mechanism, we employ the Perceptual Evaluation of Audio Quality (PEAQ) algorithm... returns a parameter called Objective Difference Grade (ODG)\" (Page 16); \"To assess the effect caused by the attacks, we compared terms Ri = R{Y'(k), pi(n)} and Rj = R{Y'(k), pj(n)}. For the evaluation of robustness, we considered the following common attacks: Closed-loop attack (CL)... Amplitude attack (Amp.)... Re-quantization attack (RQ)... Noise attack... MP3 attack... AAC attack... High-pass filtering (HPF)... Low-pass filtering (LPF)\" (Page 17); \"We used the detection rate (DR) defined here to measure the robustness of these watermarking methods: DR = (Number of watermarks correctly extracted / Number of watermarks embedded) × 100%.\" (Page 18)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00141",
+  "_stage2_corrections": []
+}

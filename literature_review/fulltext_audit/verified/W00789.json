@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"the fast integer Modified Discrete Cosine Transform (intMDCT) algorithm proposed by Haibin et al. [53] is used to calculate the intDCT, which is an approximation of the DCT-IV.\" (Page 5); \"The Fast Fourier Transform (FFT) spectrum of each segment is calculated and then its masking threshold is calculated.\" (Page 8); \"Although the frequencies that cause less distortion are identified in the FFT domain, actual insertion of the control bits is performed in the intDCT domain.\" (Page 8)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT",
+    "FFT/DFT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"Pseudo-randomly permute those bits based on the secret key... The final reference bits are pseudo-randomly permuted based on the secret key.\" (Page 7); \"Input : Host audio (x), watermark (w), secret key (k)\" (Page 12); \"The inclusion of error correction codes can increase the robustness of the framework against content replacement attack, and the inclusion of synchronization codes can extend the robustness to cropping attacks as well.\" (Page 21)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"This RWS uses the psychoacoustic characteristics of the Human Auditory System (HAS) to select frequencies in the Fourier domain, where the watermark can be inserted; these frequencies are then mapped to the intDCT domain, where embedding is carried out.\" (Page 6); \"The Fast Fourier Transform (FFT) spectrum of each segment is calculated and then its masking threshold is calculated.\" (Page 8); \"For each audio segment, 512 intDCT coefficients are obtained, from those only the last 160 coefficients are used to insert watermark bits and the first 352 coefficients are left intact\" (Page 20)",
+  "dim3_freq_range_reported": "Not reported (psychoacoustic masking threshold; last 160 of 512 intDCT coefficients)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The embedding of the watermark is performed through a modified prediction error expansion technique with multi-bit embedding.\" (Page 6); \"Insertion of the control bits is performed in the intDCT coefficients previously mapped using a Prediction Error Expansion (PEE) technique, where 2 bits per coefficient are inserted using a multi-bit embedding approach\" (Page 8)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "ODG/PEAQ",
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"It is worth to mention that the free basic implementation of the Perceptual Evaluation of Audio Quality (PEAQ) algorithm [60] is used to obtain the ODG results\" (Page 15); \"the watermarked audio signals were subjected to a content replacement attack of 0.1% simulated with Algorithm 2, which selects a random position in the audios' segment and substitutes 0.1% of samples with random noise\" (Page 16); \"Table 2 presents the mean (\\mu), standard deviation (\\sigma), minimum and maximum Peak Signal to Noise Ratio (PSNR) values\" (Page 16); \"Table 3 presents the mean (\\mu), standard deviation (\\sigma), minimum and maximum ODG values... and the BER results obtained between the extracted and original watermarks.\" (Page 17)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00789",
+  "_stage2_corrections": []
+}

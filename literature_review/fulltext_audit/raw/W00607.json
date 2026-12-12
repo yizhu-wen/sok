@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "\"propose to watermark the latent generative model that creates the latent representations.\" (Page 1); \"train the LM on tokens derived from audios that were preemptively marked. The resulting LM produces tokens whose decoded outputs are watermarked\" (Page 1); \"G takes a signal s \\in R^T and generates an additive watermark \\delta_w\" (Page 2); \"use the EnCodec compression model to transform the audio signal into a discrete sequence of tokens suitable for language modeling. It uses residual vector quantization (RVQ)\" (Page 3)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token",
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"We remove the message encoder to only focus on watermark detection.\" (Page 2); \"AudioSeal [10] introduces localized audio watermarking with a detector producing time-step-level logits.\" (Page 2); \"trained to output which part of a waveform is watermarked via a localization loss L_loc(D(s'), y')\" (Page 2); \"The watermark detector gives a score per time-step of the audio... detection accuracy at the sample level together with the intersection over union (IoU) metric.\" (Page 3)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Implicit neural / Localization",
+  "dim2_temporal_granularity": "Sample-level",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "\"watermark at the latent level\" (Page 4); \"train the LM on tokens derived from audios that were preemptively marked\" (Page 1); \"made imperceptible through perceptual losses L_percep(s, s + \\delta_w)\" (Page 2); \"audio segments sampled at a rate of 32 kHz and f_r = 50 Hz, the number of codebooks is K = 4\" (Page 3)",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": -1,
+  "dim4_embedder_type": "Generative latent / token bias",
+  "dim4_evidence": "\"jointly trains a watermark generator G and a watermark detector D... The watermarked audio s + \\delta_w is augmented into s'. Augmentations include padding the audio with 0, replacing intervals of watermarked audio with non-watermarked audio from the same batch, or dropping the \\delta_w.\" (Page 2); \"oversampling this EnCodec augmentation so that 50% of batches go through EnCodec before the detection phase.\" (Page 2); \"Hyper-parameters (network architectures, optimizer...) are kept the same as in the original work [10].\" (Page 3); \"train a MusicGen [4] model for next token prediction on this watermarked data.\" (Page 2)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "Subjective (MOS/MUSHRA/ABX/SDG)",
+    "LSD/MCD/FAD/Mel-dist"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)",
+    "Detection Accuracy / F1 / Precision / Recall",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"Every sample is rated by 20 listeners that rate them on a scale from 1 to 100.\" (Page 3); \"report in Tab. II the area under the ROC curve, as well as the accuracy for the best \\tau (and true positive and false positive rates at this \\tau, TPR, and FPR)\" (Page 3); \"detection accuracy at the sample level together with the intersection over union (IoU) metric\" (Page 3); \"TABLE III: Robustness to audio edits... White Noise, Lowpass, Highpass, Resample, AAC, Pink Noise, Echo\" (Page 4); \"replace it with Multi-Band Diffusion [17]... and a discrete version HiFi-GAN [16]\" (Page 4); \"fine-tuning the language model on a non-watermarked dataset... TPR when the threshold is chosen such that the FPR is at 10^-3. We also report the Fréchet Audio Distance (FAD)\" (Page 4)",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "In-generation AI",
+  "target_modality": "Music",
+  "uid": "W00607"
+}

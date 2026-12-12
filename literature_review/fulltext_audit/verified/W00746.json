@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "\"The method embeds a watermark into the model’s initial latent vector, designated as a pivotal anchor, and extracts the watermark through inversion.\" (Page 1); \"Watermark embedding is achieved by mapping binary watermark bits into Gaussian noise. Specifically, we first reshape the watermark bits w ∈ {0, 1} to match the dimensionality of the random latent variable zT.\" (Page 2); \"Starting with watermarked zT (designated as the pivotal anchor), TTA model iteratively performs deterministic denoising diffusion ... Then, the Mel-spectrogram is reconstructed using decoder: m = D(z0). Finally, the vocoder converts the Mel-spectrogram back into an audio signal: x = V(m).\" (Page 3)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"These bits are then encrypted using the ChaCha20 algorithm (Bernstein et al. 2008), producing a pseudo-random watermark wr.\" (Page 2); \"in our setup, the encryption key (Bernstein et al. 2008) and model parameters are exclusively held by the model owner.\" (Page 3); \"During generation, the DDIM (Song, Meng, and Ermon 2021) sampler performs 50 steps to produce 8s audio that embeds a 256-bit watermark.\" (Page 5); \"During optimization, we adopt Soft Dynamic Time Warping as the loss function. Its flexible temporal alignment capability ensures that correct attribution is achieved only when the anchor matches the target audio.\" (Page 1); \"the suspicious audio is optimized with each anchor Ni, and the bit-match Acc(wi, w') with the extracted watermark w' is computed.\" (Page 5)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "\"Watermark embedding is achieved by mapping binary watermark bits into Gaussian noise. Specifically, we first reshape the watermark bits w ∈ {0, 1} to match the dimensionality of the random latent variable zT. ... Conditioned on wr, we perform distribution-preserving sampling\" (Page 2); embedding operates directly on the initial diffusion latent vector zT with no frequency sub-band selection or psychoacoustic masking.",
+  "dim3_freq_range_reported": "N/A",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Generative latent / token bias",
+  "dim4_evidence": "\"Experimental results show that our method enables training-free attribution while preserving audio quality and achieving strong robustness.\" (Page 1); \"Under the condition y = i, the watermarked latent variable zwT is sampled from the following distribution\" (Page 2); \"During attribution, we first perform unconditional denoising diffusion on the pivot zwT ... At each step t ∈ {0, 1, ..., T}, we compute the SoftDTW loss between z*t and z't, and update z't via gradient descent\" (Page 3-4)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://github.com/DDAN-LAB/AnchorWM",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "LSD/MCD/FAD/Mel-dist",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"Code — https://github.com/DDAN-LAB/AnchorWM.\" (Page 1); \"we subjected the watermarked audio to ten types distortions: 32 kHz resampling (RS), 100 Hz high-pass filtering (HP), 1000 Hz low-pass filtering (LP), 10% amplitude scaling (AS), 9 kbps MP3 compression (MC), 8 bps recount (RC), median filtering with a 15-sample window (MF), 5 dB Gaussian noise (GN), 60% cropping (CB), and a semitone(0.5) pitch shift (PS).\" (Page 4); \"We compute the true positive rate (TPR) at a fixed false positive rate (FPR) and evaluate the bit accuracy (Bit Acc) of the watermark. Furthermore, we exploit Fréchet Audio Distance (FAD) and inception score (IS) to assess the quality of the audio, t-value is employed to evaluate the performance bias introduced by watermarking.\" (Page 5); \"In our main experiments, we control FPR at 10^-15 and set N to 10^10, calculates a threshold τ = 0.8164.\" (Page 5); \"We evaluated three attack scenarios: Mel-spectrogram reconstruction (audio -> Mel -> audio), VAE compression (audio -> Mel -> z0 -> Mel -> audio), and regeneration attack (audio -> Mel -> z0 -> ... -> zT -> z0 -> Mel -> audio).\" (Page 6)",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "In-generation AI",
+  "target_modality": "General Audio",
+  "uid": "W00746",
+  "_stage2_corrections": []
+}

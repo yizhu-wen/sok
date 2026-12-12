@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"First, the audio signals are decomposed by DWPT.\" (Page 3); \"we embed the watermark into the two domains simultaneously by using the distortion-compensated dither modulation quantization approach.\" (Page 1); \"Apply wavelet packet synthesis operation on the watermarked coefficients to reconstruct the watermarked audio.\" (Page 8)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"To avoid this problem, we embed one same-bit watermark repeatedly into all coefficients of the selected sub-band for one segment.\" (Page 7-8); \"the embedded watermark can be decided by calculating the ratio of '1' and '0' extracted from the embedding sub-band... If wframe >= 1, then the extracted bit is '1'; otherwise, it is '0'.\" (Page 8); \"the watermark capacity of each segment is one bit.\" (Page 8); \"the covariance relations of the multi-layer decomposition coefficients at different time instants are calculated to determine the locations of the beats, which will be used as flags of the audio segments... without embedding synchronization code.\" (Page 3, 6); \"how to enhance the 'security', 'robustness', and 'imperceptibility' of the watermarking at the same time is a problem that needs to be solved.\" (Page 12)",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Invariant feature / Peak / Energy",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"In the psychoacoustic model, the two domains are divided by the global masking threshold [9] in the entire audio spectrum.\" (Page 6); \"all the sub-bands are rearranged into 32 new frequency sub-bands of equal width... in each segment, the watermark is embedded into the coefficients of the sub-band with the lowest MNR for each domain\" (Page 6-7)",
+  "dim3_freq_range_reported": "Not reported (adaptive lowest-MNR sub-band among 32 equal-width sub-bands)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Similar to [8], the proposed approach applies the DC-DM quantization method to embed the watermark.\" (Page 7); \"the masking effect is applied to audio to calculate the adaptive hiding positions and quantization steps for embedding each bit.\" (Page 12)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"The objective evaluation adopts the SNR as the index to evaluate the noise level caused by the watermark embedding. The subjective evaluation is tested by subject difference grade (SDG) scales [28]. The proposed approach invites twenty listeners to participate in the experiment\" (Page 10); \"The proposed approach uses two indices to evaluate the robustness: one is the ratio of correctly extracted segments (RCES), and the other is the bit error rate (BER)\" (Page 10); \"data clipping attacks... TSM attacks... Pitch-change attacks... Amplitude attacks... Gaussian white noise attacks... Equalization attacks... Echo attacks... Frequency clipping attack... 32 kbps, 48 kbps, 64 kbps, 96 kbps, and 128 kbps MP3 compression attacks.\" (Pages 10-12)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00290",
+  "_stage2_corrections": []
+}

@@ -1,0 +1,44 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 2) \"the watermark is embedded in the wavelet domain in the proposed method.\" (Page 4) \"Step 2: Divide the audio evenly into a series of frames, and conduct three levels of wavelet decomposition for the frames... watermark bits are embedded into the third wavelet approximation coefficients in the proposed method.\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "(Page 3) \"a chaos map is applied for generating a random chaos bit sequence, which functions as a watermark... To ensure higher security, the chaos watermark sequence w(i) is scrambled by the Henon chaos sequence... XOR is performed between s(i) and w(i), obtain the encrypted watermark w_e(i)\". (Page 5) \"The logistical chaos system generates a chaotic sequence, with u and the initial value x_0 functioning as the keys. The Henon chaos system uses b, z_0, and z_1 as the keys\". (Page 4) \"every decomposed frame length l_s is calculated by formula (15): l_s = 8 * floor(L/8n)\". (Page 2) \"The proposed scheme uses the invariant property of the audio frame global characters to embed and extract the watermark. Moreover, the frame 'logical synchronization' is used... Thus, indirect synchronization is performed.\"",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Invariant feature / Peak / Energy",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 2) \"following n-level wavelet decomposition, the frequency range of the wavelet approximation coefficients is [0 - f_s / 2^n]. With regard to the audio signal, the human auditory system can perceive frequencies distributed mainly in the region of 2-5 kHz. Thus, for an audio signal of sampling frequency 44.1 kHz, the approximation coefficients will contain the most audio energy when a three-level wavelet transform is applied.\" (Page 3) \"For an audio sampling rate of 44.1 kHz, a three-level wavelet transform is suitable; it is therefore used in this study. Similarly, for an audio sampling rate of 22.05 kHz, two-level wavelet decomposition is suitable.\" (Page 4) \"watermark bits are embedded into the third wavelet approximation coefficients in the proposed method.\"",
+  "dim3_freq_range_reported": "[0 - f_s / 2^n] (0 - 5.5125 kHz for 44.1 kHz, 3-level DWT; notes HAS 2-5 kHz)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 3) \"the statistical mean of the wavelet coefficients is quantized by Eq. (8) in accordance with the quantization index modulation (QIM) rule in reference [24]; thus, the watermark will be embedded in the wavelet coefficients. ca3*(i,k) = ca3(i,k) - m(i) + q(m(i), l_q)\". (Page 4) \"encrypted watermark bit sequence w_e(i) in step 1 is embedded into the audio by quantizing the mean m(i).\"",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "(Page 6) \"a 70 s pop music clip is selected; it is sampled at a rate of 44.1 kHz and quantized with 16 bits... The SNR is an objective criterion for measuring audio quality.\" (Page 6) \"(1) five types of normal signal processing: low-pass filtering with a cutoff frequency of 4 kHz; MP3 compression with a compression ratio of 64 kbps; resampling from 44.1 to 22.05 kHz (type 1) to 11.025 kHz (type 2), followed by restoration to the original state of 44.1 kHz; re-quantization to 8 bits; and adding 45 dB of Gaussian white noise; and (2) four types of synchronization manipulation: TSM, PSM, resampling, and jittering.\" (Page 8) \"The TSM, PSM, and synchronization resampling are performed in CoolEditPro2.0... BER is considered as the robustness parameter.\" (Page 7, Tables 2 & 3) Evaluates BER (%) under ±10% to ±30% TSM, ±10% to ±30% PSM, 1/10 jittering, and ±5% to ±15% synchronization resampling ('Resample TSM').",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00273"
+}

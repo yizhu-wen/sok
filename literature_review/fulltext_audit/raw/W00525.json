@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"The watermarked signal (wd) is achieved as a complete embedded process with the addition of the shaped watermarked (ws) and the audio-speech signal (x). wd = x + ws\" (Page 7); \"a fast Fourier transform (FFT) is used to translate the actual audio frame signal into the frequency domain, and subsequently, the mask threshold is estimated\" (Page 7); \"the spread spectrum technique and a psychoacoustic model with use of the channel equalizer\" (Page 1).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo",
+    "FFT/DFT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"In the first step, a watermark sequence (message) of M bits bm in {0, 1} is encoded with the BCH code.\" (Page 5); \"Vector s with values in {-1, +1} is constructed by a pseudo-random sequence generator such as a Walsh-Hadamard or a Gold sequence.\" (Page 6); \"every Nb samples are used to transmit 1 bit... the number of samples increases to zNb\" (Page 6); \"A text message converted to 520 bits is used as a watermark signal, and a BCH code (127, 8) is used for channel coding of the watermarking scheme.\" (Page 12). No scrambling, cryptographic key, or synchronization mechanism is used.",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"it should be spread through the spectrum of the audio-speech signal with a spreading signal s(n)\" (Page 6); \"Figure 1 shows a masking message signal that uses the psychoacoustic model (MPEG-1) to render the watermark imperceptible.\" (Page 4); \"a fast Fourier transform (FFT) is used to translate the actual audio frame signal into the frequency domain, and subsequently, the mask threshold is estimated by calculating the power spectrum and spread energy per critical band domain. To create an imperceptible signal (below the threshold), a perceptual shaping filter G(f) is used to shape the estimated signal from the masking threshold\" (Page 7).",
+  "dim3_freq_range_reported": "Full-band (0 to Fs/2 for Fs = 8000–44100 Hz)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"this paper proposes a robust audio-speech watermarking scheme based on an improved spread spectrum (ISS) and a psychoacoustic model using a channel equalizer.\" (Page 2); \"ws1 = (aQ - k~x)s1\" and \"wd = x + ws\" (Page 7); \"the channel equalizer was presented as our contribution to improvement of the watermark scheme using LMS as a noise cancellation filter\" (Page 8); \"a zero-forcing equalizer 1/G(f) is used to undo the spectral shaping... a symmetrical (non-causal) FIR Wiener filter H(z) is placed after the zero-forcing equalizer\" (Page 9-10). Purely analytical DSP with no neural training.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"To evaluate the robustness of the proposed watermarking scheme, the BER estimation is used on a different variable range of SNRs and SWRs.\" (Page 10); \"The static channel model was simulated with the addition of a white Gaussian noise channel (AWGN) to the transmitted watermarked signal.\" (Page 8); \"Ten participants in two different groups participated in the practical test, and the averaged values of all participants are used to measure the quality of the processed signal.\" (Page 15-16); \"The SNRseg in the range 0–40 dB for the input SNR of an AWGN channel is investigated as an objective method for measurement of voice quality.\" (Page 16); \"Future work could include testing for robustness against other forms of attack, such as digital-to-analog conversion (DAC), analog-to-digital conversion (ADC), resampling, and re-quantization.\" (Page 18).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00525"
+}

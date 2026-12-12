@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "(Page 2) \"The proposed Groot primarily leverages the spectrogram-to-waveform process for watermarking. DMs generate watermarked audio directly by taking the watermark transformed into the latent variable as input.\" (Page 4) \"To root the watermark into DMs, the watermark encoder E(·) is utilized to transform the watermark w into the latent variable \\sigma before generation process... Subsequently, the latent variable \\sigma is superposed to s_T to acquire the final latent variable x_T for generating watermarked audio\" (Page 4) \"for inference, \\sigma is directly fed into the diffusion model... x_0 = G(E(w))\".",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 3) \"The input size of the first FC layer, namely the length of w is configurable, while the output of the last FC layer needs to adapt for the input size of DMs.\" (Page 4) \"The watermark decoder D(·) is designed to disentangle features between audios and watermarks for recovering the watermark \\hat{w}: \\hat{w} = D(x_0) \\in R^u, where u = b \\times l, b denotes the batch size, l denotes the length of the watermark.\" No ECC, payload scrambling, cryptographic key, block/frame repetition, or synchronization mechanism is described.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "(Page 2) \"DMs generate watermarked audio directly by taking the watermark transformed into the latent variable as input.\" (Page 4) \"The watermark decoder is designed with a combination of a convolutional block (ConvBlock) and a Dense Block... Conv1d\" (Page 5) Log-STFT magnitude loss and mel-spectrogram loss are used as quality constraints in training, with no frequency-axis sub-band selection or psychoacoustic masking applied for embedding.",
+  "dim3_freq_range_reported": "N/A",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Generative latent / token bias",
+  "dim4_evidence": "(Page 3-4) \"The watermark encoder is mainly composed of linear layers and Rectified Linear Unit (ReLU) activation functions... The watermark decoder is designed with a combination of a convolutional block (ConvBlock) and a Dense Block... The ConvBlock consists of seven modified gated convolutional neural networks (MGCNN)\". (Page 4) \"x_T = s_T + \\sigma... x_0 = G(E(w))\". (Page 9) \"Regarding future work, we will introduce the noise layer and incorporate the more suitable watermark encoder and decoder to boost the fidelity and robustness of the generative watermarking method.\"",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "STOI",
+    "PESQ",
+    "Other"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "(Page 1) \"Our audio samples are available^1. ^1 Audio samples are available at https://groot-gaw.github.io/\" (demo audio only, no source code stated). (Page 5) \"In our case, the total number of samples is 768 and the length of the watermark is l=100. Then, we set an accepted FPR<=0.0037. From the experimental result, we have \\xi=0.5442 and \\xi=0.9969 under H_0 and H_1... we find the threshold T_S \\in [0.61, 0.99]. With the threshold, FNR<=0.012.\" (Page 6) \"We evaluated the performance of our method with different objective evaluation metrics. Short-Time Objective Intelligibility (STOI) [38]... Mean Opinion Score of Listening Quality Objective (MOSL) assesses audio quality based on the Perceptual Evaluation of Speech Quality [32]. We also conducted evaluation metrics using Structural Similarity Index Measure (SSIM) [39]. Moreover, Bit-wise Accuracy (ACC) is employed to evaluate watermark extraction accuracy.\" (Page 8) \"we assessed the robustness of the watermarked audio against various disturbances, including random Gaussian noise, low-pass and band-pass filtering, stretch, cropping, and echo.\" and \"we evaluated its performance under five composite attacks... 1) low-pass filtering succeeded by Gaussian noise, 2) band-pass filtering followed by an echo attack, 3) cropping and subsequently stretching, 4) Gaussian noise followed by echo, 5) Gaussian noise coupled with band-pass filtering and, 6) Gaussian noise succeeded by band-pass filtering coupled with echo.\"",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "In-generation AI",
+  "target_modality": "Speech",
+  "uid": "W00655"
+}

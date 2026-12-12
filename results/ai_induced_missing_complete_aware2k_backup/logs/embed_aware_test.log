@@ -1,0 +1,19 @@
+AWARE loaded | torch 2.7.0+cu128 | device cuda
+  embedded 25 new (89/500) in 106s
+  embedded 50 new (114/500) in 219s
+  embedded 75 new (139/500) in 337s
+  embedded 100 new (164/500) in 447s
+  embedded 125 new (189/500) in 551s
+  embedded 150 new (214/500) in 660s
+  embedded 175 new (239/500) in 770s
+  embedded 200 new (264/500) in 875s
+  embedded 225 new (289/500) in 972s
+  embedded 250 new (314/500) in 1076s
+  embedded 275 new (339/500) in 1239s
+  embedded 300 new (364/500) in 1506s
+  embedded 325 new (389/500) in 1682s
+  embedded 350 new (414/500) in 1866s
+  embedded 375 new (439/500) in 2132s
+  embedded 400 new (464/500) in 2832s
+  embedded 425 new (489/500) in 3710s
+embed done: 436 new files, 0 failed, 500 in list

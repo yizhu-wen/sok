@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 1): \"The proposed technique is developed by using discrete wavelet transform (DWT) and singular value decomposition (SVD).\"; (Page 3): \"Convert it to a two-dimensional signal of size 4096 x 4096 using reshape function. Then, apply the 1st level DWT on the host audio signal and decompose it into LL, LH, HL, and HH sub-bands... Then apply SVD to the sub-bands obtained by the 5th to 16th levels of DWT.\"",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 3): \"Load four images of size of 512 x 512; 1024 x 1024; 2048 x 2048; and 4096 x 4096. Those images will work as watermark image one, two, three, and four respectively.\"; (Page 4): \"Convert the watermarked audio file to a two-dimensional signal with a size of 4096 x 4096... SWM = (SX - SH)/l\" (no ECC, scrambling, cryptographic key, sync code, or block repetition is used in the proposed Section 2 algorithm).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 2): \"Almost all the sub-bands obtained are used to embed the watermark signals. So, the watermarks are present in every portion of the host signal.\"; (Page 2): \"The watermarks are distributed into all possible frequency bands of the host signal.\"; (Page 3): \"apply SVD to the sub-bands obtained by the 5th to 16th levels of DWT.\" (No Hz frequency range or psychoacoustic masking model is used).",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 4): \"All these combinations will take place using a constant indicated by k. The mathematical expression will be as follows: SAWM = SH + kSWM (1) where SAWM is the singular value of the watermarked signal; SH is the singular value of the host signal; SWM is the singular value of the watermark image.\"",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "NC / NCC / Correlation",
+    "Other"
+  ],
+  "dim5_evidence_eval": "(Page 5): \"Table 1 represents the PSNR of the watermarked signal after the watermark signals are embedded in it. Table 2 represents the value of PSNR of the watermark signals... Table 3 represents the NCC (Normalized Cross-Correlation) between the host signal and the watermarked signal... Table 3 also represents the NCC (Normalized Cross-Correlation) between the watermark signals and the extracted watermark signals.\"; (Page 5): \"a noise is applied to the watermarked signal: additive white Gaussian noise.\"; (Page 5): \"The watermarked signal is also gone through several operations such as the addition of random noise, up-sampling, down-sampling, phase change, echo addition, and re-quantization\". (No human listening test, FPR/ROC evaluation, RIR, over-the-air, neural, composite attack, or code URL is reported).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00015"
+}

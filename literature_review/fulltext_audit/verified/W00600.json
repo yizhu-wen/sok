@@ -1,0 +1,51 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "(Page 3) \"The watermark generator takes as input a waveform s \\in R^T and outputs a watermark waveform \\delta \\in R^T of the same dimensionality, where T is the number of samples in the signal. The watermarked audio is then sw = s + \\delta.\" (Page 4) \"The generator is made of an encoder and a decoder both derived from EnCodec's design, with optional message embeddings.\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 2) \"outputs the probability of the presence of a watermark at each sample of the input audio.\" (Page 3) \"Detector D processes the original and the watermarked signals, outputting for each a soft decision at every time step, meaning D(s) \\in [0, 1]^T.\" (Page 4) \"We embed m into e = \\sum E_{2i+mi} \\in R^h... e is then repeated t times along the temporal axis\" (Page 8) \"bypasses the need for watermark synchronization... AudioSeal's detector provides detection logits for each input sample directly with only one pass to the detector\". No ECC, payload scrambling, or cryptographic key is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Implicit neural / Localization",
+  "dim2_temporal_granularity": "Sample-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "(Page 3) \"The watermarked audio is then sw = s + \\delta.\" (Page 4) \"we introduce a novel time-frequency loudness loss TF-Loudness, which operates entirely in the waveform domain. This approach is based on 'auditory masking'... first, the input signal s is divided into B signals based on non-overlapping frequency bands s0, . . . , sB-1.\" (Page 5) \"We use a sampling rate of 16 kHz and one-second samples, so T = 16000 in our training.\" (Page 15) \"Our system's TF-loudness loss embeds the watermark where human speech carries the most energy, typically lower frequencies, due to auditory masking.\"",
+  "dim3_freq_range_reported": "0-8 kHz (16 kHz sampling rate; no explicit sub-band restriction)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 13,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "(Page 3) \"To improve robustness to modifications of the signal and localization, we include a collection of train time augmentations... We implemented these augmentations in a differentiable way when possible, and otherwise (e.g. MP3 compression) with the straight-through estimator (Yin et al., 2019) that allows the gradients to back-propagate to the generator.\" (Page 4) \"The generator is made of an encoder and a decoder both derived from EnCodec's design... The detector is made of an encoder and a transpose convolution, followed by a linear layer\" (Page 16) Appendix D.2 details 13 robustness augmentations used at train time (T): Bandpass Filter, Highpass Filter, Lowpass Filter, Speed, Resample, Boost Audio, Duck Audio, Echo, Pink Noise, White Noise, Smooth, AAC, and MP3.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "github.com/facebookresearch/audioseal",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ",
+    "ViSQOL",
+    "STOI",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)",
+    "Detection Accuracy / F1 / Precision / Recall",
+    "Other"
+  ],
+  "dim5_evidence_eval": "(Page 5) Table 1 reports \"SI-SNR\", \"PESQ\", \"STOI\", \"ViSQOL\", and subjective \"MUSHRA\" (Page 17: \"100 speech samples... evaluated by at least 20 participants\"). (Page 6) Table 3 evaluates \"Bandpass\", \"Highpass\", \"Lowpass\", \"Boost\", \"Duck\", \"Echo\", \"Pink\", \"White\", \"Fast (1.25x)\", \"Smooth\", \"Resample\", \"AAC\", \"MP3\", \"EnCodec\" using \"Acc. TPR/FPR\" and \"AUC\". (Page 7) Figure 5 reports \"Sample-level Acc.\" and \"IoU\"; Table 4 reports attribution \"FAR (%)\" and \"Acc. (%)\" at \"FPR=10^-3\". (Page 8) Figure 7 evaluates \"White-box\", \"Semi black-box\", and \"Black-box\" adversarial removal attacks via \"Detection Error Rate\". (Page 1) \"Code is available at github.com/facebookresearch/audioseal.\"",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00600",
+  "_stage2_corrections": []
+}

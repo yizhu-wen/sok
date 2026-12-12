@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"the carrier is resampled to 48kHz and a magnitude spectrogram is computed with a frame length of 1024 samples, hop length of 512 samples, and Hann window... After multiplying the mask and carrier magnitude spectrogram, we take the inverse Fourier transform using the original carrier phase to obtain the watermarked waveform.\" (Page 2)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"MaskMark embeds a secret key vector in audio via a multiplicative spectrogram mask\" (Page 1); \"each watermark is represented as a binary key vector of length 512, drawn from a fixed pool of n keys... given knowledge of the embedded key, the operator of the detector can distinguish between watermarked and un-watermarked audio by comparing any predicted vectors to the known key via a calibrated similarity threshold.\" (Page 2); \"The key vector is repeated and concatenated with each frame... Additionally, the redundant frame-level embedding and Conformer module allow our embedder to robustly encode a larger set of key vectors\" (Page 2); \"We use a fixed set of n=64 random watermark keys\" (Page 2); \"due to redundant frame-wise processing\" (Page 3)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Frame-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"the carrier is resampled to 48kHz and a magnitude spectrogram is computed with a frame length of 1024 samples, hop length of 512 samples, and Hann window... The output is projected to match the frequency dimension of the carrier spectrogram and bounded to [1e-5, \\infty) to obtain a mask. After multiplying the mask and carrier magnitude spectrogram, we take the inverse Fourier transform using the original carrier phase to obtain the watermarked waveform.\" (Page 2)",
+  "dim3_freq_range_reported": "Not reported (full-band 48 kHz magnitude spectrogram)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 8,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"This embedded representation then passes through six Conformer [15] layers... We adopt the fully-convolutional detector of Pavlovi´c et al. with minor modifications.\" (Page 2); \"Watermarked audio is then passed through a differentiable channel simulation... Our simulation encompasses low- and high-pass filtering at 4000Hz and 500Hz, respectively; recorded environmental noise [18, 19, 20] at 20-35 dBSNR; sample dropout with probability 0.001; reverberation applied via recorded and simulated impulse responses [19, 21]; phase-vocoder pitch shift of up to ±1 semitone; speed change of ±5%; and spectral gating applied via a threshold relative to the highest-magnitude bin of each spectrogram frame [22].\" (Page 2); \"26 realistic audio transformations, including 18 unseen in training.\" (Page 3)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": true,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "FPR / TPR / FNR / ROC / AUC / EER (watermark)"
+  ],
+  "dim5_evidence_eval": "\"we compute the achievable true positive rate when the threshold \\tau is empirically calibrated to fix the false positive rate at 1.0% (TPR@1%FPR).\" (Page 3); \"We evaluate the robustness of the proposed and baseline methods over a set of 26 realistic audio transformations, including 18 unseen in training. Signal-processing: we modify the training transformations listed in Section 2.2 to use unseen impulse responses, noise recordings, and speed change ratios within the interval ±5%; we also lower noise SNR to 10dB. For evaluation we implement the following additional transformations: Mu-Law quantization with 256 channels; dynamic range compression [30]; constant phase shift in ±\\pi; clipping applied at the 95th percentile of observed amplitudes; OGG-Vorbis compression; equalization across six bands, each with randomly sampled gain in ±1dB; silence removal; and phase-vocoder time-stretching in the interval ±10%. Neural vocoding: ... BigVGAN [7], Vocos [31], DiffWave [32], and HiFiGAN [33]... Neural codec compression: ... Descript Audio Codec (DAC) [34] and Encodec [24]... Neural speech enhancement (DNN SE): ... Demucs [23] and MetricGAN+ [35]\" (Page 3); \"we compute SNR and PESQ [28] scores over 500 pairs of watermarked and unwatermarked utterances on each dataset... Additionally, we conduct a human listening study on Prolific 2 in which 119 participants are asked to distinguish between pairs of watermarked and unwatermarked utterances.\" (Page 4); \"1We provide audio examples at https://interactiveaudiolab.github.io/project/maskmark.html\" (Page 2)",
+  "dim5_fpr_calibrated_eval": true,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00955",
+  "_stage2_corrections": []
+}

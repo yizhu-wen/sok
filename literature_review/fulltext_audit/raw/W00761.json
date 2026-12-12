@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 3): \"the proposed technique employs WPT for only perform denoising of the host signal... The watermarking is performed by using SVD and the concept of mode modulation.\" (Page 5, Algorithm A): \"1) A1=denoised host audio 2) Apply SVD on A1 given as [U1, S1, V1] <- SVD (A1) ... 6) Afterward, perform invers SVD on the embedded audio to attain the finalized watermarked audio (Aw).\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "SVD/QR/Schur/Matrix"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "(Page 4): \"The U matrix resulting from the application of SVD is divided into n-segments (in this work n = 4096)... We embed a single bit of watermark in each segment resulting in the generation of watermarked audio carrying a total of 4096 bits of watermark.\" (Page 5): \"we utilized a chaotic key series produced by the logistic map... By using XOR to combine the resultant sequence and the watermark, the first level of encryption is produced.\" and \"XORed with the DNA sequence chosen as a key to obtain a doubly encrypted watermark.\" (Page 6): \"second, chaotic decryption is achieved by generating the identical chaotic sequence using the logistic map with the same initial conditions (Np and d)\" and Algorithm B takes \"Input: Watermarked audio (Aw), Original denoised Audio (A1)\" with no sync code or ECC.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 5, Algorithm A): \"1) A1=denoised host audio 2) Apply SVD on A1 given as [U1, S1, V1] <- SVD (A1) 3) Perform segmentation of U1 to obtain 4096 segments\". (Page 6): \"lasts 20s having a resolution of 16 bits at a sample rate of 44.1 kHz.\" No frequency sub-band selection, explicit frequency range restriction, or psychoacoustic masking is performed in the proposed embedder (WPD is used only to denoise the full host signal prior to SVD).",
+  "dim3_freq_range_reported": "Not reported",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 4): \"for each segment gamma_i, the mode denoted as delta_i, is the value that appears most frequently in gamma_i is estimated as delta_i = mode(|gamma_i|)\" and \"gamma_i(j) = gamma_i(j) + [TxErr]~N * delta_i * WP\". (Page 5, Algorithm A): handcrafted analytical mode modulation of SVD U-matrix segments with no neural network or training-time distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "(Page 6): \"60 audio samples have been evaluated... Different quality assessing parameters including SNR, NCC, and bit error rate (BER) are employed for the analysis of the proposed scheme.\" (Page 9, Table 4 & Table 5): evaluates DSP attacks including \"Gaussian noise (0.001)\", \"LPF (fc = 5000)\", \"LPF (fc = 8000)\", \"Re sampling (1:4)\", \"Echo adding\", \"Amplitude Scaling (2)\", \"median filtering\", \"Requantization (8 bits)\", \"HPF (fc = 5000)\", \"LSB Reset\", \"Normalize\", \"Smoothening\", \"Invert\", and desynchronization/Stirmark attacks \"Jittering (1/1000)\", \"Jittering (1/100)\", \"Jittering (1/10)\", \"Time Scaling (80 %)\". (Page 9, Table 6): \"Performance analysis of proposed framework for hybrid attacks\" evaluates \"Gaussian Noise (0.001) + Resampling (1:4)\", \"Gaussian Noise (0.001) + Amplitude Scaling (2)\", \"Median filtering + Requantization (8)\", and \"Median filtering + Jittering (1/1000)\". (Page 12): \"Data availability: The authors do not have permission to share data.\" No human listening test, FPR evaluation, AI/neural attacks, simulated RIR, or physical playback attacks are performed.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00761"
+}

@@ -1,0 +1,49 @@
+{
+  "dim1_domain": "Generative Latent/Codec/Token",
+  "dim1_evidence": "(Page 1) \"leverage speaker-specific latents as the watermark carrier by adopting a neural codec model to disentangle them, embed the watermark, and reconstruct watermarked audio.\" (Page 2) \"The RVQ model, inspired by SpeechTokenizer [17], leverages HuBERT [18] latents as a semantic teacher to distill content latents into the first VQ layer, thereby disentangling speaker-specific latents into the remaining layers (VQ 2 to 8).\" (Page 2) \"The content latents z1 remain unmodified, while the speaker-specific latents are used for subsequent watermark embedding.\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Generative Latent/Codec/Token"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 2) \"Given the speaker-specific latents {z2, ..., z8} and an n-bit watermark, the watermark is first converted into a hexadecimal sequence w \\in {0, 1, ..., 15}^{n/4} to reduce its length.\" (Page 3) \"The watermark bit length is set to 16.\" (Page 3) \"For watermark decoding, we use learnable CLS tokens, denoted as c \\in R^{(n/4)x d}, corresponding to the n/4-length hexadecimal watermark. These tokens are concatenated with l_s and fed into W_d(\\cdot), which employs self-attention to extract watermark information from l_s: (\\hat{w}, \\hat{p}) = W_d(c \\oplus l_s)... \\hat{p} \\in R^t is the sigmoid probability of a frame containing both speech and a watermark (\\hat{p} = 1) or neither (\\hat{p} = 0).\" (Page 3) \"We use a dual-threshold VAD method [20] to compute binary cross entropy L_vad on \\hat{p}. Frames containing both speech and a watermark are labeled as 1, while silent, masked or replaced frames are labeled as 0.\" No ECC, payload scrambling, or cryptographic key is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Implicit neural / Localization",
+  "dim2_temporal_granularity": "Frame-level",
+  "dim3_band_coverage": "N/A (Latent/Token)",
+  "dim3_band_selection": "N/A (Latent/Token)",
+  "dim3_evidence": "(Page 2) \"The embedder embeds the watermark into speaker-specific latents.\" (Page 2) \"Given an input audio x, the encoder compresses it into a latent sequence l = E(x)... quantized by an 8-layer RVQ model, producing a set of quantized latents {z1, z2, ..., z8}, where z1 represents content latents and {z2, ..., z8} correspond to speaker-specific latents.\" No frequency-axis sub-band selection or psychoacoustic masking is performed.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 8,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "(Page 2) \"The speaker-specific latents z2, ..., z8 and w' are then fed into a 4-layer cross-attention embedder W_e(\\cdot, \\cdot) based on the transformer decoder [19], which produces the watermarked speaker-specific latents\" (Page 3) \"For the RVQ model, we use the pretrained SpeechTokenizer*. We employs a 4-layer, 1-head, 256-dimensional Transformer Decoder, while W_d adopts an 8-layer, 1-head, 512-dimensional Transformer Encoder [19].\" (Page 3) \"2.3. VC-Simulated Augmentation... 1. No watermark in silent frames. We mask certain frames to zero with a probability of 20%. 2. Completely different content. We randomly shuffle the audio in 50 ms windows with a 50% probability. 3. Partial watermark filtering. We replace 50 ms segments with the original audio at a probability of 50%. 4. Neural codec encoding and decoding. We encode and decode the audio using EnCodec [15]. 5. Audio perturbation. We apply speed perturbation, amplitude scaling, filtering, or resampling with 10% probability. This process generates augmented audio \\tilde{x} to train the model and improve its robustness against distortions.\" (8 distinct distortion types total).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://huggingface.co/spaces/haiyunli/VoiceMark",
+  "dim5_eval_attacks_ai_neural": true,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ",
+    "STOI",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "(Page 1) \"See our code and demos at: https://huggingface.co/spaces/haiyunli/VoiceMark.\" (Page 3) \"We evaluate watermark detection using two metrics: bitwise accuracy (ACC) and False Attribution Rate (FAR). ACC is the ratio of correctly decoded bits to the total number of bits. FAR simulates real-world multi-candidate identification by comparing the Hamming distance of each decoded watermark to 100 candidates (1 ground truth and 99 random). A false attribution occurs if the closest match is not the ground truth.\" (Page 3) \"For audio quality, we assess objective metrics including perceptual evaluation of speech quality (PESQ) [24], scale-invariant signal-to-noise ratio (SI-SNR), and short-time objective intelligibility (STOI) [25]. Subjective evaluation is conducted using similarity mean opinion score (SMOS), where 15 subjects rate 40 samples on a 1-5 scale.\" (Page 3-4, Table 1) \"Table 1 compares VoiceMark's watermark detection performance with other SOTA methods under zero-shot VC models (CosyVoice [2], F5-TTS [3], and MaskGCT [4]) and traditional audio editing.\" Traditional Editing columns in Table 1: \"EnCodec [15], Resample, Amplitude, Filter, White, MP3\" where \"Amplitude is the average of boost and duck, and Filter is the average of band, high, and low-pass filters.\" No FPR-calibrated evaluation on unwatermarked audio, no desync attacks, no physical/RIR attacks, and no composite attacks are evaluated.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00629",
+  "_stage2_corrections": []
+}

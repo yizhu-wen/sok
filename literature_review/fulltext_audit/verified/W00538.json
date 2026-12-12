@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 3) 'Then we perform DCT on A1 and A2 to obtain the DCT coefficients ... We define the DCT-CLM feature of A1 as FA1 in Eq. (2).'; (Page 8) 'Perform inverse DCT on the quantified coefficients c1*m and c2*m, 1 <= m <= N/2M, to obtain the watermarked signal.'",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "(Page 7) 'W1i and W2i are synchronization codes derived from the frame number and W1i = W2i. W3i is the whole watermark (copyright information) or a part of the watermark.'; (Page 9) 'If i′ ≠ i∗, search the next N consecutive samples, until the condition i′ = i∗ is satisfied... try some different frame lengths for watermark extraction, such as 90 % × Ls/P, Ls/P, 110 % × Ls/P, L′s/P'; (Page 10) 'Ls = 80000, N = 8000, P = 10, M = 8, M1 = 3' (1-second frames at 8 kHz). No ECC, scrambling, or cryptographic key is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 3) 'FA1 = |sum_{l=1}^L log2(|c1,l|/alpha)| / L' summing across all DCT coefficients 1 <= l <= L; (Page 8) Eq. (6) modifies all DCT coefficients '1 <= m <= N/2M'; (Page 10) '16-bit quantified mono signals with 8 kHz sampling rate.' Embedding restricts temporally to non-silence (NS) segments rather than a frequency sub-band, and uses no psychoacoustic masking.",
+  "dim3_freq_range_reported": "Full-band (all DCT coefficients used; 8 kHz sampling rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 7-8) Analytical quantization of DCT-CLM feature: 'Set Q1 = floor(F1/Delta)*Delta + Delta/2... quantify F1 to QF1 = Q1 + Delta/2 under the condition of (Ri,1/Delta) mod 2 = w1. Otherwise, we quantify F1 to QF1 = Q1 - Delta/2' and Eq. (6) scales DCT coefficients c1m to c1*m before inverse DCT. No neural model or training distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": true,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "(Page 10) '500 speech signals... 8 kHz sampling rate. We recapture the watermarked signals by using different recording devices, including a SONY PCM-D100 recorder, iPhone 6 s and SAMSUNG Galaxy S6.' Subjective test: 'we use subjective difference grade (SDG)... offered to 15 persons to listen.' (Page 12, Table 1-2) Reports SNR (30.35 dB), ODG (-0.631), SDG (-0.52), and BER (%) under Gauss noise (30 dB), AAC (128 kbps), MP3 (64/128 kbps), Echo (40%, 100ms), Jittering (1/10, 1/100, 1/1000), Pitch-scaling (80%-120%), Time-scaling (80%-120%). (Page 13, Table 3) Reports BER (%) for Recapturing alone and Recapturing + post-processing with each DSP/desync attack. No FPR/ROC/AUC or public code URL reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00538",
+  "_stage2_corrections": []
+}

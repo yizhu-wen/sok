@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"For a digital audio file X that is discrete in the time domain, divide the audio file into a number of non-overlapping frames, each frame consists of S sampling points.\" (Page 3); \"we calculate the high-order difference statistic of each frame to construct a histogram of the high-order difference statistics. By shifting the histogram, the watermark can be embedded into the original audio file\" (Page 2); \"the sampling point x_l(k,i) in the lth frame is modified by [Eq. (17)]\" (Page 5).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"In the experiment, the watermark is a pseudo-random sequence in length of 5000 bits\" (Page 7) with no ECC or payload scrambling mentioned. \"select two positive integers T and G as the hiding key (T, G) which is used for watermark embedding and controlling robustness, where T > E_max\" (Page 5) — these are two scalar threshold/shift parameters rather than a cryptographic key or PRNG seed (and Extraction 3 uses k-means clustering without T or G, Page 6). \"The capacity of each frame is 1 bit. Denoted w(l) in {0, 1} as the watermark bit embedded into the lth frame\" (Page 5) and \"a 5500-bit watermark sequence is embedded into each audio file\" across 2,310,000 samples with S=420 (Page 8), i.e., sequential 1-bit-per-frame embedding with no temporal repetition and no synchronization mechanism. (Majority voting in Section 3.2.2, Page 6, is across three extraction decision rules on the same frame rather than payload ECC.)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"For a digital audio file X that is discrete in the time domain, divide the audio file into a number of non-overlapping frames, each frame consists of S sampling points.\" (Page 3); \"50 bipolar 16-bit wav audio files ... with a sample rate of 44.1kHz are used as test samples\" (Page 6); embedding directly modifies time-domain samples x_l(k,i) via Eq. (17) (Page 5) with handcrafted frame length S and difference order n, without sub-band decomposition or psychoacoustic masking.",
+  "dim3_freq_range_reported": "None reported (time-domain; 44.1 kHz sample rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"We propose an integer transform to shift the histogram of the high-order difference statistics for embedding a watermark sequence\" (Page 2); embedding and extraction/restoration are purely analytical via closed-form integer modifications on time-domain sample groups in Eqs. (15)-(25) (Pages 5-6) with no neural training or distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"In order to evaluate the quality of the watermarked audio file (i.e., imperceptibility), the Signal to Noise Ratio (SNR) between the original audio file X and the watermarked audio file X_w can be calculated\" (Page 6); \"we use the Objective Difference Grade (ODG) standard to evaluate imperceptibility. The ODG value is calculated by the software EAQUAL\" (Page 10); \"the bit error rate (BER) of the extracted watermark can be calculated\" (Page 7); \"the minimum MP3 compression bit rate at which the audio files can resist MP3 compression for a BER of 0 is used to indicate the robustness\" (Page 8). Attacks tested: \"CoolEditPro 2.0 to process the watermarked audio files with MP3 compression\" (Page 8) and \"MATLAB to process the watermarked audio files with additive white Gaussian noise (AWGN), resampling (44.1 kHz-16 kHz-44.1 kHz) and requantization (16-8-16 bits)\" (Page 8). No subjective listening test, FPR/ROC evaluation, desynchronization, neural/AI attacks, physical playback, simulated RIR, composite attacks, or open-source code URL are reported.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00082"
+}

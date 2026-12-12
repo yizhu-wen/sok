@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"In this paper, a new approach is proposed for audio watermarking based on the values of energy levels in FFT domain.\" (Page 1); \"2) Apply FFT transform to host audio signal (S) and calculate its FFT coefficients.\" (Page 10); \"Our method is a transform domain algorithm, and its complexity in both embedding and extraction phases relies on the FFT transform\" (Page 23).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "FFT/DFT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Select two bits of the sequence of the watermark (W) and calculate the decimal equivalent of these two bits and call it d... According to Steps 5 to 11, we perform the embedding operation for the next two bits of the watermark (W). This operation will be repeated until all the bits of the watermark (W) are processed.\" (Pages 11-12); \"Extraction parameters such as the two parameters α and Δ, and also the L and frequency band, can be given to the real receiver in a safe way.\" (Page 13). No ECC, payload scrambling, cryptographic key, or synchronization code is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Also, the frequency band has been selected from the beginning of the frequency and we will continue to move it to find the best location.\" (Page 8); \"if we do not reach the desired value, we will carry out the frequency band shift of 0.2 kHz and then we will start again the tuning operation.\" (Page 10); \"3) The FFT coefficients in the selected frequency band are divided into frames of length L.\" (Page 13).",
+  "dim3_freq_range_reported": "Not reported (frequency band iteratively shifted in 0.2 kHz steps during parameter tuning)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"10) For the sub-frame where embedding should be performed, replace the energy value of that sub-frame with its nearest Lucas number by Eq. 12... 11) At this stage, we modify the coefficients of each of the sub-frames with respect to changed local energy, according to Eq. 16... 13) Finally, the Inverse FFT has been conducted and the watermarked audio signal (WS) is achieved.\" (Pages 11-12). Purely analytical method with no neural training or distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"To evaluate the efficiency of the proposed scheme, five parameters have been used: ODG, SNR, BER, NC and Capacity. The parameters that are evaluated to demonstrate the imperceptibility of the proposed audio watermarking scheme are SNR and ODG... ODG parameter, which is measured by the open source software called EAQUAL [29].\" (Pages 14-15); \"To test the robustness of the proposed scheme, some of the attacks simulated in the Stirmark program and MATLAB software have been used. Among these attacks are the following: Noise addition... Low-pass filtering: A low-pass filter with a 4 kHz cut off frequency... MP3 compression: Compress the watermarked signal at the bit rate 64 kbps... Re-quantization... Re-sampling: Down-sample the original watermarked signal from 44.1 to 22.05 kHz... Cropping: Ten samples of the 441 segments each are cropped out and are replaced back after the addition of white noise [26].\" (Page 17); StirMark attacks in Tables 3 and 6 include Compressor, Exchange, Extrastereo, FFT_Invert, Invert, LSBzero, FFT_Real_Reverse, Smooth, Stat, Amplify, Flippsample, and AddBrumm (Pages 19-20). No human listening tests, FPR/ROC calibration, desynchronization, neural/AI, physical, RIR, or composite attacks were evaluated, and no code URL is provided.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Music",
+  "uid": "W00291",
+  "_stage2_corrections": []
+}

@@ -1,0 +1,50 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"After applying DWT to the original signal, we use the obtained DWT low-frequency coefficients to construct a square matrix and extract the SIFT features with scale invariance from this matrix. ... embedded into the low-frequency components according to the sift features location information.\" (Page 1); \"The watermark is embedded in the low frequency coefficients of the DWT with the coordinate position loc(i, j) ... by using odd-even quantization [28]\" (Page 8). Embedding occurs solely in the single DWT coefficient domain while SIFT is used for keypoint localization.",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"we improve the security of the watermarking method by using the tent map to encrypt the binary watermark image.\" / \"x(1) and α are used as the Key.\" (Page 8); \"Chaotic decryption is performed by using the secret key K\" (Page 9); \"A binary image of size 32 × 32 = 1024 bits is used as a watermark for embedding the audio signal\" (Page 10) into 10-second clips (102.4 bps, Tables 4-5, Page 13) without ECC or temporal repetition; \"SIFT feature extraction algorithm is performed on the original signal S to obtain the position coordinates loc(i, j)\" (Page 9).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": true,
+  "dim2_sync_mechanism": "Invariant feature / Peak / Energy",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"we choose the low-frequency coefficients A1(i) to embed the watermark.\" (Page 8); \"the level of DWT, b = 1.\" (Page 10); \"sampled at 44.1 kHz and quantized using 16 bits.\" (Page 9); \"the proposed method uses fixed-length quantization without considering the characteristics of the audio signal itself\" (Page 17).",
+  "dim3_freq_range_reported": "Not reported (1-level DWT low-frequency approximation subband A1 at 44.1 kHz)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"the watermark is embedded into the low frequency component of the audio signal by odd-even quantization.\" (Page 7); Eq. (9)-(10) odd-even quantization of DWT coefficients A1(i) with quantization step Δ = 0.2 (Pages 8, 10). Purely analytical method with no neural training or distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"Table 3 shows the SNR, ODG and MOS of different watermarked audio\" (Page 11); \"Ten listeners participated in the listening test experiment, and MOS scores were given by the subjective perception of comparing the original and watermarked audio.\" (Page 11); \"Bit Error Ratio (BER) ... Normalized Correlation (NC)\" (Pages 12-13); Attacks tested individually (Tables 6-10, Pages 13-16): \"AWGN: Adding zero-mean white Gaussian noise to the watermarked signal with SNR = 30 dB ... Re-sampling ... Re-quantization ... Amplitude scaling ... MP3 compression ... Cropping: Setting the number of samples of the audio signal with watermark to zero randomly.\" (Page 13, 3000/10,000/20,000 samples; in-place sample zeroing without shifting or deleting samples, so no desynchronization attack tested); \"The data that support the findings of this study are available from the corresponding author on reasonable request.\" (Page 17).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00203",
+  "_stage2_corrections": [
+    "dim5_eval_attacks_desync: changed true -> false because the paper's 'Cropping' attack is explicitly defined on Page 13 as 'Setting the number of samples of the audio signal with watermark to zero randomly' (in-place sample zeroing preserving temporal alignment without deleting/shifting samples), and no time-scaling, pitch-shifting, jitter, or sample-deletion/truncation attack is evaluated."
+  ]
+}

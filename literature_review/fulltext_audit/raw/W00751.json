@@ -1,0 +1,44 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"The watermark is embedded by modulating the normalized correlation of the original signal as well as its delayed version.\" (Page 1); \"Another audio watermarking algorithm is autocorrelation modulation [20–22]... it uses a delayed and modulated version of the host signal as a watermark signal... which is then inserted back to the host signal to make the final watermarked signal.\" (Page 3); \"The normalized correlation of the original signal and its delayed version (NCOD) was selected as the characteristic of each subframe.\" (Page 4)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"One piece of watermark information is represented as one binary bit of value '0' or '1,' which is embedded in one frame.\" (Page 4); \"In order to apply the audio watermarking technique in real situations, integrity information should be embedded repeatedly in the audio signal within each block unit. Each block must be further segmented to the synchronization codes part and the watermark information part.\" (Page 15); \"In our algorithm, we can use a certain number of consecutive frames as the synchronization codes parts by embedding a fixed watermark sequence.\" (Page 15); \"To ensure extracting complete information, according to the BER and the length of watermark information, an appropriate error correcting code should be applied.\" (Page 15); \"We will further explore a suitable error correction code and synchronization to the method to develop a real-time application.\" (Page 16)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sync code / Header",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The host audio signal x(t) is frequency bandpass filtered to outputs the filtered audio signal s(t) which is further modulated to be a watermark signal... The lower and upper cutoff frequencies are denoted as Flc and Fuc, respectively.\" (Page 3); \"passband frequency [Flc, Fuc] = [2500 ~ 5500 Hz].\" (Page 8); \"we can conclude that the 1.5~5.5 kHz frequency range is a good choice for embedding watermarks with the proposed algorithm... Almost all audio watermarking methods were designed to avoid this range of frequency to meet the imperceptibility requirement, though our method achieved high imperceptibility on the 1.5~5.5 kHz frequency band while maintaining a low BER.\" (Page 9)",
+  "dim3_freq_range_reported": "2500-5500 Hz (default; also evaluated 0.5-3.5 to 5.5-8.5 kHz, concluding 1.5-5.5 kHz is optimal)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Otherwise, a gain value gi is calculated by THi minus Di, and this gain is multiplied to the front subframe. In contrast, the back subframe is multiplied by opposite sign of gi. These subframes are further multiplied by the fw window function.\" (Page 6); \"we designed the algorithm to adaptively adjust ξi by using the signal-to-noise ratio (SNR) between host signal and the HE-AAC compressed signal.\" (Page 6); \"A feedback process was added to the watermark embedding procedure (Figure 1) to ensure that the watermark is embedded with enough strength... If the strength is not enough, the gain g is increased by a small quantity α, and then it is put back into the watermark embedder to generate a stronger watermark signal.\" (Page 7)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Like other watermarking algorithms, we used bit error rate (BER) as a metric to evaluate the robustness of the watermarking algorithm.\" (Page 8); \"The objective difference grade (ODG) was utilized to measure imperceptibility, as it is one of the output values acquired according to the Perceptual Evaluation of Audio Quality (PEAQ) measurement technique prescribed by the ITU-R BS.1387 standard [25].\" (Page 8); \"given for the data payload, ODG, and BER under MP3 compression (32 kbps, 64 kbps, 96 kbps, 128 kbps). We also listed the BER under various HE-AAC v1 compression bitrates (16 kbps, 24 kbps, 32 kbps, 64 kbps)\" (Page 12); \"we present experimental results under HE-AAC v1 and v2 compression by applying our watermarking algorithm on 5.1 channel audio and stereo audio, respectively.\" (Page 12)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00751"
+}

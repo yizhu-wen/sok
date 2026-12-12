@@ -35,7 +35,10 @@ parser.add_argument("--seed", type=int)
 parser.add_argument("--ckpt-path", default="checkpoints/fragmentvc.pt", help="FragmentVC checkpoint; pass fine-tuned checkpoint for adaptive")
 parser.add_argument("--wav2vec-path", default="checkpoints/wav2vec_small.pt")
 parser.add_argument("--vocoder-path", default="checkpoints/vocoder.pt")
+parser.add_argument("--skip-existing", action="store_true", help="skip batches whose converted wavs all exist (resume)")
+parser.add_argument("--shard", default="0/1", help="i/n: only convert batches with batch_index %% n == i (parallel workers)")
 args = parser.parse_args()
+shard_index, shard_count = (int(part) for part in args.shard.split("/"))
 
 if args.seed is not None:
     random.seed(args.seed)
@@ -57,7 +60,7 @@ if args.target_samples < 1:
 filelist_batches = [filelist[i:i + args.batch_size] for i in range(0, len(filelist), args.batch_size)]
 file_num = 0
 start_time = datetime.datetime.now()
-pairs_info_path = SCRIPT_DIR / "pairs_info.yaml"
+pairs_info_path = SCRIPT_DIR / (f"pairs_info_{shard_index}of{shard_count}.yaml" if shard_count > 1 else "pairs_info.yaml")
 
 for batch_num, batch in enumerate(filelist_batches, 1):
     pairs_info = {}
@@ -72,6 +75,14 @@ for batch_num, batch in enumerate(filelist_batches, 1):
             "source": str(source_file),
             "target": random.sample(all_targets, target_count),
         }
+
+    # The reference sampling above always runs, so the random stream (and therefore the
+    # target utterances of every pair) is identical with and without --shard/--skip-existing.
+    if (batch_num - 1) % shard_count != shard_index:
+        continue
+    if args.skip_existing and all((OUT_DIR / f"{num}.wav").exists() for num in pairs_info):
+        print(f"\nBATCH {batch_num}/{len(filelist_batches)} already converted, skipping\n")
+        continue
 
     with open(pairs_info_path, "w") as f:
         yaml.dump(pairs_info, f)

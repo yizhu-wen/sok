@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"Linear predictive coding (LPC) is one of the most basic speech coding methods and is based on LP. It uses the LP coefficients and the LP residue r(n) obtained by LP analysis\" (Page 3); \"The security code m(n) is spread-spectrum modulated using the LP residue rk-1(n) in the (k-1)th frame and embedded in the host signal xk(n) of the even-numbered frame.\" (Page 6); \"obtain the expected value E{yk(n-s)r'k-1(n-s)} by Fourier transform\" (Page 7).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Cepstrum/MFCC/LPC",
+    "FFT/DFT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The host signal is divided into K frames by a short-term analysis using a fixed frame length.\" (Page 6); \"The frame length of the proposed method is 20 ms... The bit rates (bps) in these validations were 4, 8, and 16 bps. Twelve random bit strings were used for each bit rate.\" (Page 8); \"Since the proposed method embeds one bit in two frames, the embedding capacity is limited to 25 bps.\" (Page 16); \"Then, the watermarked signal yk(n-s) in the (k)th frame is shifted by one sample and the expected value is calculated in the same way. This is done until s = -N ~ N samples... The synchronized position s_hat is determined from the maximum value of F_bar obtained from the arithmetic mean\" (Pages 7-8); \"proposed method is confidential in public conditions thanks to the front-side and back-side forms.\" (Page 15). No ECC, scrambling, or cryptographic key is used.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The original speech signal had a 16-kHz sampling frequency, 16 bit quantization, 8.5 s duration, and one channel (mono).\" (Page 8); \"The security code m(n) is spread-spectrum modulated using the LP residue rk-1(n) in the (k-1)th frame and embedded in the host signal xk(n) of the even-numbered frame.\" (Page 6). Embedding is performed across the full-band speech signal without sub-band filtering or psychoacoustic masking.",
+  "dim3_freq_range_reported": "",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The watermarked signal y(n) is obtained by embedding m(n)r(n) into the host signal x(n) in each frame, as y(n) = x(n) + am(n)r(n)\" (Page 4); \"We consider two forms of embedding process in the frame processing: front-side and back-side... To embed the security code robustly, the embedding strength a is controlled by the embedding-strength level LSSL\" (Page 6). Purely analytical DSP embedding with no neural network or training distortion layer.",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "PESQ",
+    "LSD/MCD/FAD/Mel-dist"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "Other"
+  ],
+  "dim5_evidence_eval": "\"In the sound quality test, the PESQ International Telecommunication Union Telecommunication Standardization Sector (ITU-T) P.862 and LSD were used as objective measures\" (Page 11); \"evaluated the frame synchronization process of the front-side and back-side forms for robustness to the sample-cut attack. The first few samples of the signal with embedded bit strings are randomly deleted in the range of 1~2N.\" (Page 9); \"Robustness was evaluated by carrying out basic robustness tests of ten processes as non-malicious interference [19]: normal (no interference), downsampling to 12 kHz (Resample-12), upsampling to 24 kHz (Resample-24), bit compression to 8 bit (Requant-8), bit expansion to 24 bit (Requant-24), conversion to Ogg format (Ogg), conversion to G711 coding (G711), conversion to G723.1 coding (G723.1), conversion to G726 coding (G726), and conversion to MP4 format (MP4).\" (Page 13); \"accuracy of frame synchronization Acc\" (Page 9); \"BER of proposed blind detection\" (Page 10); \"Data Availability Statement: Not applicable.\" (Page 16).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00585",
+  "_stage2_corrections": []
+}

@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"the DCT is applied to each frame and its adjacent frame, which is obtained via the Adjacent Frame Extraction Process (AFEP). To further improve embedding capacity, the generated DCT coefficients are transformed into orthogonal unit vectors by Gram-Schmidt orthogonalization.\" (Page 4); \"Finally, we apply the Inverse Discrete Cosine Transform (IDCT) to the adjusted difference projection to generate the watermarked frame in the time domain.\" (Page 4)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Initially, ERSU-Net is used to extract robustness-oriented embedding regions, which are then partitioned into non-overlapping frames\" (Page 5); \"Notably, the same multi-watermark information is embedded in an odd number of regions. This design ensures that even if some regions experience extraction errors, redundancy and cross-region correction enable reliable recovery. After extracting the watermark from each region, the error correction mechanism is employed to calibrate the multi-region results using (22) and (23)\" (Page 5); \"redundant embedding across multiple regions combined with majority voting significantly reduces extraction errors\" (Page 8)",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Implicit neural / Localization",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Since low and middle-frequency DCT coefficients are more robust, the low-middle frequency coefficients of odd and even frames are selected using (18) and (19)... where LowFcy and MidFcy are the vectors composed of the selected low-frequency and middle-frequency DCT coefficients, respectively.\" (Page 4); \"Embedding the watermark into the middle and low frequency components of the DCT domain makes it less susceptible to quantization and loss.\" (Page 9)",
+  "dim3_freq_range_reported": "Not reported (low- and middle-frequency DCT coefficients)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"In ERSU-Net, 1D U-Net is enhanced with dual-attention modules, including Channel Attention (CA) and Spatial Attention (SA)\" (Page 2); \"By adjusting Diffproj to the predefined range, multi-watermarks can be embedded in parallel without interfering with each other... The watermark difference coefficients, denoted wmc, are then obtained following the steps in Algorithm 2.\" (Page 4); \"Finally, IDCT is applied to wmcoef, resulting in the watermarked audio frame. By reinserting the watermarked frame into the original audio, the final watermarked audio signal is generated.\" (Page 5)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"the Signal-to-Noise Ratio (SNR)[37] in (24) and the Mean Opinion Score (MOS) in (25) are used to objectively and subjectively assess inaudibility, while the Bit Error Rate (BER)[38] in (26) is used to measure robustness.\" (Page 6); \"Following the ITU-T P.800 standard, 20 listeners are randomly selected to ensure statistical reliability.\" (Page 6); \"resampling attacks, with resampling factors varying from 6 kHz to 192 kHz... MP3 compression attacks... low-pass filtering attacks... additive Gaussian noise attacks... amplitude scaling attacks... cropping attacks, where the cropping ratios range from 1% to 20%.\" (Page 8); \"The attacks include amplitude scaling, Additive White Gaussian Noise (AWGN), echo addition, MP3 compression, resampling, requantization and time scaling.\" (Page 9)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00808",
+  "_stage2_corrections": []
+}

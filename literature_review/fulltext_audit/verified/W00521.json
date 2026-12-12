@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"We selected the STFT as a signal representation in the time-frequency domain due to its invertibility property.\" (Page 3); \"Two models are trained, one with raw speech signals and another with STFT signal representations.\" (Page 2); \"Model A uses STFT as an input, while Model B uses raw audio samples.\" (Page 4)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram",
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Watermark represents a one-dimensional binary message that has a fixed size. This message could also contain meaningful information, but we have chosen to generate a pool of random messages.\" (Page 5); \"The remaining speech was divided into segments of 32768 samples (approximately 2 s).\" (Page 10); \"we tested their imperceptibility and robustness for a fixed watermark size of 512 bits, with the exception of Model B. The results for Model B are laid out for a capacity of 64 bps, i.e., 128-bit watermarks.\" (Page 11); \"An ongoing development handles desynchronization attacks such as time scaling, sample cropping and resampling.\" (Page 13)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"The watermark is present in those time intervals in which the actual speech occurs, while the watermark is missing when the speaker pauses. The watermark is also present in the entire spectrum, which means it would be difficult to erase it.\" (Page 11); \"we downsampled our audio signals to 16 kHz (2 · 8 kHz).\" (Page 10); \"embedder network generates a transformation domain. Latent space representation of the signal is input-dependent.\" (Page 3)",
+  "dim3_freq_range_reported": "Full spectrum (0-8 kHz at 16 kHz sampling rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 3,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"The embedder network architecture is based on the U-net design concept [45], structurally similar to autoencoder networks.\" (Page 4); \"The DNN is trained against the attacks described in Section 4. We assume that these attacks are an integral part of the DNN.\" (Page 4); \"In this paper, we have trained our system against three types of audio watermarking attacks, i.e., Gaussian additive noise, Butterworth filter, and sample suppression.\" (Page 8)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://github.com/kosta-pmf/dnn-audio-watermarking",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "PESQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"we used both PESQ and SNR measures for comparison with other approaches in Table 4.\" (Page 10); \"Table 5 shows the results of watermark detection accuracy in different attack scenarios... BER %: No attacks, RN, LF, SS, RN+LF+SS\" (Pages 11-12); \"Apart from considering every attack separately, we also observed a combination of all attacks\" (Page 11); \"An ongoing development handles desynchronization attacks such as time scaling, sample cropping and resampling.\" (Page 13); \"we have put the implementation details on our techniques into the public domain at https://github.com/kosta-pmf/dnn-audio-watermarking.\" (Page 12)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00521",
+  "_stage2_corrections": []
+}

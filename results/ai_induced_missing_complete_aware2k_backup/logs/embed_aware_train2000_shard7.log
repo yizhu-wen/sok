@@ -1,0 +1,11 @@
+AWARE loaded | torch 2.7.0+cu128 | device cuda
+  embedded 25 new (32/250) in 446s
+  embedded 50 new (57/250) in 969s
+  embedded 75 new (82/250) in 1486s
+  embedded 100 new (107/250) in 1991s
+  embedded 125 new (132/250) in 2517s
+  embedded 150 new (157/250) in 2894s
+  embedded 175 new (182/250) in 3214s
+  embedded 200 new (207/250) in 3570s
+  embedded 225 new (232/250) in 3937s
+embed done: 243 new files, 0 failed, 250 in list

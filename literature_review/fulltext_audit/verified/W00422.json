@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "(Page 2) \"DT CWT uses two independent DWTs... we propose a watermarking method based on DT CWT to embed the watermark signal into the shift invariant domain.\" (Page 3) \"Five-level DT CWT is applied to the extracted audio segment, and we select the low-pass coefficients at level five... Into each of the host vectors, the watermark data bits are then embedded using the DC-DM\"",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "(Page 3) \"A Gaussian random signal generator is used to generate the initial position of an audio segment for embedding the watermark signal.\" (Page 4) \"In addition, the initial position, the dither signal d(w) and the quantization step 1 will be encoded as a key to ensure the security of the system.\" (Page 4) \"Firstly the key is decoded, and the initial position is applied to extract the audio segment\" (Page 5) \"the watermark signal is 16 x 16 image. The audio segment extracted for watermark embedding is set to be 2s.\" (Page 7) \"the proposed method is based on the local segment, and this attack [signal subtraction] will cause the embedded segment to be shifted and eventually lead to the failure of the extraction.\"",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "(Page 2) \"Although the amount of data in low-pass coefficients are much smaller than that of other components, the amount of information in low-pass coefficients are larger than the amount of information on other components. Therefore, we choose the low-pass coefficients for watermarking.\" (Page 3) \"Five-level DT CWT is applied to the extracted audio segment, and we select the low-pass coefficients at level five\"",
+  "dim3_freq_range_reported": "Not reported",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "(Page 3-4) \"Into each of the host vectors, the watermark data bits are then embedded using the DC-DM... qw(x) = round[(x + d(w))/1] x 1 - d(w) ... s = qw(x) + xi * [x - qw(x)]\" (Page 4) \"watermark data bit can be detected by finding the minimum distance using Eq. (5).\"",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "Subjective (MOS/MUSHRA/ABX/SDG)"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "(Page 5) \"Perceptual quality assessment can be performed by measuring Signal to Noise Ratio (SNR) and Subject Difference Grade (SDG).\" \"in all the tested cases, the SDG scores are close to zero, which means that the watermarked audio and the original audio are almost indistinguishable from each other subjectively.\" \"we measure the error rate of the extracted watermark signal by the Bit Error Rate (BER) defined in Eq. (7).\" (Page 6) \"Figure 8-(a) displays the BER results under Mp3 compression, with the compression bit rate varying from 32 kbps to 192 kbps... resampling, with the resampling factor varying from 44.1kHz/8 to 44.1kHz x 8... low-pass filtering, with cut-off frequency varying from 2 kHz to 12 kHz... band-pass filtering... cut-off frequency range varying from 10-8k Hz to 60-8k Hz\" (Page 7) \"the following attacks are tested: (a) Cropping (randomly zero-in 1000 samples); (b) Resampling (44.1 kHz-22.05 kHz-44.1 kHz); (c) Requantization (16 bit-8 bit-16 bit); (d) Signal addition (add 1000 samples at the end); (e) Signal subtraction (subtract the first 1000 samples); (f) MP3 compression (128 kbps or 64 kbps); (g) Amplitude scaling up to 0.85; (h) Noise corruption (zero-mean white Gaussian noise); (i) Low-pass filtering (4 kHz); and (j) Jittering (1/100000 or 1/50000).\"",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": true,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00422",
+  "_stage2_corrections": []
+}

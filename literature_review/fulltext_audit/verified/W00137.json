@@ -1,0 +1,48 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"The procedure begins with the application of a two-level DWT to the audio signal, from which the approximation coefficients, appr, at each level are extracted... Following this, a GBT is applied, projecting appr onto the orthogonal eigenvectors, E, to produce sparse coefficients, spar... spar is reshaped into a 5 * 20 matrix, Y. Finally, SVD is performed on Y, yielding five singular values in descending order\" (Page 4). \"With \\tilde{S}_i obtained, we perform SVD on \\tilde{S}_i to reconstruct the sparse coefficients \\tilde{Y}_i... The inverse GBT (IGBT) is then applied... Next, the inverse DWT (IDWT) is performed on \\tilde{appr}_i to generate the watermarked audio segment \\tilde{A}_i.\" (Page 6).",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "SVD/QR/Schur/Matrix",
+    "Other"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"the watermark W is initially divided into n = |W| segments, denoted as w_1, ..., w_n... Next, the voice activity detection algorithm [35] is applied to eliminate silent sections from the host audio signal A. The remaining voiced portion of A is subsequently partitioned into n segments\" (Page 5). \"we first utilize a linear feedback shift register with L = ceil(log_2(|W|+1)) stages to generate a binary m-sequence M of length equal to that of the watermark W. The watermarking key K is then computed by performing an XOR operation between W and M: K = W \\oplus M.\" (Page 6). \"we propose a sliding window algorithm designed to identify a perfect watermark sequence \\ddot{W} consisting of L consecutive identical bits between the original watermark W and the extracted watermark \\vec{W}.\" (Page 7-8). \"each segment of the host audio signal embeds exactly one watermark bit. Thus, we have n = |W|.\" (Page 8). \"the embedding capacity for each compared method varies across the four recordings of the same genre but different lengths, with values of 102.3 bits/s, 50.2 bits/s, 34.13 bits/s, and 25.6 bits/s, respectively.\" (Page 9; i.e., n = 4096 embedded once across the clip without repetition).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The procedure begins with the application of a two-level DWT to the audio signal, from which the approximation coefficients, appr, at each level are extracted.\" (Page 4). \"For the DWT signal, the approximation coefficients retain most of the energy of the recaptured signal... In contrast, the detail coefficients experience significant attenuation\" (Page 4). Embedding and inverse reconstruction operate exclusively on the 2-level DWT approximation coefficients appr_i (Page 6), without psychoacoustic masking or an explicit Hz sub-band range reported for LRAW (the 1 and 4 kHz thresholds on Page 9 are for the DeAR baseline).",
+  "dim3_freq_range_reported": "Not explicitly reported in Hz (2-level DWT approximation coefficients appr at 44.1 kHz)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"we embed the watermark bit w_i into each S_i using the following singular value quantization rule: \\tilde{s}^3_i = (s^3_i + a*s^4_i)/(a+1) for w_i=0, (s^2_i + b*s^3_i)/(b+1) for w_i=1\" (Page 6). \"We frame watermark extraction as a binary classification problem and train a light gradient boosting machine (LightGBM) [28] using Bayesian optimization [29], [30] and the feature dataset to classify watermark bits.\" (Page 2). \"we apply the CSP and recapturing operations, as detailed in Table III, to each of the 120 watermarked recordings... compile a dataset of 396,000 DWT-GBT-SVD feature samples... After the model is validated on the testing set, the final LightGBM model can be saved and deployed as a watermark extractor.\" (Page 7). Note: the embedder itself is handcrafted and not trained, so there is no distortion layer inserted during training of a neural/ML embedder (the 9 attacks in Table III are applied offline to generate features for training the LightGBM extractor).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://github.com/12fvcbtbgfd/LGBM",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": true,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR",
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "Imperceptibility evaluated via SNR and ODG across 24 test recordings (Page 9-10, Table V); no subjective human listening test. Robustness evaluated via BER (Page 9, Sec V-C; note F1-score is defined for LightGBM validation on Page 7 but not reported in Section VI). No watermark detection FPR/ROC/AUC/EER evaluation (Wilcoxon rank-sum p-values in Tables VI/VIII/X/XII/XIV/XVI compare methods' SNR/ODG/BER). Attacks in Table III and Sec VI-B include: 8 digital DSP attacks (GNA, RQ, AM, RS, LPF, MF, CP, MP3C; Table VII), desynchronization TSM (80%-120%; Table IX) and LSC cropping (20%-90%; Table XI), real physical recapturing with a JBL GO ESSENTIAL loudspeaker and iPhone 12 at 0.5-13 m in small rooms, large rooms, and outdoors (Page 4, Page 9, Page 12, Table XIII, Fig. 8), and hybrid/composite attacks combining recapturing at 1 m with ECSP or TSM (Page 12-13, Table XV). No AI/neural attacks or simulated RIR. Public repo: \"the feature samples, the trained LightGBM model, and the corresponding hyperparameters are made publicly available at https://github.com/12fvcbtbgfd/LGBM.\" (Page 9).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "General Audio",
+  "uid": "W00137",
+  "_stage2_corrections": []
+}

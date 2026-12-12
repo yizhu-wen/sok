@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"the fourth level detail coefficient is selected to be divided into the former packet and the latter packet, which are executed for DCT to get two sets of transform domain coefficients (TDC) respectively.\" (Page 1); \"the r-level DWT is performed on Al to obtain the wavelet coefficient Dl... Perform DCT on De1(r, j) and De2(r, j) to obtain two transform-domain coefficients C1(r, j) and C2(r, j)\" (Page 5)",
+  "dim1_multi_transform": true,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT",
+    "DCT/MDCT/IntDCT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"Suppose that the binary image watermark to be embedded is W = {w(q), 1 <= q <= L}, where w(q) in {0, 1}, L is the length of the watermarks, L <= M.\" (Page 5); \"Step 1: Convert the image watermark into the binary bit stream W = {w(q), 1 <= q <= L} with the length of L. Step 2: The carrier audio A is divided into M audio fragments Al (1 <= l <= M) with the length of N\" (Page 8); \"one-bit watermark can be embedded for each audio fragment.\" (Page 11); \"Without synchronization signal, the watermark extraction begins with the first audio fragment, so this algorithm cannot combat the desynchronization attack\" (Page 16)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"Since the human auditory system is insensitive to minor changes in the high-frequency components of the audio signal, the watermark information can be hidden in these high-frequency components obtained by DWT and DCT... where Ce(r) is the rth level approximation coefficient... watermarks cannot be embedded into this frequency-band... the rth level detail coefficient De(r, n) (n = 1, 2, . . . , N/2^r) can be selected as the embedding frequency band.\" (Page 5); \"(3) Perform four-level DWT on each audio fragment; (4) Embed the watermark into the wavelet coefficient De(4)\" (Page 11)",
+  "dim3_freq_range_reported": "Not reported (4th-level DWT detail subband De(4))",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"If w(q) = 1, modify C1(r, j) and C2(r, j) according to the following Formulas (8) and (9): C'1(r, j) = C1(r, j) x (1 + lambda)Mc/Mc1, C'2(r, j) = C2(r, j) x (1 - lambda)Mc/Mc2... where lambda is the embedding depth and its span is within the interval of (0,1).\" (Page 6); \"(6) The embedding depth is 0.4.\" (Page 11)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy",
+    "NC / NCC / Correlation"
+  ],
+  "dim5_evidence_eval": "\"the quality of the watermarked audio can be determined using signal-to-noise ratio (SNR)... The robustness of the proposed algorithm to resist various attacks is evaluated using the bit error rate (BER)... Normalized correlation (NC) coefficient can be used to compare the similarity\" (Pages 7-8); \"The tested carrier audio signals consist of 20 songs downloaded from the Internet, sampled at 44,100 Hz and 16-bit quantization... Table 1. Experimental results of the signal-to-noise ratio (SNR), normalized correlation (NC), bit error rate (BER) and payload capacity (no attack).\" (Page 11); \"The attack types considered in the test are as follows: A. Low-pass filtering... B-C. Amplitude scaling... D-F. Noise corruption... G-H. MP3 compression... I. Re-sampling... J. Re-quantization... K. Echo addition\" (Pages 12-13); \"Table 2. Average BER values (%) of the extracted watermarks under different attacks.\" (Page 15); \"so this algorithm cannot combat the desynchronization attack\" (Page 16)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00175"
+}

@@ -1,0 +1,47 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"utilizes a spread spectrum technique, a method that spreads the signal energy across a wide frequency band while embedding the watermark additively in the time domain to minimize latency.\" (Page 1); \"The additive embedding process in time domain can be represented as follows: h'(n) = h(n) + \\hat{w}(i)\" (Page 4)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": true,
+  "dim2_evidence": "\"the convolutional encoder from [22] was chosen here with a code rate of Rc = 1/2, L = 7 shift registers, and the generating polynomials in octal numbers (OCT) of 171 OCT and 133 OCT.\" (Page 4); \"since the PN sequence must be known during extraction for correct demodulation, it serves as a key, enhancing security.\" (Page 4); \"utilizing the polynomial generator of the PN sequence used in spread spectrum modulation and demodulation as the key.\" (Page 11); \"obtained over a time window of Wp = 512 samples... The first frame has no message incrusted\" (Page 5-6); \"supports two buffer sizes: 512 and 256 samples.\" (Page 8); \"Efforts will be directed toward improving robustness against a broader range of attacks, particularly desynchronization attacks.\" (Page 12)",
+  "dim2_payload_ecc": true,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "Frame-level",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"spreads the signal energy across a wide frequency band\" (Page 1); \"using the masking threshold determined by the psychoacoustic model designed for MPEG-I Layer III [24] obtained over a time window of Wp = 512 samples... Since the HAS bandwidth is 20 kHz, a value of n = 50 is used.\" (Page 5); \"The psychoacoustic model requires 512 samples to calculate the masking thresholds across the entire bandwidth.\" (Page 7)",
+  "dim3_freq_range_reported": "20 kHz HAS bandwidth at fs = 44.1 kHz (\"entire bandwidth\"; Figures 2 and 5 span 0–22.05 kHz)",
+  "dim3_psychoacoustic_masking": true,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The watermark embedding is additive in the time domain, using a spread spectrum (SS) technique and a low buffer size.\" (Page 2); \"The additive embedding process in time domain can be represented as follows: h'(n) = h(n) + \\hat{w}(i)\" (Page 4); \"An all-pole filter with frequency response G(z)... closely approximates the masking threshold by solving the Yule–Walker equations\" (Page 5)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "ODG/PEAQ"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Since the watermark's imperceptibility is a subjective characteristic, it is evaluated using the perceptual audio quality evaluation algorithm (PEAQ) [26]... returns a parameter called objective difference grade (ODG)\" (Page 7); \"Table 1. Comparison of objective difference grade (ODG) values... ODG... BER\" (Page 8); \"Robustness testing was performed by calculating the bit error rate (BER) after an MP3 compression attack... Proposed: −0.583 [ODG], 110.25 [bps], 0 [BER]\" (Page 11); \"Efforts will be directed toward improving robustness against a broader range of attacks, particularly desynchronization attacks.\" (Page 12); \"Data Availability Statement: Dataset available on request from the authors.\" (Page 12)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00051",
+  "_stage2_corrections": [
+    "dim2_temporal_granularity: changed from 'None' to 'Frame-level' because embedding, perceptual masking, and Wiener filtering operate sequentially on real-time frames/buffers of 512 or 256 samples (11.6 ms or 5.8 ms at 44.1 kHz)."
+  ]
+}

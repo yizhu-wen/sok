@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"The input x is a sliced waveform with length 8192\" (Page 3); \"EF utilizes the mixed latent representation zA + zQR as input and up-samples it through transposed convolutions until the output waveform δx that shares the same dimension as its original waveform x.\" (Page 4); \"each of which receives only equidistantly spaced samples of the watermarked audio, with the spacing controlled by the period parameter p.\" (Page 4) (Note: STFT/Mel-spectrogram is used only in the frequency-domain imperceptibility loss Lfi on Page 5, not as an embedding/decoding transform.)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The input of QR encoder is a multi-dimensional binary vector that carries the QR message z.\" (Page 3); \"We opt for 50 bits for each 8192 audio clip, resulting in a capacity of around 135 per second, based on the sampling rate of 22050.\" (Page 6). No ECC, payload scrambling, cryptographic key, or synchronization mechanism is used in the proposed pipeline.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Learned",
+  "dim3_evidence": "\"The sampling rate used on LJSpeech is 22050.\" (Page 6); \"we get 80 bands mel-scale spectrograms by introducing a mel-filterbank to linear spectrograms.\" (Page 6); \"Mel scale is also involved to better reflect the human perception range in frequency.\" (Page 5). The encoder and decoder operate directly on full-band raw waveforms without handcrafted sub-band bounds or analytical psychoacoustic masking.",
+  "dim3_freq_range_reported": "Not reported (22,050 Hz sampling rate, full-band waveform / 80-band Mel spectrogram loss)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 4,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"We build the AudioQR framework as an end-to-end encoder-decoder based pipeline\" (Page 2); \"The AudioQR encoder is comprised of three subcomponents: the audio encoder, the QR encoder, and the fusion encoder\" (Page 3); \"we comprehensively consider four distinct types of audio distortions ... 1) environment background distortions ... 2) room impulse response distortions ... 3) music surrounding distortions, and 4) Gaussian noise distortion.\" (Page 4); \"δaug = pe ◦ δe + pr ◦ δr + pm ◦ δm + pg ◦ δg\" (Page 5)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "https://github.com/xinghua-qu/AudioQR",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": true,
+  "dim5_eval_composite_attacks": true,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Our code is available at https://github.com/xinghua-qu/AudioQR.\" (Page 1); \"We use bit error rate (BER) to represent the error of decoding QR code from watermarked audios. The corresponding accuracy (ACC) can be calculated as 100 − BER ... we involve the signal to noise (SNR) ratio\" (Page 6); \"we involve BUT Speech@FIT Reverb Database to simulate different reverberations in different places\" (Page 6); \"we apply each audio distortion and their concatenation to the watermarked audio x' with randomly selects strength from [10db, 20db].\" (Page 7); \"Table 2: The robustness evaluation based on RIR, environment background distortion, music background distortion, Gaussian noise distortion , and the concatenation of all distortions.\" (Page 7)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": true,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Speech",
+  "uid": "W00076",
+  "_stage2_corrections": []
+}

@@ -1,0 +1,44 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"Audio samples are converted into the fast Fourier transform (FFT) frequency coefficients, and a watermark is embedded using the quantization index modulation (QIM) method.\" (Page 2); \"selected audio samples are divided as a unit of the FFT tap size, and then the FFT is executed.\" (Page 5); \"watermark-embedded coefficient is converted back into an audio signal through inverse FFT.\" (Page 4)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "FFT/DFT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"The watermark data used in this experiment is a binary logo image of the resolution... This watermark is repeatedly embedded in the selected frequency domain.\" (Page 7); \"35 transient triggers were extracted every 20 seconds... frequency transform is performed using FFT for 8,192 samples... The 25×25 watermark used in this paper is repeatedly embedded in music using the QIM algorithm\" (Page 7-8); \"Next, the gradient magnitude signal envelope is obtained using the Hilbert transform [27] and peak envelope generation... used as a transient trigger.\" (Page 5, 7)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Invariant feature / Peak / Energy",
+  "dim2_temporal_granularity": "Block-level",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"In order to have robustness for compression and various filtering, 3 KHz was selected as the fundamental frequency embedding region. A watermark was embedded in the FFT coefficients in the spectrum between 1 KHz and 3 KHz.\" (Page 8); \"This experiment embedded watermarks in 200 coefficients in the 2.7 K 3.2 KHz region after FFT.\" (Page 9); Table 1 lists \"Embedding Frequency: 1000, 3000, 6000, 12000\" (Page 7)",
+  "dim3_freq_range_reported": "1-3 kHz (main); 2.7-3.2 kHz (capacity exp.); 1/3/6/12 kHz (tested)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"The quantizing method for embedding watermark is defined in Eq. (6)... Watermark bit extraction can be defined as Eq. (7).\" (Page 6); \"this paper finds the optimal watermarking conditions by repeating the embedding-attacking-extracting process after including the attack simulation in the watermark embedding process... adjusting seven parameters (transient peak threshold, minimum transient interval, number of audio samples, decay margin distance, FFT tap size, watermark embedding frequency, and QIM step size).\" (Page 6, 10); \"The method using deep learning is somewhat different from our research direction.\" (Page 3)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": true,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "Table 2, 4, 5 report \"PSNR [dB]\" and Table 3 reports \"SNR (dB)\" and \"BER\" (Pages 9-11); Table 6 and Table 7 report BER under \"Low-Pass Filtering (4 kHz, 500 Hz)\", \"High-Pass Filtering\", \"MP3 (128/112/64/32 kbps)\", \"AWGN (30/20/15 dB)\", \"Amplitude Scaling (0.8, 1.2)\", \"Echo Addition (50 ms, 5%; 300 ms, 40%)\", \"Resampling (22050/11025/8000 Hz)\", \"Requantization (16-8-16, 16-24-16 bits)\", and \"Shifting (5/10/20/50/100/150 samples)\" (Pages 11-12); \"Cropping is omitted in this table... experimental results of attacks on crops were excluded.\" (Page 12); \"Data availability: No data was used for the research described in the article.\" (Page 13)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Music",
+  "uid": "W00228"
+}

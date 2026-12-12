@@ -1,0 +1,45 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"we first transfer it into the frequency domain by a differential DWT and obtain the corresponding approximate coefficients A_ac and detail coefficients A_dc, i.e., A_ac, A_dc = DWT(A)\" (Page 3); \"we adopt inverse DWT (IDWT) to transform the watermarked approximate coefficients A^W_ac back to the watermarked audio A^W\" (Page 3).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "DWT/LWT/DWPT/SWT"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"In the testing process, the same watermark bit sequence of 100 bits is embedded for all testing audios.\" and \"wav audio with 500k sample points in length.\" (Page 5); \"Considering the de-synchronization introduced by digital-to-analog conversion, we design a synchronization strategy... Specifically, we shift the target re-recorded audio within a pre-defined range (3/44.1 s, 8/44.1 s) and calculate the corresponding bit recovery accuracy (ACC), in which the highest one is regarded as the final ACC.\" (Page 5). No ECC, scrambling, or cryptographic key is described.",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "Sliding window / Brute-force / DTW",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Hybrid",
+  "dim3_evidence": "\"Motivated by traditional audio watermarking, we propose embedding the watermark into the low frequency of the raw audio, namely, leveraging A_ac as the audio cover. Meanwhile, A_dc is deposited for subsequent audio reconstruction.\" (Page 3); \"we introduce the differential time-frequency transform and its corresponding reverse transform into the end-to-end training process, which can automatically search for the optimal embedding frequency\" (Page 2). Sampling rate is 44.1 kHz (Page 5) and band-pass filtering in the distortion layer uses 1 kHz to 4 kHz (Page 5).",
+  "dim3_freq_range_reported": "Low-frequency DWT approximate coefficients A_ac (44.1 kHz audio; band-pass distortion layer 1-4 kHz)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": true,
+  "dim4_distortion_layer_count": 3,
+  "dim4_embedder_type": "Trained neural encoder / INN",
+  "dim4_evidence": "\"For the encoder En, we adopt a fully convolutional network... Similar to En, the decoder De and the discriminator D also utilize a fully convolutional network... we leverage 1D convolution rather than 2D convolution in basic networks\" (Page 4-5); \"introduce a differential audio re-recording operation DAR, which consists of three components: environment reverberation, band-pass filtering, and Gaussian noise.\" (Page 3). (An enhanced variant on Page 6 adds 6 common distortions during mini-batch training.)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": true,
+  "dim5_eval_attacks_simulated_rir": true,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "SNR/PSNR/SegSNR/SDR"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"To measure the fidelity of the watermarked audio, the signal-to-noise ratio (SNR) is adopted... Besides, we take the average bit recovery accuracy ACC, calculated from 200 testing audios, to evaluate the robustness\" (Page 5); \"For re-recording experiments, we use one consumer-grade speaker, SENNHEISER Sp10... and a consumer-grade microphone, ATR2100-USB\" (Page 5) and \"Apple iPhone12 pro\" (Page 7); \"evaluate it under other common distortions... Gaussian noise... MP3 compression... Band-pass... Re-sampling... Dropout... Amplitude Modification... Re-quantization... Median Filtering\" (Page 6, Table 3); \"simulated reverberation is implemented by convolving watermarked audios and impulse responses\" (Page 7, Fig. 7c). No human listening test, FPR/ROC/AUC/EER, AI/neural attacks, composite attacks, or source code URL are present.",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Post-hoc AI",
+  "target_modality": "Music",
+  "uid": "W00621",
+  "_stage2_corrections": []
+}

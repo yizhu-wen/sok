@@ -1,0 +1,43 @@
+{
+  "dim1_domain": "Transform",
+  "dim1_evidence": "\"converting a sound source to time-frequency representation using short time Fourier transform, inserting a specific shape into the magnitude component, and then restoring it back to the sound source using the watermarked magnitude component and the phase component of the original sound source\" (Page 2); \"element wise multiplication of the watermark filter and the magnitude of the short time Fourier transform (STFT) of the original audio\" (Page 2).",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "STFT/Spectrogram"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"identify whether a deep learning based audio classification model is trained with the watermarked audio classification dataset or not by using only the classification results\" (Page 1); \"The time axis position of the watermark (l_t) is selected where the moving average filter value of the sound pressure level of the sound source is largest.\" (Page 2); no bit payload, ECC, scrambling, cryptographic key, or receiver synchronization is used (Pages 2-3).",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Band-limited",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"The frequency axis position of the watermark (l_f) is calculated as the one fifth frequency bin from lower frequencies of the magnitude feature. The watermark’s time and frequency axis lengths (s_t, s_f) were chosen as one fifth of the length of time and frequency axis of the magnitude feature.\" (Page 2); \"multiplying the original signal by a constant value rather than replacing them with absolute values to make it difficult for humans to distinguish.\" (Page 2).",
+  "dim3_freq_range_reported": "1/5 of frequency axis length starting at 1/5 frequency bin from lower frequencies (Hz not reported)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"A watermark filter (WF) with two diagonal shapes is then created using Algorithm 1. The watermarked magnate (WM) is calculated by element wise multiplication of the watermark filter and the magnitude of the short time Fourier transform (STFT) of the original audio (Fig.3).\" (Page 2); Algorithm 1 defines the deterministic filter WF without neural training or distortion layers (Page 3).",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": false,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [],
+  "dim5_eval_robustness_metrics": [
+    "Detection Accuracy / F1 / Precision / Recall"
+  ],
+  "dim5_evidence_eval": "\"Two evaluation criteria were selected to confirm the usefulness of the proposed watermark system. One is misclassification accuracy intended by watermarks... Another criteria is the classification accuracy of the watermarked class... expressed as accuracy drop.\" (Page 3); \"confirmed watermark detection accuracy of 75 % or higher when watermarking 20 % data of the watermarked class (k = 20) compared to the baseline model trained with the dataset without watermarking (k = 0).\" (Page 4); only classifier TFR parameters (window/hop size, Mel bins) and model architectures (ConvNet, vggish) were varied (Pages 3-4); \"Subsequent research will be conducted on the effect of adding noise... and watermarked sound propagating through air.\" (Page 4); footnote 1 provides audio samples only: \"audio samples available at : https://github.com/WansooKimGit/AudioWatermarkSample\" (Page 2).",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "General Audio",
+  "uid": "W00619",
+  "_stage2_corrections": []
+}

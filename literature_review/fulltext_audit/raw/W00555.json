@@ -1,0 +1,46 @@
+{
+  "dim1_domain": "Time/Waveform",
+  "dim1_evidence": "\"Watermarks are embedded as the echoes of the sparse component for robust extraction.\" (Page 1); \"y(n) = x(n)+ξ(s(n) ⊗(hp(n)+hq(n)))\" (Page 2); \"Watermarks can be extracted with a basic cepstral analysis of Eq. (14)\" (Page 3)",
+  "dim1_multi_transform": false,
+  "dim1_transforms": [
+    "Time/Waveform/Echo",
+    "Cepstrum/MFCC/LPC"
+  ],
+  "dim2_cryptographic_key": false,
+  "dim2_evidence": "\"A one-bit watermark is embedded by separately performing the echo kernels on the sparse and low-rank components.\" (Page 1); \"One benefit leading to better security is that the embedded echoes can hardly be extracted without prior knowledge on how the sparse component was extracted and what parameters were used.\" (Page 1); \"Given a speech signal, we divide it into nonoverlapping frames.\" (Page 2); \"The embedded watermark was a random binary sequence. The embedding capacities were set as 6, 10, 13, 18, 25, 40, 70, and 160 bps.\" (Page 3)",
+  "dim2_payload_ecc": false,
+  "dim2_payload_scrambling": false,
+  "dim2_sync_mechanism": "None",
+  "dim2_temporal_granularity": "None",
+  "dim3_band_coverage": "Full-band",
+  "dim3_band_selection": "Handcrafted",
+  "dim3_evidence": "\"the proposed kernels are performed on only part of the speech, i.e., its sparse component, which is obtained by sparse subspace clustering (SSC).\" (Page 1); \"the watermarked signal y(n) is obtained by only emphasizing the sparse component, s(n), i.e., y(n) = x(n)+ξs(n) ⊗hp(n) + ξs(n) ⊗hq(n)\" (Page 2); \"The 12 speech signals in the ATR database (B set) (8.1-sec, 20 kHz, and 16 bits) were used as stimuli [26].\" (Page 3)",
+  "dim3_freq_range_reported": "Not reported (full-band; 20 kHz sampling rate)",
+  "dim3_psychoacoustic_masking": false,
+  "dim4_distortion_layer": false,
+  "dim4_distortion_layer_count": 0,
+  "dim4_embedder_type": "Handcrafted coeff./phase mod.",
+  "dim4_evidence": "\"Watermarks are embedded to emphasize the sparse component with self-compensated echo kernels, which consists of two independent echo kernels hp(n) and hq(n)\" (Page 2); \"hp(n) = aδ(n−d∗) + aδ(n+d∗), hq(n) = −aδ(n−d∗−∆) −aδ(n+d∗+∆)\" (Page 2); \"The most dominant peaks appear at n = d∗and n = d∗+ ∆can be used for watermark extraction.\" (Page 3)",
+  "dim4_uses_inn": false,
+  "dim5_code_url": "",
+  "dim5_eval_attacks_ai_neural": false,
+  "dim5_eval_attacks_desync": false,
+  "dim5_eval_attacks_digital_dsp": true,
+  "dim5_eval_attacks_physical_real": false,
+  "dim5_eval_attacks_simulated_rir": false,
+  "dim5_eval_composite_attacks": false,
+  "dim5_eval_imperceptibility_metrics": [
+    "PESQ",
+    "LSD/MCD/FAD/Mel-dist"
+  ],
+  "dim5_eval_robustness_metrics": [
+    "BER / Bit Accuracy"
+  ],
+  "dim5_evidence_eval": "\"Inaudibility was measured in terms of the log-spectrum distortion (LSD) [24] and a perceptual evaluation of speech quality (PESQ) [25].\" (Page 3); \"The bit detection rate (BDR), which is defined as the ratio between the correctly extracted bits and the embedded bits, was selected to evaluate robustness.\" (Page 3); \"The 12 speech signals in the ATR database (B set) (8.1-sec, 20 kHz, and 16 bits) were used as stimuli [26].\" (Page 3); \"Robustness was evaluated against several speech processings and two typical speech codecs. These included re-sampling (24 kHz and 12 kHz), re-quantization (24 bits and 8 bits), speech analysis/synthesis using gammatone filter-bank (GTFB) and short-time Fourier transform (STFT), and speech codecs G.711 and G.726.\" (Page 4)",
+  "dim5_fpr_calibrated_eval": false,
+  "dim5_open_source_code": false,
+  "dim5_subjective_listening_test": false,
+  "paradigm": "Traditional",
+  "target_modality": "Speech",
+  "uid": "W00555"
+}

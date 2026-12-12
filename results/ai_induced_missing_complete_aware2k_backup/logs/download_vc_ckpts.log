@@ -1,0 +1,25 @@
+v1.1.1 [('dvector-step250000.pt', 5714361), ('log_melspectrogram.pt', 59801), ('sox_effects.pt', 4190), ('wav2mel.pt', 62866)]
+v1.01 [('dvector-step250000.pt', 5714233), ('log_melspectrogram.pt', 59801), ('sox_effects.pt', 4190), ('wav2mel.pt', 62866)]
+adain_ckpt 0
+attr 0
+frag 0
+fvoc 0
+w2v 0
+gdown 0
+-rw-rw-r-- 1 user  user       4321 Dec  6 08:36 ai_distortions_code/vc/adaptive_voice_conversion/attr.pkl
+-rw-rw-r-- 1 user  user   36197052 Dec  6 08:36 ai_distortions_code/vc/adaptive_voice_conversion/vctk_model.ckpt
+
+ai_distortions_code/vc/FragmentVC/checkpoints:
+total 1135848
+drwxrwxr-x 2 user  user        4096 Dec  6 08:36 .
+drwxrwxr-x 5 user  user        4096 Dec  6 08:35 ..
+-rw-rw-r-- 1 user  user   192142570 Dec  6 08:36 fragmentvc.pt
+-rw-rw-r-- 1 user  user    20451359 Dec  6 08:36 vocoder.pt
+-rw-rw-r-- 1 user  user   950500491 Dec  6 08:36 wav2vec_small.pt
+
+third_party/dl_mediumvc:
+total 348456
+drwxrwxr-x 2 user  user        4096 Dec  6 08:36 .
+drwxrwxr-x 4 user  user        4096 Dec  6 08:35 ..
+-rw------- 1 user  user   356809201 Oct  1  2021 mediumvc_pretrained.bin
+third_party/dl_mediumvc/mediumvc_pretrained.bin: 7-zip archive data, version 0.4
