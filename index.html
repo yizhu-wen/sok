@@ -441,177 +441,65 @@
     .quality-table.wrap-first th:first-child { white-space: normal; min-width: 170px; text-align: left; }
 
     /* ── Audio demo section ── */
-    .demo-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: end;
-      margin-bottom: 20px;
+    .demo-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: -6px 0 22px; }
+    .demo-jump a {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+      border: 1px solid var(--line); border-radius: 999px; background: var(--paper);
+      color: var(--ink); font-size: 0.85rem; font-weight: 600;
     }
-
-    .demo-controls label {
-      display: block;
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 4px;
+    .demo-jump a:hover { background: var(--wash); text-decoration: none; }
+    .demo-jump span {
+      color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums;
     }
-
-    .demo-controls select,
-    .demo-controls input {
-      min-height: 38px;
-      padding: 6px 12px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--ink);
-      font: inherit;
-      font-size: 0.9rem;
-      min-width: 180px;
-    }
-
-    .demo-count {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 16px;
-    }
-
-    /* ── Distortion group cards ── */
-    .distortion-group {
-      margin-bottom: 16px;
-    }
-
-    .distortion-group-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 18px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      cursor: pointer;
-      user-select: none;
-      transition: background 0.15s;
-    }
-
-    .distortion-group-header:hover { background: var(--wash); }
-
-    .distortion-group-header .group-title {
-      font-weight: 700;
-      font-size: 1rem;
-    }
-
-    .distortion-group-header .group-meta {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .distortion-group-header .chevron {
-      transition: transform 0.2s;
-      width: 20px;
-      height: 20px;
-      fill: var(--muted);
-    }
-
-    .distortion-group.open .chevron { transform: rotate(180deg); }
-
-    .distortion-group-body {
-      display: none;
-      padding: 0;
-    }
-
-    .distortion-group.open .distortion-group-body { display: block; }
-
-    .setting-group {
-      border: 1px solid var(--line);
-      border-top: 0;
-      background: var(--paper);
-    }
-
-    .setting-group:last-child { border-radius: 0 0 var(--radius) var(--radius); }
-
-    .setting-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 18px 10px 32px;
-      background: var(--wash);
-      border-bottom: 1px solid var(--line);
-      font-size: 0.9rem;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .setting-header:hover { background: #eef1ee; }
-
-    .setting-header .setting-name { font-weight: 600; color: var(--ink); }
-    .setting-header .setting-info { color: var(--muted); font-size: 0.82rem; }
-
-    .setting-body { display: none; }
-    .setting-group.open .setting-body { display: block; }
-
-    .sample-row {
-      display: grid;
-      grid-template-columns: 36px 1fr 260px;
-      gap: 12px;
-      align-items: center;
-      padding: 10px 18px 10px 44px;
-      border-bottom: 1px solid #f0f2f0;
-      font-size: 0.88rem;
-    }
-
-    .sample-row:last-child { border-bottom: 0; }
-
-    .sample-idx {
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      text-align: center;
-    }
-
-    .sample-info { color: var(--muted); }
-    .sample-info strong { color: var(--ink); display: block; }
-
-    .sample-row audio {
-      width: 100%;
-      max-width: 260px;
-      height: 36px;
-    }
-
-    .show-more-btn {
-      display: block;
-      width: 100%;
-      padding: 8px;
-      background: var(--wash);
-      border: none;
-      border-top: 1px solid var(--line);
-      color: var(--blue);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .show-more-btn:hover { background: #eef1ee; }
 
     .category-banner {
-      margin-top: 28px;
-      margin-bottom: 14px;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 1.1rem;
+      margin: 32px 0 14px; padding: 10px 16px; border-radius: 8px;
+      font-weight: 700; font-size: 1.1rem; scroll-margin-top: 16px;
     }
-
-    .category-banner:first-of-type { margin-top: 0; }
-
+    .category-banner small { margin-left: 8px; font-size: 0.8rem; font-weight: 600; opacity: 0.75; }
+    .demo-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .cat-digital { background: #dbeafe; color: #1e40af; }
     .cat-physical { background: #fef3c7; color: #92400e; }
     .cat-ai { background: #ede9fe; color: #5b21b6; }
+    .demo-subhead { margin: 18px 0 10px; font-size: 0.95rem; color: var(--muted); }
+
+    .demo-table { display: grid; gap: 12px; }
+    .demo-row {
+      display: grid; grid-template-columns: 170px 1fr 1fr; gap: 14px; align-items: start;
+      padding: 14px; background: var(--paper); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow-sm);
+    }
+    .demo-attack { display: flex; flex-direction: column; gap: 2px; padding-top: 2px; }
+    .demo-attack strong { font-size: 0.95rem; }
+    .demo-attack span { color: var(--muted); font-size: 0.85rem; }
+
+    .demo-cards {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px;
+    }
+    .demo-card {
+      display: flex; flex-direction: column; gap: 10px; padding: 14px;
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow-sm);
+    }
+
+    .demo-clip { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .demo-clip figcaption {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      color: var(--muted); font-size: 0.78rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .demo-clip audio { width: 100%; height: 36px; }
+    .demo-clip img {
+      display: block; width: 100%; height: auto; aspect-ratio: 3 / 1;
+      border: 1px solid var(--line); border-radius: 6px; background: var(--wash);
+    }
+    .acc-badge {
+      flex: none; white-space: nowrap; padding: 3px 10px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700;
+      text-transform: none; letter-spacing: 0; font-variant-numeric: tabular-nums;
+    }
+    .acc-badge.good { background: var(--accent-light); color: var(--accent); }
+    .acc-badge.bad { background: #fde8e6; color: var(--red); }
 
     /* ── Footer ── */
     footer {
@@ -634,15 +522,17 @@
       .image-pair { grid-template-columns: 1fr; }
       .tts-chart-row { grid-template-columns: repeat(2, 1fr); }
       .kf-list, .overview-stack .rq-list { grid-template-columns: 1fr; }
+      .demo-row { grid-template-columns: 1fr 1fr; }
+      .demo-row .demo-attack { grid-column: 1 / -1; flex-direction: row; gap: 8px; align-items: baseline; }
     }
 
     @media (max-width: 560px) {
       .hero { padding: 36px 16px 32px; }
       .hero h1 { font-size: 1.4rem; }
       .facts-grid { grid-template-columns: 1fr 1fr; }
-      .sample-row { grid-template-columns: 1fr; gap: 6px; }
-      .sample-row audio { max-width: 100%; }
-      .demo-controls select, .demo-controls input { min-width: 140px; }
+      .demo-row { grid-template-columns: 1fr; }
+      .demo-cards { grid-template-columns: 1fr; }
+      .category-banner small { display: block; margin: 2px 0 0; }
     }
   </style>
 </head>
@@ -1078,28 +968,66 @@
       <section id="audio-demos">
         <h2 class="section-title">Audio Demos</h2>
         <p class="section-lead">
-          Listen to representative audio samples for each distortion setting.
-          Samples are grouped by distortion type. Expand a group to browse
-          individual settings, then expand a setting to listen to more samples.
+          47 representative attacked clips, each shown with its spectrogram
+          (0&ndash;8&nbsp;kHz, the 16&nbsp;kHz evaluation band; dB relative to the clip&rsquo;s peak).
+          Digital-level attacks are shown on LJSpeech speech and M4Singer music. Physical-level and
+          AI-induced attacks are shown on Timbre-watermarked LJSpeech speech, with Timbre&rsquo;s bit
+          accuracy decoded from the clip itself (green &ge;&nbsp;80%); the paper&rsquo;s results average
+          the full test sets.
         </p>
+        <nav class="demo-jump">
+          <a href="#demo-digital">Digital-level <span>15</span></a>
+          <a href="#demo-physical">Physical-level <span>5</span></a>
+          <a href="#demo-ai">AI-induced <span>12</span></a>
+        </nav>
 
-        <div class="demo-controls">
-          <div>
-            <label for="filter-category">Category</label>
-            <select id="filter-category"><option value="">All categories</option></select>
-          </div>
-          <div>
-            <label for="filter-distortion">Distortion</label>
-            <select id="filter-distortion"><option value="">All distortions</option></select>
-          </div>
-          <div>
-            <label for="filter-search">Search</label>
-            <input id="filter-search" type="search" placeholder="Type to filter...">
-          </div>
+        <h3 class="category-banner cat-digital" id="demo-digital">Digital-level attacks <small>LJSpeech speech &middot; M4Singer music</small></h3>
+        <div class="demo-table">
+<div class="demo-row"><div class="demo-attack"><strong>Pitch shift</strong><span>+12.5 cents</span></div><figure class="demo-clip"><figcaption><span>Speech · LJSpeech</span></figcaption><audio controls preload="none" src="demo_audio_clips/328-digital-level-pitch-shift-speech-ljspeech-setting-12-5.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/328-digital-level-pitch-shift-speech-ljspeech-setting-12-5.webp" alt="Spectrogram: Pitch shift, +12.5 cents, Speech · LJSpeech"></figure><figure class="demo-clip"><figcaption><span>Music · M4Singer</span></figcaption><audio controls preload="none" src="demo_audio_clips/308-digital-level-pitch-shift-music-m4singer-setting-12-5.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/308-digital-level-pitch-shift-music-m4singer-setting-12-5.webp" alt="Spectrogram: Pitch shift, +12.5 cents, Music · M4Singer"></figure></div>
+<div class="demo-row"><div class="demo-attack"><strong>Pitch shift</strong><span>+100 cents</span></div><figure class="demo-clip"><figcaption><span>Speech · LJSpeech</span></figcaption><audio controls preload="none" src="demo_audio_clips/327-digital-level-pitch-shift-speech-ljspeech-setting-100.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/327-digital-level-pitch-shift-speech-ljspeech-setting-100.webp" alt="Spectrogram: Pitch shift, +100 cents, Speech · LJSpeech"></figure><figure class="demo-clip"><figcaption><span>Music · M4Singer</span></figcaption><audio controls preload="none" src="demo_audio_clips/307-digital-level-pitch-shift-music-m4singer-setting-100.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/307-digital-level-pitch-shift-music-m4singer-setting-100.webp" alt="Spectrogram: Pitch shift, +100 cents, Music · M4Singer"></figure></div>
+<div class="demo-row"><div class="demo-attack"><strong>Time stretch</strong><span>0.9×</span></div><figure class="demo-clip"><figcaption><span>Speech · LJSpeech</span></figcaption><audio controls preload="none" src="demo_audio_clips/507-digital-level-time-stretch-speech-ljspeech-setting-0-9.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/507-digital-level-time-stretch-speech-ljspeech-setting-0-9.webp" alt="Spectrogram: Time stretch, 0.9×, Speech · LJSpeech"></figure><figure class="demo-clip"><figcaption><span>Music · M4Singer</span></figcaption><audio controls preload="none" src="demo_audio_clips/485-digital-level-time-stretch-music-m4singer-setting-0-9.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/485-digital-level-time-stretch-music-m4singer-setting-0-9.webp" alt="Spectrogram: Time stretch, 0.9×, Music · M4Singer"></figure></div>
+<div class="demo-row"><div class="demo-attack"><strong>Time stretch</strong><span>1.5×</span></div><figure class="demo-clip"><figcaption><span>Speech · LJSpeech</span></figcaption><audio controls preload="none" src="demo_audio_clips/512-digital-level-time-stretch-speech-ljspeech-setting-1-5.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/512-digital-level-time-stretch-speech-ljspeech-setting-1-5.webp" alt="Spectrogram: Time stretch, 1.5×, Speech · LJSpeech"></figure><figure class="demo-clip"><figcaption><span>Music · M4Singer</span></figcaption><audio controls preload="none" src="demo_audio_clips/490-digital-level-time-stretch-music-m4singer-setting-1-5.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/490-digital-level-time-stretch-music-m4singer-setting-1-5.webp" alt="Spectrogram: Time stretch, 1.5×, Music · M4Singer"></figure></div>
+<div class="demo-row"><div class="demo-attack"><strong>Audio cutting</strong><span>50% zeroed</span></div><figure class="demo-clip"><figcaption><span>Speech · LJSpeech</span></figcaption><audio controls preload="none" src="demo_audio_clips/100-digital-level-cutting-audio-speech-ljspeech-setting-50.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/100-digital-level-cutting-audio-speech-ljspeech-setting-50.webp" alt="Spectrogram: Audio cutting, 50% zeroed, Speech · LJSpeech"></figure><figure class="demo-clip"><figcaption><span>Music · M4Singer</span></figcaption><audio controls preload="none" src="demo_audio_clips/088-digital-level-cutting-audio-music-m4singer-setting-50.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/088-digital-level-cutting-audio-music-m4singer-setting-50.webp" alt="Spectrogram: Audio cutting, 50% zeroed, Music · M4Singer"></figure></div>
+<div class="demo-row"><div class="demo-attack"><strong>Audio cutting</strong><span>95% zeroed</span></div><figure class="demo-clip"><figcaption><span>Speech · LJSpeech</span></figcaption><audio controls preload="none" src="demo_audio_clips/103-digital-level-cutting-audio-speech-ljspeech-setting-95.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/103-digital-level-cutting-audio-speech-ljspeech-setting-95.webp" alt="Spectrogram: Audio cutting, 95% zeroed, Speech · LJSpeech"></figure><figure class="demo-clip"><figcaption><span>Music · M4Singer</span></figcaption><audio controls preload="none" src="demo_audio_clips/091-digital-level-cutting-audio-music-m4singer-setting-95.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/091-digital-level-cutting-audio-music-m4singer-setting-95.webp" alt="Spectrogram: Audio cutting, 95% zeroed, Music · M4Singer"></figure></div>
+<div class="demo-row"><div class="demo-attack"><strong>Gaussian noise</strong><span>SNR 20 dB</span></div><figure class="demo-clip"><figcaption><span>Speech · LJSpeech</span></figcaption><audio controls preload="none" src="demo_audio_clips/139-digital-level-gaussian-noise-speech-ljspeech-setting-20.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/139-digital-level-gaussian-noise-speech-ljspeech-setting-20.webp" alt="Spectrogram: Gaussian noise, SNR 20 dB, Speech · LJSpeech"></figure><figure class="demo-clip"><figcaption><span>Music · M4Singer</span></figcaption><audio controls preload="none" src="demo_audio_clips/119-digital-level-gaussian-noise-music-m4singer-setting-20.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/119-digital-level-gaussian-noise-music-m4singer-setting-20.webp" alt="Spectrogram: Gaussian noise, SNR 20 dB, Music · M4Singer"></figure></div>
+<div class="demo-row"><div class="demo-attack"><strong>Background noise</strong><span>DEMAND kitchen, SNR 0 dB</span></div><figure class="demo-clip"><figcaption><span>Speech · LJSpeech</span></figcaption><audio controls preload="none" src="demo_audio_clips/003-digital-level-background-noise-speech-ljspeech-setting-dkitchen.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/003-digital-level-background-noise-speech-ljspeech-setting-dkitchen.webp" alt="Spectrogram: Background noise, DEMAND kitchen, SNR 0 dB, Speech · LJSpeech"></figure><figure class="demo-clip"><figcaption><span>Music · M4Singer</span></figcaption><audio controls preload="none" src="demo_audio_clips/001-digital-level-background-noise-music-m4singer-setting-dkitchen.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/001-digital-level-background-noise-music-m4singer-setting-dkitchen.webp" alt="Spectrogram: Background noise, DEMAND kitchen, SNR 0 dB, Music · M4Singer"></figure></div>
+<div class="demo-row"><div class="demo-attack"><strong>Reverberation</strong><span>lecture-room RIR</span></div><figure class="demo-clip"><figcaption><span>Speech · LJSpeech</span></figcaption><audio controls preload="none" src="demo_audio_clips/406-digital-level-reverberation-speech-ljspeech-setting-bin-lecture.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/406-digital-level-reverberation-speech-ljspeech-setting-bin-lecture.webp" alt="Spectrogram: Reverberation, lecture-room RIR, Speech · LJSpeech"></figure><figure class="demo-clip"><figcaption><span>Music · M4Singer</span></figcaption><audio controls preload="none" src="demo_audio_clips/374-digital-level-reverberation-music-m4singer-setting-bin-lecture.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/374-digital-level-reverberation-music-m4singer-setting-bin-lecture.webp" alt="Spectrogram: Reverberation, lecture-room RIR, Music · M4Singer"></figure></div>
+<div class="demo-row"><div class="demo-attack"><strong>Low-pass filter</strong><span>2 kHz cutoff</span></div><figure class="demo-clip"><figcaption><span>Speech · LJSpeech</span></figcaption><audio controls preload="none" src="demo_audio_clips/225-digital-level-low-pass-filter-speech-ljspeech-setting-2000.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/225-digital-level-low-pass-filter-speech-ljspeech-setting-2000.webp" alt="Spectrogram: Low-pass filter, 2 kHz cutoff, Speech · LJSpeech"></figure><figure class="demo-clip"><figcaption><span>Music · M4Singer</span></figcaption><audio controls preload="none" src="demo_audio_clips/209-digital-level-low-pass-filter-music-m4singer-setting-2000.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/209-digital-level-low-pass-filter-music-m4singer-setting-2000.webp" alt="Spectrogram: Low-pass filter, 2 kHz cutoff, Music · M4Singer"></figure></div>
+<div class="demo-row"><div class="demo-attack"><strong>High-pass filter</strong><span>1 kHz cutoff</span></div><figure class="demo-clip"><figcaption><span>Speech · LJSpeech</span></figcaption><audio controls preload="none" src="demo_audio_clips/183-digital-level-high-pass-filter-speech-ljspeech-setting-1000.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/183-digital-level-high-pass-filter-speech-ljspeech-setting-1000.webp" alt="Spectrogram: High-pass filter, 1 kHz cutoff, Speech · LJSpeech"></figure><figure class="demo-clip"><figcaption><span>Music · M4Singer</span></figcaption><audio controls preload="none" src="demo_audio_clips/167-digital-level-high-pass-filter-music-m4singer-setting-1000.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/167-digital-level-high-pass-filter-music-m4singer-setting-1000.webp" alt="Spectrogram: High-pass filter, 1 kHz cutoff, Music · M4Singer"></figure></div>
+<div class="demo-row"><div class="demo-attack"><strong>MP3 compression</strong><span>16 kbps</span></div><figure class="demo-clip"><figcaption><span>Speech · LJSpeech</span></figcaption><audio controls preload="none" src="demo_audio_clips/272-digital-level-mp3-compression-speech-ljspeech-setting-16.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/272-digital-level-mp3-compression-speech-ljspeech-setting-16.webp" alt="Spectrogram: MP3 compression, 16 kbps, Speech · LJSpeech"></figure><figure class="demo-clip"><figcaption><span>Music · M4Singer</span></figcaption><audio controls preload="none" src="demo_audio_clips/248-digital-level-mp3-compression-music-m4singer-setting-16.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/248-digital-level-mp3-compression-music-m4singer-setting-16.webp" alt="Spectrogram: MP3 compression, 16 kbps, Music · M4Singer"></figure></div>
+<div class="demo-row"><div class="demo-attack"><strong>Resampling</strong><span>16 → 4 → 16 kHz</span></div><figure class="demo-clip"><figcaption><span>Speech · LJSpeech</span></figcaption><audio controls preload="none" src="demo_audio_clips/364-digital-level-resampling-speech-ljspeech-setting-4.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/364-digital-level-resampling-speech-ljspeech-setting-4.webp" alt="Spectrogram: Resampling, 16 → 4 → 16 kHz, Speech · LJSpeech"></figure><figure class="demo-clip"><figcaption><span>Music · M4Singer</span></figcaption><audio controls preload="none" src="demo_audio_clips/358-digital-level-resampling-music-m4singer-setting-4.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/358-digital-level-resampling-music-m4singer-setting-4.webp" alt="Spectrogram: Resampling, 16 → 4 → 16 kHz, Music · M4Singer"></figure></div>
+<div class="demo-row"><div class="demo-attack"><strong>Bitcrush</strong><span>4 bits</span></div><figure class="demo-clip"><figcaption><span>Speech · LJSpeech</span></figcaption><audio controls preload="none" src="demo_audio_clips/072-digital-level-bitcrush-speech-ljspeech-setting-4.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/072-digital-level-bitcrush-speech-ljspeech-setting-4.webp" alt="Spectrogram: Bitcrush, 4 bits, Speech · LJSpeech"></figure><figure class="demo-clip"><figcaption><span>Music · M4Singer</span></figcaption><audio controls preload="none" src="demo_audio_clips/060-digital-level-bitcrush-music-m4singer-setting-4.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/060-digital-level-bitcrush-music-m4singer-setting-4.webp" alt="Spectrogram: Bitcrush, 4 bits, Music · M4Singer"></figure></div>
+<div class="demo-row"><div class="demo-attack"><strong>Sample suppression</strong><span>10% of samples</span></div><figure class="demo-clip"><figcaption><span>Speech · LJSpeech</span></figcaption><audio controls preload="none" src="demo_audio_clips/466-digital-level-sample-suppression-speech-ljspeech-setting-10.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/466-digital-level-sample-suppression-speech-ljspeech-setting-10.webp" alt="Spectrogram: Sample suppression, 10% of samples, Speech · LJSpeech"></figure><figure class="demo-clip"><figcaption><span>Music · M4Singer</span></figcaption><audio controls preload="none" src="demo_audio_clips/454-digital-level-sample-suppression-music-m4singer-setting-10.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/454-digital-level-sample-suppression-music-m4singer-setting-10.webp" alt="Spectrogram: Sample suppression, 10% of samples, Music · M4Singer"></figure></div>
         </div>
 
-        <div id="demo-count" class="demo-count">Loading audio demos...</div>
-        <div id="demo-container"></div>
+        <h3 class="category-banner cat-physical" id="demo-physical">Physical-level attacks <small>Timbre-watermarked LJSpeech</small></h3>
+        <div class="demo-cards">
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>0.5 m, default devices</strong><span>Re-recording</span></div><span class="acc-badge good" title="Timbre bit accuracy decoded from this clip">Acc 100%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/561-physical-level-re-recording-distance-close-timbre.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/561-physical-level-re-recording-distance-close-timbre.webp" alt="Spectrogram: Re-recording, 0.5 m, default devices"></figure></div>
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>2.5 m, default devices</strong><span>Re-recording</span></div><span class="acc-badge good" title="Timbre bit accuracy decoded from this clip">Acc 90%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/579-physical-level-re-recording-distance-med-timbre.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/579-physical-level-re-recording-distance-med-timbre.webp" alt="Spectrogram: Re-recording, 2.5 m, default devices"></figure></div>
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>5 m, default devices</strong><span>Re-recording</span></div><span class="acc-badge bad" title="Timbre bit accuracy decoded from this clip">Acc 70%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/570-physical-level-re-recording-distance-far-timbre.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/570-physical-level-re-recording-distance-far-timbre.webp" alt="Spectrogram: Re-recording, 5 m, default devices"></figure></div>
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>HyperX USB mic, 0.5 m</strong><span>Device swap</span></div><span class="acc-badge good" title="Timbre bit accuracy decoded from this clip">Acc 100%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/543-physical-level-device-variation-hyperx-mic-timbre.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/543-physical-level-device-variation-hyperx-mic-timbre.webp" alt="Spectrogram: Device swap, HyperX USB mic, 0.5 m"></figure></div>
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>Logitech speaker, 0.5 m</strong><span>Device swap</span></div><span class="acc-badge good" title="Timbre bit accuracy decoded from this clip">Acc 100%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/552-physical-level-device-variation-logitech-speaker-timbre.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/552-physical-level-device-variation-logitech-speaker-timbre.webp" alt="Spectrogram: Device swap, Logitech speaker, 0.5 m"></figure></div>
+        </div>
+
+        <h3 class="category-banner cat-ai" id="demo-ai">AI-induced attacks <small>Timbre-watermarked LJSpeech</small></h3>
+        <h4 class="demo-subhead">Voice conversion</h4>
+        <div class="demo-cards">
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>AdaIN-VC (zero-shot)</strong><span>Voice conversion</span></div><span class="acc-badge bad" title="Timbre bit accuracy decoded from this clip">Acc 50%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/633-ai-induced-voice-conversion-adainvc-timbre-watermark-removal-output.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/633-ai-induced-voice-conversion-adainvc-timbre-watermark-removal-output.webp" alt="Spectrogram: Voice conversion, AdaIN-VC (zero-shot)"></figure></div>
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>FragmentVC (zero-shot)</strong><span>Voice conversion</span></div><span class="acc-badge bad" title="Timbre bit accuracy decoded from this clip">Acc 40%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/649-ai-induced-voice-conversion-fragmentvc-timbre-watermark-removal-output.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/649-ai-induced-voice-conversion-fragmentvc-timbre-watermark-removal-output.webp" alt="Spectrogram: Voice conversion, FragmentVC (zero-shot)"></figure></div>
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>YourTTS-VC (zero-shot)</strong><span>Voice conversion</span></div><span class="acc-badge bad" title="Timbre bit accuracy decoded from this clip">Acc 60%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/697-ai-induced-voice-conversion-yourtts-vc-timbre-watermark-removal-output.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/697-ai-induced-voice-conversion-yourtts-vc-timbre-watermark-removal-output.webp" alt="Spectrogram: Voice conversion, YourTTS-VC (zero-shot)"></figure></div>
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>MediumVC (few-shot)</strong><span>Voice conversion</span></div><span class="acc-badge bad" title="Timbre bit accuracy decoded from this clip">Acc 40%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/665-ai-induced-voice-conversion-mediumvc-timbre-watermark-removal-output.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/665-ai-induced-voice-conversion-mediumvc-timbre-watermark-removal-output.webp" alt="Spectrogram: Voice conversion, MediumVC (few-shot)"></figure></div>
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>RVC (fine-tuned)</strong><span>Voice conversion</span></div><span class="acc-badge bad" title="Timbre bit accuracy decoded from this clip">Acc 60%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/681-ai-induced-voice-conversion-rvc-timbre-watermark-removal-output.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/681-ai-induced-voice-conversion-rvc-timbre-watermark-removal-output.webp" alt="Spectrogram: Voice conversion, RVC (fine-tuned)"></figure></div>
+        </div>
+        <h4 class="demo-subhead">Text-to-speech regeneration</h4>
+        <div class="demo-cards">
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>YourTTS (zero-shot)</strong><span>Text-to-speech</span></div><span class="acc-badge bad" title="Timbre bit accuracy decoded from this clip">Acc 50%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/620-ai-induced-tts-regeneration-yourtts-timbre-default.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/620-ai-induced-tts-regeneration-yourtts-timbre-default.webp" alt="Spectrogram: Text-to-speech, YourTTS (zero-shot)"></figure></div>
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>Tacotron 2 + G-Lim</strong><span>Text-to-speech</span></div><span class="acc-badge good" title="Timbre bit accuracy decoded from this clip">Acc 100%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/609-ai-induced-tts-regeneration-tacotron2-timbre-griffin-lim.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/609-ai-induced-tts-regeneration-tacotron2-timbre-griffin-lim.webp" alt="Spectrogram: Text-to-speech, Tacotron 2 + G-Lim"></figure></div>
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>Tacotron 2 + H-GAN</strong><span>Text-to-speech</span></div><span class="acc-badge good" title="Timbre bit accuracy decoded from this clip">Acc 90%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/610-ai-induced-tts-regeneration-tacotron2-timbre-universal-hifi-gan.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/610-ai-induced-tts-regeneration-tacotron2-timbre-universal-hifi-gan.webp" alt="Spectrogram: Text-to-speech, Tacotron 2 + H-GAN"></figure></div>
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>Tacotron 2 + H-GAN*</strong><span>Text-to-speech</span></div><span class="acc-badge good" title="Timbre bit accuracy decoded from this clip">Acc 100%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/608-ai-induced-tts-regeneration-tacotron2-timbre-fine-tuned-hifi-gan.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/608-ai-induced-tts-regeneration-tacotron2-timbre-fine-tuned-hifi-gan.webp" alt="Spectrogram: Text-to-speech, Tacotron 2 + H-GAN*"></figure></div>
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>FastSpeech 2 + G-Lim</strong><span>Text-to-speech</span></div><span class="acc-badge good" title="Timbre bit accuracy decoded from this clip">Acc 100%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/591-ai-induced-tts-regeneration-fastspeech2-timbre-griffin-lim.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/591-ai-induced-tts-regeneration-fastspeech2-timbre-griffin-lim.webp" alt="Spectrogram: Text-to-speech, FastSpeech 2 + G-Lim"></figure></div>
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>FastSpeech 2 + H-GAN</strong><span>Text-to-speech</span></div><span class="acc-badge good" title="Timbre bit accuracy decoded from this clip">Acc 100%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/592-ai-induced-tts-regeneration-fastspeech2-timbre-universal-hifi-gan.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/592-ai-induced-tts-regeneration-fastspeech2-timbre-universal-hifi-gan.webp" alt="Spectrogram: Text-to-speech, FastSpeech 2 + H-GAN"></figure></div>
+<div class="demo-card"><div class="demo-card-head"><div class="demo-attack"><strong>FastSpeech 2 + H-GAN*</strong><span>Text-to-speech</span></div><span class="acc-badge good" title="Timbre bit accuracy decoded from this clip">Acc 100%</span></div><figure class="demo-clip"><audio controls preload="none" src="demo_audio_clips/590-ai-induced-tts-regeneration-fastspeech2-timbre-fine-tuned-hifi-gan.mp3"></audio><img loading="lazy" decoding="async" width="600" height="200" src="demo_audio_clips/spectrograms/590-ai-induced-tts-regeneration-fastspeech2-timbre-fine-tuned-hifi-gan.webp" alt="Spectrogram: Text-to-speech, FastSpeech 2 + H-GAN*"></figure></div>
+        </div>
       </section>
 
     </div>
@@ -1120,188 +1048,5 @@
     </div>
   </footer>
 
-  <script>
-    const INITIAL_SHOW = 3;
-
-    const state = { rows: [], filtered: [] };
-
-    const els = {
-      container: document.getElementById("demo-container"),
-      count: document.getElementById("demo-count"),
-      category: document.getElementById("filter-category"),
-      distortion: document.getElementById("filter-distortion"),
-      search: document.getElementById("filter-search")
-    };
-
-    function esc(v) {
-      return String(v).replace(/[&<>"']/g, c =>
-        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    }
-
-    function unique(arr, key) {
-      return [...new Set(arr.map(r => r[key]))].sort((a, b) =>
-        String(a).localeCompare(String(b), undefined, { numeric: true }));
-    }
-
-    function fillSelect(sel, values, placeholder) {
-      const cur = sel.value;
-      sel.innerHTML = `<option value="">${placeholder}</option>` +
-        values.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
-      sel.value = values.includes(cur) ? cur : "";
-    }
-
-    function applyFilters() {
-      const cat = els.category.value;
-      const dist = els.distortion.value;
-      const q = els.search.value.trim().toLowerCase();
-
-      state.filtered = state.rows.filter(r => {
-        if (cat && r.category !== cat) return false;
-        if (dist && r.distortion !== dist) return false;
-        if (q && ![r.category, r.distortion, r.setting, r.source_group]
-          .some(v => String(v).toLowerCase().includes(q))) return false;
-        return true;
-      });
-
-      renderGroups();
-    }
-
-    function renderGroups() {
-      const rows = state.filtered;
-      els.count.textContent = `${rows.length} of ${state.rows.length} demo clips`;
-
-      const catOrder = ["Digital-level", "Physical-level", "AI-induced"];
-      const catClass = { "Digital-level": "cat-digital", "Physical-level": "cat-physical", "AI-induced": "cat-ai" };
-
-      const byCat = {};
-      rows.forEach(r => {
-        if (!byCat[r.category]) byCat[r.category] = {};
-        if (!byCat[r.category][r.distortion]) byCat[r.category][r.distortion] = [];
-        byCat[r.category][r.distortion].push(r);
-      });
-
-      let html = "";
-
-      catOrder.forEach(cat => {
-        if (!byCat[cat]) return;
-        html += `<div class="category-banner ${catClass[cat]}">${esc(cat)} Distortions</div>`;
-
-        const distortions = Object.keys(byCat[cat]).sort();
-        distortions.forEach(dist => {
-          const samples = byCat[cat][dist];
-          const groupId = `grp-${cat}-${dist}`.replace(/[^a-zA-Z0-9-]/g, "_");
-
-          const bySettingMap = {};
-          const settingOrder = [];
-          samples.forEach(r => {
-            if (!bySettingMap[r.setting]) {
-              bySettingMap[r.setting] = [];
-              settingOrder.push(r.setting);
-            }
-            bySettingMap[r.setting].push(r);
-          });
-
-          html += `<div class="distortion-group" id="${groupId}">`;
-          html += `<div class="distortion-group-header" onclick="toggleGroup('${groupId}')">
-            <span class="group-title">${esc(dist)}</span>
-            <span class="group-meta">
-              <span>${samples.length} clips &middot; ${settingOrder.length} settings</span>
-              <svg class="chevron" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-            </span>
-          </div>`;
-          html += `<div class="distortion-group-body">`;
-
-          settingOrder.forEach((setting, si) => {
-            const settingSamples = bySettingMap[setting];
-            const settingId = `${groupId}-s${si}`;
-            const firstSample = settingSamples[0];
-            const metricStr = firstSample.metrics
-              ? `Bit Acc: ${firstSample.metrics.bit_accuracy !== null ? Number(firstSample.metrics.bit_accuracy).toFixed(3) : "—"}`
-              : "";
-
-            html += `<div class="setting-group${settingSamples.length === 1 ? " open" : ""}" id="${settingId}">`;
-            html += `<div class="setting-header" onclick="toggleSetting('${settingId}')">
-              <span class="setting-name">${esc(setting)}</span>
-              <span class="setting-info">${settingSamples.length} sample${settingSamples.length > 1 ? "s" : ""} ${metricStr ? "&middot; " + metricStr : ""}</span>
-            </div>`;
-            html += `<div class="setting-body">`;
-
-            const showCount = Math.min(INITIAL_SHOW, settingSamples.length);
-            settingSamples.forEach((r, idx) => {
-              const hidden = idx >= showCount ? ' style="display:none"' : "";
-              const clipHref = encodeURI(String(r.clip)).replace(/#/g, "%23");
-              const dataset = r.source_group || "";
-              const dur = Number(r.duration_seconds).toFixed(1);
-              html += `<div class="sample-row" data-setting-id="${settingId}"${hidden}>
-                <span class="sample-idx">${idx + 1}</span>
-                <span class="sample-info">
-                  <strong>${esc(dataset)}</strong>
-                  ${dur}s clip
-                </span>
-                <audio controls preload="none" src="${esc(clipHref)}"></audio>
-              </div>`;
-            });
-
-            if (settingSamples.length > INITIAL_SHOW) {
-              html += `<button class="show-more-btn" onclick="showMore('${settingId}', this)">
-                Show ${settingSamples.length - INITIAL_SHOW} more samples
-              </button>`;
-            }
-
-            html += `</div></div>`;
-          });
-
-          html += `</div></div>`;
-        });
-      });
-
-      els.container.innerHTML = html;
-    }
-
-    function toggleGroup(id) {
-      document.getElementById(id).classList.toggle("open");
-    }
-
-    function toggleSetting(id) {
-      document.getElementById(id).classList.toggle("open");
-    }
-
-    function showMore(settingId, btn) {
-      document.querySelectorAll(`.sample-row[data-setting-id="${settingId}"]`).forEach(el => {
-        el.style.display = "";
-      });
-      btn.remove();
-    }
-
-    async function init() {
-      try {
-        const resp = await fetch("demo_audio_clips/manifest.json");
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        state.rows = await resp.json();
-        state.filtered = state.rows;
-
-        fillSelect(els.category, unique(state.rows, "category"), "All categories");
-        fillSelect(els.distortion, unique(state.rows, "distortion"), "All distortions");
-
-        renderGroups();
-      } catch (e) {
-        els.count.textContent = "Could not load audio manifest. Serve this page via HTTP (not file://).";
-      }
-    }
-
-    els.category.addEventListener("change", () => {
-      if (els.category.value) {
-        const sub = state.rows.filter(r => r.category === els.category.value);
-        fillSelect(els.distortion, unique(sub, "distortion"), "All distortions");
-      } else {
-        fillSelect(els.distortion, unique(state.rows, "distortion"), "All distortions");
-      }
-      applyFilters();
-    });
-    els.distortion.addEventListener("change", applyFilters);
-    els.search.addEventListener("input", applyFilters);
-
-    init();
-  </script>
 </body>
 </html>
