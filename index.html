@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SoK: Audio Watermarking Robustness</title>
-  <meta name="description" content="Is Audio Watermarking Robust to Removal Attacks? A Comprehensive Measurement Study — project page with interactive audio demos.">
+  <title>SoK: Is Audio Watermarking Robust to Removal Attacks?</title>
+  <meta name="description" content="SoK: Is Audio Watermarking Robust to Removal Attacks? 195 surveyed methods, 10 open-source baselines, 136 removal-attack settings, and interactive audio demos.">
   <style>
     :root {
       --ink: #1a1a2e;
@@ -375,6 +375,71 @@
     .quality-good { background: #dff1e7; color: #1f684b; font-weight: 700; }
     .quality-bad { background: #fde5e2; color: #9b3d36; font-weight: 700; }
 
+
+    /* ── Audit, key findings, result tables ── */
+    .audit-block { margin-top: 28px; }
+    .audit-block h3 { font-size: 1.2rem; margin-bottom: 4px; }
+    .audit-block > p { color: var(--muted); margin-bottom: 14px; font-size: 0.94rem; }
+    .audit-block .facts-grid { margin-bottom: 0; }
+    .card-note { display: block; margin-top: 12px; color: var(--muted); font-size: 0.9rem; }
+
+    .kf-list {
+      list-style: none;
+      counter-reset: kf;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+      padding: 6px 18px 18px;
+    }
+    .kf-list li {
+      counter-increment: kf;
+      position: relative;
+      padding: 10px 12px 10px 46px;
+      background: var(--wash);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .kf-list li::before {
+      content: counter(kf);
+      position: absolute;
+      left: 12px;
+      top: 11px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      line-height: 24px;
+      text-align: center;
+    }
+    .kf-cat {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .quality-table tbody th { text-align: left; }
+    .quality-table tr.group-row th {
+      background: var(--wash);
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .table-note { padding: 0 18px 14px; color: var(--muted); font-size: 0.82rem; }
+    .table-title { padding: 4px 18px 8px; font-size: 0.92rem; font-weight: 700; }
+    .overview-stack { display: grid; gap: 22px; }
+    .overview-stack .rq-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .overview-stack .rq-list li { margin-bottom: 0; }
+    .quality-table.wrap-first th:first-child { white-space: normal; min-width: 170px; text-align: left; }
+
     /* ── Audio demo section ── */
     .demo-controls {
       display: flex;
@@ -568,6 +633,7 @@
       .overview-grid, .findings-grid { grid-template-columns: 1fr; }
       .image-pair { grid-template-columns: 1fr; }
       .tts-chart-row { grid-template-columns: repeat(2, 1fr); }
+      .kf-list, .overview-stack .rq-list { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
@@ -585,10 +651,11 @@
   <!-- ════════ Hero ════════ -->
   <header class="hero">
     <div class="wrap">
-      <h1>Is Audio Watermarking Robust to Removal Attacks?</h1>
+      <h1>SoK: Is Audio Watermarking Robust to Removal Attacks?</h1>
       <p class="subtitle">
-        A Comprehensive Measurement Study &mdash; benchmarking 10 open-source audio
-        watermarking methods against digital, physical, and AI-induced removal attacks.
+        A systematization of 195 robust audio watermarking methods (2017&ndash;2026)
+        and a benchmark of 10 open-source baselines across 136 digital, physical,
+        and AI-induced removal-attack settings.
       </p>
       <nav class="hero-links">
         <a class="btn-primary" href="#audio-demos">
@@ -618,20 +685,20 @@
       <section id="glance">
         <div class="facts-grid">
           <div class="card fact-card">
-            <span class="number">26</span>
-            <span class="label">Watermarking schemes analyzed</span>
+            <span class="number">195</span>
+            <span class="label">Methods surveyed (2017&ndash;2026)</span>
           </div>
           <div class="card fact-card">
             <span class="number">10</span>
-            <span class="label">Open-source methods reproduced</span>
+            <span class="label">Open-source baselines evaluated</span>
           </div>
           <div class="card fact-card">
             <span class="number">5</span>
-            <span class="label">Datasets (3 speech + 2 music)</span>
+            <span class="label">Public datasets (3 speech + 2 music)</span>
           </div>
           <div class="card fact-card">
-            <span class="number">127</span>
-            <span class="label">Attack settings evaluated</span>
+            <span class="number">136</span>
+            <span class="label">Attack settings (114 digital &middot; 5 physical &middot; 17 AI-induced)</span>
           </div>
         </div>
       </section>
@@ -640,68 +707,95 @@
       <section id="overview">
         <h2 class="section-title">Paper Overview</h2>
         <p class="section-lead">
-          We study whether modern audio watermarks survive practical removal
-          attacks while preserving the usefulness of the audio, connecting a
-          component-wise taxonomy of 26 schemes with a benchmark of 10
-          reproducible methods across speech and music.
+          Audio watermarks must survive removal attacks that distort audio while
+          preserving its usability. We survey 195 robust audio watermarking
+          methods with a 100% full-text architectural and evaluation audit,
+          organize the design space into a five-dimension pipeline, and test
+          10 open-source baselines across speech and music, adding fixed-FPR
+          composite-attack tests and a controlled ablation.
         </p>
 
-        <div class="overview-grid">
+        <div class="overview-stack">
           <div class="overview-text">
             <h3>Research Questions</h3>
             <ul class="rq-list">
               <li>
-                <strong>RQ1.</strong> How do traditional and AI-based methods compare in robustness?
-                <span class="rq-answer"><strong>Answer:</strong> AI-based methods defend against 51.63% of attack settings vs. 28.97% for traditional methods.</span>
+                <strong>RQ1.</strong> How have audio watermarking methods evolved from traditional to AI-based approaches (2017&ndash;2026), and how do they compare in robustness?
+                <span class="rq-answer"><strong>Answer:</strong> AI-based schemes overtook traditional designs from 2024 onward (63.6%&ndash;72.2% share) and outperform them empirically (51.63% vs. 28.97% across 136 settings), though both fail under large pitch warps, far-field re-recording, and zero-shot AI regeneration.</span>
               </li>
               <li>
-                <strong>RQ2.</strong> What are the main robustness challenges?
-                <span class="rq-answer"><strong>Answer:</strong> Physical and AI-induced distortions remain the main challenges&mdash;pitch shift, time stretch, re-recording, VC, and TTS are major failure modes.</span>
+                <strong>RQ2.</strong> What are the main robustness challenges of existing audio watermarking methods?
+                <span class="rq-answer"><strong>Answer:</strong> Geometric warps (pitch shifting, cutting), mild composite chains, physical re-recording, and zero-shot AI regeneration are the main bottlenecks, and fixed-FPR (&le;&nbsp;10<sup>&minus;3</sup>) calibration reveals detection failures masked by raw bit accuracy.</span>
               </li>
               <li>
-                <strong>RQ3.</strong> How do design choices affect robustness?
-                <span class="rq-answer"><strong>Answer:</strong> Message repetition and broad frequency coverage improve robustness; AI-distortion training helps against AI-induced attacks.</span>
+                <strong>RQ3.</strong> How do architectural design choices affect the robustness of audio watermarking methods?
+                <span class="rq-answer"><strong>Answer:</strong> Resilient watermarking requires dense frame-level repetition, balanced broadband allocation under perceptual control, and semantic-bottleneck distortion training, paired with fixed-FPR evaluation on unwatermarked controls under composite attacks.</span>
               </li>
             </ul>
           </div>
           <figure class="overview-figure">
-            <img src="assets/paper/system-design.png" alt="Generalized audio watermark pipeline">
-            <figcaption>Generalized audio watermarking pipeline from the paper</figcaption>
+            <img src="assets/paper/system-design.png" alt="Generalized five-dimension audio watermarking pipeline">
+            <figcaption>Generalized five-dimension audio watermarking pipeline. Solid arrows show signal flow; dashed borders mark optional modules.</figcaption>
           </figure>
         </div>
 
-        <!-- Findings & Suggestions -->
+        <div class="audit-block">
+          <h3>What the full-text audit found</h3>
+          <p>Share of the 195 surveyed papers that report each practice.</p>
+          <div class="facts-grid">
+            <div class="card fact-card">
+              <span class="number">19.0%</span>
+              <span class="label">Calibrate false-positive rates or ROC curves</span>
+            </div>
+            <div class="card fact-card">
+              <span class="number">17.9%</span>
+              <span class="label">Test composite attacks</span>
+            </div>
+            <div class="card fact-card">
+              <span class="number">5.1%</span>
+              <span class="label">Perform real physical re-recording</span>
+            </div>
+            <div class="card fact-card">
+              <span class="number">13.8%</span>
+              <span class="label">Release source code</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Findings & Recommendations -->
         <div class="findings-grid">
           <div class="card finding-card">
             <span class="card-label">Key Finding</span>
-            <strong>No evaluated method is robust to all tested attacks.</strong>
+            <strong>No evaluated baseline withstands all tested attacks.</strong>
             <div class="attack-tags">
               <span>Pitch shift</span>
+              <span>Audio cutting</span>
+              <span>Mild composite chains</span>
               <span>Physical re-recording</span>
-              <span>Voice conversion</span>
-              <span>TTS regeneration</span>
+              <span>Zero-shot VC &amp; TTS</span>
             </div>
+            <span class="card-note">AI-based schemes outperform traditional ones on average (51.63% vs. 28.97%), yet raw bit accuracy often hides fixed-FPR detection failures.</span>
           </div>
           <div class="card suggestion-card">
-            <span class="card-label">Suggestions</span>
-            <strong>Design and evaluation lessons for future audio watermarks.</strong>
+            <span class="card-label">Recommendations</span>
+            <strong>Four design and evaluation recommendations.</strong>
             <ul class="suggestion-list">
-              <li><strong>Frame-level repetition</strong>More recoverable evidence across time.</li>
-              <li><strong>Broader frequency coverage</strong>Less dependence on one fragile band.</li>
-              <li><strong>AI-distortion training</strong>Expose models to VC and TTS attacks.</li>
-              <li><strong>Subjective listening tests</strong>Measure utility beyond objective scores.</li>
+              <li><strong>Dense frame-level repetition</strong>Embed payload evidence in every frame or short window, with localization-aware decoding.</li>
+              <li><strong>Balanced broadband allocation</strong>Spread energy across the full band under perceptual control, avoiding single-band failure points.</li>
+              <li><strong>Semantic-bottleneck distortion training</strong>Train through vocoder, codec, and voice-conversion bottlenecks, not only stacked waveform augmentations.</li>
+              <li><strong>Fixed-FPR evaluation under composite attacks</strong>Report TPR at FPR &le; 10<sup>&minus;3</sup>, verified on unwatermarked controls, under mild composite chains.</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- ════════ Implemented watermark methods ════════ -->
+      <!-- ════════ Evaluated watermark methods ════════ -->
       <section id="methods">
-        <h2 class="section-title">Implemented Watermark Methods</h2>
+        <h2 class="section-title">Evaluated Watermark Methods</h2>
         <p class="section-lead">
-          We reproduce 10 open-source watermarking methods spanning both AI-based
-          and traditional signal-processing approaches, each with different embedding
-          strategies and robustness characteristics.
+          We reproduce 10 open-source baselines spanning AI-based and traditional
+          designs, all normalized to 16&nbsp;kHz. Frequency ranges show the bands
+          each method modifies; training distortions count augmentation types.
         </p>
         <div class="card">
           <div class="methods-table-wrap">
@@ -711,158 +805,127 @@
                   <th>#</th>
                   <th>Method</th>
                   <th>Type</th>
-                  <th>Watermark Pattern</th>
+                  <th>Watermark Embedder</th>
                   <th>Frequency Range</th>
                   <th>Message Repetition</th>
                   <th>Training Distortions</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>1</td>
-                  <td><strong>AudioSeal</strong></td>
-                  <td><span class="badge badge-ai">AI</span></td>
-                  <td>Encoder network &rarr; waveform additive</td>
-                  <td>0 &ndash; 8000 Hz</td>
-                  <td>Frame level</td>
-                  <td>14</td>
-                </tr>
-                <tr>
-                  <td>2</td>
-                  <td><strong>WavMark</strong></td>
-                  <td><span class="badge badge-ai">AI</span></td>
-                  <td>Invertible Neural Network (INN)</td>
-                  <td>0 &ndash; 8000 Hz</td>
-                  <td>Block level</td>
-                  <td>10</td>
-                </tr>
-                <tr>
-                  <td>3</td>
-                  <td><strong>SilentCipher</strong></td>
-                  <td><span class="badge badge-ai">AI</span></td>
-                  <td>Encoder network &rarr; waveform additive</td>
-                  <td>0 &ndash; 4000 Hz</td>
-                  <td>Frame level</td>
-                  <td>6</td>
-                </tr>
-                <tr>
-                  <td>4</td>
-                  <td><strong>Timbre</strong></td>
-                  <td><span class="badge badge-ai">AI</span></td>
-                  <td>Encoder network &rarr; waveform additive</td>
-                  <td>0 &ndash; 8000 Hz</td>
-                  <td>Frame level</td>
-                  <td>1</td>
-                </tr>
-                <tr>
-                  <td>5</td>
-                  <td><strong>RobustDNN</strong></td>
-                  <td><span class="badge badge-ai">AI</span></td>
-                  <td>Encoder network &rarr; waveform additive</td>
-                  <td>0 &ndash; 8000 Hz</td>
-                  <td>Frame level</td>
-                  <td>3</td>
-                </tr>
-                <tr>
-                  <td>6</td>
-                  <td><strong>AWARE</strong></td>
-                  <td><span class="badge badge-ai">AI</span></td>
-                  <td>Adversarial optimization</td>
-                  <td>0 &ndash; 8000 Hz</td>
-                  <td>None</td>
-                  <td>0</td>
-                </tr>
-                <tr>
-                  <td>7</td>
-                  <td><strong>audiowmark</strong></td>
-                  <td><span class="badge badge-trad">Traditional</span></td>
-                  <td>FFT bin modification</td>
-                  <td>861 &ndash; 4307 Hz</td>
-                  <td>Block level</td>
-                  <td>N/A</td>
-                </tr>
-                <tr>
-                  <td>8</td>
-                  <td><strong>FSVC</strong></td>
-                  <td><span class="badge badge-trad">Traditional</span></td>
-                  <td>DCT coefficient modification</td>
-                  <td>1088 &ndash; 1448 Hz</td>
-                  <td>None</td>
-                  <td>N/A</td>
-                </tr>
-                <tr>
-                  <td>9</td>
-                  <td><strong>Patchwork</strong></td>
-                  <td><span class="badge badge-trad">Traditional</span></td>
-                  <td>DCT coefficient modification (multi-layer)</td>
-                  <td>3000 &ndash; 7000 Hz</td>
-                  <td>Layer level</td>
-                  <td>N/A</td>
-                </tr>
-                <tr>
-                  <td>10</td>
-                  <td><strong>Norm-space</strong></td>
-                  <td><span class="badge badge-trad">Traditional</span></td>
-                  <td>DCT coefficient modification (norm-space)</td>
-                  <td>0 &ndash; 8000 Hz</td>
-                  <td>None</td>
-                  <td>N/A</td>
-                </tr>
+                  <tr><td>1</td><td><strong>RobustDNN</strong></td><td><span class="badge badge-ai">AI</span></td><td>Encoder network</td><td>0 – 8000 Hz</td><td>Block level</td><td>3</td></tr>
+                  <tr><td>2</td><td><strong>Timbre</strong></td><td><span class="badge badge-ai">AI</span></td><td>Encoder network</td><td>0 – 8000 Hz</td><td>Frame level</td><td>1</td></tr>
+                  <tr><td>3</td><td><strong>AudioSeal</strong></td><td><span class="badge badge-ai">AI</span></td><td>Encoder network</td><td>0 – 8000 Hz</td><td>Sample level</td><td>13</td></tr>
+                  <tr><td>4</td><td><strong>WavMark</strong></td><td><span class="badge badge-ai">AI</span></td><td>INN</td><td>0 – 8000 Hz</td><td>Block level</td><td>10</td></tr>
+                  <tr><td>5</td><td><strong>SilentCipher</strong></td><td><span class="badge badge-ai">AI</span></td><td>Encoder network</td><td>0 – 4000 Hz</td><td>Block level</td><td>6</td></tr>
+                  <tr><td>6</td><td><strong>AWARE</strong></td><td><span class="badge badge-ai">AI</span></td><td>Adversarial optimization</td><td>1000 – 4000 Hz</td><td>None</td><td>0</td></tr>
+                  <tr><td>7</td><td><strong>audiowmark</strong></td><td><span class="badge badge-trad">Traditional</span></td><td>FFT Bin</td><td>861 – 4307 Hz</td><td>Block level</td><td>N/A</td></tr>
+                  <tr><td>8</td><td><strong>FSVC</strong></td><td><span class="badge badge-trad">Traditional</span></td><td>DCT Coefficient</td><td>790 – 1051 Hz</td><td>None</td><td>N/A</td></tr>
+                  <tr><td>9</td><td><strong>Patchwork</strong></td><td><span class="badge badge-trad">Traditional</span></td><td>DCT Coefficient</td><td>1500 – 3500 Hz</td><td>None</td><td>N/A</td></tr>
+                  <tr><td>10</td><td><strong>Norm-space</strong></td><td><span class="badge badge-trad">Traditional</span></td><td>DCT Coefficient</td><td>0 – 4000 Hz</td><td>None</td><td>N/A</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- ════════ Evaluation settings / figures ════════ -->
+      <!-- ════════ Evaluation & results ════════ -->
       <section id="evaluation">
-        <h2 class="section-title">Evaluation Settings</h2>
+        <h2 class="section-title">Evaluation &amp; Results</h2>
         <p class="section-lead">
-          We evaluate watermark robustness across three categories of removal
-          attacks: digital-level, physical-level, and AI-induced distortions.
+          136 settings: 114 digital-level (all 10 baselines), 5 physical-level
+          (9 baselines; AWARE was released after the single-room recording
+          session), and 17 AI-induced (all 10 baselines), on LJSpeech,
+          LibriSpeech, and DAPS (speech) and M4Singer and MoisesDB (music) at
+          16&nbsp;kHz. A watermark survives a setting when bit recovery accuracy
+          (Acc) is at least 80%; an attack preserves quality when ViSQOL &ge; 3
+          (and SECS &ge; 0.8 for AI-induced speech).
         </p>
 
         <div class="figure-gallery">
           <article class="card fig-card">
-            <h3>Watermark Spectrogram Comparison</h3>
-            <p>Visual comparison of where watermark energy appears across the 10 methods.</p>
-            <img src="assets/paper/watermark-spectrogram.jpg" alt="Spectrogram visualization of watermark-only signals across selected methods.">
+            <h3>Ten Key Findings</h3>
+            <ol class="kf-list">
+              <li><span class="kf-cat">Digital</span>Timbre and AWARE show the strongest digital robustness, while audiowmark performs worst.</li>
+              <li><span class="kf-cat">Digital</span>Pitch shift, time stretch, and audio cutting are the most effective digital attacks.</li>
+              <li><span class="kf-cat">Digital</span>More simulated distortions in the training layer do not guarantee stronger robustness.</li>
+              <li><span class="kf-cat">Digital</span>Balanced broadband distribution improves filtering resilience.</li>
+              <li><span class="kf-cat">Digital</span>Objective metrics may diverge from human perception of pitch and tempo edits.</li>
+              <li><span class="kf-cat">Physical</span>Physical re-recording breaks most baselines, with distance degrading recovery far more than tested device swaps.</li>
+              <li><span class="kf-cat">AI-induced</span>No evaluated scheme survives VC attacks.</li>
+              <li><span class="kf-cat">AI-induced</span>Zero-shot TTS defeats all ten baselines, whereas only Timbre survives adaptive TTS fine-tuning across all vocoders.</li>
+              <li><span class="kf-cat">AI-induced</span>Reference-aligned metrics can underestimate TTS attack quality.</li>
+              <li><span class="kf-cat">Composite</span>Fixed-FPR calibration reveals detection failures hidden by raw bit accuracy, and mild composite chains defeat all six schemes.</li>
+            </ol>
+          </article>
+
+          <article class="card fig-card">
+            <h3>Watermark Residual Spectrograms</h3>
+            <p>
+              Watermark-only residuals (x<sub>w</sub> &minus; x) of all ten baselines on one
+              LibriSpeech clip. Only Timbre and WavMark spread energy evenly across
+              0&ndash;8000&nbsp;Hz; band-limited designs show sharp cutoffs.
+            </p>
+            <img src="assets/paper/watermark-spectrogram.jpg" alt="Watermark residual spectrograms of the ten baselines.">
           </article>
 
           <article class="card fig-card">
             <h3>Digital-level: Pitch Shift &amp; Time Stretch</h3>
             <p>
-              Heatmap of watermark bit recovery accuracy and perceptual quality
-              under pitch-shift and time-stretch attacks. Quality thresholds:
-              ViSQOL &gt; 3.0, MUSHRA-Music &gt; 79, MUSHRA-Speech &gt; 60.
+              Bit recovery accuracy (Acc, %) on LJSpeech. Only Timbre and AWARE
+              survive pitch shifts up to &plusmn;25 cents; every other scheme fails
+              even at &plusmn;12.5 cents, where ViSQOL is still 4.96.
             </p>
-            <img src="assets/paper/digital-heatmap.png" alt="Heatmap: watermark accuracy under pitch-shift and time-stretch.">
+            <div class="quality-table-wrap">
+              <table class="quality-table">
+                <caption>Green: ViSQOL &ge; 3; red: ViSQOL &lt; 3 or Acc &lt; 80%.</caption>
+                <thead>
+                  <tr><th rowspan="2">Method</th><th colspan="8">Pitch Shift (cents)</th><th colspan="7">Time Stretch</th></tr>
+                  <tr><th>−100</th><th>−50</th><th>−25</th><th>−12.5</th><th>+12.5</th><th>+25</th><th>+50</th><th>+100</th><th>0.5×</th><th>0.75×</th><th>0.9×</th><th>1.05×</th><th>1.1×</th><th>1.25×</th><th>1.5×</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>ViSQOL</th><td class="quality-good">4.30</td><td class="quality-good">4.75</td><td class="quality-good">4.90</td><td class="quality-good">4.96</td><td class="quality-good">4.96</td><td class="quality-good">4.91</td><td class="quality-good">4.75</td><td class="quality-good">4.28</td><td class="quality-bad">2.73</td><td class="quality-good">3.37</td><td class="quality-good">4.36</td><td class="quality-good">4.77</td><td class="quality-good">4.49</td><td class="quality-good">3.63</td><td class="quality-bad">2.82</td></tr>
+                  <tr><th>Timbre</th><td class="quality-bad">10.1</td><td class="quality-bad">42.7</td><td>99.7</td><td>100.0</td><td>100.0</td><td>99.7</td><td class="quality-bad">36.8</td><td class="quality-bad">9.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td></tr>
+                  <tr><th>AudioSeal</th><td class="quality-bad">40.1</td><td class="quality-bad">39.1</td><td class="quality-bad">40.8</td><td class="quality-bad">44.4</td><td class="quality-bad">40.2</td><td class="quality-bad">40.2</td><td class="quality-bad">39.3</td><td class="quality-bad">39.5</td><td>81.4</td><td class="quality-bad">75.4</td><td class="quality-bad">74.4</td><td>90.2</td><td>88.8</td><td class="quality-bad">79.5</td><td class="quality-bad">66.2</td></tr>
+                  <tr><th>WavMark</th><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">71.1</td><td>95.5</td><td>97.3</td><td>98.8</td><td>96.1</td><td>80.7</td><td class="quality-bad">36.9</td></tr>
+                  <tr><th>SilentCipher</th><td class="quality-bad">0.0</td><td class="quality-bad">0.1</td><td class="quality-bad">0.2</td><td class="quality-bad">0.4</td><td class="quality-bad">0.2</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.3</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.2</td><td class="quality-bad">0.4</td><td class="quality-bad">0.2</td><td class="quality-bad">0.3</td><td class="quality-bad">0.3</td></tr>
+                  <tr><th>FSVC</th><td class="quality-bad">68.6</td><td class="quality-bad">71.7</td><td class="quality-bad">73.8</td><td class="quality-bad">77.1</td><td class="quality-bad">73.9</td><td class="quality-bad">72.0</td><td class="quality-bad">68.8</td><td class="quality-bad">65.3</td><td class="quality-bad">78.2</td><td class="quality-bad">77.2</td><td class="quality-bad">74.7</td><td class="quality-bad">73.5</td><td class="quality-bad">73.3</td><td class="quality-bad">72.2</td><td class="quality-bad">68.8</td></tr>
+                  <tr><th>Patchwork</th><td class="quality-bad">50.9</td><td class="quality-bad">50.7</td><td class="quality-bad">47.2</td><td class="quality-bad">43.3</td><td class="quality-bad">42.0</td><td class="quality-bad">47.8</td><td class="quality-bad">49.2</td><td class="quality-bad">49.6</td><td class="quality-bad">77.8</td><td class="quality-bad">73.8</td><td class="quality-bad">74.2</td><td class="quality-bad">74.0</td><td class="quality-bad">72.2</td><td class="quality-bad">71.1</td><td class="quality-bad">69.2</td></tr>
+                  <tr><th>Norm-space</th><td class="quality-bad">50.1</td><td class="quality-bad">50.2</td><td class="quality-bad">50.3</td><td class="quality-bad">50.3</td><td class="quality-bad">50.3</td><td class="quality-bad">50.8</td><td class="quality-bad">49.2</td><td class="quality-bad">50.3</td><td class="quality-bad">49.2</td><td class="quality-bad">49.1</td><td class="quality-bad">49.3</td><td class="quality-bad">49.5</td><td class="quality-bad">50.7</td><td class="quality-bad">49.3</td><td class="quality-bad">49.8</td></tr>
+                  <tr><th>audiowmark</th><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td><td class="quality-bad">0.0</td></tr>
+                  <tr><th>RobustDNN</th><td class="quality-bad">58.0</td><td class="quality-bad">58.2</td><td class="quality-bad">58.5</td><td class="quality-bad">58.1</td><td class="quality-bad">57.4</td><td class="quality-bad">59.5</td><td class="quality-bad">58.7</td><td class="quality-bad">58.9</td><td class="quality-bad">58.1</td><td class="quality-bad">56.8</td><td class="quality-bad">56.9</td><td class="quality-bad">63.2</td><td class="quality-bad">58.7</td><td class="quality-bad">57.6</td><td class="quality-bad">57.0</td></tr>
+                  <tr><th>AWARE</th><td class="quality-bad">53.9</td><td class="quality-bad">57.6</td><td>84.8</td><td>99.1</td><td>95.6</td><td>81.6</td><td class="quality-bad">55.7</td><td class="quality-bad">54.7</td><td>99.8</td><td>97.8</td><td>96.3</td><td>97.4</td><td>96.4</td><td>94.8</td><td>92.9</td></tr>
+                </tbody>
+              </table>
+            </div>
           </article>
 
           <article class="card fig-card">
             <h3>Physical-level: Re-recording</h3>
             <p>
-              Re-recording introduces room, distance, microphone, and speaker
-              effects. Distance causes larger accuracy drops than device changes.
+              Five watermarked clips per baseline (9 methods), re-recorded at 0.5,
+              2.5, and 5&nbsp;m and with two 0.5&nbsp;m transducer swaps. Even at
+              0.5&nbsp;m, seven of nine baselines fall below 80% Acc; only Timbre
+              (100.0%) and WavMark (97.5%) survive. Distance degrades recovery far
+              more than device swaps.
             </p>
             <div class="image-pair">
               <div class="image-subbox">
                 <img src="assets/paper/physical-distance-accuracy.png" alt="Radar chart: recovery accuracy under distance settings.">
-                <span>Distance accuracy</span>
+                <span>Distance accuracy (0.5&ndash;5 m)</span>
               </div>
               <div class="image-subbox">
-                <img src="assets/paper/physical-device-accuracy.png" alt="Radar chart: recovery accuracy under device settings.">
-                <span>Device accuracy</span>
+                <img src="assets/paper/physical-device-accuracy.png" alt="Radar chart: recovery accuracy under device swaps.">
+                <span>Device accuracy (0.5 m swaps)</span>
               </div>
             </div>
             <div class="image-pair">
               <div class="image-subbox">
-                <img src="assets/paper/physical-default.png" alt="Default physical re-recording setup.">
-                <span>Distance setting</span>
+                <img src="assets/paper/physical-distance-setup.jpg" alt="Distance-sweep re-recording setup.">
+                <span>Distance sweep (0.5&ndash;5 m)</span>
               </div>
               <div class="image-subbox">
-                <img src="assets/paper/physical-devices.png" alt="Different-device re-recording setup.">
-                <span>Device setting</span>
+                <img src="assets/paper/physical-devices.jpg" alt="Transducer-swap re-recording setup.">
+                <span>Transducer swaps (0.5 m)</span>
               </div>
             </div>
           </article>
@@ -870,8 +933,10 @@
           <article class="card fig-card">
             <h3>AI-induced: Voice Conversion &amp; TTS</h3>
             <p>
-              Voice conversion and TTS regeneration preserve perceived speech
-              utility while discarding watermark traces from the waveform.
+              Five VC models and seven TTS settings on the 500-clip LJSpeech test
+              split. No scheme survives VC, and zero-shot TTS defeats all ten
+              baselines; only Timbre survives adaptive TTS fine-tuning across all
+              vocoders (91.4%&ndash;100% Acc).
             </p>
             <div class="image-pair">
               <div class="image-subbox">
@@ -879,95 +944,136 @@
                 <span>Zero-shot VC</span>
               </div>
               <div class="image-subbox">
-                <img src="assets/paper/vc-fewshot-radar-chart.png" alt="Radar chart: few-shot/adaptive VC.">
-                <span>Few-shot / Adaptive VC</span>
+                <img src="assets/paper/vc-fewshot-radar-chart.png" alt="Radar chart: few-shot and adaptive VC.">
+                <span>Few-shot / adaptive VC</span>
               </div>
             </div>
             <div class="image-pair tts-chart-row">
               <div class="image-subbox">
-                <img src="assets/paper/yourtts-radar-chart.png" alt="Radar chart: YourTTS.">
+                <img src="assets/paper/yourtts-radar-chart.png" alt="Radar chart: zero-shot TTS.">
                 <span>Zero-shot TTS</span>
               </div>
               <div class="image-subbox">
-                <img src="assets/paper/g-lim-radar-chart.png" alt="Radar chart: Adaptive TTS + Griffin-Lim.">
-                <span>TTS + G-Lim</span>
+                <img src="assets/paper/g-lim-radar-chart.png" alt="Radar chart: adaptive TTS with Griffin-Lim.">
+                <span>Adaptive TTS + G-Lim</span>
               </div>
               <div class="image-subbox">
-                <img src="assets/paper/h-gan-radar-chart.png" alt="Radar chart: Adaptive TTS + universal HiFi-GAN.">
-                <span>TTS + H-GAN</span>
+                <img src="assets/paper/h-gan-radar-chart.png" alt="Radar chart: adaptive TTS with universal HiFi-GAN.">
+                <span>Adaptive TTS + univ. H-GAN</span>
               </div>
               <div class="image-subbox">
-                <img src="assets/paper/h-gan-star-radar-chart.png" alt="Radar chart: Adaptive TTS + adaptive HiFi-GAN.">
-                <span>TTS + H-GAN*</span>
+                <img src="assets/paper/h-gan-star-radar-chart.png" alt="Radar chart: adaptive TTS with fine-tuned HiFi-GAN.">
+                <span>Adaptive TTS + adapt.* H-GAN</span>
               </div>
             </div>
 
             <div class="quality-table-wrap">
               <table class="quality-table">
-                <caption>Imperceptibility metrics under AI-induced distortion (SECS &ge; 0.8 threshold). Green = above threshold; red = below.</caption>
+                <caption>Objective speech quality under AI-induced distortions (all 10 baselines). Green passes threshold (ViSQOL &ge; 3, SECS &ge; 0.8); red falls below. Tacotron 2 and FastSpeech 2 are adaptive attacks; * marks a fine-tuned HiFi-GAN.</caption>
                 <thead>
                   <tr>
-                    <th rowspan="4">Metric</th>
-                    <th rowspan="4">No<br>Attack</th>
+                    <th rowspan="3">Metric</th>
+                    <th rowspan="3">No<br>Attack</th>
                     <th colspan="5">Voice Conversion</th>
                     <th colspan="7">Text-to-Speech</th>
                   </tr>
                   <tr>
-                    <th>AdaIn-VC</th>
-                    <th>FragmentVC</th>
-                    <th>YourTTS VC</th>
-                    <th>MediumVC</th>
-                    <th>RVC</th>
-                    <th>YourTTS</th>
-                    <th colspan="3">Tacotron2</th>
-                    <th colspan="3">FastSpeech2</th>
-                  </tr>
-                  <tr>
-                    <th></th><th></th><th></th><th></th><th></th><th></th>
-                    <th>G-Lim</th><th>H-GAN</th><th>H-GAN</th>
-                    <th>G-Lim</th><th>H-GAN</th><th>H-GAN</th>
+                    <th>AdaIn-VC</th><th>FragmentVC</th><th>YourTTS VC</th><th>MediumVC</th><th>RVC</th>
+                    <th>YourTTS</th><th colspan="3">Tacotron 2</th><th colspan="3">FastSpeech 2</th>
                   </tr>
                   <tr>
                     <th>Zero-shot</th><th>Zero-shot</th><th>Zero-shot</th><th>Few-shot</th><th>Adaptive</th>
-                    <th>Zero-shot</th><th>Adaptive</th><th>Adaptive</th><th>Adaptive*</th>
-                    <th>Adaptive</th><th>Adaptive</th><th>Adaptive*</th>
+                    <th>Zero-shot</th><th>G-Lim</th><th>H-GAN</th><th>H-GAN*</th>
+                    <th>G-Lim</th><th>H-GAN</th><th>H-GAN*</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <th>ViSQOL</th>
-                    <td>4.87</td>
-                    <td class="quality-good">3.82</td><td class="quality-good">3.02</td>
-                    <td class="quality-good">3.96</td><td class="quality-bad">2.54</td>
-                    <td class="quality-good">4.04</td><td class="quality-bad">2.35</td>
-                    <td class="quality-bad">1.81</td><td class="quality-bad">2.69</td>
-                    <td class="quality-bad">2.72</td><td class="quality-bad">1.82</td>
-                    <td class="quality-bad">2.71</td><td class="quality-bad">2.75</td>
-                  </tr>
-                  <tr>
-                    <th>SECS</th>
-                    <td>0.99</td>
-                    <td class="quality-good">0.84</td><td class="quality-good">0.75</td>
-                    <td class="quality-good">0.90</td><td class="quality-bad">0.67</td>
-                    <td class="quality-good">0.93</td><td class="quality-good">0.83</td>
-                    <td class="quality-bad">0.69</td><td class="quality-good">0.87</td>
-                    <td class="quality-good">0.87</td><td class="quality-bad">0.71</td>
-                    <td class="quality-good">0.89</td><td class="quality-good">0.90</td>
-                  </tr>
-                  <tr>
-                    <th>MUSHRA-Speech</th>
-                    <td>100</td>
-                    <td class="quality-good">70</td><td class="quality-good">64</td>
-                    <td class="quality-good">65</td><td class="quality-good">76</td>
-                    <td class="quality-good">97</td><td class="quality-good">78</td>
-                    <td class="quality-good">81</td><td class="quality-good">85</td>
-                    <td class="quality-good">78</td><td class="quality-good">79</td>
-                    <td class="quality-good">96</td><td class="quality-good">72</td>
-                  </tr>
+                  <tr><th>ViSQOL</th><td>4.82</td><td class="quality-good">3.81</td><td class="quality-good">3.01</td><td class="quality-good">3.96</td><td class="quality-bad">2.55</td><td class="quality-good">4.03</td><td class="quality-bad">2.34</td><td class="quality-bad">1.82</td><td class="quality-bad">2.70</td><td class="quality-bad">2.74</td><td class="quality-bad">1.85</td><td class="quality-bad">2.76</td><td class="quality-bad">2.81</td></tr>
+                  <tr><th>SECS</th><td>1.00</td><td class="quality-good">0.84</td><td class="quality-bad">0.75</td><td class="quality-good">0.91</td><td class="quality-bad">0.68</td><td class="quality-good">0.94</td><td class="quality-good">0.83</td><td class="quality-bad">0.70</td><td class="quality-good">0.87</td><td class="quality-good">0.88</td><td class="quality-bad">0.70</td><td class="quality-good">0.89</td><td class="quality-good">0.90</td></tr>
                 </tbody>
               </table>
             </div>
-            <img src="assets/paper/ai-distortion.png" alt="Diagram of zero-shot, few-shot, and adaptive AI-induced distortion attacks.">
+            <img src="assets/paper/ai-distortion.png" alt="AI-induced watermark removal pipelines for voice conversion and text-to-speech.">
+            <p>AI-induced removal pipelines: zero/few-shot and adaptive voice conversion (left) and text-to-speech (right).</p>
+          </article>
+
+          <article class="card fig-card">
+            <h3>Composite Attacks &amp; Fixed-FPR Detection</h3>
+            <p>
+              Six baselines on 30 LibriSpeech test-clean clips (2.5&nbsp;s), with
+              detection thresholds at FPR &le; 10<sup>&minus;3</sup> (0/30 false
+              positives on clean audio). Raw bit accuracy overestimates detection,
+              and mild composite chains defeat all six schemes.
+            </p>
+            <div class="quality-table-wrap">
+              <table class="quality-table wrap-first">
+                <caption>Cells show Acc / TPR (%); red: TPR &lt; 80%; &ldquo;&mdash;&rdquo;: N/A (duration changed); &dagger; AudioSeal's detector fails despite 100% bit accuracy.</caption>
+                <thead>
+                  <tr><th>Attack Setting</th><th>PESQ</th><th>STOI</th><th>Timbre (10b)</th><th>AudioSeal (16b)</th><th>WavMark (16b+s)</th><th>SilentCipher (15b)</th><th>Patchwork (40b)</th><th>FSVC (40b)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>Clean (No Attack)</th><td>3.62</td><td>0.991</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>96.0 / 96.7</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td></tr>
+                  <tr class="group-row"><th colspan="9">Single attacks</th></tr>
+                  <tr><th>MP3 (128 kbps)</th><td>3.68</td><td>0.991</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>99.1 / 100.0</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td></tr>
+                  <tr><th>Pitch (+12.5 cents)</th><td>3.37</td><td>0.886</td><td>100.0 / 100.0</td><td class="quality-bad">67.5 / 0.0</td><td class="quality-bad">0.0 / 0.0</td><td class="quality-bad">35.8 / 0.0</td><td class="quality-bad">45.0 / 0.0</td><td class="quality-bad">73.1 / 26.7</td></tr>
+                  <tr><th>Pitch (+25 cents)</th><td>2.82</td><td>0.835</td><td class="quality-bad">97.7 / 76.7</td><td class="quality-bad">50.2 / 0.0</td><td class="quality-bad">0.0 / 0.0</td><td class="quality-bad">30.4 / 0.0</td><td class="quality-bad">48.5 / 0.0</td><td class="quality-bad">67.0 / 20.0</td></tr>
+                  <tr><th>Pitch (+50 cents)</th><td>1.86</td><td>0.787</td><td class="quality-bad">53.0 / 0.0</td><td class="quality-bad">49.0 / 0.0</td><td class="quality-bad">0.0 / 0.0</td><td class="quality-bad">36.9 / 0.0</td><td class="quality-bad">50.8 / 0.0</td><td class="quality-bad">63.4 / 10.0</td></tr>
+                  <tr><th>Time Stretch (1.05×)</th><td>—</td><td>—</td><td>100.0 / 100.0</td><td class="quality-bad">100.0 / 0.0†</td><td>99.8 / 100.0</td><td class="quality-bad">36.7 / 0.0</td><td class="quality-bad">62.1 / 16.7</td><td class="quality-bad">74.5 / 43.3</td></tr>
+                  <tr><th>Low-Pass (4000 Hz)</th><td>2.84</td><td>0.989</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>99.8 / 100.0</td><td>100.0 / 100.0</td><td>98.9 / 100.0</td></tr>
+                  <tr><th>Audio Cutting (50%)</th><td>—</td><td>—</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>91.6 / 86.7</td><td class="quality-bad">45.6 / 0.0</td><td class="quality-bad">49.9 / 0.0</td></tr>
+                  <tr class="group-row"><th colspan="9">Composite chains</th></tr>
+                  <tr><th>MP3 (128k) + Pitch (+12.5c)</th><td>3.39</td><td>0.886</td><td>100.0 / 100.0</td><td class="quality-bad">67.1 / 0.0</td><td class="quality-bad">0.0 / 0.0</td><td class="quality-bad">35.6 / 0.0</td><td class="quality-bad">44.9 / 0.0</td><td class="quality-bad">72.4 / 20.0</td></tr>
+                  <tr><th>MP3 (128k) + Pitch (+25c)</th><td>2.84</td><td>0.834</td><td>98.3 / 83.3</td><td class="quality-bad">51.0 / 0.0</td><td class="quality-bad">0.0 / 0.0</td><td class="quality-bad">35.1 / 0.0</td><td class="quality-bad">48.8 / 0.0</td><td class="quality-bad">66.8 / 13.3</td></tr>
+                  <tr><th>MP3 (128k) + Pitch (+50c)</th><td>1.91</td><td>0.787</td><td class="quality-bad">53.3 / 0.0</td><td class="quality-bad">49.0 / 0.0</td><td class="quality-bad">0.0 / 0.0</td><td class="quality-bad">37.3 / 0.0</td><td class="quality-bad">50.6 / 0.0</td><td class="quality-bad">63.3 / 10.0</td></tr>
+                  <tr><th>MP3 (128k) + Stretch (1.05×)</th><td>—</td><td>—</td><td>100.0 / 100.0</td><td class="quality-bad">100.0 / 3.3†</td><td>99.8 / 100.0</td><td class="quality-bad">34.2 / 0.0</td><td class="quality-bad">63.2 / 20.0</td><td class="quality-bad">75.2 / 46.7</td></tr>
+                  <tr><th>MP3 (128k) + Low-Pass (4000 Hz)</th><td>2.83</td><td>0.989</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>96.4 / 96.7</td><td>100.0 / 100.0</td><td>98.9 / 100.0</td></tr>
+                  <tr><th>Gaussian (25 dB) + Pitch (+25c)</th><td>2.07</td><td>0.825</td><td class="quality-bad">96.7 / 70.0</td><td class="quality-bad">46.5 / 0.0</td><td class="quality-bad">0.0 / 0.0</td><td class="quality-bad">39.3 / 0.0</td><td class="quality-bad">49.1 / 0.0</td><td class="quality-bad">62.7 / 6.7</td></tr>
+                  <tr><th>Cutting (50%) + MP3 (128k)</th><td>—</td><td>—</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>89.8 / 83.3</td><td class="quality-bad">45.6 / 0.0</td><td class="quality-bad">50.2 / 0.0</td></tr>
+                  <tr><th>MP3 (128k) + Pitch (+25c) + Stretch (1.05×)</th><td>—</td><td>—</td><td>97.7 / 80.0</td><td class="quality-bad">52.3 / 0.0</td><td class="quality-bad">0.0 / 0.0</td><td class="quality-bad">45.8 / 0.0</td><td class="quality-bad">50.9 / 0.0</td><td class="quality-bad">71.4 / 30.0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card fig-card">
+            <h3>Controlled Timbre Ablation</h3>
+            <p>
+              With pretrained Timbre held fixed, only its residual is manipulated on
+              30 LibriSpeech 4.0&nbsp;s clips (10-bit payload). Only the full-band
+              residual jointly withstands 2&nbsp;kHz low-pass, 3&nbsp;kHz high-pass,
+              and +25-cent pitch shifts, and only dense frame-level repetition
+              survives arbitrary cutting and short cropping, at the cost of lower
+              clean PESQ.
+            </p>
+            <div class="table-title">(a) Spectral coverage (RMS-matched SNR = 22.07 dB)</div>
+            <div class="quality-table-wrap">
+              <table class="quality-table">
+                <caption>Cells report Acc / TPR (%) at FPR &le; 10<sup>&minus;3</sup>; red: TPR &lt; 50%.</caption>
+                <thead>
+                  <tr><th>Residual Band</th><th>SNR</th><th>PESQ</th><th>Clean</th><th>LP 4kHz</th><th>LP 2kHz</th><th>HP 1.5kHz</th><th>HP 3kHz</th><th>Pitch +25c</th><th>MP3+P+50c</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>Full-band (0–8 kHz)</th><td>22.07</td><td>3.69</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>99.7 / 96.7</td><td>100.0 / 100.0</td><td>94.7 / 56.7</td><td>97.7 / 76.7</td><td class="quality-bad">48.7 / 0.0</td></tr>
+                  <tr><th>Low+Mid (0–4 kHz)</th><td>22.07</td><td>3.60</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>99.7 / 96.7</td><td class="quality-bad">85.3 / 16.7</td><td>96.3 / 63.3</td><td class="quality-bad">53.7 / 0.0</td></tr>
+                  <tr><th>Mid+High (1–8 kHz)</th><td>22.07</td><td>3.89</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>97.7 / 80.0</td><td>100.0 / 100.0</td><td>94.3 / 53.3</td><td class="quality-bad">90.7 / 20.0</td><td class="quality-bad">42.3 / 0.0</td></tr>
+                  <tr><th>Mid-band (1–4 kHz)</th><td>22.07</td><td>3.92</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>97.3 / 80.0</td><td>99.7 / 96.7</td><td class="quality-bad">84.3 / 16.7</td><td class="quality-bad">88.3 / 20.0</td><td class="quality-bad">45.7 / 0.0</td></tr>
+                  <tr><th>High-band (4–8 kHz)</th><td>22.07</td><td>3.46</td><td class="quality-bad">81.3 / 10.0</td><td class="quality-bad">71.7 / 3.3</td><td class="quality-bad">51.3 / 0.0</td><td class="quality-bad">81.0 / 0.0</td><td class="quality-bad">80.0 / 6.7</td><td class="quality-bad">62.0 / 0.0</td><td class="quality-bad">35.0 / 0.0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-title">(b) Temporal repetition (fixed per-active-frame amplitude)</div>
+            <div class="quality-table-wrap">
+              <table class="quality-table">
+                <thead>
+                  <tr><th>Repetition Density</th><th>SNR</th><th>PESQ</th><th>Clean</th><th>Cut 50%</th><th>Crop 25%</th><th>Crop 10%</th><th>Stretch 1.05x</th><th>MP3+Crop 25%</th><th>Active %</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th>Dense Frame-Level</th><td>22.07</td><td>3.69</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>100%</td></tr>
+                  <tr><th>Interleaved Sparse</th><td>25.45</td><td>4.01</td><td>100.0 / 100.0</td><td>100.0 / 100.0</td><td>99.0 / 90.0</td><td class="quality-bad">79.7 / 43.3</td><td>100.0 / 100.0</td><td>99.0 / 93.3</td><td>50%</td></tr>
+                  <tr><th>Single 1s Block</th><td>26.92</td><td>4.22</td><td>99.7 / 96.7</td><td class="quality-bad">50.3 / 0.0</td><td class="quality-bad">70.7 / 40.0</td><td class="quality-bad">70.0 / 33.3</td><td>99.7 / 96.7</td><td class="quality-bad">69.7 / 36.7</td><td>25%</td></tr>
+                </tbody>
+              </table>
+            </div>
           </article>
         </div>
       </section>
@@ -1006,7 +1112,7 @@
   <footer>
     <div class="wrap">
       <p>
-        <strong>Is Audio Watermarking Robust to Removal Attacks? A Comprehensive Measurement Study</strong>
+        <strong>SoK: Is Audio Watermarking Robust to Removal Attacks?</strong>
       </p>
       <p style="margin-top:6px;">
         <a href="https://anonymous.4open.science/r/sok-6DB0/README.md" target="_blank" rel="noopener">Source Code</a>
