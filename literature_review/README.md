@@ -9,10 +9,10 @@ full-text audit of all 195 curated audio watermarking methods.
 
 | Paper element | File |
 | --- | --- |
-| PRISMA funnel (9,279 → 2,969 → 1,022 → 351 → 216), Appendix C | `SEARCH_PIPELINE_REPORT.md`, `logs/search_log.csv` |
-| 195 methods / 8 surveys / 13 benchmarks (Table 2) | `processed/included_methods.csv`, `processed/included_surveys.csv`, `processed/included_benchmarks_attacks.csv` |
+| PRISMA funnel (9,279 → 2,969 → 1,022 → 351 → 216), Appendix C (Table 9) | `SEARCH_PIPELINE_REPORT.md`, `logs/search_log.csv` |
+| 195 methods / 8 surveys / 13 benchmarks (Table 9) | `processed/included_methods.csv`, `processed/included_surveys.csv`, `processed/included_benchmarks_attacks.csv` |
 | Manual boundary exclusions with reasons | `processed/manual_boundary_audit_log.csv`, `processed/excluded_after_significance.csv` |
-| Five-dimension design taxonomy, Table 3, Section 4.3 | `fulltext_audit/fulltext_audit_table.csv`, `fulltext_audit/summary_report.md` |
+| Five-dimension design taxonomy, Table 2, Section 4.3 | `fulltext_audit/fulltext_audit_table.csv`, `fulltext_audit/summary_report.md` |
 | Per-paper evidence (verbatim quotes with page numbers) | `fulltext_audit/verified/{UID}.json` |
 
 `SEARCH_PIPELINE_REPORT.md` reflects the metadata stage (titles and
