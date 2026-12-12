@@ -102,10 +102,14 @@ The 10-baseline latency numbers come from `scripts/timing_10models/`.
 
 ## Interactive demo (Docker + Gradio)
 
-Upload an audio clip, embed it with any of the 10 watermarks, apply
-digital-level attacks, and compare bit recovery, SI-SNR, ViSQOL and the
-decoded payload, with spectrograms of the original, watermarked and attacked
-audio.
+The demo runs in four steps: load a clip (or the bundled LibriSpeech
+example), embed it with any of the 10 watermarks, apply digital-level attacks
+with the benchmark's exact settings, and read the results. Results show, per
+method, how many attacked clips the watermark survived (bit recovery ≥ 0.80,
+the paper's threshold) and how many removals kept quality (ViSQOL ≥ 3); a
+per-clip table with bit recovery, SI-SNR, ViSQOL and the decoded payload; and
+a side-by-side player with spectrograms of the clean, watermarked and
+attacked audio.
 
 ```bash
 ./install.sh

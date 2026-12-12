@@ -89,8 +89,15 @@ def bit_recovery(embedded_bits: np.ndarray, decoded) -> float:
 
 # ─── Spectrogram rendering ────────────────────────────────────────────────────
 
-def spectrogram_png(y: np.ndarray, sr: int, title: str, out_path: str) -> str:
-    """Save a log-frequency STFT magnitude spectrogram to out_path (PNG)."""
+def spectrogram_png(y: np.ndarray, sr: int, title: str, out_path: str,
+                    dark: bool = False) -> str:
+    """Save a log-frequency STFT magnitude spectrogram to out_path (PNG).
+
+    The figure is chrome-light (no title or colorbar, thin muted ticks, a
+    transparent background) because the surrounding card already names the
+    clip; `title` is kept for callers and stored as PNG metadata.  `dark`
+    switches the tick colour for cards with a dark background.
+    """
     import matplotlib
     matplotlib.use("Agg")
     import librosa
@@ -100,13 +107,16 @@ def spectrogram_png(y: np.ndarray, sr: int, title: str, out_path: str) -> str:
     stft_db = librosa.amplitude_to_db(
         np.abs(librosa.stft(y.astype(np.float32), n_fft=1024, hop_length=256)),
         ref=np.max)
-    fig, ax = plt.subplots(figsize=(7.5, 3.2), dpi=110)
-    img = librosa.display.specshow(stft_db, sr=sr, hop_length=256,
-                                   x_axis="time", y_axis="log", ax=ax,
-                                   cmap="magma")
-    ax.set_title(title, fontsize=10)
-    fig.colorbar(img, ax=ax, format="%+2.0f dB")
-    fig.tight_layout()
-    fig.savefig(out_path)
+    tick = "#a7a5a0" if dark else "#66645f"
+    fig, ax = plt.subplots(figsize=(7.2, 2.7), dpi=130)
+    librosa.display.specshow(stft_db, sr=sr, hop_length=256, x_axis="time",
+                             y_axis="log", ax=ax, cmap="magma", vmin=-80, vmax=0)
+    ax.set_xlabel("")
+    ax.set_ylabel("")
+    ax.tick_params(colors=tick, labelsize=8, length=2, width=0.6)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    fig.tight_layout(pad=0.4)
+    fig.savefig(out_path, transparent=True, metadata={"Title": title})
     plt.close(fig)
     return out_path
