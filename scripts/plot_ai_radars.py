@@ -148,9 +148,9 @@ def main():
         (
             "vc_zeroshot_radar_chart.pdf",
             [
-                ("AdaIn-VC", "AdaIn-VC", "#1f4fff"),
+                ("AdaIN-VC", "AdaIn-VC", "#1f4fff"),
                 ("MediumVC", "MediumVC", "#1a8a2e"),
-                ("YourTTS VC", "YourTTS VC", "#e02424"),
+                ("YourTTS-VC", "YourTTS VC", "#e02424"),
             ],
         ),
         (
