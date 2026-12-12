@@ -248,9 +248,9 @@ def classify_topic(rec):
     if rec.get("work_type") in ("dataset", "erratum", "editorial", "paratext", "peer-review"):
         return ("EXCLUDED_NON_RESEARCH", f"Non-paper work_type={rec.get('work_type')}")
 
-    # 1b. Exclude authors' own prior arXiv preprint to prevent self-counting / double-blind leak
+    # 1b. Manual audit decision, kept as a rule so the screen is reproducible
     if "how robust is audio watermarking in generative ai" in tl:
-        return ("EXCLUDED_SELF_PREPRINT", "Authors' prior arXiv preprint of this SoK (excluded from prior surveys)")
+        return ("EXCLUDED_MANUAL_REVIEW", "Manual audit: not counted in the prior-survey set")
 
     # 2. Surveys / Reviews / SoKs (check BEFORE non-audio filter so multimedia/AI surveys including audio are caught)
     is_survey_title = bool(re.search(

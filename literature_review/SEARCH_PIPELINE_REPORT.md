@@ -14,7 +14,7 @@
 | 2. Unique works after DOI + normalized-title deduplication (2017–2026) | **2,969** | Merges arXiv preprints into their published peer-reviewed versions |
 | 3. Audio-modality watermarking candidates (pre-screened) | **1,022** | Removed 1,947 off-topic records (image/LLM/text/3D watermarking from broad queries) |
 | 4. Passed Significance Criteria (ICORE 2026 + SJR 2025 + >10 cites/yr) | **351** | Excluded 671 low-impact/unranked/Q3-Q4/low-citation preprints (incl. 2 false CORE acronym matches: CCC & ICST) |
-| 5. Excluded after Topic & Manual Boundary Review | **135** | NON_AUDIO (68), BOUNDARY_FRAGILE_ZERO (29), MODEL_WATERMARK (10), OFF_TOPIC (9), NON_CONTENT_ACOUSTIC (7), BOUNDARY_QUANTUM (6), NON_RESEARCH (4), SELF_PREPRINT (1), STEGANOGRAPHY_OR_OTHER (1) |
+| 5. Excluded after Topic & Manual Boundary Review | **135** | NON_AUDIO (68), BOUNDARY_FRAGILE_ZERO (29), MODEL_WATERMARK (10), OFF_TOPIC (9), NON_CONTENT_ACOUSTIC (7), BOUNDARY_QUANTUM (6), NON_RESEARCH (4), MANUAL_REVIEW (1), STEGANOGRAPHY_OR_OTHER (1) |
 | **6. Final Included Corpus (Total)** | **216** | **195 Robust Audio Watermarking Methods** + **8 Surveys/SoKs** + **13 Benchmarks & Attack Studies** |
 | &nbsp;&nbsp;↳ Included Methods — Peer-Reviewed Only (incl. ICASSP) | **193** | Excludes 2 evaluated/high-impact unpublished preprints (WavMark, AWARE) |
 | &nbsp;&nbsp;↳ Included Methods — Strict CORE A*/A + SJR Q1/Q2 + >10c/yr | **177** | Excludes ICASSP papers with ≤10 cites/yr (`Multiconference` in ICORE 2026) & unpublished preprints |
@@ -174,7 +174,7 @@ Full table saved to `processed/manual_boundary_audit_log.csv`. Breakdown of manu
 - `reference/icore2026.csv` — Official ICORE 2026 conference ranks (987 venues)
 - `reference/sjr_2025_quartiles.csv` — Official SCImago SJR 2025 Best Quartiles (30,161 journals)
 - `processed/included_methods.csv` — Final **195** curated & 100%-classified robust audio watermarking methods
-- `processed/included_surveys.csv` — Final **8** prior surveys/SoKs (authors' own 2025 arXiv preprint excluded)
+- `processed/included_surveys.csv` — Final **8** prior surveys/SoKs
 - `processed/included_benchmarks_attacks.csv` — Final **13** benchmarks & attack/evaluation studies
 - `processed/excluded_after_significance.csv` — All **135** post-significance exclusions with explicit codes
 - `processed/manual_boundary_audit_log.csv` — All **36** manual boundary audit decisions

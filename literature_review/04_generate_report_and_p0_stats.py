@@ -151,7 +151,7 @@ def main():
     lines.append("- `raw/all_raw_records.json` — Raw API snapshots (9,279 records)\n")
     lines.append("- `processed/all_candidates_ranked_screened.csv` — All 1,022 pre-screened audio-watermark candidates with rankings & decisions\n")
     lines.append("- `processed/included_methods.csv` — Final 229 robust audio watermarking methods with P0 metadata\n")
-    lines.append(f"- `processed/included_surveys.csv` — Final {len(surveys)} prior surveys/SoKs (authors' own 2025 arXiv preprint cleanly excluded as `EXCLUDED_SELF_PREPRINT`)\n")
+    lines.append(f"- `processed/included_surveys.csv` — Final {len(surveys)} prior surveys/SoKs\n")
     lines.append(f"- `processed/included_benchmarks_attacks.csv` — Final {len(benchmarks)} benchmarks & attack studies\n")
     lines.append(f"- `processed/excluded_after_significance.csv` — All {len(excluded_topic)} post-significance exclusions with explicit boundary/topic reasons\n")
 

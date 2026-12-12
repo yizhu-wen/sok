@@ -423,7 +423,7 @@ def main():
     lines.append("- `reference/icore2026.csv` — Official ICORE 2026 conference ranks (987 venues)")
     lines.append("- `reference/sjr_2025_quartiles.csv` — Official SCImago SJR 2025 Best Quartiles (30,161 journals)")
     lines.append(f"- `processed/included_methods.csv` — Final **{len(methods)}** curated & 100%-classified robust audio watermarking methods")
-    lines.append(f"- `processed/included_surveys.csv` — Final **{len(surveys)}** prior surveys/SoKs (authors' own 2025 arXiv preprint excluded)")
+    lines.append(f"- `processed/included_surveys.csv` — Final **{len(surveys)}** prior surveys/SoKs")
     lines.append(f"- `processed/included_benchmarks_attacks.csv` — Final **{len(benchmarks)}** benchmarks & attack/evaluation studies")
     lines.append(f"- `processed/excluded_after_significance.csv` — All **{len(excluded_topic)}** post-significance exclusions with explicit codes")
     lines.append(f"- `processed/manual_boundary_audit_log.csv` — All **{len(audit_log_rows)}** manual boundary audit decisions")
