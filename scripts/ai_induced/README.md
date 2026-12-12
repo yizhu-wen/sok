@@ -1,23 +1,23 @@
 # AI-induced attacks on RobustDNN and AWARE
 
 These scripts produced the RobustDNN and AWARE columns of the AI-induced
-results (Section 7.2.3, `AI-induced_distortion_accuracy` and
+results (Section 7.2.4, `AI-induced_distortion_accuracy` and
 `AI-induced_quality` in `accuracy.xlsx`). The other eight baselines were run
 earlier with the generic runners in `ai_distortions_code/`; these scripts
 apply the same VC/TTS models to the two baselines that need their own
 environments.
 
-Protocol: 500-clip LJSpeech held-out test split
+Protocol: 500-clip LJSpeech evaluation split
 (`ai_distortions_code/tts/YourTTS/ljs_audio_text_test_filelist.txt`);
-adaptive TTS fine-tuned on the remaining 12,600 watermarked clips; decoding
-at 16 kHz; detection at a fixed FPR ≤ 10⁻³ (RobustDNN k ≥ 292/512, AWARE
+fine-tuned TTS trained on the remaining 12,600 watermarked clips; decoding
+at 16 kHz; detection at a nominal target FPR ≤ 10⁻³ (RobustDNN k ≥ 292/512, AWARE
 k ≥ 18/20, see `common.py`).
 
 | Step | Script | Environment |
 | --- | --- | --- |
 | Embed (test split and 12,600-clip training split) | `wm_robustdnn.py embed`, `wm_aware.py embed` | `envs/dnn_wm`, `envs/aware` |
-| Zero-shot VC (AdaIn-VC, FragmentVC, MediumVC, YourTTS VC) and YourTTS | `run_zero_shot.sh <method>` | `envs/vc`, `envs/tts_vc` |
-| Adaptive TTS (Tacotron2 / FastSpeech2 × Griffin-Lim / HiFi-GAN / fine-tuned HiFi-GAN) | `run_adaptive_tts.sh`, `run_aware_full_split.sh` | `envs/tts_vc` |
+| Frozen VC (AdaIN-VC, FragmentVC, MediumVC, YourTTS-VC) and YourTTS | `run_zero_shot.sh <method>` | `envs/vc`, `envs/tts_vc` |
+| Fine-tuned TTS (Tacotron 2 / FastSpeech 2 × Griffin-Lim / HiFi-GAN / fine-tuned HiFi-GAN) | `run_adaptive_tts.sh`, `run_aware_full_split.sh` | `envs/tts_vc` |
 | Decode + ViSQOL / SECS per clip | `run_eval.sh <method>` | method env + `envs/aware` |
 | Cross-method null control (decode the other method's attack outputs) | `run_null_controls.sh` | method env |
 | Training curves, final tables | `extract_training_curves.py`, `aggregate.py` | any env with numpy |

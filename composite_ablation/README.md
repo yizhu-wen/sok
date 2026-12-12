@@ -1,15 +1,15 @@
-# Module 3 — Composite Attacks, Fixed-FPR Detection, and Controlled Ablation
+# Module 3 — Composite Attacks, Nominal-FPR Detection, and Controlled Ablation
 
-Code and raw outputs for Section 7.3 of the paper (Table 9 and Table 10).
+Code and raw outputs for Section 7.3 of the paper (Table 6 and Table 7).
 Both experiments run on 30 LibriSpeech `test-clean` clips at 16 kHz
 (`data/librispeech_50/`, speaker 6930; LibriSpeech is CC BY 4.0).
 
 | Experiment | Script | Paper | Raw outputs |
 | --- | --- | --- | --- |
-| Composite attacks + fixed-FPR (≤ 10⁻³) detection on 6 baselines | `exp1_composite_attacks.py` | Section 7.3.1, Table 9 | `results/exp1_composite_attacks.{csv,json}` |
-| Controlled residual ablation on pretrained Timbre | `exp2_controlled_ablation.py` | Section 7.3.2, Table 10 | `results/exp2_controlled_ablation.json`, `results/exp2_part_a_spectral.csv`, `results/exp2_part_b_temporal.csv` |
+| Composite attacks + nominal target-FPR (≤ 10⁻³) detection on 6 baselines | `exp1_composite_attacks.py` | Section 7.3.1, Table 6 | `results/exp1_composite_attacks.{csv,json}` |
+| Controlled residual ablation on pretrained Timbre | `exp2_controlled_ablation.py` | Section 7.3.2, Table 7 | `results/exp2_controlled_ablation.json`, `results/exp2_part_a_spectral.csv`, `results/exp2_part_b_temporal.csv` |
 
-## Experiment 1: composite attacks and fixed-FPR detection
+## Experiment 1: composite attacks and nominal-FPR detection
 
 Six baselines (Timbre, AudioSeal, WavMark, SilentCipher, Patchwork, FSVC)
 embed into 30 clips of 2.5 s. Each watermarked clip goes through 7 single
@@ -18,9 +18,9 @@ low-pass 4 kHz, 50 % cutting) and 8 composite chains (MP3 followed by pitch,
 stretch or low-pass; noise + pitch; cutting + MP3; MP3 + pitch + stretch).
 
 For every (scheme, attack) pair the script reports mean bit recovery
-accuracy and the detection rate at a fixed false-positive rate of at most
-10⁻³. The bit thresholds come from the binomial FPR formula for each
-scheme's payload length. The 30 unwatermarked clips act as negative controls
+accuracy and the detection rate at a nominal target false-positive rate of at most
+10⁻³. The bit thresholds come from the binomial FPR formula under an independent fair-bit null for each
+scheme's payload length. The 30 unwatermarked clips act as small-sample negative controls
 (the `negative_control_fp` field in the JSON); none of them is detected.
 PESQ and STOI of each attacked clip against the clean clip are reported
 alongside.

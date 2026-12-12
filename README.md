@@ -16,7 +16,7 @@ attacks on your own audio.
 | --- | --- | --- |
 | **1. Systematic review**: search pipeline, PRISMA screening logs, ICORE 2026 / SJR 2025 venue audit, 195-paper two-stage full-text audit with page-numbered verbatim quotes | [`literature_review/`](literature_review/README.md) | Sections 2, 4; Appendix C |
 | **2. Robustness benchmark**: 10 baselines, 5 datasets, 131 attack settings (5,865 evaluated pairs) | `accuracy.xlsx`, `scripts/`, `ai_distortions_code/`, `repos/`, [`results/`](results/README.md) | Sections 5–7.2; Appendix E |
-| **3. Composite attacks, fixed-FPR (≤ 10⁻³) detection, controlled Timbre ablation** | [`composite_ablation/`](composite_ablation/README.md) | Section 7.3 |
+| **3. Composite attacks, nominal-FPR (≤ 10⁻³) detection, controlled Timbre ablation** | [`composite_ablation/`](composite_ablation/README.md) | Section 7.3 (Tables 6–7) |
 | Interactive demo (Docker + Gradio) | `demo/`, `Dockerfile`, `install.sh`, `install_local.sh` | — |
 
 ```text
@@ -25,7 +25,7 @@ attacks on your own audio.
 ├── literature_review/            # Module 1
 ├── scripts/                      # Module 2: benchmark runners (13_*), timing (14_*), plots
 │   ├── ai_induced/               #   RobustDNN / AWARE VC + TTS runs
-│   └── timing_10models/          #   10-baseline latency benchmark (Table 10)
+│   └── timing_10models/          #   10-baseline latency benchmark (Table 11)
 ├── ai_distortions_code/          # Module 2: VC (5 models) and TTS (3 backbones) attack runners
 ├── repos/                        # vendored Timbre, AWARE, RobustDNN code + checkpoints
 ├── results/                      # raw outputs (AI-induced RobustDNN / AWARE, latency)
