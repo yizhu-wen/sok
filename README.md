@@ -3,7 +3,7 @@
 Artifact for the ACM AsiaCCS 2027 submission *"SoK: Is Audio Watermarking
 Robust to Removal Attacks?"*. It contains everything behind the paper's
 three contributions: the systematic review of 195 audio watermarking methods,
-the robustness benchmark of 10 open-source baselines under 136 removal-attack
+the robustness benchmark of 10 open-source baselines under 131 removal-attack
 settings, and the targeted composite-attack and ablation studies. A
 Docker + Gradio demo lets you run the benchmark's watermarks and digital
 attacks on your own audio.
@@ -15,17 +15,17 @@ attacks on your own audio.
 | Module (Appendix A) | Folder | Paper |
 | --- | --- | --- |
 | **1. Systematic review**: search pipeline, PRISMA screening logs, ICORE 2026 / SJR 2025 venue audit, 195-paper two-stage full-text audit with page-numbered verbatim quotes | [`literature_review/`](literature_review/README.md) | Sections 2, 4; Appendix C |
-| **2. Robustness benchmark**: 10 baselines, 5 datasets, 136 attack settings; the full 53 × 136 accuracy matrix | `accuracy.xlsx`, `scripts/`, `ai_distortions_code/`, `repos/`, [`results/`](results/README.md) | Sections 5–7.2; Appendix E |
+| **2. Robustness benchmark**: 10 baselines, 5 datasets, 131 attack settings (5,865 evaluated pairs) | `accuracy.xlsx`, `scripts/`, `ai_distortions_code/`, `repos/`, [`results/`](results/README.md) | Sections 5–7.2; Appendix E |
 | **3. Composite attacks, fixed-FPR (≤ 10⁻³) detection, controlled Timbre ablation** | [`composite_ablation/`](composite_ablation/README.md) | Section 7.3 |
 | Interactive demo (Docker + Gradio) | `demo/`, `Dockerfile`, `install.sh`, `install_local.sh` | — |
 
 ```text
 .
-├── accuracy.xlsx                 # 53 × 136 robustness matrix + quality sheets
+├── accuracy.xlsx                 # 131-setting robustness tables + quality sheets
 ├── literature_review/            # Module 1
 ├── scripts/                      # Module 2: benchmark runners (13_*), timing (14_*), plots
 │   ├── ai_induced/               #   RobustDNN / AWARE VC + TTS runs
-│   └── timing_10models/          #   10-baseline latency benchmark (Table 13)
+│   └── timing_10models/          #   10-baseline latency benchmark (Table 10)
 ├── ai_distortions_code/          # Module 2: VC (5 models) and TTS (3 backbones) attack runners
 ├── repos/                        # vendored Timbre, AWARE, RobustDNN code + checkpoints
 ├── results/                      # raw outputs (AI-induced RobustDNN / AWARE, latency)
@@ -49,13 +49,13 @@ attacks on your own audio.
 | Patchwork | Traditional | 40 | `scripts/13_large_kosta.py` |
 | Norm-space | Traditional | 40 | `scripts/13_large_kosta.py` |
 
-## Attack settings (136)
+## Attack settings (131)
 
 | Family | Settings | Baselines | Code |
 | --- | ---: | ---: | --- |
 | Digital-level: pitch shift, time stretch, Gaussian noise, bitcrush, MP3, background noise, cutting, high-/low-pass, sample suppression, resampling, reverberation | 114 | 10 | `scripts/benchmark_utils.py` |
 | Physical-level: loudspeaker-to-microphone re-recording at 0.5 / 2.5 / 5 m and two device swaps | 5 | 9 (AWARE released after the recording session) | recorded audio; quality in `accuracy.xlsx` |
-| AI-induced: AdaIn-VC, FragmentVC, MediumVC, YourTTS VC, RVC; YourTTS, Tacotron2 and FastSpeech2 with Griffin-Lim / HiFi-GAN / fine-tuned HiFi-GAN | 17 | 10 | `ai_distortions_code/`, `scripts/ai_induced/` |
+| AI-induced: AdaIN-VC, FragmentVC, MediumVC, YourTTS-VC, RVC; YourTTS, Tacotron 2 and FastSpeech 2 with Griffin-Lim / HiFi-GAN / fine-tuned HiFi-GAN | 12 | 10 | `ai_distortions_code/`, `scripts/ai_induced/` |
 
 The benchmark runner's distortion table also contains two resampling targets
 (16 kHz and 22.05 kHz) that leave 16 kHz audio unchanged; they are not counted
